@@ -17,7 +17,17 @@ Ordered by milestone (section 18 of [the specification](docs/MASTER_SPEC.md)). D
 - [ ] Supplier returns and write-offs, so quarantined stock can leave
 - [ ] Search in the quotation form's supplier list (the first 100 only)
 
-## M3: TextileFlow AI
+## Faster option (chosen 22 December 2026; see DECISIONS)
+Target: the minimum MVP of section 13. Work in this order.
+- [ ] Local model runtime and OpenAI-compatible provider setting; record model, licence, size and measured speed
+- [ ] Document retrieval with citations and permission filters; question set with Recall@k, MRR and citation accuracy
+- [ ] One bounded agent workflow (invoice discrepancy explanation and dispute draft) with tool budget, approval gate and run trace
+- [ ] VisionQC demo: synthetic fabric images, image-processing baseline, one fitted anomaly model, stored inspection, review
+- [ ] FactoryTrack demo: virtual scans and movement, SimPy simulation comparing two dispatch policies with fixed seeds
+- [ ] Integration: outbox relay and idempotent consumers for order, batch and inspection events
+- [ ] Demo script, `docs/AUDIT_REPORT.md`, final status
+
+## M3: TextileFlow AI (full scope, after the faster option)
 - [x] Three-way matching of supplier order, receipt and invoice, scored against the generated labels; finance review page
 - [ ] Supplier ranking with adjustable weights; requisition drafts for approval
 - [ ] OpenAI-compatible provider setting; choose and document a local model for offline use (a download the user must allow)

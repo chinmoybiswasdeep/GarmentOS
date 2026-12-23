@@ -50,3 +50,15 @@ When FactoryTrack is built (M6), a second adapter will read balances from its AP
 ## Operating modes
 
 `TEXTILEFLOW_MODE` is `OFFLINE_DEMO`, `FULL_AI` or `FACTORY_PILOT`, shown in the page header and `/health`. Today it is only a label: no AI provider exists yet, so `FULL_AI` switches nothing on. The offline demo needs no keys and no model downloads.
+
+## Scope: the faster option (22 December 2026)
+
+The specification allows, when time is limited, "an honest TextileFlow MVP plus small VisionQC and FactoryTrack demos rather than three incomplete complex systems". The user chose this on 22 December 2026. The target is the minimum MVP of section 13, in this order:
+
+1. TextileFlow AI: an OpenAI-compatible provider, a local open-weight model for offline use (download approved by the user), document retrieval with citations, and one bounded agent workflow with an approval gate and a run trace.
+2. A small VisionQC: synthetic fabric images, a fitted anomaly model with a simple image-processing baseline, stored inspections and human review.
+3. A small FactoryTrack: virtual scans and movement, and a SimPy simulation comparing two dispatch policies with fixed seeds.
+4. Integration through the outbox: an order, a batch and an inspection result reaching the other applications, with idempotent consumers.
+5. Demo script, audit report and an honest list of what was not built.
+
+Supplier ranking, scheduling, forecasting, MQTT hardware paths, the full control tower and the ROI calculator come after, if at all. Each is listed in TASKS.md as not started.
