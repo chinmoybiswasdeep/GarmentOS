@@ -5,7 +5,7 @@ DEV := $(PY) scripts/dev.py
 WEB := apps/textileflow/frontend
 NODE_PATH := $(CURDIR)/.tools/node/bin:$(PATH)
 
-.PHONY: fit-vision e2e-ai help bootstrap setup start stop seed reset test e2e lint evaluate evaluate-ai backup restore demo models llm index
+.PHONY: fit-vision e2e-ai help bootstrap setup start stop seed reset test e2e lint evaluate evaluate-ai backup restore demo demo-check models llm index
 
 help:  ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 12
@@ -72,3 +72,6 @@ index:  ## index the handbook for document search into an existing database
 demo:  ## setup, then start everything in the background
 	@test -x $(PY) || sh scripts/bootstrap/bootstrap.sh
 	$(DEV) demo
+
+demo-check:  ## walk the MVP path against the running demo (`make start` first); adds records to it
+	set -a; . ./.env; set +a; $(PY) scripts/demo_check.py
