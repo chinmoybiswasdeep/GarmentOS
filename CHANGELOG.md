@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- VisionQC service (`apps/visionqc`, port 8020) with its own database, login role and migration: upload an image, get a score, a recommendation (accept, review, propose rejection or unusable) and a heat map; a person other than the submitter confirms or overturns a proposed rejection. Sign-in comes from TextileFlow's session API
+- Generated fabric images (jersey, plain weave, an unseen twill) with five painted defect kinds and masks; labels stay in `ground_truth/`
+- PatchCore on a pretrained ResNet-18 (ONNX model zoo, Apache-2.0, 47 MB, downloaded by `make models`), run with ONNX Runtime on CPU; a local-statistics baseline; thresholds set on validation. `make fit-vision`; `make evaluate` also scores vision
+- Image check before scoring: blurred, too dark or bright, flat or small captures are marked unusable and get no score
+- Replay client (`python -m visionqc.replay`) sends a folder of images as a camera would, with idempotency keys, an offline queue and a dead-letter file
+- Events `quality.inspection.completed` and `quality.review.completed` v1 in the contracts package, written to VisionQC's outbox
+- Fabric inspection screens in the web app (`/quality`), shown to roles with quality rights; `make e2e` starts VisionQC on its own database
+- TextileFlow's session response includes `factory_id`
+
 - Local AI, all on this machine: `make models` downloads Qwen3-4B-Instruct-2507 (4-bit MLX, Apache-2.0) and bge-small-en-v1.5 (ONNX, MIT); `make llm` serves the chat model on 127.0.0.1:8090. Settings `TEXTILEFLOW_LLM_URL`, `_LLM_MODEL`, `_LLM_API_KEY`, `_EMBED_MODEL_DIR`. Model calls need `TEXTILEFLOW_MODE=FULL_AI`; otherwise they return `ai_off`
 - Synthetic handbook (5 documents, 26 sections) with questions and permission probes in `ground_truth/`; `make index`; migrations 0004 (knowledge, AI runs and steps, pgvector) and 0005 (held sections)
 - Hybrid handbook search with departments filtered by role; sections that look like instructions to a model are held at indexing

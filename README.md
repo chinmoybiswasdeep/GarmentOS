@@ -2,12 +2,12 @@
 
 Software for running a knitwear garment factory: buyer orders, purchase order documents, materials, stock and approvals in one place. It is a portfolio project built around a fictional Bangladeshi factory that makes T-shirts, polo shirts, sweatpants and hoodies. **All data is synthetic**, and no real factory uses it.
 
-GarmentOS is planned as three applications and a shared control tower ([specification](docs/MASTER_SPEC.md)). **Only TextileFlow's core works today.**
+GarmentOS is planned as three applications and a shared control tower ([specification](docs/MASTER_SPEC.md)). **TextileFlow's core and a small VisionQC demo work today.**
 
 | Application | Purpose | State |
 |---|---|---|
 | TextileFlow | Orders, documents, catalogue, stock, approvals, invoice matching, handbook answers | Core working (milestones M0 to M2), plus two AI workflows on a local model. No forecasting or scheduling yet |
-| VisionQC | Fabric inspection with computer vision | Not started |
+| VisionQC | Fabric inspection with computer vision | Small demo: an anomaly model inspects generated fabric images; a person reviews proposed rejections. Not tried on real fabric |
 | FactoryTrack | Material tracking, IoT simulation, digital twin | Not started. Its synthetic data is already generated |
 | Control tower | One view across all three | Not started |
 
@@ -22,6 +22,7 @@ GarmentOS is planned as three applications and a shared control tower ([specific
 - **Invoice matching.** Each supplier invoice is checked against its purchase order and the goods accepted: repeated numbers, prices above the order, quantities above what was received, charges not on the order, and totals that do not add up. Finance accepts or disputes each discrepancy with a reason. Nothing is paid or sent to a supplier.
 - **Handbook answers (local model).** Search a synthetic factory handbook; each role sees only its departments. With the local model running, ask a question and get an answer that cites the sections it used, or a plain "not in the handbook".
 - **Dispute drafts (local model).** From an invoice discrepancy, a LangGraph workflow drafts a note and a supplier letter from the records and the finance policy. Code checks its citations and numbers; someone other than the requester approves it, which records the dispute. Nothing is sent. Every model run is listed under **AI runs** with each step's input and output.
+- **Fabric inspection (VisionQC).** Upload a fabric image, or replay a folder as a camera would. Blurred or blank captures are refused. A PatchCore model scores the rest and shows a heat map of where it looks wrong; a person other than the inspector confirms or overturns each proposed rejection. Trained and tested on generated images only.
 - **Approvals.** Each covers one version of a record. If the record changes, the approval no longer counts.
 - **Overview.** Every figure shows its definition, calculation, source and period, and links to its records.
 - **Separation.** Ten roles, permissions checked on the server, one database and one non-superuser login role per application.
@@ -58,6 +59,16 @@ make stop && TEXTILEFLOW_MODE=FULL_AI make start
 
 Sign in as `finance.officer@demo.example` and ask a question under **Handbook**, such as "When are suppliers paid?". Under **Invoice matching**, open a discrepancy and select **Draft dispute with AI**. Then sign in as `factory.owner@demo.example`, open the draft from **AI runs**, and approve or reject it.
 
+### Try fabric inspection
+
+```sh
+.venv/bin/python scripts/dev.py models --only vision   # once: the 47 MB backbone (make models fetches all three)
+make fit-vision                              # about 10 s
+make stop && make start              # starts VisionQC on port 8020 as well
+```
+
+Sign in as `quality.inspector@demo.example`, open **Fabric inspection** and upload an image from `datasets/synthetic/fabric/images/test`. Then sign in as `factory.owner@demo.example` to confirm or overturn the recommendation.
+
 ### Commands
 
 | `make …` | Effect |
@@ -68,12 +79,13 @@ Sign in as `finance.officer@demo.example` and ask a question under **Handbook**,
 | `reset` | **Delete** all demo data and uploads and load again. Asks first |
 | `test` | Python tests against real PostgreSQL, then the TypeScript check |
 | `e2e` | Browser tests on their own database and ports, offline |
-| `models` | Download the local chat model (2.28 GB, Apple silicon) and embedding model (67 MB) into `.tools/models` |
+| `models` | Download the local chat model (2.28 GB, Apple silicon), embedding model (67 MB) and vision backbone (47 MB) into `.tools/models` |
 | `llm` | Serve the chat model on 127.0.0.1:8090, in this terminal |
 | `e2e-ai`, `evaluate-ai` | Browser tests and answer scoring with the real model; need `make llm` |
+| `fit-vision` | Fit VisionQC's anomaly model on the generated fabric images (needs `make models`) |
 | `lint` | ruff, formatting and mypy |
-| `evaluate` | Score document extraction, invoice matching and handbook search; writes `evaluations/textileflow` |
-| `backup`, `restore BACKUP=…` | Dump and restore the database and uploads. Restore asks first, or restores beside the live data with `DATABASE=name` |
+| `evaluate` | Score document extraction, invoice matching, handbook search and fabric inspection; writes `evaluations/` |
+| `backup`, `restore BACKUP=…` | Dump and restore the database and uploads. Restore asks first, or restores beside the live data with `DATABASE=name`. Restore covers TextileFlow only |
 
 ## Measured results
 
@@ -92,9 +104,16 @@ The digital score is high because the test files share three layouts with the fi
 
 The rules and the injected errors were written by the same author, so this shows the rules catch those kinds of error, not how they would do on real invoices. See the [matching evaluation](evaluations/textileflow/matching.md).
 
+| Generated fabric, test split (72 good, 72 defective) | Image AUROC | Defects caught | Good sent to a person |
+|---|---|---|---|
+| PatchCore | 0.846 | 98.6% | 66.7% |
+| Local-statistics baseline | 0.807 | 94.4% | 66.7% |
+
+The images and their defects come from the same author as the detector, and a texture the model had not seen made it propose rejecting every good image. See the [vision evaluation](evaluations/visionqc/vision.md).
+
 ## Limits
 
-The main ones: AI covers only handbook answers and dispute drafts, scored on a small synthetic handbook whose author also wrote the questions; no prediction or scheduling; stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+The main ones: fabric inspection has only seen generated images; AI covers only handbook answers and dispute drafts, scored on a small synthetic handbook whose author also wrote the questions; no prediction or scheduling; stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## More
 

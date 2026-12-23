@@ -23,7 +23,7 @@ Target: the minimum MVP of section 13. Work in this order.
 - [x] Document retrieval with citations and permission filters; question set with Recall@k, MRR and citation accuracy
 - [x] One bounded agent workflow (invoice discrepancy explanation and dispute draft) with tool budget, approval gate and run trace
 - [x] Screens: Handbook, AI runs with traces and approval, draft button in the invoice dialog; `make e2e-ai`
-- [ ] VisionQC demo: synthetic fabric images, image-processing baseline, one fitted anomaly model, stored inspection, review
+- [x] VisionQC demo: synthetic fabric images, image-processing baseline, one fitted anomaly model, stored inspection, review
 - [ ] FactoryTrack demo: virtual scans and movement, SimPy simulation comparing two dispatch policies with fixed seeds
 - [ ] Integration: outbox relay and idempotent consumers for order, batch and inspection events
 - [ ] Demo script, `docs/AUDIT_REPORT.md`, final status
@@ -44,8 +44,12 @@ Target: the minimum MVP of section 13. Work in this order.
 
 ## M4 to M5: VisionQC
 - [ ] Check the current licence and access terms of MVTec AD and AITEX; record them before any download
-- [ ] Image-processing baseline and one fitted anomaly model; evaluation report
-- [ ] Upload, inference, heatmap, review, quarantine through approval; edge loop with MQTT and offline buffering
+- [x] Image-processing baseline and one fitted anomaly model; evaluation report (synthetic fabric only)
+- [x] Upload, inference, heat map, review by a second person; replay client with an offline queue and dead-letter file
+- [ ] Fit each fabric article on its own, with its own thresholds (one shared line sends 94% of good jersey to a person)
+- [ ] Evaluate on real or public fabric images once a dataset's terms allow it
+- [ ] Quarantine through approval, reaching TextileFlow's stock (needs the integration task)
+- [ ] Edge loop over MQTT; restore of the VisionQC database and images
 
 ## M6 to M7: FactoryTrack
 - [ ] Authoritative ledger; switch TextileFlow's stock adapter to it

@@ -4,10 +4,11 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 
 ## Not built
 
-- **VisionQC, FactoryTrack and the Control Tower do not exist.** Their synthetic FactoryTrack data is generated (stations, devices, AGVs, scans), but no application uses it.
+- **FactoryTrack and the Control Tower do not exist.** Their synthetic FactoryTrack data is generated (stations, devices, AGVs, scans), but no application uses it.
 - **AI covers two workflows only**: cited answers from the handbook and the invoice dispute draft. There is no copilot, forecasting, delay prediction, scheduling solver, or agent for purchase orders, procurement or production.
 - **No procurement workflow** beyond quotations and invoice matching: no requisitions or supplier ranking yet.
-- **Events are written to an outbox table, but nothing publishes or consumes them.**
+- **Events are written to outbox tables (TextileFlow and VisionQC), but nothing publishes or consumes them.** A rejected fabric roll does not reach TextileFlow's stock.
+- **VisionQC has no MQTT or edge device path.** Captures arrive by upload or from the replay client, which reads files from a folder.
 
 ## Works, with limits
 
@@ -27,6 +28,13 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 - **The model server is mlx-lm on Apple silicon.** `make llm` works only on macOS arm64. Any OpenAI-compatible server can be set with `TEXTILEFLOW_LLM_URL`, but none other was tried. Its tool-call parser crashed on this model (`KeyError: 'arguments'`) in 3 of 4 trial agent runs, so the agent asks for JSON in the reply text instead of using tool calls.
 - **Load was never tested.** Every measurement is one request at a time on one machine; a dispute draft takes about 9 s (p50). How the model server behaves with several users at once is unknown.
 - **Changing the matching rules version re-records every result**, and each re-recorded match writes a new `invoice.reconciliation.completed` event to the outbox. Version 2 did this once for all 2,754 demo invoices.
+- **VisionQC has only seen generated fabric.** Every image, defect and mask comes from `garmentos_demo_data.fabric`, written by the same author as the detector. No real fabric photograph, public dataset or camera was used; the scores in [the report](../evaluations/visionqc/vision.md) do not predict results on real fabric.
+- **VisionQC sends most good fabric to a person.** On the test split 66.7% of good images were sent to review (94.4% of good jersey), to catch 98.6% of defects. Both textures share one pair of thresholds; per-fabric fitting is not built.
+- **A new fabric breaks the model.** On an unseen twill PatchCore proposed rejecting every good image. Each fabric needs its own good images and thresholds.
+- **The image check does not catch every bad capture.** It refused all blurred test images, but none of the noisy or unevenly lit ones; noise made PatchCore propose rejecting 38.9% of good images.
+- **VisionQC depends on TextileFlow for sign-in.** It asks TextileFlow's session API who the user is and keeps the answer for 30 s, so a revoked session can still inspect for up to 30 s, and VisionQC refuses every request while TextileFlow is down.
+- **`make restore` restores TextileFlow only.** `make backup` dumps the VisionQC database and archives its images, but nothing restores them yet.
+- **The VisionQC screens live in TextileFlow's web app** (under `/quality`, proxied to VisionQC), not in a separate frontend.
 - **Margins are estimates for demonstration.** This is not an accounting system and executes no payments.
 
 ## Never run

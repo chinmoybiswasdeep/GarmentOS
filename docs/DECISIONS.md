@@ -78,6 +78,13 @@ The application talks to any OpenAI-compatible `/v1/chat/completions` endpoint, 
 
 The dispute agent first used the server's tool calls. mlx-lm's tool-call parser raised `KeyError: 'arguments'` on 3 of 4 trial runs with this model. The graph now fetches the records and policy itself (fixed steps, no model choice), and asks the model for one JSON object in the reply text, which our code parses and checks. This leaves the model fewer choices, which suits a workflow that must be approved anyway.
 
+## VisionQC (23 December 2026)
+
+- **Synthetic fabric, not MVTec AD or AITEX.** Their licence and access terms were not checked, and the rules say to record them before any download. The generator paints holes, stains, broken yarn, slubs and oil spots on two knit and woven textures, plus a third texture kept out of fitting.
+- **PatchCore** (Roth et al. 2022) on a frozen ImageNet ResNet-18, because it needs only good images, fits in seconds on CPU and gives a heat map. The backbone is `onnxmodelzoo/resnet18-v1-7` at revision `e7cb849a`, Apache-2.0, not gated. The onnx package cuts the graph at stages 2 and 3; OpenCV's DNN module could not return intermediate layers. A test checks the cut graph against the full one.
+- **Two thresholds**, set on validation: send to review from the score that catches 95% of validation defects; propose rejection only above every good validation score. The model never rejects on its own; a second person decides.
+- **One web app.** The fabric inspection screens are part of the TextileFlow web app, which proxies `/vqc` to VisionQC. This avoids a second login and a second build. VisionQC keeps its own database and API; it learns who the user is from TextileFlow's session API and maps TextileFlow roles to its own permissions (`quality.read`, `quality.inspect`, `quality.review`).
+
 ## Answer prompt history
 
 `document_answer` v1 followed a planted instruction in 2 of 3 probes. v2 fenced each source and added indexing-time screening, but copied the prompt's example citation. v3 removed the example and requires at least three words besides citations. Every version was scored on the same 33 questions, so the scores are tuned to them.
