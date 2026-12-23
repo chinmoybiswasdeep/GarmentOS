@@ -141,3 +141,43 @@ def test_new_count_reports_the_difference(as_role):
         "/api/v1/inventory/counts", json={"material_id": 1, "location": "RAW", "counted_qty": str(raw - 2)}
     )
     assert Decimal(r.json()["difference"]) == -2
+
+
+PATTERN = r"from \.+\s*(services\s+)?import [^\n]*\binventory\b|from \.+(services\.)?inventory\b"
+
+
+def test_the_boundary_pattern_catches_direct_imports():
+    import re
+
+    for line in (
+        "from . import approvals, inventory",
+        "from ..services import inventory, metrics",
+        "from ..services.inventory import post",
+        "from .inventory import post",
+    ):
+        assert re.search(PATTERN, line), line
+    assert not re.search(PATTERN, "from ..services import metrics, stock")
+
+
+def test_only_the_stock_adapter_uses_the_local_ledger_directly():
+    """Callers go through services/stock.py, so connecting FactoryTrack later changes one module."""
+    import pathlib
+    import re
+
+    package = pathlib.Path(__file__).resolve().parent.parent / "backend" / "textileflow"
+    direct = [
+        str(f.relative_to(package))
+        for f in package.rglob("*.py")
+        if f.name not in ("stock.py", "inventory.py")
+        and re.search(
+            r"from \.+(services )?import .*\binventory\b|from \.+services\.inventory|services\.inventory",
+            f.read_text(),
+        )
+    ]
+    assert direct == []
+
+
+def test_session_names_the_stock_source(merch):
+    source = merch.get("/api/v1/session").json()["stock_source"]
+    assert source["adapter"] == "STANDALONE_LOCAL"
+    assert "FactoryTrack is not connected" in source["label"]

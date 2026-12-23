@@ -39,7 +39,7 @@ from ..models import (
 )
 from ..models import OrderStatus as S
 from ..security import Perm
-from . import approvals, inventory
+from . import approvals, stock
 
 ZERO = Decimal(0)
 CENT = Decimal("0.01")
@@ -296,9 +296,7 @@ def requirements(ctx: Context, items: list[tuple[int, int]]) -> list[Requirement
         for part in parts:
             need[part.material_id] += quantity * part.qty_per_unit * (1 + part.wastage_rate)
     materials = ctx.db.scalars(select(Material).where(Material.id.in_(need)).order_by(Material.id))
-    return [
-        Requirement(m, need[m.id].quantize(CENT, ROUND_UP), inventory.available(ctx, m)) for m in materials
-    ]
+    return [Requirement(m, need[m.id].quantize(CENT, ROUND_UP), stock.available(ctx, m)) for m in materials]
 
 
 def order_requirements(ctx: Context, order: SalesOrder) -> list[Requirement]:
@@ -318,7 +316,7 @@ def release_reservations(ctx: Context, order: SalesOrder) -> None:
 def _reserve(ctx: Context, order: SalesOrder) -> list[Requirement]:
     """Reserve everything or nothing. Returns the requirements; any shortage means nothing was reserved."""
     release_reservations(ctx, order)
-    inventory.lock_items(ctx, [r.material for r in order_requirements(ctx, order)])
+    stock.lock_items(ctx, [r.material for r in order_requirements(ctx, order)])
     rows = order_requirements(ctx, order)
     if not any(r.shortage for r in rows):
         for r in rows:
@@ -370,10 +368,10 @@ def _start_production(ctx: Context, order: SalesOrder) -> None:
         m.id: m
         for m in ctx.db.scalars(select(Material).where(Material.id.in_([h.material_id for h in held])))
     }
-    inventory.lock_items(ctx, materials.values())
+    stock.lock_items(ctx, materials.values())
     for row in held:
         m = materials[row.material_id]
-        inventory.transfer(
+        stock.transfer(
             ctx,
             m,
             Location.RAW,
@@ -409,9 +407,9 @@ def _order_wip(ctx: Context, order: SalesOrder) -> list[tuple[Material, Decimal]
 
 def _finish_production(ctx: Context, order: SalesOrder) -> None:
     """Consume what the order still holds in WIP and book the pieces not already booked."""
-    inventory.lock_items(ctx, [m for m, _ in _order_wip(ctx, order)] + [x.sku for x in order.lines])
+    stock.lock_items(ctx, [m for m, _ in _order_wip(ctx, order)] + [x.sku for x in order.lines])
     for m, quantity in _order_wip(ctx, order):
-        inventory.post(
+        stock.post(
             ctx,
             m,
             Location.WIP,
@@ -441,7 +439,7 @@ def _finish_production(ctx: Context, order: SalesOrder) -> None:
         booked = min(done.get(line.sku_id, ZERO), Decimal(line.quantity))
         done[line.sku_id] = done.get(line.sku_id, ZERO) - booked
         if line.quantity > booked:
-            inventory.post(
+            stock.post(
                 ctx,
                 line.sku,
                 Location.FINISHED,
@@ -455,9 +453,9 @@ def _finish_production(ctx: Context, order: SalesOrder) -> None:
 
 
 def _ship(ctx: Context, order: SalesOrder) -> None:
-    inventory.lock_items(ctx, [x.sku for x in order.lines])
+    stock.lock_items(ctx, [x.sku for x in order.lines])
     for line in order.lines:
-        inventory.post(
+        stock.post(
             ctx,
             line.sku,
             Location.FINISHED,
@@ -475,9 +473,9 @@ def _cancel(ctx: Context, order: SalesOrder, reason: str) -> None:
     release_reservations(ctx, order)
     approvals.invalidate(ctx, "sales_order", order.id, "Order cancelled")
     wip = _order_wip(ctx, order)
-    inventory.lock_items(ctx, [m for m, _ in wip])
+    stock.lock_items(ctx, [m for m, _ in wip])
     for m, quantity in wip:
-        inventory.transfer(
+        stock.transfer(
             ctx,
             m,
             Location.WIP,

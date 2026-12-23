@@ -16,6 +16,7 @@ from ..config import get_settings
 from ..errors import DomainError
 from ..models import User
 from ..security import GRANTS, issue_token, throttle, verify_password
+from ..services import stock
 from . import approvals, catalogue, documents, inventory, orders
 from .deps import COOKIE, Ctx, Db, Unauthenticated
 
@@ -161,6 +162,7 @@ def create_app() -> FastAPI:
             "today": ctx.today,
             "timezone": ctx.factory.timezone,
             "mode": get_settings().mode,
+            "stock_source": stock.SOURCE,
         }
 
     @app.delete("/api/v1/session", tags=["session"], status_code=204)

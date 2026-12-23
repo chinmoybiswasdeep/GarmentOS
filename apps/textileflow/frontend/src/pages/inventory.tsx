@@ -9,9 +9,10 @@ const TABS = [["", "Materials"], ["short", "Short materials"], ["quarantine", "Q
 function Inventory() {
   const navigate = useNavigate();
   const view = useSearchParams()[0].get("view") ?? "";
+  const user = useUser();
   return (
     <>
-      <Heading title="Inventory" note="Balances are always the sum of the movement ledger. TextileFlow owns this ledger until FactoryTrack is connected." />
+      <Heading title="Inventory" note={`Balances are always the sum of the movement ledger. Stock source: ${user.stock_source.label}`} />
       <nav aria-label="Inventory views" className="mb-3 flex flex-wrap gap-1 border-b border-line">{TABS.map(([key, label]) => (
         <button key={key} aria-current={view === key ? "page" : undefined} onClick={() => navigate(key ? `/inventory?view=${key}` : "/inventory", { replace: true })} className={`-mb-px cursor-pointer border-b-2 px-3 py-2 ${view === key ? "border-indigo font-medium" : "border-transparent text-dim hover:text-ink"}`}>{label}</button>))}</nav>
       {view === "finished" ? <Finished /> : view === "movements" ? <Movements /> : view === "counts" ? <Counts /> : <Materials view={view} />}

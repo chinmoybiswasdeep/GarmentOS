@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { api, ApiError, date, queryClient, setTimeZone, words } from "@/lib/api";
 import { Loading, Problem } from "./ui";
 
-export type User = { id: number; name: string; role: string; permissions: string[]; factory: string; today: string; timezone: string; mode: string };
+export type User = { id: number; name: string; role: string; permissions: string[]; factory: string; today: string; timezone: string; mode: string; stock_source: { adapter: string; label: string } };
 const UserContext = createContext<User | null>(null);
 export const useUser = () => useContext(UserContext)!;
 

@@ -3,11 +3,11 @@ from typing import Any
 from ..context import Context
 from ..models import StockAdjustment
 from ..security import Perm
-from . import approvals, inventory
+from . import approvals, stock
 
 
 def _post(ctx: Context, row: Any, _comment: str) -> None:
-    inventory.post_adjustment(ctx, row)
+    stock.post_adjustment(ctx, row)
 
 
 def _decline(ctx: Context, row: Any, comment: str) -> None:

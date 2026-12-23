@@ -6,9 +6,10 @@ from fastapi import APIRouter
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
+from ..errors import DomainError
 from ..models import InventoryMovement, Location, Material, Sku, StockCount, User
 from ..security import Perm
-from ..services import inventory, metrics, stock_approvals
+from ..services import metrics, stock, stock_approvals
 from .deps import Ctx, Paged, requires
 
 router = APIRouter(prefix="/inventory", tags=["inventory"])
@@ -171,7 +172,7 @@ def counts(ctx: Ctx, page: Paged, only_differences: bool = True) -> dict:
 
 @router.post("/counts", status_code=201, dependencies=[requires(Perm.STOCK_WRITE)])
 def record_count(ctx: Ctx, body: CountIn) -> dict:
-    count, difference = inventory.record_count(
+    count, difference = stock.record_count(
         ctx, ctx.load(Material, body.material_id), body.location, body.counted_qty
     )
     return {"id": count.id, "difference": difference}
@@ -180,7 +181,7 @@ def record_count(ctx: Ctx, body: CountIn) -> dict:
 @router.post("/adjustments", status_code=201, dependencies=[requires(Perm.STOCK_WRITE)])
 def request_adjustment(ctx: Ctx, body: AdjustIn) -> dict:
     material = ctx.load(Material, body.material_id)
-    row = inventory.propose_adjustment(ctx, material, body.location, body.quantity, body.reason)
+    row = stock.propose_adjustment(ctx, material, body.location, body.quantity, body.reason)
     stock_approvals.request(ctx, row, material.code)
     return {"id": row.id}
 
@@ -189,10 +190,10 @@ def request_adjustment(ctx: Ctx, body: AdjustIn) -> dict:
 def transfer(ctx: Ctx, body: TransferIn) -> dict:
     material = ctx.load(Material, body.material_id)
     if {body.source, body.target} != {Location.RAW, Location.QUARANTINE}:
-        raise inventory.DomainError(
+        raise DomainError(
             "bad_locations", "Material moves by hand only between RAW and QUARANTINE; orders move the rest"
         )
-    inventory.transfer(
+    stock.transfer(
         ctx,
         material,
         body.source,
