@@ -183,6 +183,7 @@ def get_order(ctx: Ctx, order_id: int) -> dict:
     return {
         "id": order.id,
         "order_no": order.order_no,
+        "buyer_id": order.buyer_id,
         "buyer": order.buyer.name,
         "buyer_po_ref": order.buyer_po_ref,
         "status": status,
@@ -196,6 +197,8 @@ def get_order(ctx: Ctx, order_id: int) -> dict:
         "lines": [
             {
                 "line_no": x.line_no,
+                "sku_id": x.sku_id,
+                "product_id": x.sku.product_id,
                 "sku": x.sku.code,
                 "color": x.sku.color,
                 "size": x.sku.size,

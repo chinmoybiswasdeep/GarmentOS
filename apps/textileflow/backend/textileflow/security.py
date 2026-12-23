@@ -19,6 +19,8 @@ _DUMMY_HASH = _hasher.hash("no such user")
 class Perm(StrEnum):
     READ = "read"
     ORDER_WRITE = "order.write"
+    CATALOGUE_WRITE = "catalogue.write"
+    PROCUREMENT_WRITE = "procurement.write"
     ORDER_APPROVE = "order.approve"
     ORDER_PRODUCE = "order.produce"
     ORDER_SHIP = "order.ship"
@@ -33,6 +35,8 @@ _BOSS = {R.OWNER, R.ADMIN}
 GRANTS: dict[Perm, set[R]] = {
     Perm.READ: set(R),
     Perm.ORDER_WRITE: _BOSS | {R.MERCHANDISER},
+    Perm.CATALOGUE_WRITE: _BOSS | {R.MERCHANDISER},
+    Perm.PROCUREMENT_WRITE: _BOSS | {R.PROCUREMENT},
     Perm.ORDER_APPROVE: _BOSS,
     Perm.ORDER_PRODUCE: _BOSS | {R.PRODUCTION},
     Perm.ORDER_SHIP: _BOSS | {R.LOGISTICS},

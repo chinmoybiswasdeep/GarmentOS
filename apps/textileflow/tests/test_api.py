@@ -1,3 +1,4 @@
+import re
 from decimal import Decimal
 
 import pytest
@@ -13,10 +14,8 @@ def test_every_business_route_requires_a_session(app):
         for method in methods:
             if path in ("/health", "/ready") or (path == "/api/v1/session" and method in ("post", "delete")):
                 continue
-            url = path
-            for name in ("order_id", "document_id", "approval_id", "product_id"):
-                url = url.replace(f"{{{name}}}", "1")
-            url = url.replace("{action}", "submit")
+            url = re.sub(r"\{\w+_id\}", "1", path).replace("{action}", "submit")
+            assert "{" not in url, url
             assert anonymous.request(method, url).status_code == 401, f"{method} {path}"
             checked += 1
     assert checked > 20
@@ -36,6 +35,8 @@ def test_auditor_can_read_but_never_write(as_role):
         == 403
     )
     assert auditor.post("/api/v1/documents", files={"file": ("a.txt", b"abc")}).status_code == 403
+    buyer = {"code": "AUD-1", "name": "x", "country": "x", "currency": "USD", "payment_terms_days": 30}
+    assert auditor.post("/api/v1/buyers", json=buyer).status_code == 403
     writes = {p for p, roles in GRANTS.items() if "READ_ONLY_AUDITOR" in roles and not p.endswith("read")}
     assert not writes
 
