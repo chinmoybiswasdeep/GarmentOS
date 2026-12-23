@@ -2,7 +2,7 @@
 
 Software for running a knitwear garment factory: buyer orders, purchase order documents, materials, stock and approvals in one place. It is a portfolio project built around a fictional Bangladeshi factory that makes T-shirts, polo shirts, sweatpants and hoodies. **All data is synthetic**, and no real factory uses it.
 
-GarmentOS is planned as three applications and a shared control tower ([specification](docs/MASTER_SPEC.md)). **TextileFlow's core and small VisionQC and FactoryTrack demos work today.** They do not yet exchange events.
+GarmentOS is planned as three applications and a shared control tower ([specification](docs/MASTER_SPEC.md)). **TextileFlow's core and small VisionQC and FactoryTrack demos work today**, and they pass order, batch and inspection events to each other. The control tower does not exist yet.
 
 | Application | Purpose | State |
 |---|---|---|
@@ -25,6 +25,7 @@ GarmentOS is planned as three applications and a shared control tower ([specific
 - **Fabric inspection (VisionQC).** Upload a fabric image, or replay a folder as a camera would. Blurred or blank captures are refused. A PatchCore model scores the rest and shows a heat map of where it looks wrong; a person other than the inspector confirms or overturns each proposed rejection. Trained and tested on generated images only.
 - **Floor tracking (FactoryTrack).** A map of the floor with the batches at each station. Simulated readers report scans; a repeated, late or unknown read is kept and flagged but moves nothing. Movements cannot be edited.
 - **Transport simulation.** Run a made-up shift of material requests on the same floor with a virtual vehicle fleet, under first-come-first-served and nearest-vehicle dispatch, on the same random seeds, and compare waits, empty driving and backlog with 95% intervals.
+- **Events between the applications.** An order created in TextileFlow reaches FactoryTrack; a batch registered for it shows on the order; a person's rejection in fabric inspection puts the batch on hold on the floor and on the order. Each application writes events in the same transaction as the change, a relay delivers them signed, and the receiver applies each one once and ignores older ones. See the [integration contract](docs/architecture/INTEGRATION_CONTRACT.md).
 - **Approvals.** Each covers one version of a record. If the record changes, the approval no longer counts.
 - **Overview.** Every figure shows its definition, calculation, source and period, and links to its records.
 - **Separation.** Ten roles, permissions checked on the server, one database and one non-superuser login role per application.
@@ -80,12 +81,17 @@ set -a; . ./.env; set +a
 
 Sign in as `logistics.operator@demo.example` and open **Floor and movements**, then **Transport simulation** to run a comparison.
 
+### Walk the whole path
+
+`make demo-check` runs the MVP path through the APIs of the running demo and prints PASS, FAIL or SKIP for each step; [the demo script](docs/DEMO_SCRIPT.md) shows the same path on screen. It adds a few records each time.
+
 ### Commands
 
 | `make …` | Effect |
 |---|---|
 | `setup` | Create `.env`, start PostgreSQL, migrate, load demo data if the database is empty |
-| `start`, `stop` | Run or stop PostgreSQL, the API (port 8010) and the web app (port 3010) in the background |
+| `start`, `stop` | Run or stop PostgreSQL, TextileFlow (port 8010), VisionQC (8020), FactoryTrack (8030), the web app (3010) and the event relay in the background |
+| `demo-check` | Walk the MVP path against the running demo; see [the demo script](docs/DEMO_SCRIPT.md) |
 | `seed SIZE=small` | Load a dataset into an empty database |
 | `reset` | **Delete** all demo data and uploads and load again. Asks first |
 | `test` | Python tests against real PostgreSQL, then the TypeScript check |
@@ -124,7 +130,7 @@ The images and their defects come from the same author as the detector, and a te
 
 ## Limits
 
-The main ones: the three applications do not exchange events yet; fabric inspection has only seen generated images; floor readers, vehicles and the simulated floor are made up; AI covers only handbook answers and dispute drafts, scored on a small synthetic handbook whose author also wrote the questions; no prediction or scheduling; stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+The main ones: only order, batch and inspection events are exchanged, and a rejected roll does not move TextileFlow's stock; there is no control tower; fabric inspection has only seen generated images; floor readers, vehicles and the simulated floor are made up; AI covers only handbook answers and dispute drafts, scored on a small synthetic handbook whose author also wrote the questions; no prediction or scheduling; stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## More
 
