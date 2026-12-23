@@ -5,7 +5,7 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 ## Not built
 
 - **VisionQC, FactoryTrack and the Control Tower do not exist.** Their synthetic FactoryTrack data is generated (stations, devices, AGVs, scans), but no application uses it.
-- **No AI.** There is no language model provider, retrieval, agent workflow, copilot, forecasting, delay prediction or scheduling solver. `FULL_AI` mode is a label only.
+- **AI covers two workflows only**: cited answers from the handbook and the invoice dispute draft. There is no copilot, forecasting, delay prediction, scheduling solver, or agent for purchase orders, procurement or production.
 - **No procurement workflow** beyond quotations and invoice matching: no requisitions or supplier ranking yet.
 - **Events are written to an outbox table, but nothing publishes or consumes them.**
 
@@ -20,6 +20,13 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 - **Login throttling is per process.** Several API workers would need a shared store.
 - **One factory is loaded.** Tests confirm a second factory cannot see the first one's data, but this is not a multi-tenant product.
 - **Invoice matching has only been scored on synthetic invoices** whose errors were injected by the same author who wrote the rules; 100% there does not predict results on real invoices. Matching runs on request, over all invoices of the factory, not when an invoice arrives. Price tolerance is fixed at 0.5% in code. It does not handle credit notes, partial invoicing across several orders, or freight and tax lines agreed outside the purchase order (these are flagged as unsupported charges).
+- **The handbook is synthetic and small** (5 documents, 26 sections), written by the same author as the questions used to score search and answers. Uploaded documents are not indexed. The answer prompt was revised three times while looking at those scores, so 31 of 33 is optimistic.
+- **Search cannot tell when the handbook has no answer.** Best-match similarity ranged 0.75 to 0.91 for answerable questions and 0.53 to 0.74 for unanswerable ones, which overlap. Refusals come from the model, which refused 6 of 6 in the evaluation; there is no threshold behind them.
+- **Prompt-injection screening is a list of patterns.** It held all 3 planted sections in the evaluation and none of the 26 real ones. Reworded instructions would pass it. Without it the model followed a planted instruction once in 3 probes.
+- **Dispute drafts are checked for grounding, not reasoning.** The checks confirm each number appears in the records or cited policy, but not that it is used with the right meaning: one approved draft called the total amount at risk "a price difference" and gave a 30-day reply deadline taken from the escalation rule. Duplicate-invoice drafts also asked for a credit note and discussed quantities that do not matter. The approver must read the letter; nothing is sent from the system in any case.
+- **The model server is mlx-lm on Apple silicon.** `make llm` works only on macOS arm64. Any OpenAI-compatible server can be set with `TEXTILEFLOW_LLM_URL`, but none other was tried. Its tool-call parser crashed on this model (`KeyError: 'arguments'`) in 3 of 4 trial agent runs, so the agent asks for JSON in the reply text instead of using tool calls.
+- **Load was never tested.** Every measurement is one request at a time on one machine; a dispute draft takes about 9 s (p50). How the model server behaves with several users at once is unknown.
+- **Changing the matching rules version re-records every result**, and each re-recorded match writes a new `invoice.reconciliation.completed` event to the outbox. Version 2 did this once for all 2,754 demo invoices.
 - **Margins are estimates for demonstration.** This is not an accounting system and executes no payments.
 
 ## Never run

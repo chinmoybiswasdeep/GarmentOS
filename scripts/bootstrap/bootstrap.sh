@@ -26,4 +26,6 @@ fi
 [ -d .tools/node/bin ] && PATH="$PWD/.tools/node/bin:$PATH"
 
 (cd apps/textileflow/frontend && npm ci --no-audit --no-fund && npx playwright install chromium)
+# The 67 MB embedding model for handbook search, which the tests use. The 2.28 GB chat model is left to `make models`.
+.venv/bin/python scripts/dev.py models --only embed
 echo "Toolchain ready. Next: make setup"

@@ -49,7 +49,7 @@ When FactoryTrack is built (M6), a second adapter will read balances from its AP
 
 ## Operating modes
 
-`TEXTILEFLOW_MODE` is `OFFLINE_DEMO`, `FULL_AI` or `FACTORY_PILOT`, shown in the page header and `/health`. Today it is only a label: no AI provider exists yet, so `FULL_AI` switches nothing on. The offline demo needs no keys and no model downloads.
+`TEXTILEFLOW_MODE` is `OFFLINE_DEMO`, `FULL_AI` or `FACTORY_PILOT`, shown in the page header and `/health`. Only `FULL_AI` calls the language model; in the other modes a model call returns `ai_off` (503) and nothing stands in for it. Handbook search works in every mode, since its embedding model is local and small. The offline demo needs no keys; search needs the 67 MB embedding model, which `make bootstrap` downloads.
 
 ## Scope: the faster option (22 December 2026)
 
@@ -62,3 +62,22 @@ The specification allows, when time is limited, "an honest TextileFlow MVP plus 
 5. Demo script, audit report and an honest list of what was not built.
 
 Supplier ranking, scheduling, forecasting, MQTT hardware paths, the full control tower and the ROI calculator come after, if at all. Each is listed in TASKS.md as not started.
+
+## Local models (23 December 2026)
+
+The user approved a model download of about 2 GB. Chosen for licence, size and Apple-silicon speed, and because neither is gated:
+
+| Use | Model | Licence | Size | Revision |
+|---|---|---|---|---|
+| Chat | `mlx-community/Qwen3-4B-Instruct-2507-4bit`, served by mlx-lm 0.32.2 | Apache-2.0 | 2.28 GB | `50d42775` |
+| Embeddings | `Qdrant/bge-small-en-v1.5-onnx-Q` (bge-small-en-v1.5, quantised), via fastembed 0.10.0 | MIT | 67 MB | `aa8f8b06` |
+
+The application talks to any OpenAI-compatible `/v1/chat/completions` endpoint, at temperature 0. Only mlx-lm was tried.
+
+## Agent replies as JSON, not tool calls
+
+The dispute agent first used the server's tool calls. mlx-lm's tool-call parser raised `KeyError: 'arguments'` on 3 of 4 trial runs with this model. The graph now fetches the records and policy itself (fixed steps, no model choice), and asks the model for one JSON object in the reply text, which our code parses and checks. This leaves the model fewer choices, which suits a workflow that must be approved anyway.
+
+## Answer prompt history
+
+`document_answer` v1 followed a planted instruction in 2 of 3 probes. v2 fenced each source and added indexing-time screening, but copied the prompt's example citation. v3 removed the example and requires at least three words besides citations. Every version was scored on the same 33 questions, so the scores are tuned to them.

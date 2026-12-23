@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Local AI, all on this machine: `make models` downloads Qwen3-4B-Instruct-2507 (4-bit MLX, Apache-2.0) and bge-small-en-v1.5 (ONNX, MIT); `make llm` serves the chat model on 127.0.0.1:8090. Settings `TEXTILEFLOW_LLM_URL`, `_LLM_MODEL`, `_LLM_API_KEY`, `_EMBED_MODEL_DIR`. Model calls need `TEXTILEFLOW_MODE=FULL_AI`; otherwise they return `ai_off`
+- Synthetic handbook (5 documents, 26 sections) with questions and permission probes in `ground_truth/`; `make index`; migrations 0004 (knowledge, AI runs and steps, pgvector) and 0005 (held sections)
+- Hybrid handbook search with departments filtered by role; sections that look like instructions to a model are held at indexing
+- Cited answers (`POST /knowledge/ask`): an answer must cite sections it was given and say something besides the citations, or it is not shown
+- Dispute-draft agent (`POST /finance/matches/{id}/dispute-draft`), LangGraph, at most 2 model calls in 120 s; approval by someone else with finance rights (`POST /ai/runs/{id}/decision`) records the dispute and sends nothing
+- Every run and step stored in `ai_run` and `ai_step`, audited; `GET /ai/runs`
+- Screens: Handbook, AI runs with step traces and approval, "Draft dispute with AI" in the invoice dialog
+- `make evaluate` also scores search; `make evaluate-ai` scores answers with the real model; `scripts/evaluation/evaluate_agent.py` scores the agent; `make e2e-ai` runs the browser tests that need the model, and `make e2e` now always runs offline
+
+Fixed: amount at risk counted overlapping issues twice (an invoice line above both the receipt and the order); matching rules version 2 computes exposure per line. Demo open amount at risk: USD 200,496.09 before, USD 162,920.08 after. Found by reading a draft from the agent.
+
 - Three-way matching of supplier invoices against purchase orders and accepted goods receipts: duplicate numbers, currency, header total, missing receipt, quantity over receipt or order, price above order, unsupported charges
 - Results stored per invoice (migration 0003); finance accepts or disputes a discrepancy with a reason, audited; a later run with different issues clears the review. Nothing is paid or sent to a supplier
 - Invoice matching page, for roles with `finance.read`; running and reviewing need the new `finance.write`

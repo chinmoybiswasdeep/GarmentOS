@@ -19,9 +19,10 @@ Ordered by milestone (section 18 of [the specification](docs/MASTER_SPEC.md)). D
 
 ## Faster option (chosen 22 December 2026; see DECISIONS)
 Target: the minimum MVP of section 13. Work in this order.
-- [ ] Local model runtime and OpenAI-compatible provider setting; record model, licence, size and measured speed
-- [ ] Document retrieval with citations and permission filters; question set with Recall@k, MRR and citation accuracy
-- [ ] One bounded agent workflow (invoice discrepancy explanation and dispute draft) with tool budget, approval gate and run trace
+- [x] Local model runtime and OpenAI-compatible provider setting; record model, licence, size and measured speed
+- [x] Document retrieval with citations and permission filters; question set with Recall@k, MRR and citation accuracy
+- [x] One bounded agent workflow (invoice discrepancy explanation and dispute draft) with tool budget, approval gate and run trace
+- [x] Screens: Handbook, AI runs with traces and approval, draft button in the invoice dialog; `make e2e-ai`
 - [ ] VisionQC demo: synthetic fabric images, image-processing baseline, one fitted anomaly model, stored inspection, review
 - [ ] FactoryTrack demo: virtual scans and movement, SimPy simulation comparing two dispatch policies with fixed seeds
 - [ ] Integration: outbox relay and idempotent consumers for order, batch and inspection events
@@ -30,10 +31,14 @@ Target: the minimum MVP of section 13. Work in this order.
 ## M3: TextileFlow AI (full scope, after the faster option)
 - [x] Three-way matching of supplier order, receipt and invoice, scored against the generated labels; finance review page
 - [ ] Supplier ranking with adjustable weights; requisition drafts for approval
-- [ ] OpenAI-compatible provider setting; choose and document a local model for offline use (a download the user must allow)
-- [ ] Retrieval over documents with pgvector, permission filters and citations; question set with Recall@k, MRR and citation accuracy
-- [ ] LangGraph workflows (purchase order, procurement, finance, production) with budgets, approval gates and run traces
-- [ ] Copilot with the typed tools of section 6; trace page and replay tests
+- [x] OpenAI-compatible provider setting; choose and document a local model for offline use (a download the user must allow)
+- [x] Retrieval over the handbook with pgvector, permission filters and citations; question set with Recall@k, MRR and citation accuracy
+- [ ] Retrieval over uploaded documents (only the synthetic handbook is indexed)
+- [ ] Questions written by someone other than the prompt's author, to score answers without tuning bias
+- [x] LangGraph finance workflow (dispute draft) with budgets, approval gate and run trace
+- [ ] LangGraph workflows for purchase orders, procurement and production
+- [ ] Dispute drafts: check that each number is used with the right meaning, not only that it exists (see KNOWN_LIMITATIONS)
+- [ ] Copilot with the typed tools of section 6 (the trace page exists); replay tests
 - [ ] OR-Tools schedule with FCFS and EDD baselines
 - [ ] Demand forecast, delay risk and inventory anomaly baselines
 
