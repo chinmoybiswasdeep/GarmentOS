@@ -106,6 +106,30 @@ class QualityReviewCompleted(Payload):
     model_version: str
 
 
+class MaterialReceived(Payload):
+    """FactoryTrack registered a labelled batch at a station: it now exists physically on the floor."""
+
+    batch_code: str
+    description: str
+    material_ref: str | None = None
+    order_ref: str | None = None
+    quantity: Decimal = Field(gt=0)
+    uom: str
+    station_code: str
+    received_at: AwareDatetime
+
+
+class MaterialMoved(Payload):
+    """A batch was seen at a new station, by a device scan or recorded by a person."""
+
+    batch_code: str
+    order_ref: str | None = None
+    from_station: str | None = None
+    to_station: str
+    moved_at: AwareDatetime
+    source: Literal["SCAN", "MANUAL"]
+
+
 EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("order.created", 1): OrderCreated,
     ("order.approved", 1): OrderApproved,
@@ -116,13 +140,15 @@ EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("invoice.reconciliation.completed", 1): InvoiceReconciliationCompleted,
     ("quality.inspection.completed", 1): QualityInspectionCompleted,
     ("quality.review.completed", 1): QualityReviewCompleted,
+    ("material.received", 1): MaterialReceived,
+    ("material.moved", 1): MaterialMoved,
 }
 
 PLANNED_EVENTS = frozenset(
     """procurement.requested procurement.approved production.schedule.created production.order.released
     quality.inspection.requested
     quality.review.required quality.batch.quarantined quality.batch.released
-    material.received material.moved material.consumed material.split material.merged
+    material.consumed material.split material.merged
     transport.task.created transport.task.completed production.stage.completed device.health.updated
     shipment.completed""".split()
 )

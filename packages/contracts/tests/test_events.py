@@ -28,7 +28,7 @@ def test_wrong_payload_class_is_refused():
 def test_planned_event_cannot_be_emitted_before_its_contract_exists():
     assert not PLANNED_EVENTS & {name for name, _ in EVENT_SCHEMAS}
     with pytest.raises(UnknownEventError):
-        build_event(OrderApproved(order_no="a", order_version=1), event_type="material.received", **BASE)
+        build_event(OrderApproved(order_no="a", order_version=1), event_type="material.consumed", **BASE)
 
 
 def test_unknown_payload_field_is_tolerated_but_unknown_envelope_field_is_not():

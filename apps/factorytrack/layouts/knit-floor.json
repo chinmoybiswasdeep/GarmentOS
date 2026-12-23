@@ -1,0 +1,39 @@
+{
+  "code": "knit-floor",
+  "version": 1,
+  "name": "Knitwear floor, one building (synthetic)",
+  "note": "A made-up layout for the demo. Distances are along aisles in metres; it is not the plan of a real factory.",
+  "stations": [
+    {"code": "WH-RAW", "name": "Raw material warehouse", "kind": "WAREHOUSE", "x_m": 0, "y_m": 0, "capacity": 40},
+    {"code": "FAB-IN", "name": "Fabric inspection", "kind": "INSPECTION", "x_m": 22, "y_m": 0, "capacity": 8},
+    {"code": "CUT", "name": "Cutting", "kind": "CUTTING", "x_m": 44, "y_m": 0, "capacity": 10},
+    {"code": "SEW-A", "name": "Sewing line A", "kind": "SEWING", "x_m": 70, "y_m": -14, "capacity": 12},
+    {"code": "SEW-B", "name": "Sewing line B", "kind": "SEWING", "x_m": 70, "y_m": 14, "capacity": 12},
+    {"code": "FIN", "name": "Finishing", "kind": "FINISHING", "x_m": 96, "y_m": 0, "capacity": 10},
+    {"code": "QC", "name": "Final quality control", "kind": "QC", "x_m": 118, "y_m": 0, "capacity": 8},
+    {"code": "PACK", "name": "Packaging", "kind": "PACKAGING", "x_m": 118, "y_m": 30, "capacity": 8},
+    {"code": "WH-FG", "name": "Finished goods warehouse", "kind": "WAREHOUSE", "x_m": 90, "y_m": 44, "capacity": 40},
+    {"code": "DISP", "name": "Dispatch", "kind": "DISPATCH", "x_m": 56, "y_m": 44, "capacity": 20},
+    {"code": "CHG", "name": "Vehicle charging", "kind": "CHARGING", "x_m": 22, "y_m": 30, "capacity": 4}
+  ],
+  "edges": [
+    ["WH-RAW", "FAB-IN"], ["FAB-IN", "CUT"], ["CUT", "SEW-A"], ["CUT", "SEW-B"],
+    ["SEW-A", "FIN"], ["SEW-B", "FIN"], ["FIN", "QC"], ["QC", "PACK"], ["PACK", "WH-FG"],
+    ["WH-FG", "DISP"], ["DISP", "CHG"], ["CHG", "FAB-IN"], ["CHG", "WH-RAW"], ["SEW-B", "DISP"]
+  ],
+  "route": ["WH-RAW", "FAB-IN", "CUT", "SEW-A", "FIN", "QC", "PACK", "WH-FG", "DISP"],
+  "lanes": [
+    {"from": "WH-RAW", "to": "FAB-IN", "weight": 2},
+    {"from": "FAB-IN", "to": "CUT", "weight": 2},
+    {"from": "CUT", "to": "SEW-A", "weight": 2},
+    {"from": "CUT", "to": "SEW-B", "weight": 2},
+    {"from": "SEW-A", "to": "FIN", "weight": 2},
+    {"from": "SEW-B", "to": "FIN", "weight": 2},
+    {"from": "FIN", "to": "QC", "weight": 2},
+    {"from": "QC", "to": "PACK", "weight": 2},
+    {"from": "QC", "to": "SEW-A", "weight": 0.3},
+    {"from": "PACK", "to": "WH-FG", "weight": 1.5},
+    {"from": "WH-FG", "to": "DISP", "weight": 1}
+  ],
+  "charger": "CHG"
+}

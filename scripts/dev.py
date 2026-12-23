@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BACKEND = ROOT / "apps/textileflow/backend"
 VQC_BACKEND = ROOT / "apps/visionqc/backend"
+FT_BACKEND = ROOT / "apps/factorytrack/backend"
 FRONTEND = ROOT / "apps/textileflow/frontend"
 DATA, ENV = ROOT / ".data", ROOT / ".env"
 PG_PORT = "54329"
@@ -27,7 +28,7 @@ PG_PORT = "54329"
 
 # Each application gets its own database, owned by its own login role. Roles are not superusers and
 # cannot create databases or roles; PUBLIC may not connect, so no application can open another's data.
-APPS = ["textileflow", "visionqc"]
+APPS = ["textileflow", "visionqc", "factorytrack"]
 
 
 def admin_url(password: str) -> str:
@@ -56,6 +57,8 @@ def load_env() -> dict[str, str]:
         "VISIONQC_DB_PASSWORD": lambda: secrets.token_hex(16),
         "VISIONQC_MODEL_DIR": lambda: str(DATA / "visionqc/models"),
         "VISIONQC_IMAGE_DIR": lambda: str(DATA / "visionqc/images"),
+        "FACTORYTRACK_DB_PASSWORD": lambda: secrets.token_hex(16),
+        "FACTORYTRACK_DEVICE_SECRET": lambda: secrets.token_hex(32),
     }
     added = [k for k in wanted if k not in values]
     values |= {k: wanted[k]() for k in added}
@@ -63,6 +66,7 @@ def load_env() -> dict[str, str]:
         "GARMENTOS_ADMIN_DATABASE_URL": admin_url(values["POSTGRES_PASSWORD"]),
         "TEXTILEFLOW_DATABASE_URL": app_url("textileflow", values["TEXTILEFLOW_DB_PASSWORD"]),
         "VISIONQC_DATABASE_URL": app_url("visionqc", values["VISIONQC_DB_PASSWORD"]),
+        "FACTORYTRACK_DATABASE_URL": app_url("factorytrack", values["FACTORYTRACK_DB_PASSWORD"]),
     }
     changed = [k for k, v in urls.items() if values.get(k) != v]
     values |= urls
@@ -177,7 +181,7 @@ def db_stop(_: argparse.Namespace) -> None:
 
 
 def migrate(_: argparse.Namespace | None = None) -> None:
-    for folder in (BACKEND, VQC_BACKEND):
+    for folder in (BACKEND, VQC_BACKEND, FT_BACKEND):
         subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=folder, check=True)
 
 
@@ -207,6 +211,7 @@ def seed(args: argparse.Namespace) -> None:
     emails = create_demo_users(get_engine(), os.environ["DEMO_PASSWORD"])
     index(args)
     seed_visionqc()
+    seed_factorytrack()
     print(f"Loaded {sum(counts.values()):,} rows. Sign in with the DEMO_PASSWORD from .env as one of:")
     print("\n".join(f"  {e}" for e in emails))
 
@@ -237,6 +242,13 @@ def seed_visionqc() -> None:
         print("VisionQC has no fitted model yet: run `make models`, then `make fit-vision`.")
 
 
+def seed_factorytrack() -> None:
+    from factorytrack.db import get_engine
+    from factorytrack.seed import load
+
+    load(get_engine())
+
+
 def fit_vision(_: argparse.Namespace) -> None:
     """Generate the synthetic fabric images if missing, fit PatchCore and set its thresholds."""
     from visionqc.vision.inspector import fit
@@ -265,8 +277,10 @@ def reset(args: argparse.Namespace) -> None:
     with admin_connection() as c:
         c.execute("DROP DATABASE IF EXISTS textileflow WITH (FORCE)")
         c.execute("DROP DATABASE IF EXISTS visionqc WITH (FORCE)")
+        c.execute("DROP DATABASE IF EXISTS factorytrack WITH (FORCE)")
     create_database("textileflow", owner="textileflow")
     create_database("visionqc", owner="visionqc")
+    create_database("factorytrack", owner="factorytrack")
     shutil.rmtree(DATA / "uploads", ignore_errors=True)
     shutil.rmtree(Path(os.environ["VISIONQC_IMAGE_DIR"]), ignore_errors=True)
     migrate()
@@ -311,6 +325,19 @@ def vqc_command(port: str = "8020") -> list[str]:
         "uvicorn",
         "--factory",
         "visionqc.api:create_app",
+        "--port",
+        port,
+        "--no-access-log",
+    ]
+
+
+def ft_command(port: str = "8030") -> list[str]:
+    return [
+        sys.executable,
+        "-m",
+        "uvicorn",
+        "--factory",
+        "factorytrack.api:create_app",
         "--port",
         port,
         "--no-access-log",
@@ -386,8 +413,14 @@ def e2e(args: argparse.Namespace) -> None:
     with admin_connection() as c:
         c.execute("DROP DATABASE IF EXISTS textileflow_e2e WITH (FORCE)")
         c.execute("DROP DATABASE IF EXISTS visionqc_e2e WITH (FORCE)")
+        c.execute("DROP DATABASE IF EXISTS factorytrack_e2e WITH (FORCE)")
     create_database("textileflow_e2e", owner="textileflow")
     create_database("visionqc_e2e", owner="visionqc")
+    create_database("factorytrack_e2e", owner="factorytrack")
+    os.environ["FACTORYTRACK_DATABASE_URL"] = app_url(
+        "factorytrack", os.environ["FACTORYTRACK_DB_PASSWORD"], "factorytrack_e2e"
+    )
+    os.environ["FACTORYTRACK_IDENTITY_URL"] = "http://127.0.0.1:8011/api/v1/session"
     os.environ["VISIONQC_DATABASE_URL"] = app_url(
         "visionqc", os.environ["VISIONQC_DB_PASSWORD"], "visionqc_e2e"
     )
@@ -407,6 +440,7 @@ def e2e(args: argparse.Namespace) -> None:
     web_env = node_env() | {
         "TEXTILEFLOW_API_URL": "http://127.0.0.1:8011",
         "VISIONQC_API_URL": "http://127.0.0.1:8021",
+        "FACTORYTRACK_API_URL": "http://127.0.0.1:8031",
         "VITE_OUT_DIR": "dist-e2e",
     }
     subprocess.run(["npx", "vite", "build"], cwd=FRONTEND, env=web_env, check=True, stdout=subprocess.DEVNULL)
@@ -414,6 +448,7 @@ def e2e(args: argparse.Namespace) -> None:
         children = [
             subprocess.Popen([x if x != "8010" else "8011" for x in api_command()], stderr=log),
             subprocess.Popen(vqc_command("8021"), stderr=log),
+            subprocess.Popen(ft_command("8031"), stderr=log),
             subprocess.Popen(
                 ["npx", "vite", "preview", "--port", "3011", "--strictPort"],
                 cwd=FRONTEND,
@@ -423,7 +458,10 @@ def e2e(args: argparse.Namespace) -> None:
         ]
         try:
             wait_for(
-                "http://127.0.0.1:8011/ready", "http://127.0.0.1:8021/ready", "http://localhost:3011/login"
+                "http://127.0.0.1:8011/ready",
+                "http://127.0.0.1:8021/ready",
+                "http://127.0.0.1:8031/ready",
+                "http://localhost:3011/login",
             )
             code = subprocess.run(
                 ["npx", "playwright", "test", *args.extra], cwd=FRONTEND, env=web_env, check=False
@@ -460,6 +498,7 @@ def start(_: argparse.Namespace) -> None:
     for name, command, cwd, env in (
         ("api", api_command(), ROOT, os.environ.copy()),
         ("visionqc", vqc_command(), ROOT, os.environ.copy()),
+        ("factorytrack", ft_command(), ROOT, os.environ.copy()),
         ("web", ["npm", "run", "dev"], FRONTEND, node_env()),
     ):
         if _pid(name):
@@ -470,14 +509,19 @@ def start(_: argparse.Namespace) -> None:
                 command, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True
             )
         (RUN / f"{name}.pid").write_text(str(child.pid))
-    wait_for("http://127.0.0.1:8010/ready", "http://127.0.0.1:8020/ready", "http://localhost:3010/login")
+    wait_for(
+        "http://127.0.0.1:8010/ready",
+        "http://127.0.0.1:8020/ready",
+        "http://127.0.0.1:8030/ready",
+        "http://localhost:3010/login",
+    )
     print(
         "Web: http://localhost:3010    API docs: http://localhost:8010/api/v1/docs    `make stop` stops them"
     )
 
 
 def stop(_: argparse.Namespace) -> None:
-    for name in ("web", "visionqc", "api"):
+    for name in ("web", "factorytrack", "visionqc", "api"):
         pid = _pid(name)
         if pid:
             os.killpg(pid, signal.SIGTERM)  # the whole group: npm starts vite as a child
@@ -522,6 +566,7 @@ def evaluate(_: argparse.Namespace) -> None:
     )
     subprocess.run([sys.executable, "scripts/evaluation/evaluate_retrieval.py"], cwd=ROOT, check=True)
     subprocess.run([sys.executable, "scripts/evaluation/evaluate_vision.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "scripts/evaluation/evaluate_dispatch.py"], cwd=ROOT, check=True)
 
 
 # --- local models ---------------------------------------------------------------------------------------

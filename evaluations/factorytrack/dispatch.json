@@ -1,0 +1,3460 @@
+{
+  "run_at": "2026-12-23T05:25:21+00:00",
+  "machine": "macOS-26.6-arm64-arm-64bit, arm",
+  "engine": "transport-sim-1",
+  "layout": {
+    "code": "knit-floor",
+    "version": 1
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "seconds": 0.74,
+  "checks": {
+    "runs": 360,
+    "conservation": true,
+    "chronology": true
+  },
+  "baseline": {
+    "engine": "transport-sim-1",
+    "layout": {
+      "code": "knit-floor",
+      "version": 1
+    },
+    "scenario": {
+      "layout": "knit-floor",
+      "vehicles": 3,
+      "tasks_per_hour": 36.0,
+      "hours": 8.0,
+      "warmup_hours": 0.5,
+      "speed_m_s": 1.0,
+      "pick_seconds": [
+        30.0,
+        60.0
+      ],
+      "drop_seconds": [
+        30.0,
+        60.0
+      ],
+      "battery_m": 4000.0,
+      "recharge_below": 0.25,
+      "charge_minutes": 30.0,
+      "blocked": []
+    },
+    "policies": {
+      "FIFO": "First come, first served: the oldest request goes to the vehicle idle longest",
+      "NEAREST": "Nearest pair: the idle vehicle and waiting request closest to each other are matched first"
+    },
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "baseline": "FIFO",
+    "summary": {
+      "FIFO": {
+        "throughput_per_hour": {
+          "mean": 35.86666666666667,
+          "sd": 1.9719672844041385,
+          "low": 34.9437681752548,
+          "high": 36.78956515807853,
+          "n": 20
+        },
+        "wait_mean_s": {
+          "mean": 193.22849227165054,
+          "sd": 82.28078635344056,
+          "low": 154.72034145275012,
+          "high": 231.73664309055096,
+          "n": 20
+        },
+        "wait_p95_s": {
+          "mean": 684.1579292071928,
+          "sd": 270.558839413867,
+          "low": 557.533949839983,
+          "high": 810.7819085744025,
+          "n": 20
+        },
+        "wait_max_s": {
+          "mean": 914.469403537321,
+          "sd": 263.4867460759628,
+          "low": 791.1552276969218,
+          "high": 1037.7835793777203,
+          "n": 20
+        },
+        "not_picked_up": {
+          "mean": 1.7,
+          "sd": 2.473012226755907,
+          "low": 0.5426079522887404,
+          "high": 2.8573920477112598,
+          "n": 20
+        },
+        "lead_mean_s": {
+          "mean": 311.1584394091642,
+          "sd": 82.82698135289198,
+          "low": 272.394664399641,
+          "high": 349.9222144186874,
+          "n": 20
+        },
+        "empty_m": {
+          "mean": 15712.697,
+          "sd": 1244.6000973049852,
+          "low": 15130.212918596535,
+          "high": 16295.181081403465,
+          "n": 20
+        },
+        "empty_share": {
+          "mean": 0.6769808157698392,
+          "sd": 0.008384429919358925,
+          "low": 0.6730568268755391,
+          "high": 0.6809048046641392,
+          "n": 20
+        },
+        "utilization": {
+          "mean": 0.578035515617566,
+          "sd": 0.035559599441529255,
+          "low": 0.561393302057865,
+          "high": 0.5946777291772671,
+          "n": 20
+        },
+        "charging_share": {
+          "mean": 0.1214655291633682,
+          "sd": 0.016764502396381397,
+          "low": 0.11361959069711923,
+          "high": 0.12931146762961718,
+          "n": 20
+        },
+        "queue_mean": {
+          "mean": 1.4012832368750296,
+          "sd": 0.9280189806442836,
+          "low": 0.9669619760651784,
+          "high": 1.8356044976848809,
+          "n": 20
+        },
+        "queued_at_end": {
+          "mean": 1.1,
+          "sd": 2.2687812633774618,
+          "low": 0.03818988688382263,
+          "high": 2.1618101131161778,
+          "n": 20
+        }
+      },
+      "NEAREST": {
+        "throughput_per_hour": {
+          "mean": 35.986666666666665,
+          "sd": 2.0632796240494264,
+          "low": 35.02103317596125,
+          "high": 36.95230015737208,
+          "n": 20
+        },
+        "wait_mean_s": {
+          "mean": 120.10178899919872,
+          "sd": 34.62859279116401,
+          "low": 103.89529495670865,
+          "high": 136.30828304168878,
+          "n": 20
+        },
+        "wait_p95_s": {
+          "mean": 453.6334659071018,
+          "sd": 254.08048523663635,
+          "low": 334.7215050563209,
+          "high": 572.5454267578828,
+          "n": 20
+        },
+        "wait_max_s": {
+          "mean": 1287.4053330354375,
+          "sd": 601.4689165813816,
+          "low": 1005.9124502000027,
+          "high": 1568.8982158708723,
+          "n": 20
+        },
+        "not_picked_up": {
+          "mean": 0.55,
+          "sd": 0.9445132413883327,
+          "low": 0.10795927625684942,
+          "high": 0.9920407237431507,
+          "n": 20
+        },
+        "lead_mean_s": {
+          "mean": 238.23004248920765,
+          "sd": 34.551548266470284,
+          "low": 222.0596059798084,
+          "high": 254.4004789986069,
+          "n": 20
+        },
+        "empty_m": {
+          "mean": 12474.188,
+          "sd": 1107.2820792638827,
+          "low": 11955.969990704367,
+          "high": 12992.406009295633,
+          "n": 20
+        },
+        "empty_share": {
+          "mean": 0.6233213370193196,
+          "sd": 0.01206032483835442,
+          "low": 0.6176769961180872,
+          "high": 0.6289656779205519,
+          "n": 20
+        },
+        "utilization": {
+          "mean": 0.5410734479422133,
+          "sd": 0.03511490328558642,
+          "low": 0.5246393561980729,
+          "high": 0.5575075396863538,
+          "n": 20
+        },
+        "charging_share": {
+          "mean": 0.10572117638559042,
+          "sd": 0.005249591655106971,
+          "low": 0.10326432009931057,
+          "high": 0.10817803267187028,
+          "n": 20
+        },
+        "queue_mean": {
+          "mean": 0.7551526144715734,
+          "sd": 0.3657613553281055,
+          "low": 0.583972998197632,
+          "high": 0.9263322307455149,
+          "n": 20
+        },
+        "queued_at_end": {
+          "mean": 0.2,
+          "sd": 0.6958523739384593,
+          "low": -0.12566519294320788,
+          "high": 0.5256651929432079,
+          "n": 20
+        }
+      }
+    },
+    "paired": {
+      "NEAREST": {
+        "throughput_per_hour": {
+          "mean": 0.11999999999999993,
+          "sd": 0.22436394827723494,
+          "low": 0.014995646717923361,
+          "high": 0.2250043532820765,
+          "n": 20
+        },
+        "wait_mean_s": {
+          "mean": -73.1267032724518,
+          "sd": 75.21564680291078,
+          "low": -108.32830499980963,
+          "high": -37.92510154509398,
+          "n": 20
+        },
+        "wait_p95_s": {
+          "mean": -230.524463300091,
+          "sd": 336.3657174581333,
+          "low": -387.9466556761587,
+          "high": -73.10227092402332,
+          "n": 20
+        },
+        "wait_max_s": {
+          "mean": 372.9359294981164,
+          "sd": 683.2401669483461,
+          "low": 53.173363285385335,
+          "high": 692.6984957108475,
+          "n": 20
+        },
+        "not_picked_up": {
+          "mean": -1.15,
+          "sd": 2.007223796297028,
+          "low": -2.0893988572626196,
+          "high": -0.21060114273738018,
+          "n": 20
+        },
+        "lead_mean_s": {
+          "mean": -72.92839691995655,
+          "sd": 75.64671447557524,
+          "low": -108.33174220966697,
+          "high": -37.52505163024614,
+          "n": 20
+        },
+        "empty_m": {
+          "mean": -3238.5089999999996,
+          "sd": 828.1967758227257,
+          "low": -3626.112567789371,
+          "high": -2850.905432210628,
+          "n": 20
+        },
+        "empty_share": {
+          "mean": -0.053659478750519574,
+          "sd": 0.01319547839175065,
+          "low": -0.059835081762556516,
+          "high": -0.04748387573848263,
+          "n": 20
+        },
+        "utilization": {
+          "mean": -0.03696206767535275,
+          "sd": 0.011764289174769092,
+          "low": -0.04246786121350873,
+          "high": -0.03145627413719677,
+          "n": 20
+        },
+        "charging_share": {
+          "mean": -0.015744352777777765,
+          "sd": 0.01474797876990897,
+          "low": -0.022646539982286037,
+          "high": -0.008842165573269493,
+          "n": 20
+        },
+        "queue_mean": {
+          "mean": -0.6461306224034562,
+          "sd": 0.7981461810816297,
+          "low": -1.01967024056652,
+          "high": -0.27259100424039256,
+          "n": 20
+        },
+        "queued_at_end": {
+          "mean": -0.9,
+          "sd": 1.7740824166460338,
+          "low": -1.7302865868576882,
+          "high": -0.06971341314231183,
+          "n": 20
+        }
+      }
+    },
+    "runs": [
+      {
+        "policy": "FIFO",
+        "seed": 1,
+        "requests": 267,
+        "completed": 266,
+        "throughput_per_hour": 35.46666666666667,
+        "wait_mean_s": 210.983479217584,
+        "wait_p95_s": 1025.9866140765898,
+        "wait_max_s": 1224.7258712055373,
+        "not_picked_up": 1,
+        "lead_mean_s": 329.52296698821516,
+        "empty_m": 15278.59,
+        "loaded_m": 7368.05,
+        "empty_share": 0.6746515156332242,
+        "utilization": 0.5720646077477199,
+        "charging_share": 0.10302802315253558,
+        "queue_mean": 1.5283775893987228,
+        "queued_at_end": 1,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 1,
+        "requests": 267,
+        "completed": 266,
+        "throughput_per_hour": 35.46666666666667,
+        "wait_mean_s": 81.79406135011436,
+        "wait_p95_s": 228.84147196804165,
+        "wait_max_s": 575.1729109063999,
+        "not_picked_up": 0,
+        "lead_mean_s": 199.66890043029838,
+        "empty_m": 12357.81,
+        "loaded_m": 7419.58,
+        "empty_share": 0.6248453410687659,
+        "utilization": 0.5357504925118911,
+        "charging_share": 0.10315724537475776,
+        "queue_mean": 0.3650097918696502,
+        "queued_at_end": 0,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 2,
+        "requests": 262,
+        "completed": 263,
+        "throughput_per_hour": 35.06666666666667,
+        "wait_mean_s": 179.3114395208894,
+        "wait_p95_s": 575.0015492972161,
+        "wait_max_s": 864.3292682362371,
+        "not_picked_up": 0,
+        "lead_mean_s": 298.60453310453033,
+        "empty_m": 15381.53,
+        "loaded_m": 7347.91,
+        "empty_share": 0.6767227877149634,
+        "utilization": 0.5702252783296261,
+        "charging_share": 0.1042900336893775,
+        "queue_mean": 1.1923469316471482,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 2,
+        "requests": 262,
+        "completed": 263,
+        "throughput_per_hour": 35.06666666666667,
+        "wait_mean_s": 138.0719176770425,
+        "wait_p95_s": 480.7518133134371,
+        "wait_max_s": 2003.0063106071375,
+        "not_picked_up": 0,
+        "lead_mean_s": 257.2070054298641,
+        "empty_m": 11503.25,
+        "loaded_m": 7347.91,
+        "empty_share": 0.6102144377322138,
+        "utilization": 0.5240541672185148,
+        "charging_share": 0.10337442257826643,
+        "queue_mean": 0.9306841641253751,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 3,
+        "requests": 254,
+        "completed": 256,
+        "throughput_per_hour": 34.13333333333333,
+        "wait_mean_s": 156.66178357436985,
+        "wait_p95_s": 681.6974433106526,
+        "wait_max_s": 968.0396342473578,
+        "not_picked_up": 0,
+        "lead_mean_s": 274.0810100534106,
+        "empty_m": 15203.33,
+        "loaded_m": 6982.51,
+        "empty_share": 0.6852717769532278,
+        "utilization": 0.5508871345327931,
+        "charging_share": 0.12212952194678939,
+        "queue_mean": 0.9320652973292578,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 3,
+        "requests": 254,
+        "completed": 256,
+        "throughput_per_hour": 34.13333333333333,
+        "wait_mean_s": 80.88457962090082,
+        "wait_p95_s": 234.17149470217663,
+        "wait_max_s": 402.94158797963973,
+        "not_picked_up": 0,
+        "lead_mean_s": 198.32979625644992,
+        "empty_m": 11979.6,
+        "loaded_m": 6952.9800000000005,
+        "empty_share": 0.632750528454125,
+        "utilization": 0.5122926240172045,
+        "charging_share": 0.10381346639123382,
+        "queue_mean": 0.334332341618845,
+        "queued_at_end": 0,
+        "in_progress_at_end": 0,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 4,
+        "requests": 275,
+        "completed": 274,
+        "throughput_per_hour": 36.53333333333333,
+        "wait_mean_s": 135.49445839755492,
+        "wait_p95_s": 389.2937921604563,
+        "wait_max_s": 554.1325897284842,
+        "not_picked_up": 3,
+        "lead_mean_s": 250.61826929438018,
+        "empty_m": 17233.77,
+        "loaded_m": 7468.43,
+        "empty_share": 0.6976613419047696,
+        "utilization": 0.5980447500137067,
+        "charging_share": 0.1392326702846345,
+        "queue_mean": 0.7695811574298465,
+        "queued_at_end": 2,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 4,
+        "requests": 275,
+        "completed": 276,
+        "throughput_per_hour": 36.8,
+        "wait_mean_s": 126.6810336136112,
+        "wait_p95_s": 475.20614230584954,
+        "wait_max_s": 1178.0562033698552,
+        "not_picked_up": 0,
+        "lead_mean_s": 243.66664149160562,
+        "empty_m": 13478.33,
+        "loaded_m": 7571.49,
+        "empty_share": 0.6403061878913929,
+        "utilization": 0.559402057460615,
+        "charging_share": 0.1035924480624123,
+        "queue_mean": 0.8037001571756707,
+        "queued_at_end": 0,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 5,
+        "requests": 261,
+        "completed": 262,
+        "throughput_per_hour": 34.93333333333333,
+        "wait_mean_s": 134.58432312300448,
+        "wait_p95_s": 520.3177345893637,
+        "wait_max_s": 742.0711123186084,
+        "not_picked_up": 0,
+        "lead_mean_s": 253.02395709791654,
+        "empty_m": 14788.35,
+        "loaded_m": 7374.81,
+        "empty_share": 0.667249164830286,
+        "utilization": 0.5588520127902231,
+        "charging_share": 0.10402440744560833,
+        "queue_mean": 0.771873642040895,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 5,
+        "requests": 261,
+        "completed": 262,
+        "throughput_per_hour": 34.93333333333333,
+        "wait_mean_s": 93.68301116950222,
+        "wait_p95_s": 263.8948037553055,
+        "wait_max_s": 1268.6270855650691,
+        "not_picked_up": 0,
+        "lead_mean_s": 212.29188853198806,
+        "empty_m": 12879.31,
+        "loaded_m": 7411.87,
+        "empty_share": 0.6347245453443319,
+        "utilization": 0.5352751559102559,
+        "charging_share": 0.10518446300116399,
+        "queue_mean": 0.45036947834222585,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 6,
+        "requests": 272,
+        "completed": 271,
+        "throughput_per_hour": 36.13333333333333,
+        "wait_mean_s": 163.50804052334436,
+        "wait_p95_s": 609.74427023967,
+        "wait_max_s": 896.7519966505661,
+        "not_picked_up": 5,
+        "lead_mean_s": 278.14841147176037,
+        "empty_m": 15483.48,
+        "loaded_m": 7561.41,
+        "empty_share": 0.6718834414050143,
+        "utilization": 0.5732645380984427,
+        "charging_share": 0.12180364398627541,
+        "queue_mean": 1.1485265549268875,
+        "queued_at_end": 3,
+        "in_progress_at_end": 3,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 6,
+        "requests": 272,
+        "completed": 274,
+        "throughput_per_hour": 36.53333333333333,
+        "wait_mean_s": 101.34669314028366,
+        "wait_p95_s": 305.757877748737,
+        "wait_max_s": 877.5548550402964,
+        "not_picked_up": 1,
+        "lead_mean_s": 218.0233034132961,
+        "empty_m": 13578.94,
+        "loaded_m": 7723.53,
+        "empty_share": 0.6374350016688205,
+        "utilization": 0.5587988064747657,
+        "charging_share": 0.10359336620849768,
+        "queue_mean": 0.5351519977340935,
+        "queued_at_end": 0,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 7,
+        "requests": 262,
+        "completed": 264,
+        "throughput_per_hour": 35.2,
+        "wait_mean_s": 116.66078410001562,
+        "wait_p95_s": 419.48331516846895,
+        "wait_max_s": 840.0484892461136,
+        "not_picked_up": 0,
+        "lead_mean_s": 235.30428110114983,
+        "empty_m": 14741.45,
+        "loaded_m": 7255.04,
+        "empty_share": 0.6701728321200336,
+        "utilization": 0.5598977705475938,
+        "charging_share": 0.1205437452137465,
+        "queue_mean": 0.6105304924255541,
+        "queued_at_end": 0,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 7,
+        "requests": 262,
+        "completed": 264,
+        "throughput_per_hour": 35.2,
+        "wait_mean_s": 71.71818175180118,
+        "wait_p95_s": 208.488765951797,
+        "wait_max_s": 636.3581254792552,
+        "not_picked_up": 0,
+        "lead_mean_s": 190.12215222323982,
+        "empty_m": 11734.86,
+        "loaded_m": 7255.04,
+        "empty_share": 0.6179527011727286,
+        "utilization": 0.524701082979391,
+        "charging_share": 0.1041290229915243,
+        "queue_mean": 0.2856556103799182,
+        "queued_at_end": 0,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 8,
+        "requests": 247,
+        "completed": 249,
+        "throughput_per_hour": 33.2,
+        "wait_mean_s": 137.45170489626503,
+        "wait_p95_s": 423.4395823029804,
+        "wait_max_s": 593.723283681622,
+        "not_picked_up": 1,
+        "lead_mean_s": 254.03283076192878,
+        "empty_m": 14397.81,
+        "loaded_m": 6827.07,
+        "empty_share": 0.678345884641044,
+        "utilization": 0.5275995837621423,
+        "charging_share": 0.10535693492847949,
+        "queue_mean": 0.7409622001659701,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 8,
+        "requests": 247,
+        "completed": 249,
+        "throughput_per_hour": 33.2,
+        "wait_mean_s": 158.2707510756768,
+        "wait_p95_s": 678.8139009699794,
+        "wait_max_s": 1937.3511659216529,
+        "not_picked_up": 1,
+        "lead_mean_s": 274.8518769413405,
+        "empty_m": 9941.1,
+        "loaded_m": 6827.07,
+        "empty_share": 0.592855392091087,
+        "utilization": 0.47396462775069703,
+        "charging_share": 0.10350426826181289,
+        "queue_mean": 1.0923786949857963,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 9,
+        "requests": 298,
+        "completed": 296,
+        "throughput_per_hour": 39.46666666666667,
+        "wait_mean_s": 402.174311231573,
+        "wait_p95_s": 1121.4572077654934,
+        "wait_max_s": 1284.4359653744777,
+        "not_picked_up": 1,
+        "lead_mean_s": 523.7634556550681,
+        "empty_m": 17771.05,
+        "loaded_m": 8407.630000000001,
+        "empty_share": 0.6788367480713313,
+        "utilization": 0.6478034332864875,
+        "charging_share": 0.15490119499393784,
+        "queue_mean": 3.7868536945291917,
+        "queued_at_end": 1,
+        "in_progress_at_end": 3,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 9,
+        "requests": 298,
+        "completed": 297,
+        "throughput_per_hour": 39.6,
+        "wait_mean_s": 151.7854210716753,
+        "wait_p95_s": 502.96827195531426,
+        "wait_max_s": 2403.241775983757,
+        "not_picked_up": 1,
+        "lead_mean_s": 270.43088298450806,
+        "empty_m": 13654.44,
+        "loaded_m": 8407.630000000001,
+        "empty_share": 0.6189101929238735,
+        "utilization": 0.5966842018132069,
+        "charging_share": 0.1206771949939378,
+        "queue_mean": 1.1834633101777223,
+        "queued_at_end": 1,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 10,
+        "requests": 245,
+        "completed": 248,
+        "throughput_per_hour": 33.06666666666667,
+        "wait_mean_s": 141.4161477064666,
+        "wait_p95_s": 436.4780040678481,
+        "wait_max_s": 559.7253041839213,
+        "not_picked_up": 0,
+        "lead_mean_s": 258.81620530378416,
+        "empty_m": 14021.74,
+        "loaded_m": 6862.77,
+        "empty_share": 0.671394253444299,
+        "utilization": 0.5270135122981144,
+        "charging_share": 0.1042236312067388,
+        "queue_mean": 0.782922006052736,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 10,
+        "requests": 245,
+        "completed": 248,
+        "throughput_per_hour": 33.06666666666667,
+        "wait_mean_s": 158.97374919377606,
+        "wait_p95_s": 721.2211295485745,
+        "wait_max_s": 1892.4732392204496,
+        "not_picked_up": 0,
+        "lead_mean_s": 276.71519040374653,
+        "empty_m": 10531.41,
+        "loaded_m": 6914.3,
+        "empty_share": 0.6036676065347871,
+        "utilization": 0.48456375921169487,
+        "charging_share": 0.10441902009562767,
+        "queue_mean": 1.0728572788079511,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 11,
+        "requests": 268,
+        "completed": 271,
+        "throughput_per_hour": 36.13333333333333,
+        "wait_mean_s": 132.76347572662172,
+        "wait_p95_s": 418.87635322760383,
+        "wait_max_s": 826.3721695315035,
+        "not_picked_up": 0,
+        "lead_mean_s": 251.78636082276674,
+        "empty_m": 15858.9,
+        "loaded_m": 7605.04,
+        "empty_share": 0.6758839308317359,
+        "utilization": 0.5850367778162551,
+        "charging_share": 0.12215714543262637,
+        "queue_mean": 0.7617177171106356,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 11,
+        "requests": 268,
+        "completed": 271,
+        "throughput_per_hour": 36.13333333333333,
+        "wait_mean_s": 79.76344689861487,
+        "wait_p95_s": 197.4793850010761,
+        "wait_max_s": 580.0817057446966,
+        "not_picked_up": 0,
+        "lead_mean_s": 198.58783001413067,
+        "empty_m": 13249.710000000001,
+        "loaded_m": 7575.51,
+        "empty_share": 0.6362338549124571,
+        "utilization": 0.5539530741125516,
+        "charging_share": 0.10484708987707082,
+        "queue_mean": 0.3238268096186643,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 12,
+        "requests": 274,
+        "completed": 267,
+        "throughput_per_hour": 35.6,
+        "wait_mean_s": 224.15392528717868,
+        "wait_p95_s": 702.5380869233735,
+        "wait_max_s": 823.1002227230965,
+        "not_picked_up": 9,
+        "lead_mean_s": 340.9922665489255,
+        "empty_m": 16116.6,
+        "loaded_m": 7524.650000000001,
+        "empty_share": 0.6817152223338444,
+        "utilization": 0.5826032405861518,
+        "charging_share": 0.12177118174361751,
+        "queue_mean": 1.7043631991340715,
+        "queued_at_end": 9,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 12,
+        "requests": 274,
+        "completed": 272,
+        "throughput_per_hour": 36.266666666666666,
+        "wait_mean_s": 117.44784235836545,
+        "wait_p95_s": 355.6885745955551,
+        "wait_max_s": 1709.7538718910764,
+        "not_picked_up": 3,
+        "lead_mean_s": 236.9556638524231,
+        "empty_m": 13245.8,
+        "loaded_m": 7697.01,
+        "empty_share": 0.6324748207141258,
+        "utilization": 0.5594199590023691,
+        "charging_share": 0.10381034841028419,
+        "queue_mean": 0.7086306742200612,
+        "queued_at_end": 3,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 13,
+        "requests": 268,
+        "completed": 267,
+        "throughput_per_hour": 35.6,
+        "wait_mean_s": 241.41436211517728,
+        "wait_p95_s": 884.2961971998088,
+        "wait_max_s": 1121.3858215491273,
+        "not_picked_up": 1,
+        "lead_mean_s": 359.05678993417524,
+        "empty_m": 16450.35,
+        "loaded_m": 7438.41,
+        "empty_share": 0.6886230176869791,
+        "utilization": 0.5820589319475608,
+        "charging_share": 0.12104209360785097,
+        "queue_mean": 1.804921284620456,
+        "queued_at_end": 0,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 13,
+        "requests": 268,
+        "completed": 268,
+        "throughput_per_hour": 35.733333333333334,
+        "wait_mean_s": 93.8956894636475,
+        "wait_p95_s": 298.35511613437444,
+        "wait_max_s": 410.3641917799632,
+        "not_picked_up": 0,
+        "lead_mean_s": 211.67946604071213,
+        "empty_m": 12611.72,
+        "loaded_m": 7438.41,
+        "empty_share": 0.6290093879690556,
+        "utilization": 0.5388938400433607,
+        "charging_share": 0.10368203805229548,
+        "queue_mean": 0.48029165837990956,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 14,
+        "requests": 265,
+        "completed": 270,
+        "throughput_per_hour": 36.0,
+        "wait_mean_s": 179.6176312641573,
+        "wait_p95_s": 811.5807920589946,
+        "wait_max_s": 991.2889112422163,
+        "not_picked_up": 0,
+        "lead_mean_s": 298.18393108414637,
+        "empty_m": 15525.39,
+        "loaded_m": 7451.360000000001,
+        "empty_share": 0.6757000010880564,
+        "utilization": 0.5752596176376891,
+        "charging_share": 0.10420091855327585,
+        "queue_mean": 1.2167333634116146,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 14,
+        "requests": 265,
+        "completed": 270,
+        "throughput_per_hour": 36.0,
+        "wait_mean_s": 94.81762065043057,
+        "wait_p95_s": 290.0434431238414,
+        "wait_max_s": 911.5259070790307,
+        "not_picked_up": 0,
+        "lead_mean_s": 213.062708309004,
+        "empty_m": 12387.98,
+        "loaded_m": 7451.360000000001,
+        "empty_share": 0.6244149250932742,
+        "utilization": 0.5377303583784298,
+        "charging_share": 0.10401014077549808,
+        "queue_mean": 0.502599533894628,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 15,
+        "requests": 304,
+        "completed": 302,
+        "throughput_per_hour": 40.266666666666666,
+        "wait_mean_s": 388.2016708503077,
+        "wait_p95_s": 1213.2744641273393,
+        "wait_max_s": 1398.8893561259347,
+        "not_picked_up": 3,
+        "lead_mean_s": 506.05444362417586,
+        "empty_m": 18684.79,
+        "loaded_m": 8478.82,
+        "empty_share": 0.6878610759026507,
+        "utilization": 0.6567756110233576,
+        "charging_share": 0.1561366018438817,
+        "queue_mean": 3.675366404664542,
+        "queued_at_end": 0,
+        "in_progress_at_end": 3,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 15,
+        "requests": 304,
+        "completed": 302,
+        "throughput_per_hour": 40.266666666666666,
+        "wait_mean_s": 157.77280685099754,
+        "wait_p95_s": 665.0798605734235,
+        "wait_max_s": 1058.9699968966133,
+        "not_picked_up": 3,
+        "lead_mean_s": 275.62557962486574,
+        "empty_m": 13549.41,
+        "loaded_m": 8478.82,
+        "empty_share": 0.6150929965775734,
+        "utilization": 0.5959252406529871,
+        "charging_share": 0.10459560184388168,
+        "queue_mean": 1.2887835134129728,
+        "queued_at_end": 0,
+        "in_progress_at_end": 3,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 16,
+        "requests": 262,
+        "completed": 265,
+        "throughput_per_hour": 35.333333333333336,
+        "wait_mean_s": 210.18937863409468,
+        "wait_p95_s": 814.3640660073371,
+        "wait_max_s": 938.1236771922704,
+        "not_picked_up": 0,
+        "lead_mean_s": 328.74454379904336,
+        "empty_m": 15719.49,
+        "loaded_m": 7296.05,
+        "empty_share": 0.6829946201566419,
+        "utilization": 0.5753255642761845,
+        "charging_share": 0.12160507402453839,
+        "queue_mean": 1.4746747111901042,
+        "queued_at_end": 0,
+        "in_progress_at_end": 0,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 16,
+        "requests": 262,
+        "completed": 264,
+        "throughput_per_hour": 35.2,
+        "wait_mean_s": 127.85228641884032,
+        "wait_p95_s": 448.1601784324915,
+        "wait_max_s": 1700.432909332747,
+        "not_picked_up": 0,
+        "lead_mean_s": 246.407451583789,
+        "empty_m": 12216.53,
+        "loaded_m": 7325.58,
+        "empty_share": 0.625138738856756,
+        "utilization": 0.5305572803624068,
+        "charging_share": 0.10489779624676063,
+        "queue_mean": 0.8080466311754136,
+        "queued_at_end": 0,
+        "in_progress_at_end": 0,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 17,
+        "requests": 266,
+        "completed": 268,
+        "throughput_per_hour": 35.733333333333334,
+        "wait_mean_s": 85.16568516473012,
+        "wait_p95_s": 232.68963760881365,
+        "wait_max_s": 421.30651400357874,
+        "not_picked_up": 0,
+        "lead_mean_s": 204.06368276771778,
+        "empty_m": 14806.85,
+        "loaded_m": 7470.32,
+        "empty_share": 0.6646647666647065,
+        "utilization": 0.5688262120871042,
+        "charging_share": 0.13883710319911932,
+        "queue_mean": 0.312982305696971,
+        "queued_at_end": 0,
+        "in_progress_at_end": 0,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 17,
+        "requests": 266,
+        "completed": 268,
+        "throughput_per_hour": 35.733333333333334,
+        "wait_mean_s": 86.18905550335282,
+        "wait_p95_s": 237.36276944113843,
+        "wait_max_s": 1281.954205394235,
+        "not_picked_up": 0,
+        "lead_mean_s": 205.08705310634045,
+        "empty_m": 12037.25,
+        "loaded_m": 7417.02,
+        "empty_share": 0.6187459102808792,
+        "utilization": 0.5355929915965075,
+        "charging_share": 0.12129510319911936,
+        "queue_mean": 0.41822995421821696,
+        "queued_at_end": 0,
+        "in_progress_at_end": 0,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 18,
+        "requests": 247,
+        "completed": 247,
+        "throughput_per_hour": 32.93333333333333,
+        "wait_mean_s": 144.83842992736757,
+        "wait_p95_s": 575.0872494914561,
+        "wait_max_s": 879.3835799821773,
+        "not_picked_up": 1,
+        "lead_mean_s": 262.5037975403981,
+        "empty_m": 13714.99,
+        "loaded_m": 6856.52,
+        "empty_share": 0.666698263763817,
+        "utilization": 0.5223134602584156,
+        "charging_share": 0.10386400463694717,
+        "queue_mean": 0.8274260652641641,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 18,
+        "requests": 247,
+        "completed": 247,
+        "throughput_per_hour": 32.93333333333333,
+        "wait_mean_s": 169.38097504276078,
+        "wait_p95_s": 1043.099161147842,
+        "wait_max_s": 1699.0703343536043,
+        "not_picked_up": 1,
+        "lead_mean_s": 287.0463426557913,
+        "empty_m": 11366.6,
+        "loaded_m": 6856.52,
+        "empty_share": 0.6237460983629586,
+        "utilization": 0.49232691704853904,
+        "charging_share": 0.10426961574805828,
+        "queue_mean": 1.139901846685895,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 19,
+        "requests": 294,
+        "completed": 290,
+        "throughput_per_hour": 38.666666666666664,
+        "wait_mean_s": 240.21124771801266,
+        "wait_p95_s": 973.156157501276,
+        "wait_max_s": 1187.730490829501,
+        "not_picked_up": 6,
+        "lead_mean_s": 358.3207547418144,
+        "empty_m": 16777.6,
+        "loaded_m": 8220.09,
+        "empty_share": 0.6711660157398543,
+        "utilization": 0.6189303615317735,
+        "charging_share": 0.12147810926077741,
+        "queue_mean": 2.0353386161318023,
+        "queued_at_end": 5,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 19,
+        "requests": 294,
+        "completed": 295,
+        "throughput_per_hour": 39.333333333333336,
+        "wait_mean_s": 183.01238529365355,
+        "wait_p95_s": 1017.3521456326938,
+        "wait_max_s": 1959.7160488664813,
+        "not_picked_up": 0,
+        "lead_mean_s": 301.6357159076735,
+        "empty_m": 14370.35,
+        "loaded_m": 8352.68,
+        "empty_share": 0.6324134589445158,
+        "utilization": 0.6015570845111408,
+        "charging_share": 0.10402683148299965,
+        "queue_mean": 1.4772030102345988,
+        "queued_at_end": 0,
+        "in_progress_at_end": 1,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "FIFO",
+        "seed": 20,
+        "requests": 286,
+        "completed": 284,
+        "throughput_per_hour": 37.86666666666667,
+        "wait_mean_s": 239.7675664542957,
+        "wait_p95_s": 854.3960670191137,
+        "wait_max_s": 1173.8238126940887,
+        "not_picked_up": 3,
+        "lead_mean_s": 357.54629648797624,
+        "empty_m": 16297.880000000001,
+        "loaded_m": 7950.6,
+        "empty_share": 0.6721196545103033,
+        "utilization": 0.6079279137799798,
+        "charging_share": 0.13868454411660566,
+        "queue_mean": 1.948101504330022,
+        "queued_at_end": 1,
+        "in_progress_at_end": 3,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      },
+      {
+        "policy": "NEAREST",
+        "seed": 20,
+        "requests": 286,
+        "completed": 286,
+        "throughput_per_hour": 38.13333333333333,
+        "wait_mean_s": 128.694271838927,
+        "wait_p95_s": 419.93301184038705,
+        "wait_max_s": 1261.4542292967872,
+        "not_picked_up": 1,
+        "lead_mean_s": 247.20540058308575,
+        "empty_m": 12809.36,
+        "loaded_m": 8002.13,
+        "empty_share": 0.6154946137926693,
+        "utilization": 0.5700252377877375,
+        "charging_share": 0.1035440441166056,
+        "queue_mean": 0.9019358323738603,
+        "queued_at_end": 0,
+        "in_progress_at_end": 2,
+        "checks": {
+          "conservation": true,
+          "chronology": true
+        }
+      }
+    ],
+    "checks": {
+      "conservation": true,
+      "chronology": true
+    }
+  },
+  "fleet_sizes": {
+    "2": {
+      "summary": {
+        "FIFO": {
+          "throughput_per_hour": {
+            "mean": 32.486666666666665,
+            "sd": 1.509904919356539,
+            "low": 31.780017533453197,
+            "high": 33.19331579988013,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 1617.545258784155,
+            "sd": 708.7913192739845,
+            "low": 1285.8245226151248,
+            "high": 1949.2659949531853,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 3029.8642815011776,
+            "sd": 970.3259257789588,
+            "low": 2575.7429884342832,
+            "high": 3483.985574568072,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 3352.1070757689495,
+            "sd": 1036.0160749461106,
+            "low": 2867.2421998614786,
+            "high": 3836.9719516764203,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 28.4,
+            "sd": 15.712549459789006,
+            "low": 21.046385004782017,
+            "high": 35.75361499521798,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 1731.4218513412056,
+            "sd": 705.0261379242701,
+            "low": 1401.4632540347343,
+            "high": 2061.380448647677,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 14299.621,
+            "sd": 666.2407982411861,
+            "low": 13987.814291807263,
+            "high": 14611.427708192736,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.6777447204996685,
+            "sd": 0.009063181956248572,
+            "low": 0.6735030695245406,
+            "high": 0.6819863714747963,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.7872794400654552,
+            "sd": 0.03328861945562307,
+            "low": 0.7717000656408631,
+            "high": 0.8028588144900474,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.16295093256128035,
+            "sd": 0.011714185066917187,
+            "low": 0.15746858819792345,
+            "high": 0.16843327692463725,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 15.765333942727699,
+            "sd": 7.9092026581192245,
+            "low": 12.063755696892574,
+            "high": 19.466912188562823,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 27.85,
+            "sd": 15.591073694501237,
+            "low": 20.553236759582337,
+            "high": 35.14676324041767,
+            "n": 20
+          }
+        },
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 35.11333333333333,
+            "sd": 2.141770596153965,
+            "low": 34.11096535909077,
+            "high": 36.11570130757589,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 509.427612485394,
+            "sd": 165.07365938379465,
+            "low": 432.1716496598375,
+            "high": 586.6835753109505,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 1835.0550220886878,
+            "sd": 552.1539678804276,
+            "low": 1576.6419804454035,
+            "high": 2093.468063731972,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 4485.9878897564895,
+            "sd": 1545.6457588261846,
+            "low": 3762.6117210139837,
+            "high": 5209.364058498995,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 7.75,
+            "sd": 5.427755182005677,
+            "low": 5.209761574726333,
+            "high": 10.290238425273667,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 626.8084401813296,
+            "sd": 166.1230919357454,
+            "low": 549.0613334475076,
+            "high": 704.5555469151516,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 10106.414,
+            "sd": 499.49570172957027,
+            "low": 9872.645502297857,
+            "high": 10340.182497702144,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.5786205280838157,
+            "sd": 0.021160260799704348,
+            "low": 0.5687173350012643,
+            "high": 0.5885237211663671,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.7535512438376636,
+            "sd": 0.03468737566704229,
+            "low": 0.7373172388785889,
+            "high": 0.7697852487967383,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.15344012839461374,
+            "sd": 0.01189292127638596,
+            "low": 0.14787413387165024,
+            "high": 0.15900612291757724,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 5.054315779040789,
+            "sd": 1.921241509869841,
+            "low": 4.155157408047581,
+            "high": 5.953474150033998,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 7.4,
+            "sd": 5.354781434430944,
+            "low": 4.893913947375731,
+            "high": 9.90608605262427,
+            "n": 20
+          }
+        }
+      },
+      "paired": {
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 2.6266666666666656,
+            "sd": 1.8960593175511467,
+            "low": 1.7392937890156501,
+            "high": 3.514039544317681,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": -1108.117646298761,
+            "sd": 593.6562931234618,
+            "low": -1385.954150825941,
+            "high": -830.2811417715809,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": -1194.8092594124898,
+            "sd": 699.139940682422,
+            "low": -1522.013063271008,
+            "high": -867.6054555539718,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 1133.88081398754,
+            "sd": 1099.8656977525618,
+            "low": 619.1337381920038,
+            "high": 1648.6278897830762,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": -20.65,
+            "sd": 13.777460616987137,
+            "low": -27.097975947403143,
+            "high": -14.202024052596855,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": -1104.6134111598758,
+            "sd": 590.0250512875888,
+            "low": -1380.750461726139,
+            "high": -828.4763605936125,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": -4193.207,
+            "sd": 721.2045355412454,
+            "low": -4530.7372334447855,
+            "high": -3855.6767665552147,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": -0.0991241924158528,
+            "sd": 0.022693420470889302,
+            "low": -0.10974491806541006,
+            "high": -0.08850346676629553,
+            "n": 20
+          },
+          "utilization": {
+            "mean": -0.03372819622779166,
+            "sd": 0.027708131361140115,
+            "low": -0.046695851845245204,
+            "high": -0.02076054061033812,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": -0.009510804166666612,
+            "sd": 0.01546923983168632,
+            "low": -0.016750548059408465,
+            "high": -0.002271060273924759,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": -10.71101816368691,
+            "sd": 6.395253689881665,
+            "low": -13.704054624923828,
+            "high": -7.717981702449993,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": -20.45,
+            "sd": 13.918843720881265,
+            "low": -26.96414451638853,
+            "high": -13.935855483611471,
+            "n": 20
+          }
+        }
+      }
+    },
+    "3": {
+      "summary": {
+        "FIFO": {
+          "throughput_per_hour": {
+            "mean": 35.86666666666667,
+            "sd": 1.9719672844041385,
+            "low": 34.9437681752548,
+            "high": 36.78956515807853,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 193.22849227165054,
+            "sd": 82.28078635344056,
+            "low": 154.72034145275012,
+            "high": 231.73664309055096,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 684.1579292071928,
+            "sd": 270.558839413867,
+            "low": 557.533949839983,
+            "high": 810.7819085744025,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 914.469403537321,
+            "sd": 263.4867460759628,
+            "low": 791.1552276969218,
+            "high": 1037.7835793777203,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 1.7,
+            "sd": 2.473012226755907,
+            "low": 0.5426079522887404,
+            "high": 2.8573920477112598,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 311.1584394091642,
+            "sd": 82.82698135289198,
+            "low": 272.394664399641,
+            "high": 349.9222144186874,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 15712.697,
+            "sd": 1244.6000973049852,
+            "low": 15130.212918596535,
+            "high": 16295.181081403465,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.6769808157698392,
+            "sd": 0.008384429919358925,
+            "low": 0.6730568268755391,
+            "high": 0.6809048046641392,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.578035515617566,
+            "sd": 0.035559599441529255,
+            "low": 0.561393302057865,
+            "high": 0.5946777291772671,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.1214655291633682,
+            "sd": 0.016764502396381397,
+            "low": 0.11361959069711923,
+            "high": 0.12931146762961718,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 1.4012832368750296,
+            "sd": 0.9280189806442836,
+            "low": 0.9669619760651784,
+            "high": 1.8356044976848809,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 1.1,
+            "sd": 2.2687812633774618,
+            "low": 0.03818988688382263,
+            "high": 2.1618101131161778,
+            "n": 20
+          }
+        },
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 35.986666666666665,
+            "sd": 2.0632796240494264,
+            "low": 35.02103317596125,
+            "high": 36.95230015737208,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 120.10178899919872,
+            "sd": 34.62859279116401,
+            "low": 103.89529495670865,
+            "high": 136.30828304168878,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 453.6334659071018,
+            "sd": 254.08048523663635,
+            "low": 334.7215050563209,
+            "high": 572.5454267578828,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 1287.4053330354375,
+            "sd": 601.4689165813816,
+            "low": 1005.9124502000027,
+            "high": 1568.8982158708723,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 0.55,
+            "sd": 0.9445132413883327,
+            "low": 0.10795927625684942,
+            "high": 0.9920407237431507,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 238.23004248920765,
+            "sd": 34.551548266470284,
+            "low": 222.0596059798084,
+            "high": 254.4004789986069,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 12474.188,
+            "sd": 1107.2820792638827,
+            "low": 11955.969990704367,
+            "high": 12992.406009295633,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.6233213370193196,
+            "sd": 0.01206032483835442,
+            "low": 0.6176769961180872,
+            "high": 0.6289656779205519,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.5410734479422133,
+            "sd": 0.03511490328558642,
+            "low": 0.5246393561980729,
+            "high": 0.5575075396863538,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.10572117638559042,
+            "sd": 0.005249591655106971,
+            "low": 0.10326432009931057,
+            "high": 0.10817803267187028,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 0.7551526144715734,
+            "sd": 0.3657613553281055,
+            "low": 0.583972998197632,
+            "high": 0.9263322307455149,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.2,
+            "sd": 0.6958523739384593,
+            "low": -0.12566519294320788,
+            "high": 0.5256651929432079,
+            "n": 20
+          }
+        }
+      },
+      "paired": {
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 0.11999999999999993,
+            "sd": 0.22436394827723494,
+            "low": 0.014995646717923361,
+            "high": 0.2250043532820765,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": -73.1267032724518,
+            "sd": 75.21564680291078,
+            "low": -108.32830499980963,
+            "high": -37.92510154509398,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": -230.524463300091,
+            "sd": 336.3657174581333,
+            "low": -387.9466556761587,
+            "high": -73.10227092402332,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 372.9359294981164,
+            "sd": 683.2401669483461,
+            "low": 53.173363285385335,
+            "high": 692.6984957108475,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": -1.15,
+            "sd": 2.007223796297028,
+            "low": -2.0893988572626196,
+            "high": -0.21060114273738018,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": -72.92839691995655,
+            "sd": 75.64671447557524,
+            "low": -108.33174220966697,
+            "high": -37.52505163024614,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": -3238.5089999999996,
+            "sd": 828.1967758227257,
+            "low": -3626.112567789371,
+            "high": -2850.905432210628,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": -0.053659478750519574,
+            "sd": 0.01319547839175065,
+            "low": -0.059835081762556516,
+            "high": -0.04748387573848263,
+            "n": 20
+          },
+          "utilization": {
+            "mean": -0.03696206767535275,
+            "sd": 0.011764289174769092,
+            "low": -0.04246786121350873,
+            "high": -0.03145627413719677,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": -0.015744352777777765,
+            "sd": 0.01474797876990897,
+            "low": -0.022646539982286037,
+            "high": -0.008842165573269493,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": -0.6461306224034562,
+            "sd": 0.7981461810816297,
+            "low": -1.01967024056652,
+            "high": -0.27259100424039256,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": -0.9,
+            "sd": 1.7740824166460338,
+            "low": -1.7302865868576882,
+            "high": -0.06971341314231183,
+            "n": 20
+          }
+        }
+      }
+    },
+    "4": {
+      "summary": {
+        "FIFO": {
+          "throughput_per_hour": {
+            "mean": 35.980000000000004,
+            "sd": 2.067074096794168,
+            "low": 35.01259066179472,
+            "high": 36.94740933820529,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 81.11898634470887,
+            "sd": 17.045293980140773,
+            "low": 73.14163488236095,
+            "high": 89.0963378070568,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 231.15712086917543,
+            "sd": 125.31048608397349,
+            "low": 172.51068211756524,
+            "high": 289.8035596207856,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 446.3067878492202,
+            "sd": 196.00776777904258,
+            "low": 354.5733830311248,
+            "high": 538.0401926673156,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 0.85,
+            "sd": 0.8750939799154206,
+            "low": 0.44044811732179384,
+            "high": 1.2595518826782062,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 199.0503441319719,
+            "sd": 16.737020405124355,
+            "low": 191.21726748573016,
+            "high": 206.88342077821366,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 15949.856,
+            "sd": 1222.582582238797,
+            "low": 15377.676314414828,
+            "high": 16522.03568558517,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.6797291900236129,
+            "sd": 0.0081063479945519,
+            "low": 0.6759353459805602,
+            "high": 0.6835230340666656,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.4361333665997294,
+            "sd": 0.027351303054836868,
+            "low": 0.4233327098509614,
+            "high": 0.4489340233484974,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.10039007903358992,
+            "sd": 0.007339091895632889,
+            "low": 0.09695531777138203,
+            "high": 0.1038248402957978,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 0.24205270850947308,
+            "sd": 0.16542557049598441,
+            "low": 0.1646320481064671,
+            "high": 0.31947336891247907,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 20
+          }
+        },
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 35.913333333333334,
+            "sd": 2.072498844870198,
+            "low": 34.94338516405552,
+            "high": 36.88328150261115,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 54.044229313691275,
+            "sd": 9.768927867100683,
+            "low": 49.472282881028846,
+            "high": 58.616175746353704,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 145.76668475390392,
+            "sd": 33.06621070135305,
+            "low": 130.29139963414767,
+            "high": 161.24196987366017,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 441.61462803457596,
+            "sd": 268.45162637256567,
+            "low": 315.9768433939628,
+            "high": 567.2524126751891,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 0.8,
+            "sd": 1.399247918291146,
+            "low": 0.1451393422623165,
+            "high": 1.4548606577376835,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 171.9906470467462,
+            "sd": 9.598956878592992,
+            "low": 167.4982485711509,
+            "high": 176.4830455223415,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 11588.2455,
+            "sd": 1211.2990675672174,
+            "low": 11021.34660114521,
+            "high": 12155.144398854793,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.606326764692824,
+            "sd": 0.015091508196251224,
+            "low": 0.5992638026155102,
+            "high": 0.6133897267701378,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.3966302515613108,
+            "sd": 0.026393182029645544,
+            "low": 0.3842780041019526,
+            "high": 0.408982499020669,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.07008566236692323,
+            "sd": 0.018611581412273728,
+            "low": 0.06137527424637859,
+            "high": 0.07879605048746788,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 0.14030401077548374,
+            "sd": 0.10435591480830092,
+            "low": 0.09146450055227667,
+            "high": 0.1891435209986908,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.4,
+            "sd": 1.353358395757909,
+            "low": -0.23338394691571251,
+            "high": 1.0333839469157127,
+            "n": 20
+          }
+        }
+      },
+      "paired": {
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": -0.06666666666666679,
+            "sd": 0.16472553816569113,
+            "low": -0.14375970561942017,
+            "high": 0.010426372286086588,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": -27.07475703101759,
+            "sd": 16.383802432256598,
+            "low": -34.74252447721462,
+            "high": -19.406989584820558,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": -85.39043611527151,
+            "sd": 121.32147633673114,
+            "low": -142.16998229362605,
+            "high": -28.610889936916976,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": -4.692159814644219,
+            "sd": 267.34035396152353,
+            "low": -129.809858934666,
+            "high": 120.42553930537758,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": -0.05,
+            "sd": 1.4317821063276353,
+            "low": -0.7200869514473476,
+            "high": 0.6200869514473475,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": -27.059697085225725,
+            "sd": 16.373617311367557,
+            "low": -34.722697802898566,
+            "high": -19.396696367552885,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": -4361.610500000001,
+            "sd": 853.6739446124982,
+            "low": -4761.137612782985,
+            "high": -3962.083387217016,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": -0.07340242533078886,
+            "sd": 0.0156352745293946,
+            "low": -0.0807198749609681,
+            "high": -0.06608497570060963,
+            "n": 20
+          },
+          "utilization": {
+            "mean": -0.039503115038418565,
+            "sd": 0.008010978698741181,
+            "low": -0.04325232539006738,
+            "high": -0.03575390468676975,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": -0.030304416666666677,
+            "sd": 0.017841078274583585,
+            "low": -0.03865420236290832,
+            "high": -0.021954630970425035,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": -0.10174869773398931,
+            "sd": 0.15146908706788814,
+            "low": -0.1726375978978305,
+            "high": -0.030859797570148104,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.4,
+            "sd": 1.353358395757909,
+            "low": -0.23338394691571251,
+            "high": 1.0333839469157127,
+            "n": 20
+          }
+        }
+      }
+    },
+    "5": {
+      "summary": {
+        "FIFO": {
+          "throughput_per_hour": {
+            "mean": 35.980000000000004,
+            "sd": 2.081059109574704,
+            "low": 35.00604554956106,
+            "high": 36.95395445043895,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 61.065487255660614,
+            "sd": 4.992606478729555,
+            "low": 58.728902351908076,
+            "high": 63.40207215941315,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 128.5963962277463,
+            "sd": 16.449065470119198,
+            "low": 120.89808509065506,
+            "high": 136.29470736483756,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 233.13146690453308,
+            "sd": 83.56004236941891,
+            "low": 194.02461272142716,
+            "high": 272.238321087639,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 0.75,
+            "sd": 0.910465468000326,
+            "low": 0.3238939415752039,
+            "high": 1.176106058424796,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 178.94753367300362,
+            "sd": 4.681846384691902,
+            "low": 176.75638729870673,
+            "high": 181.1386800473005,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 15699.583999999999,
+            "sd": 1160.2201893080014,
+            "low": 15156.590477294834,
+            "high": 16242.577522705164,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.675925166997286,
+            "sd": 0.008831287761479376,
+            "low": 0.6717920445987792,
+            "high": 0.6800582893957928,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.3477135943832158,
+            "sd": 0.020925992788213662,
+            "low": 0.3379200408449412,
+            "high": 0.3575071479214904,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.06911950607956358,
+            "sd": 0.010807966030429671,
+            "low": 0.06406128040634801,
+            "high": 0.07417773175277914,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 0.04750018796996849,
+            "sd": 0.04029519279014022,
+            "low": 0.028641673971645416,
+            "high": 0.06635870196829155,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.1,
+            "sd": 0.4472135954999579,
+            "low": -0.10929999999999998,
+            "high": 0.3093,
+            "n": 20
+          }
+        },
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 35.94666666666667,
+            "sd": 2.0739092109358785,
+            "low": 34.97605843333777,
+            "high": 36.917274899995576,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 36.83114275382307,
+            "sd": 3.0090575262649493,
+            "low": 35.422876666690414,
+            "high": 38.23940884095573,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 100.69428241257282,
+            "sd": 7.521745916770719,
+            "low": 97.17403741952842,
+            "high": 104.21452740561722,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 198.40852990801415,
+            "sd": 73.86697325413463,
+            "low": 163.83811957689122,
+            "high": 232.97894023913707,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 0.4,
+            "sd": 0.5982430416161189,
+            "low": 0.12001685577050969,
+            "high": 0.6799831442294904,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 154.77908287882946,
+            "sd": 2.914315550373887,
+            "low": 153.41515689171507,
+            "high": 156.14300886594384,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 9866.3755,
+            "sd": 977.9793782481738,
+            "low": 9408.67232208451,
+            "high": 10324.07867791549,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.5671018909727348,
+            "sd": 0.013606844155012865,
+            "low": 0.5607337650698082,
+            "high": 0.5734700168756613,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.30562846173411745,
+            "sd": 0.02007629484324686,
+            "low": 0.29623257450489754,
+            "high": 0.31502434896333736,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.04929666818720777,
+            "sd": 0.006614591819597289,
+            "low": 0.04620097950114715,
+            "high": 0.052392356873268396,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 0.016212153378384768,
+            "sd": 0.013312563290059377,
+            "low": 0.009981753576933095,
+            "high": 0.02244255317983644,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.0,
+            "sd": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "n": 20
+          }
+        }
+      },
+      "paired": {
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": -0.033333333333333215,
+            "sd": 0.10485300208760714,
+            "low": -0.08240548489080579,
+            "high": 0.01573881822413936,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": -24.234344501837544,
+            "sd": 4.437189994711214,
+            "low": -26.310989476941266,
+            "high": -22.157699526733822,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": -27.902113815173482,
+            "sd": 15.642643113395192,
+            "low": -35.223012009186284,
+            "high": -20.58121562116068,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": -34.72293699651895,
+            "sd": 79.60085248460031,
+            "low": -71.97685457118806,
+            "high": 2.5309805781501566,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": -0.35,
+            "sd": 0.5871429486123998,
+            "low": -0.6247882004955434,
+            "high": -0.07521179950445661,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": -24.16845079417415,
+            "sd": 4.4202254311372515,
+            "low": -26.237156200374425,
+            "high": -22.099745387973872,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": -5833.2085,
+            "sd": 713.6686985110623,
+            "low": -6167.211893683454,
+            "high": -5499.205106316545,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": -0.10882327602455125,
+            "sd": 0.014827772288704882,
+            "low": -0.11576280731620721,
+            "high": -0.10188374473289528,
+            "n": 20
+          },
+          "utilization": {
+            "mean": -0.04208513264909834,
+            "sd": 0.004738227227523733,
+            "low": -0.044302665766829355,
+            "high": -0.03986759953136733,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": -0.019822837892355807,
+            "sd": 0.008829128118341408,
+            "low": -0.02395494955837744,
+            "high": -0.015690726226334172,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": -0.03128803459158372,
+            "sd": 0.03683824352169209,
+            "low": -0.048528665124004285,
+            "high": -0.014047404059163153,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": -0.1,
+            "sd": 0.4472135954999579,
+            "low": -0.3093,
+            "high": 0.10929999999999998,
+            "n": 20
+          }
+        }
+      }
+    }
+  },
+  "loads": {
+    "24.0": {
+      "summary": {
+        "FIFO": {
+          "throughput_per_hour": {
+            "mean": 23.64666666666667,
+            "sd": 2.1880162715753193,
+            "low": 22.62265529883526,
+            "high": 24.670678034498078,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 84.15833546119634,
+            "sd": 34.14201397145941,
+            "low": 68.17956469901112,
+            "high": 100.13710622338156,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 239.78696971291265,
+            "sd": 179.5700170726227,
+            "low": 155.74658062035104,
+            "high": 323.82735880547426,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 452.7726762450463,
+            "sd": 261.5876587625387,
+            "low": 330.3472904117024,
+            "high": 575.1980620783902,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 0.8,
+            "sd": 1.1516578439248717,
+            "low": 0.26101373223234603,
+            "high": 1.338986267767654,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 202.180852387663,
+            "sd": 34.31609132863764,
+            "low": 186.12061185080185,
+            "high": 218.24109292452417,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 10521.859,
+            "sd": 1130.7593579951856,
+            "low": 9992.653412312507,
+            "high": 11051.064587687493,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.6794921941205472,
+            "sd": 0.009163874946680393,
+            "low": 0.6752034179168721,
+            "high": 0.6837809703242222,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.38354284786104686,
+            "sd": 0.03736534470520586,
+            "low": 0.3660555292162354,
+            "high": 0.4010301665058583,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.08059204583003482,
+            "sd": 0.01885713495346412,
+            "low": 0.07176673643543165,
+            "high": 0.08941735522463799,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 0.19068116048674316,
+            "sd": 0.23811138207477192,
+            "low": 0.07924288407983897,
+            "high": 0.30211943689364734,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.25,
+            "sd": 0.7163503994113789,
+            "low": -0.08525845391436832,
+            "high": 0.5852584539143684,
+            "n": 20
+          }
+        },
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 23.686666666666667,
+            "sd": 2.1888713746442114,
+            "low": 22.66225510287941,
+            "high": 24.711078230453925,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 60.29619109220719,
+            "sd": 15.941439563616742,
+            "low": 52.83545346204877,
+            "high": 67.75692872236561,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 159.10080023650852,
+            "sd": 44.85939078548639,
+            "low": 138.10620037219562,
+            "high": 180.09540010082142,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 524.6218396466447,
+            "sd": 427.9900777913831,
+            "low": 324.31861947822995,
+            "high": 724.9250598150595,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 0.3,
+            "sd": 0.4701623459816272,
+            "low": 0.07995977760035736,
+            "high": 0.5200402223996426,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 178.4364898312515,
+            "sd": 16.228926671905676,
+            "low": 170.84120563906916,
+            "high": 186.03177402343383,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 7969.750999999999,
+            "sd": 1016.9264962564507,
+            "low": 7493.820219254101,
+            "high": 8445.681780745897,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.615318169109077,
+            "sd": 0.013886550210990587,
+            "low": 0.6088191382468531,
+            "high": 0.6218171999713009,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.354099017597253,
+            "sd": 0.03577993081279581,
+            "low": 0.3373536869667157,
+            "high": 0.3708443482277903,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.06242329583003481,
+            "sd": 0.012913208366034355,
+            "low": 0.05637979773827958,
+            "high": 0.06846679392179003,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 0.11414836103965964,
+            "sd": 0.10197141453437734,
+            "low": 0.06642481847117979,
+            "high": 0.1618719036081395,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.1,
+            "sd": 0.30779350562554625,
+            "low": -0.044050139297325736,
+            "high": 0.24405013929732575,
+            "n": 20
+          }
+        }
+      },
+      "paired": {
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 0.039999999999999855,
+            "sd": 0.12311740225021804,
+            "low": -0.017620055718930223,
+            "high": 0.09762005571892993,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": -23.862144368989153,
+            "sd": 28.296634270134682,
+            "low": -37.105224660674395,
+            "high": -10.61906407730391,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": -80.68616947640413,
+            "sd": 147.27506895265324,
+            "low": -149.61223130001707,
+            "high": -11.760107652791206,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 71.84916340159843,
+            "sd": 336.0025157213726,
+            "low": -85.40304728279231,
+            "high": 229.10137408598916,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": -0.5,
+            "sd": 1.1002392084403616,
+            "low": -1.0149218821693657,
+            "high": 0.01492188216936563,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": -23.74436255641151,
+            "sd": 28.412204531400082,
+            "low": -37.04153077370153,
+            "high": -10.447194339121486,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": -2552.1079999999997,
+            "sd": 454.4671254580525,
+            "low": -2764.802717503013,
+            "high": -2339.4132824969865,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": -0.06417402501147004,
+            "sd": 0.012138949757879675,
+            "low": -0.06985516308484165,
+            "high": -0.05849288693809845,
+            "n": 20
+          },
+          "utilization": {
+            "mean": -0.02944383026379389,
+            "sd": 0.006126585696563811,
+            "low": -0.0323111276787065,
+            "high": -0.026576532848881274,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": -0.018168750000000004,
+            "sd": 0.010470788897544433,
+            "low": -0.023069173731094413,
+            "high": -0.013268326268905596,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": -0.07653279944708355,
+            "sd": 0.19392871896698344,
+            "low": -0.16729319065212564,
+            "high": 0.014227591757958541,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": -0.15,
+            "sd": 0.7451598203705947,
+            "low": -0.4987415230058231,
+            "high": 0.19874152300582312,
+            "n": 20
+          }
+        }
+      }
+    },
+    "36.0": {
+      "summary": {
+        "FIFO": {
+          "throughput_per_hour": {
+            "mean": 35.86666666666667,
+            "sd": 1.9719672844041385,
+            "low": 34.9437681752548,
+            "high": 36.78956515807853,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 193.22849227165054,
+            "sd": 82.28078635344056,
+            "low": 154.72034145275012,
+            "high": 231.73664309055096,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 684.1579292071928,
+            "sd": 270.558839413867,
+            "low": 557.533949839983,
+            "high": 810.7819085744025,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 914.469403537321,
+            "sd": 263.4867460759628,
+            "low": 791.1552276969218,
+            "high": 1037.7835793777203,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 1.7,
+            "sd": 2.473012226755907,
+            "low": 0.5426079522887404,
+            "high": 2.8573920477112598,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 311.1584394091642,
+            "sd": 82.82698135289198,
+            "low": 272.394664399641,
+            "high": 349.9222144186874,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 15712.697,
+            "sd": 1244.6000973049852,
+            "low": 15130.212918596535,
+            "high": 16295.181081403465,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.6769808157698392,
+            "sd": 0.008384429919358925,
+            "low": 0.6730568268755391,
+            "high": 0.6809048046641392,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.578035515617566,
+            "sd": 0.035559599441529255,
+            "low": 0.561393302057865,
+            "high": 0.5946777291772671,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.1214655291633682,
+            "sd": 0.016764502396381397,
+            "low": 0.11361959069711923,
+            "high": 0.12931146762961718,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 1.4012832368750296,
+            "sd": 0.9280189806442836,
+            "low": 0.9669619760651784,
+            "high": 1.8356044976848809,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 1.1,
+            "sd": 2.2687812633774618,
+            "low": 0.03818988688382263,
+            "high": 2.1618101131161778,
+            "n": 20
+          }
+        },
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 35.986666666666665,
+            "sd": 2.0632796240494264,
+            "low": 35.02103317596125,
+            "high": 36.95230015737208,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 120.10178899919872,
+            "sd": 34.62859279116401,
+            "low": 103.89529495670865,
+            "high": 136.30828304168878,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 453.6334659071018,
+            "sd": 254.08048523663635,
+            "low": 334.7215050563209,
+            "high": 572.5454267578828,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 1287.4053330354375,
+            "sd": 601.4689165813816,
+            "low": 1005.9124502000027,
+            "high": 1568.8982158708723,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 0.55,
+            "sd": 0.9445132413883327,
+            "low": 0.10795927625684942,
+            "high": 0.9920407237431507,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 238.23004248920765,
+            "sd": 34.551548266470284,
+            "low": 222.0596059798084,
+            "high": 254.4004789986069,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 12474.188,
+            "sd": 1107.2820792638827,
+            "low": 11955.969990704367,
+            "high": 12992.406009295633,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.6233213370193196,
+            "sd": 0.01206032483835442,
+            "low": 0.6176769961180872,
+            "high": 0.6289656779205519,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.5410734479422133,
+            "sd": 0.03511490328558642,
+            "low": 0.5246393561980729,
+            "high": 0.5575075396863538,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.10572117638559042,
+            "sd": 0.005249591655106971,
+            "low": 0.10326432009931057,
+            "high": 0.10817803267187028,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 0.7551526144715734,
+            "sd": 0.3657613553281055,
+            "low": 0.583972998197632,
+            "high": 0.9263322307455149,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 0.2,
+            "sd": 0.6958523739384593,
+            "low": -0.12566519294320788,
+            "high": 0.5256651929432079,
+            "n": 20
+          }
+        }
+      },
+      "paired": {
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 0.11999999999999993,
+            "sd": 0.22436394827723494,
+            "low": 0.014995646717923361,
+            "high": 0.2250043532820765,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": -73.1267032724518,
+            "sd": 75.21564680291078,
+            "low": -108.32830499980963,
+            "high": -37.92510154509398,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": -230.524463300091,
+            "sd": 336.3657174581333,
+            "low": -387.9466556761587,
+            "high": -73.10227092402332,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 372.9359294981164,
+            "sd": 683.2401669483461,
+            "low": 53.173363285385335,
+            "high": 692.6984957108475,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": -1.15,
+            "sd": 2.007223796297028,
+            "low": -2.0893988572626196,
+            "high": -0.21060114273738018,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": -72.92839691995655,
+            "sd": 75.64671447557524,
+            "low": -108.33174220966697,
+            "high": -37.52505163024614,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": -3238.5089999999996,
+            "sd": 828.1967758227257,
+            "low": -3626.112567789371,
+            "high": -2850.905432210628,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": -0.053659478750519574,
+            "sd": 0.01319547839175065,
+            "low": -0.059835081762556516,
+            "high": -0.04748387573848263,
+            "n": 20
+          },
+          "utilization": {
+            "mean": -0.03696206767535275,
+            "sd": 0.011764289174769092,
+            "low": -0.04246786121350873,
+            "high": -0.03145627413719677,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": -0.015744352777777765,
+            "sd": 0.01474797876990897,
+            "low": -0.022646539982286037,
+            "high": -0.008842165573269493,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": -0.6461306224034562,
+            "sd": 0.7981461810816297,
+            "low": -1.01967024056652,
+            "high": -0.27259100424039256,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": -0.9,
+            "sd": 1.7740824166460338,
+            "low": -1.7302865868576882,
+            "high": -0.06971341314231183,
+            "n": 20
+          }
+        }
+      }
+    },
+    "48.0": {
+      "summary": {
+        "FIFO": {
+          "throughput_per_hour": {
+            "mean": 46.693333333333335,
+            "sd": 1.6868809239131233,
+            "low": 45.903857832302755,
+            "high": 47.482808834363915,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 707.6302033296282,
+            "sd": 452.2709581547515,
+            "low": 495.963311950879,
+            "high": 919.2970947083775,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 1526.1217902581636,
+            "sd": 737.7688971797978,
+            "low": 1180.8392860286021,
+            "high": 1871.404294487725,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 1777.3900275065448,
+            "sd": 732.5168311184991,
+            "low": 1434.565537607699,
+            "high": 2120.214517405391,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 8.55,
+            "sd": 12.2408935002397,
+            "low": 2.821151334887336,
+            "high": 14.278848665112665,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 824.9701808835347,
+            "sd": 449.84179447858935,
+            "low": 614.4401600349677,
+            "high": 1035.5002017321017,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 20698.269,
+            "sd": 909.528725988876,
+            "low": 20272.60134529318,
+            "high": 21123.93665470682,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.6788657072863205,
+            "sd": 0.006756237735925931,
+            "low": 0.6757037270326826,
+            "high": 0.6820276875399583,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.75623107004286,
+            "sd": 0.02801302400155077,
+            "low": 0.7431207219172179,
+            "high": 0.7693414181685022,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.1631806458300349,
+            "sd": 0.011954323476584941,
+            "low": 0.1575859145230582,
+            "high": 0.16877537713701157,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 8.795930651872274,
+            "sd": 6.764594573614103,
+            "low": 5.630039322753312,
+            "high": 11.961821980991235,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 7.6,
+            "sd": 12.309175011904097,
+            "low": 1.8391949710040292,
+            "high": 13.36080502899597,
+            "n": 20
+          }
+        },
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 47.026666666666664,
+            "sd": 2.562564504964756,
+            "low": 45.82736334430339,
+            "high": 48.225969989029934,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": 263.39186353931495,
+            "sd": 58.2779078500571,
+            "low": 236.11727655056117,
+            "high": 290.6664505280687,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": 1054.540819234774,
+            "sd": 241.6033852713188,
+            "low": 941.4682538071611,
+            "high": 1167.613384662387,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 2951.2755770701983,
+            "sd": 960.1660730253592,
+            "low": 2501.9091868119967,
+            "high": 3400.6419673284,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": 5.75,
+            "sd": 5.03540099276063,
+            "low": 3.3933868773452818,
+            "high": 8.106613122654718,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": 380.15968636428045,
+            "sd": 58.210131655115354,
+            "low": 352.9168192466219,
+            "high": 407.402553481939,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": 14723.401500000002,
+            "sd": 709.4415233368242,
+            "low": 14391.37646245972,
+            "high": 15055.426537540283,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": 0.5990040373561905,
+            "sd": 0.010123283117322723,
+            "low": 0.5942662494674145,
+            "high": 0.6037418252449664,
+            "n": 20
+          },
+          "utilization": {
+            "mean": 0.6870523518363443,
+            "sd": 0.035413100214741276,
+            "low": 0.6704787012373297,
+            "high": 0.7036260024353589,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": 0.14119801249670158,
+            "sd": 0.01610293241589404,
+            "low": 0.13366169475376985,
+            "high": 0.1487343302396333,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": 3.0506855551913086,
+            "sd": 0.8537993244670382,
+            "low": 2.6510997635045084,
+            "high": 3.4502713468781088,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": 5.2,
+            "sd": 5.053399064517185,
+            "low": 2.8349636172821895,
+            "high": 7.56503638271781,
+            "n": 20
+          }
+        }
+      },
+      "paired": {
+        "NEAREST": {
+          "throughput_per_hour": {
+            "mean": 0.3333333333333332,
+            "sd": 1.9655512745450072,
+            "low": -0.5865624075427034,
+            "high": 1.25322907420937,
+            "n": 20
+          },
+          "wait_mean_s": {
+            "mean": -444.23833979031326,
+            "sd": 417.7530224600544,
+            "low": -639.7505256466969,
+            "high": -248.72615393392957,
+            "n": 20
+          },
+          "wait_p95_s": {
+            "mean": -471.5809710233896,
+            "sd": 670.6260291482989,
+            "low": -785.4400068691641,
+            "high": -157.7219351776152,
+            "n": 20
+          },
+          "wait_max_s": {
+            "mean": 1173.8855495636537,
+            "sd": 895.9712028423637,
+            "low": 754.5629380825268,
+            "high": 1593.2081610447808,
+            "n": 20
+          },
+          "not_picked_up": {
+            "mean": -2.8,
+            "sd": 14.225995478996227,
+            "low": -9.457894312057402,
+            "high": 3.857894312057403,
+            "n": 20
+          },
+          "lead_mean_s": {
+            "mean": -444.8104945192543,
+            "sd": 414.6199672035387,
+            "low": -638.8563822313348,
+            "high": -250.76460680717378,
+            "n": 20
+          },
+          "empty_m": {
+            "mean": -5974.8675,
+            "sd": 741.9422286835734,
+            "low": -6322.103161048875,
+            "high": -5627.631838951125,
+            "n": 20
+          },
+          "empty_share": {
+            "mean": -0.07986166993012997,
+            "sd": 0.01210244103229881,
+            "low": -0.08552572159034023,
+            "high": -0.0741976182699197,
+            "n": 20
+          },
+          "utilization": {
+            "mean": -0.0691787182065158,
+            "sd": 0.023580223756559503,
+            "low": -0.0802144757995525,
+            "high": -0.05814296061347911,
+            "n": 20
+          },
+          "charging_share": {
+            "mean": -0.021982633333333314,
+            "sd": 0.014735218246458416,
+            "low": -0.028878848497668665,
+            "high": -0.015086418168997962,
+            "n": 20
+          },
+          "queue_mean": {
+            "mean": -5.745245096680966,
+            "sd": 6.193055800831731,
+            "low": -8.643651120462511,
+            "high": -2.8468390728994213,
+            "n": 20
+          },
+          "queued_at_end": {
+            "mean": -2.4,
+            "sd": 14.449185007066006,
+            "low": -9.162349026080088,
+            "high": 4.3623490260800875,
+            "n": 20
+          }
+        }
+      }
+    }
+  },
+  "closed_aisle": {
+    "summary": {
+      "FIFO": {
+        "throughput_per_hour": {
+          "mean": 35.70666666666666,
+          "sd": 2.1287670428694208,
+          "low": 34.710384472753326,
+          "high": 36.70294886058,
+          "n": 20
+        },
+        "wait_mean_s": {
+          "mean": 376.9715286330138,
+          "sd": 123.400937710261,
+          "low": 319.21877575911316,
+          "high": 434.72428150691445,
+          "n": 20
+        },
+        "wait_p95_s": {
+          "mean": 1127.9260213210423,
+          "sd": 326.5025061875258,
+          "low": 975.1199008616396,
+          "high": 1280.7321417804449,
+          "n": 20
+        },
+        "wait_max_s": {
+          "mean": 1397.237009510548,
+          "sd": 349.5377292135299,
+          "low": 1233.6501967201066,
+          "high": 1560.8238223009894,
+          "n": 20
+        },
+        "not_picked_up": {
+          "mean": 3.15,
+          "sd": 4.094604922783663,
+          "low": 1.2336879313104394,
+          "high": 5.066312068689561,
+          "n": 20
+        },
+        "lead_mean_s": {
+          "mean": 505.7597151221168,
+          "sd": 123.72281895138781,
+          "low": 447.8563189215246,
+          "high": 563.663111322709,
+          "n": 20
+        },
+        "empty_m": {
+          "mean": 19544.4,
+          "sd": 1554.8412431296135,
+          "low": 18816.720261589504,
+          "high": 20272.0797384105,
+          "n": 20
+        },
+        "empty_share": {
+          "mean": 0.6488346046101939,
+          "sd": 0.014180956638915124,
+          "low": 0.6421977888818912,
+          "high": 0.6554714203384967,
+          "n": 20
+        },
+        "utilization": {
+          "mean": 0.6596310130242611,
+          "sd": 0.04199366905020026,
+          "low": 0.6399775968029116,
+          "high": 0.6792844292456106,
+          "n": 20
+        },
+        "charging_share": {
+          "mean": 0.16187460138559043,
+          "sd": 0.010075341806964781,
+          "low": 0.15715925046286133,
+          "high": 0.16658995230831952,
+          "n": 20
+        },
+        "queue_mean": {
+          "mean": 3.1133452551108443,
+          "sd": 1.3943272484343834,
+          "low": 2.460787515288411,
+          "high": 3.7659029949332776,
+          "n": 20
+        },
+        "queued_at_end": {
+          "mean": 2.65,
+          "sd": 4.145701642094274,
+          "low": 0.7097742053876961,
+          "high": 4.590225794612303,
+          "n": 20
+        }
+      },
+      "NEAREST": {
+        "throughput_per_hour": {
+          "mean": 35.82,
+          "sd": 2.1360837533134305,
+          "low": 34.82029351954587,
+          "high": 36.81970648045413,
+          "n": 20
+        },
+        "wait_mean_s": {
+          "mean": 200.44591233761292,
+          "sd": 61.09060499829351,
+          "low": 171.8549576913246,
+          "high": 229.03686698390123,
+          "n": 20
+        },
+        "wait_p95_s": {
+          "mean": 752.1561438301317,
+          "sd": 314.279220400275,
+          "low": 605.0706314672059,
+          "high": 899.2416561930575,
+          "n": 20
+        },
+        "wait_max_s": {
+          "mean": 1991.3255879045573,
+          "sd": 917.850013818219,
+          "low": 1561.7634953715915,
+          "high": 2420.887680437523,
+          "n": 20
+        },
+        "not_picked_up": {
+          "mean": 2.1,
+          "sd": 2.2454632624823536,
+          "low": 1.0491029218104333,
+          "high": 3.150897078189567,
+          "n": 20
+        },
+        "lead_mean_s": {
+          "mean": 328.82515734985304,
+          "sd": 61.529133339544494,
+          "low": 300.028967480961,
+          "high": 357.6213472187451,
+          "n": 20
+        },
+        "empty_m": {
+          "mean": 15191.651000000002,
+          "sd": 1119.4532040378133,
+          "low": 14667.73679443302,
+          "high": 15715.565205566983,
+          "n": 20
+        },
+        "empty_share": {
+          "mean": 0.5894487940462259,
+          "sd": 0.021038749576257298,
+          "low": 0.5796024693132135,
+          "high": 0.5992951187792382,
+          "n": 20
+        },
+        "utilization": {
+          "mean": 0.6067446763991311,
+          "sd": 0.03528463147620187,
+          "low": 0.590231150329529,
+          "high": 0.6232582024687332,
+          "n": 20
+        },
+        "charging_share": {
+          "mean": 0.14208698471892378,
+          "sd": 0.019613883718710368,
+          "low": 0.13290751007049156,
+          "high": 0.151266459367356,
+          "n": 20
+        },
+        "queue_mean": {
+          "mean": 1.5140476924831459,
+          "sd": 0.6903488180404093,
+          "low": 1.1909582133846257,
+          "high": 1.837137171581666,
+          "n": 20
+        },
+        "queued_at_end": {
+          "mean": 1.6,
+          "sd": 2.21002500581233,
+          "low": 0.5656883458576247,
+          "high": 2.6343116541423752,
+          "n": 20
+        }
+      }
+    },
+    "paired": {
+      "NEAREST": {
+        "throughput_per_hour": {
+          "mean": 0.1133333333333331,
+          "sd": 0.6420362344258996,
+          "low": -0.18714542048253435,
+          "high": 0.4138120871492006,
+          "n": 20
+        },
+        "wait_mean_s": {
+          "mean": -176.5256162954009,
+          "sd": 87.62062836995999,
+          "low": -217.53286138447456,
+          "high": -135.51837120632726,
+          "n": 20
+        },
+        "wait_p95_s": {
+          "mean": -375.7698774909105,
+          "sd": 291.9373098346473,
+          "low": -512.3991740132642,
+          "high": -239.14058096855686,
+          "n": 20
+        },
+        "wait_max_s": {
+          "mean": 594.0885783940095,
+          "sd": 789.8373656108847,
+          "low": 224.43756088067067,
+          "high": 963.7395959073483,
+          "n": 20
+        },
+        "not_picked_up": {
+          "mean": -1.05,
+          "sd": 4.084308870221304,
+          "low": -2.9614934231407983,
+          "high": 0.8614934231407982,
+          "n": 20
+        },
+        "lead_mean_s": {
+          "mean": -176.9345577722638,
+          "sd": 87.33590693590486,
+          "low": -217.8085506598226,
+          "high": -136.06056488470497,
+          "n": 20
+        },
+        "empty_m": {
+          "mean": -4352.749,
+          "sd": 1102.9362699339383,
+          "low": -4868.933131296596,
+          "high": -3836.5648687034036,
+          "n": 20
+        },
+        "empty_share": {
+          "mean": -0.05938581056396804,
+          "sd": 0.013926190777869657,
+          "low": -0.0659033935693541,
+          "high": -0.05286822755858199,
+          "n": 20
+        },
+        "utilization": {
+          "mean": -0.05288633662513007,
+          "sd": 0.016210137875564214,
+          "low": -0.06047282749100517,
+          "high": -0.04529984575925498,
+          "n": 20
+        },
+        "charging_share": {
+          "mean": -0.019787616666666657,
+          "sd": 0.01793860689081524,
+          "low": -0.028183046635762897,
+          "high": -0.011392186697570418,
+          "n": 20
+        },
+        "queue_mean": {
+          "mean": -1.599297562627698,
+          "sd": 0.9305921604162191,
+          "low": -2.0348230948006862,
+          "high": -1.16377203045471,
+          "n": 20
+        },
+        "queued_at_end": {
+          "mean": -1.05,
+          "sd": 4.346504948019488,
+          "low": -3.084203554575443,
+          "high": 0.9842035545754431,
+          "n": 20
+        }
+      }
+    },
+    "scenario": {
+      "layout": "knit-floor",
+      "vehicles": 3,
+      "tasks_per_hour": 36.0,
+      "hours": 8.0,
+      "warmup_hours": 0.5,
+      "speed_m_s": 1.0,
+      "pick_seconds": [
+        30.0,
+        60.0
+      ],
+      "drop_seconds": [
+        30.0,
+        60.0
+      ],
+      "battery_m": 4000.0,
+      "recharge_below": 0.25,
+      "charge_minutes": 30.0,
+      "blocked": [
+        [
+          "FAB-IN",
+          "CUT"
+        ]
+      ]
+    }
+  }
+}
