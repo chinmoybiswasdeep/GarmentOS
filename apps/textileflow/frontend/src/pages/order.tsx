@@ -12,6 +12,7 @@ const ACTIONS: Record<string, { label: string; body: string }> = {
   start_production: { label: "Start production", body: "Issues the reserved material from the raw material store to work in progress." },
   finish_production: { label: "Finish production", body: "Consumes the material in work in progress and books the finished pieces." },
   pass_quality: { label: "Pass quality control", body: "Records that final inspection passed." },
+  send_to_rework: { label: "Send to rework", body: "Sends the order back to the sewing line. Stock does not move; the reason is recorded in the history." },
   finish_packing: { label: "Finish packing", body: "Marks the order ready to ship." },
   ship: { label: "Ship", body: "Takes the finished pieces out of stock and records today as the shipping date." },
   complete: { label: "Complete", body: "Closes the order." },
@@ -62,7 +63,7 @@ export default function OrderPage() {
               <li key={i} className="px-3 py-2"><Tag value={h.to} /><p className="mt-1">{h.reason}</p><p className="text-xs text-dim">{h.who ?? "Dataset history"}, {dateTime(h.at)}</p></li>))}</ol></Sheet>
           </div>
         </div>
-        {action && <Confirm title={`${ACTIONS[action].label}?`} body={ACTIONS[action].body} label={ACTIONS[action].label} bad={action === "cancel"} reason={action === "cancel" ? "required" : "optional"}
+        {action && <Confirm title={`${ACTIONS[action].label}?`} body={ACTIONS[action].body} label={ACTIONS[action].label} bad={action === "cancel"} reason={action === "cancel" || action === "send_to_rework" ? "required" : "optional"}
           onClose={() => { setAction(undefined); order.reload(); }} run={(reason) => api(`/orders/${id}/actions/${action}`, { version: o.version, reason })} />}
         {amending && <Amend order={o} close={() => { setAmending(false); order.reload(); }} />}
       </>

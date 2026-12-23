@@ -52,7 +52,10 @@ TRANSITIONS: dict[S, set[S]] = {
     S.MATERIAL_PENDING: {S.PRODUCTION_READY, S.VALIDATION_REQUIRED, S.CANCELLED},
     S.PRODUCTION_READY: {S.IN_PRODUCTION, S.VALIDATION_REQUIRED, S.CANCELLED},
     S.IN_PRODUCTION: {S.QUALITY_CONTROL, S.CANCELLED},
-    S.QUALITY_CONTROL: {S.PACKAGING},
+    # Rework sends the order back to the line. Stock does not move: the pieces stay booked as finished
+    # goods and are reworked in place. After quality control an order can no longer be cancelled here,
+    # because finished goods exist; that needs a manager outside this workflow.
+    S.QUALITY_CONTROL: {S.PACKAGING, S.IN_PRODUCTION},
     S.PACKAGING: {S.READY_TO_SHIP},
     S.READY_TO_SHIP: {S.SHIPPED},
     S.SHIPPED: {S.COMPLETED},
@@ -78,6 +81,7 @@ ACTIONS: dict[str, tuple[set[S], S, Perm]] = {
     "start_production": ({S.PRODUCTION_READY}, S.IN_PRODUCTION, Perm.ORDER_PRODUCE),
     "finish_production": ({S.IN_PRODUCTION}, S.QUALITY_CONTROL, Perm.ORDER_PRODUCE),
     "pass_quality": ({S.QUALITY_CONTROL}, S.PACKAGING, Perm.ORDER_PRODUCE),
+    "send_to_rework": ({S.QUALITY_CONTROL}, S.IN_PRODUCTION, Perm.ORDER_PRODUCE),
     "finish_packing": ({S.PACKAGING}, S.READY_TO_SHIP, Perm.ORDER_PRODUCE),
     "ship": ({S.READY_TO_SHIP}, S.SHIPPED, Perm.ORDER_SHIP),
     "complete": ({S.SHIPPED}, S.COMPLETED, Perm.ORDER_WRITE),
@@ -503,9 +507,11 @@ def act(ctx: Context, order_id: int, action: str, expected_version: int, reason:
     if action == "check_materials":
         _check_materials(ctx, order, reason)
         return order
+    if action in ("cancel", "send_to_rework") and not reason.strip():
+        raise DomainError(
+            "reason_required", f"Give a reason for the {'cancellation' if action == 'cancel' else 'rework'}"
+        )
     if action == "cancel":
-        if not reason.strip():
-            raise DomainError("reason_required", "Give a reason for the cancellation")
         _cancel(ctx, order, reason)
     elif action == "request_approval":
         order_requirements(ctx, order)  # refuses an order whose product has no BOM

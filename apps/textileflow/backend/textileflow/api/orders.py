@@ -66,6 +66,7 @@ ActionName = Literal[
     "start_production",
     "finish_production",
     "pass_quality",
+    "send_to_rework",
     "finish_packing",
     "ship",
     "complete",

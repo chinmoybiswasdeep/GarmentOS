@@ -25,6 +25,42 @@ def test_every_status_is_reachable_and_every_action_is_a_legal_transition():
         assert target != OrderStatus.APPROVED, "approval must go through an approval request"
 
 
+def test_the_api_accepts_exactly_the_service_actions():
+    from typing import get_args
+
+    from textileflow.api.orders import ActionName
+
+    assert set(get_args(ActionName)) == set(ACTIONS)
+
+
+def test_rework_returns_to_production_with_a_reason_and_moves_no_stock(
+    new_order, act, approve, merch, owner, as_role, engine
+):
+    order = act(merch, approved(new_order, act, approve, merch, owner), "check_materials")
+    production = as_role("production.manager")
+    for action in ("start_production", "finish_production"):
+        order = act(production, order, action)
+
+    def ledger():
+        with engine.connect() as c:
+            return c.execute(
+                text("SELECT count(*), sum(quantity) FROM inventory_movement WHERE ref_id=:id"),
+                {"id": order["id"]},
+            ).one()
+
+    before = ledger()
+    assert act(production, order, "send_to_rework", expect=422)["code"] == "reason_required"
+    assert act(merch, order, "send_to_rework", "Open seams on 40 pieces", expect=403)
+    order = act(production, order, "send_to_rework", "Open seams on 40 pieces")
+    assert order["status"] == "IN_PRODUCTION"
+    assert order["history"][-1]["reason"] == "Open seams on 40 pieces"
+    assert ledger() == before
+    for action in ("finish_production", "pass_quality"):
+        order = act(production, order, action)
+    assert order["status"] == "PACKAGING"
+    assert ledger() == before  # finishing again books no second batch of pieces
+
+
 def test_full_lifecycle_moves_stock_and_records_history(
     new_order, act, approve, merch, owner, as_role, engine
 ):
