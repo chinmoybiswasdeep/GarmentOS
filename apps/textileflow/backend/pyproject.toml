@@ -1,0 +1,17 @@
+[project]
+name = "textileflow"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "garmentos-shared", "fastapi", "uvicorn[standard]", "sqlalchemy>=2", "alembic", "psycopg[binary]",
+  "pydantic-settings", "python-multipart", "argon2-cffi", "pyjwt", "openpyxl", "pdfplumber", "pillow",
+]
+[project.optional-dependencies]
+ocr = ["rapidocr-onnxruntime"]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["textileflow"]
+[tool.uv.sources]
+garmentos-shared = { workspace = true }

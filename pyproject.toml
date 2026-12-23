@@ -1,0 +1,41 @@
+[project]
+name = "garmentos"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["garmentos-shared", "garmentos-synth", "textileflow"]
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "httpx", "ruff", "mypy", "pixeltable-pgserver"]
+
+[tool.uv.workspace]
+members = ["packages/*", "apps/*/backend"]
+
+[tool.uv.sources]
+garmentos-shared = { workspace = true }
+garmentos-synth = { workspace = true }
+textileflow = { workspace = true }
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = [".tools", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "DTZ"]
+ignore = ["B008", "S311", "E501"]  # FastAPI Depends defaults; seeded `random` is intentional in synthetic data
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]
+# SQL here is assembled only from constants and our own table names; values are always bound.
+"**/services/metrics.py" = ["S608"]
+"**/seed.py" = ["S608"]
+"scripts/*" = ["S603", "S607"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "apps"]
+addopts = "-q --import-mode=importlib"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true

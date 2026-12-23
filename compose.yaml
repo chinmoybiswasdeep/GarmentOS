@@ -1,0 +1,27 @@
+# Start TextileFlow alone:  docker compose --profile textileflow up --build
+# Only services that exist are listed. The database starts empty; see README.md for loading demo data.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run python scripts/dev.py once to create .env}
+      POSTGRES_DB: textileflow
+    volumes: ["pg:/var/lib/postgresql/data"]
+    ports: ["127.0.0.1:54330:5432"]
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 20}
+    profiles: [textileflow]
+  textileflow-api:
+    build: {context: ., dockerfile: infra/textileflow-api.Dockerfile}
+    environment:
+      TEXTILEFLOW_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@postgres:5432/textileflow
+      TEXTILEFLOW_JWT_SECRET: ${TEXTILEFLOW_JWT_SECRET:?}
+      TEXTILEFLOW_UPLOAD_DIR: /data
+    volumes: ["uploads:/data"]
+    depends_on: {postgres: {condition: service_healthy}}
+    profiles: [textileflow]
+  textileflow-web:
+    build: {context: ., dockerfile: infra/textileflow-web.Dockerfile}
+    ports: ["127.0.0.1:3010:3010"]
+    depends_on: [textileflow-api]
+    profiles: [textileflow]
+volumes: {pg: {}, uploads: {}}

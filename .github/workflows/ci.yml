@@ -1,0 +1,34 @@
+name: CI
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions: {contents: read}
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-extras --all-packages
+      - run: uv run ruff check apps packages scripts
+      - run: uv run ruff format --check apps packages scripts
+      - run: uv run mypy apps/textileflow/backend/textileflow packages/shared/garmentos_shared
+      - run: uv run python scripts/dev.py test
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: 26, cache: npm, cache-dependency-path: apps/textileflow/frontend/package-lock.json}
+      - run: uv sync --all-extras --all-packages
+      - run: npm ci && npx next typegen && npm run typecheck && npx playwright install --with-deps chromium
+        working-directory: apps/textileflow/frontend
+      - run: uv run python scripts/dev.py generate --size small
+      - run: uv run python scripts/dev.py e2e
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infra/textileflow-api.Dockerfile .
+      - run: docker build -f infra/textileflow-web.Dockerfile .
