@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `make demo-check` and [the demo script](docs/DEMO_SCRIPT.md); [the audit report](docs/AUDIT_REPORT.md)
+- Fixed, from the audit: a rejection of an older inspection no longer gets lost when a newer one was reviewed first; accepting another image no longer releases a hold; `POST /api/v1/batches/{code}/release` (permission `floor.release`) releases it with a reason; a held batch moves only to inspection, and a read elsewhere is kept as `HELD`
+- Fixed: the submitter of an image cannot decide on it when the model proposed rejecting it
+- Fixed: invoice matching rules version 3 counts quantities billed on earlier invoices of the same purchase order (a re-bill under a new number passed as matched)
+- Fixed: a document quantity above 10,000,000 or a price with more than 4 decimals is marked invalid at review; before, approval failed with an internal error or stored the price rounded
+- The relay retries for about 24 hours (wait capped at 5 minutes) before setting an event aside
+- Contract: `quality.batch.quarantined` and `.released` gain optional `reason` and `released_by`
+
 - Integration between the applications (`packages/integration`): each application's relay (`scripts/relay.py`, started by `make start`) sends its outbox over HTTP to the applications that subscribe, signed with HMAC-SHA256 under `GARMENTOS_EVENT_SECRET`, retried with exponential backoff and set aside as dead after 12 failures
 - `POST /api/v1/events` in TextileFlow and FactoryTrack: refuses unsigned or forged events, events off contract and events from the wrong publisher; applies each event id once (`inbox_event`) and records older events as stale
 - FactoryTrack keeps a copy of TextileFlow's orders and flags batches for cancelled orders; a person's REJECT in VisionQC puts the named batch on hold and a later accepting review releases it, announced as `quality.batch.quarantined` and `quality.batch.released` v1

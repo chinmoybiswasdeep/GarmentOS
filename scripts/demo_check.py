@@ -138,7 +138,8 @@ def main() -> None:
         if state.get("mode") != "FULL_AI":
             return "SKIP: the API is not in FULL_AI mode. Run `make llm`, then `TEXTILEFLOW_MODE=FULL_AI make start`"
         r = who("quality.inspector").post(
-            f"{tf}/knowledge/ask", json={"question": "What should happen to a fabric roll with a hole?"}
+            f"{tf}/knowledge/ask",
+            json={"question": "When is a fabric roll rejected on the four-point system?"},
         )
         check(r.status_code == 200, f"HTTP {r.status_code} {r.text[:200]}")
         body = r.json()

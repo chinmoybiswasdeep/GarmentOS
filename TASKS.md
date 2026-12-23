@@ -26,7 +26,9 @@ Target: the minimum MVP of section 13. Work in this order.
 - [x] VisionQC demo: synthetic fabric images, image-processing baseline, one fitted anomaly model, stored inspection, review
 - [x] FactoryTrack demo: virtual scans and movement, SimPy simulation comparing two dispatch policies with fixed seeds
 - [x] Integration: outbox relay and idempotent consumers for order, batch and inspection events
-- [ ] Demo script, `docs/AUDIT_REPORT.md`, final status
+- [x] Demo script, `docs/AUDIT_REPORT.md`, final status
+- [x] Fix the audit's P1 findings (hold order, self-review, re-billing)
+- [ ] Fix the audit's open P2 findings: rework then cancel, quarantine release in TextileFlow stock, unmatched rejections, two-person batch release, alert for dead events
 
 ## M3: TextileFlow AI (full scope, after the faster option)
 - [x] Three-way matching of supplier order, receipt and invoice, scored against the generated labels; finance review page
