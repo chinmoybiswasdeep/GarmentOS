@@ -1,0 +1,14 @@
+#!/bin/sh
+# Runs once, when the PostgreSQL container first creates its data folder.
+# Each application gets a login role without superuser rights and a database that only it may open.
+set -eu
+for app in textileflow; do
+  var=$(echo "$app" | tr '[:lower:]' '[:upper:]')_DB_PASSWORD
+  password=$(printenv "$var")
+  psql -v ON_ERROR_STOP=1 --username postgres --dbname postgres \
+    -v app="$app" -v password="$password" <<'SQL'
+CREATE ROLE :"app" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'password';
+CREATE DATABASE :"app" OWNER :"app";
+REVOKE ALL ON DATABASE :"app" FROM PUBLIC;
+SQL
+done

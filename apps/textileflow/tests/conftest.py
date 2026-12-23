@@ -26,8 +26,11 @@ def base_url():
 
 
 @pytest.fixture(scope="session")
-def admin(base_url):
-    url = base_url.set(drivername="postgresql", database="postgres").render_as_string(hide_password=False)
+def admin():
+    """A superuser connection, used only to create and drop test databases. The app never gets it."""
+    url = os.environ.get("GARMENTOS_ADMIN_DATABASE_URL")
+    if not url:
+        pytest.fail("Run the tests with `python scripts/dev.py test`, or set GARMENTOS_ADMIN_DATABASE_URL")
     with psycopg.connect(url, autocommit=True) as connection:
         yield connection
 
@@ -48,7 +51,7 @@ def template(base_url, admin, dataset):
     from textileflow.seed import create_demo_users, load_dataset
 
     name = f"tf_template_{uuid.uuid4().hex[:10]}"
-    admin.execute(f'CREATE DATABASE "{name}"')
+    admin.execute(f'CREATE DATABASE "{name}" OWNER "{base_url.username}"')
     url = base_url.set(database=name)
     env = os.environ | {"TEXTILEFLOW_DATABASE_URL": url.render_as_string(hide_password=False)}
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=BACKEND, env=env, check=True)
@@ -66,7 +69,7 @@ def app(base_url, admin, template, tmp_path, monkeypatch):
     from textileflow.api.app import create_app
 
     name = f"tf_test_{uuid.uuid4().hex[:10]}"
-    admin.execute(f'CREATE DATABASE "{name}" TEMPLATE "{template}"')
+    admin.execute(f'CREATE DATABASE "{name}" TEMPLATE "{template}" OWNER "{base_url.username}"')
     monkeypatch.setenv(
         "TEXTILEFLOW_DATABASE_URL", base_url.set(database=name).render_as_string(hide_password=False)
     )

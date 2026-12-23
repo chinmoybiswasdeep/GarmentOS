@@ -24,21 +24,46 @@ DATA, ENV = ROOT / ".data", ROOT / ".env"
 PG_PORT = "54329"
 
 
+# Each application gets its own database, owned by its own login role. Roles are not superusers and
+# cannot create databases or roles; PUBLIC may not connect, so no application can open another's data.
+APPS = ["textileflow"]
+
+
+def admin_url(password: str) -> str:
+    return f"postgresql://postgres:{password}@127.0.0.1:{PG_PORT}/postgres"
+
+
+def app_url(app: str, password: str, database: str | None = None) -> str:
+    return f"postgresql+psycopg://{app}:{password}@127.0.0.1:{PG_PORT}/{database or app}"
+
+
 def load_env() -> dict[str, str]:
-    if not ENV.exists():
-        password = secrets.token_hex(16)
-        ENV.write_text(
-            f'POSTGRES_PASSWORD="{password}"\n'
-            f'TEXTILEFLOW_DATABASE_URL="postgresql+psycopg://postgres:{password}@127.0.0.1:{PG_PORT}/textileflow"\n'
-            f'TEXTILEFLOW_JWT_SECRET="{secrets.token_hex(32)}"\n'
-            f'TEXTILEFLOW_UPLOAD_DIR="{DATA / "uploads"}"\n'
-            f'DEMO_PASSWORD="{secrets.token_urlsafe(9)}"\n',
-            encoding="utf-8",
-        )
+    """Read .env, adding any setting it lacks with a fresh random secret. Existing values are kept."""
+    values: dict[str, str] = {}
+    if ENV.exists():
+        lines = [
+            x for x in ENV.read_text(encoding="utf-8").splitlines() if "=" in x and not x.startswith("#")
+        ]
+        values = {k: v.strip().strip('"') for k, v in (x.split("=", 1) for x in lines)}
+    wanted = {
+        "POSTGRES_PASSWORD": lambda: secrets.token_hex(16),
+        "TEXTILEFLOW_DB_PASSWORD": lambda: secrets.token_hex(16),
+        "TEXTILEFLOW_JWT_SECRET": lambda: secrets.token_hex(32),
+        "TEXTILEFLOW_UPLOAD_DIR": lambda: str(DATA / "uploads"),
+        "DEMO_PASSWORD": lambda: secrets.token_urlsafe(9),
+    }
+    added = [k for k in wanted if k not in values]
+    values |= {k: wanted[k]() for k in added}
+    urls = {
+        "GARMENTOS_ADMIN_DATABASE_URL": admin_url(values["POSTGRES_PASSWORD"]),
+        "TEXTILEFLOW_DATABASE_URL": app_url("textileflow", values["TEXTILEFLOW_DB_PASSWORD"]),
+    }
+    changed = [k for k, v in urls.items() if values.get(k) != v]
+    values |= urls
+    if added or changed:
+        ENV.write_text("".join(f'{k}="{v}"\n' for k, v in values.items()), encoding="utf-8")
         ENV.chmod(0o600)
-        print("Created .env with new random secrets")
-    lines = [x for x in ENV.read_text(encoding="utf-8").splitlines() if "=" in x and not x.startswith("#")]
-    values = {k: v.strip().strip('"') for k, v in (x.split("=", 1) for x in lines)}
+        print(f"Updated .env: {', '.join(added + changed)}")
     os.environ.update({k: v for k, v in values.items() if k not in os.environ})
     return values
 
@@ -94,22 +119,48 @@ def db_start(_: argparse.Namespace | None = None) -> None:
             "start",
             stdout=subprocess.DEVNULL,
         )
-    create_database("textileflow")
+    for app in APPS:
+        create_database(app, owner=app)
     print(f"PostgreSQL is running on 127.0.0.1:{PG_PORT}")
 
 
-def create_database(name: str) -> None:
+def admin_connection():
     import psycopg
 
-    with psycopg.connect(
-        host="127.0.0.1",
-        port=PG_PORT,
-        user="postgres",
-        password=os.environ["POSTGRES_PASSWORD"],
-        autocommit=True,
-    ) as c:
+    return psycopg.connect(os.environ["GARMENTOS_ADMIN_DATABASE_URL"], autocommit=True)
+
+
+def create_database(name: str, owner: str) -> None:
+    """Create the owner's login role and the database if missing, and lock the database to that role."""
+    from psycopg import sql
+
+    password = os.environ[f"{owner.upper()}_DB_PASSWORD"]
+    role, db = sql.Identifier(owner), sql.Identifier(name)
+    with admin_connection() as c:
+        verb = (
+            "ALTER" if c.execute("SELECT 1 FROM pg_roles WHERE rolname=%s", (owner,)).fetchone() else "CREATE"
+        )
+        c.execute(
+            sql.SQL(verb + " ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD {}").format(
+                role, sql.Literal(password)
+            )
+        )
         if not c.execute("SELECT 1 FROM pg_database WHERE datname=%s", (name,)).fetchone():
-            c.execute(f'CREATE DATABASE "{name}"')
+            c.execute(sql.SQL("CREATE DATABASE {} OWNER {}").format(db, role))
+        c.execute(sql.SQL("ALTER DATABASE {} OWNER TO {}").format(db, role))
+        c.execute(sql.SQL("REVOKE ALL ON DATABASE {} FROM PUBLIC").format(db))
+    import psycopg
+
+    url = os.environ["GARMENTOS_ADMIN_DATABASE_URL"].rsplit("/", 1)[0] + f"/{name}"
+    with psycopg.connect(url) as c:
+        foreign = c.execute(
+            "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tableowner<>%s", (owner,)
+        ).fetchone()
+    if foreign and foreign[0]:
+        print(f"Warning: {foreign[0]} tables in database {name} are not owned by role {owner}.")
+        print(
+            "They were made by an older setup. Run `make reset` to rebuild the demo data with the right owner."
+        )
 
 
 def db_stop(_: argparse.Namespace) -> None:
@@ -156,12 +207,10 @@ def reset(args: argparse.Namespace) -> None:
         and input("This deletes all TextileFlow demo data and uploads. Type 'reset' to continue: ") != "reset"
     ):
         sys.exit("Cancelled")
-    from sqlalchemy import text
-    from textileflow.db import get_engine
-
-    with get_engine().begin() as c:
-        c.execute(text("DROP SCHEMA public CASCADE"))
-        c.execute(text("CREATE SCHEMA public"))
+    db_start()
+    with admin_connection() as c:
+        c.execute("DROP DATABASE IF EXISTS textileflow WITH (FORCE)")
+    create_database("textileflow", owner="textileflow")
     shutil.rmtree(DATA / "uploads", ignore_errors=True)
     migrate()
     seed(args)
@@ -234,17 +283,9 @@ def e2e(args: argparse.Namespace) -> None:
     import urllib.request
 
     db_start()
-    import psycopg
-
-    with psycopg.connect(
-        host="127.0.0.1",
-        port=PG_PORT,
-        user="postgres",
-        password=os.environ["POSTGRES_PASSWORD"],
-        autocommit=True,
-    ) as c:
+    with admin_connection() as c:
         c.execute("DROP DATABASE IF EXISTS textileflow_e2e WITH (FORCE)")
-    create_database("textileflow_e2e")
+    create_database("textileflow_e2e", owner="textileflow")
     os.environ["TEXTILEFLOW_DATABASE_URL"] = (
         os.environ["TEXTILEFLOW_DATABASE_URL"].rsplit("/", 1)[0] + "/textileflow_e2e"
     )

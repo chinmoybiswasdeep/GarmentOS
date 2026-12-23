@@ -189,3 +189,31 @@ def test_correlation_id_links_response_and_audit_entry(merch, owner, new_order):
     )
     entries = owner.get(f"/api/v1/audit?entity_type=sales_order&entity_id={order['id']}").json()["items"]
     assert entries[0]["correlation_id"] == cid
+
+
+def test_app_role_is_confined_to_its_own_database(app, admin, base_url):
+    import uuid
+
+    import psycopg
+
+    from textileflow.db import get_engine
+
+    with get_engine().connect() as c:
+        role = c.execute(
+            text("SELECT rolsuper, rolcreatedb, rolcreaterole FROM pg_roles WHERE rolname = current_user")
+        ).one()
+        owner = c.execute(
+            text("SELECT pg_get_userbyid(datdba) FROM pg_database WHERE datname = current_database()")
+        ).scalar()
+    assert tuple(role) == (False, False, False)
+    assert owner == base_url.username
+
+    foreign = f"tf_foreign_{uuid.uuid4().hex[:10]}"
+    admin.execute(f'CREATE DATABASE "{foreign}"')
+    admin.execute(f'REVOKE ALL ON DATABASE "{foreign}" FROM PUBLIC')
+    try:
+        url = base_url.set(drivername="postgresql", database=foreign).render_as_string(hide_password=False)
+        with pytest.raises(psycopg.OperationalError, match="permission denied"):
+            psycopg.connect(url).close()
+    finally:
+        admin.execute(f'DROP DATABASE "{foreign}"')
