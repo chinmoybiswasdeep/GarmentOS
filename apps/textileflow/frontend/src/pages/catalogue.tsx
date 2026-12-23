@@ -106,12 +106,12 @@ function BomEditor({ product, close }: { product: any; close: () => void }) {
   }
   const uom = (id: string) => materials.data?.find((m) => String(m.id) === id)?.uom ?? "";
   return (
-    <Dialog title={`Bill of materials for ${product.code}`} onClose={close}>
+    <Dialog wide title={`Bill of materials for ${product.code}`} onClose={close}>
       <form onSubmit={save}>
         <p className="mb-3 text-dim">Quantities are per finished piece, in each material's own unit. Wastage is a fraction: 0.05 means 5%.</p>
         <Load from={materials}>{(list) => <table className="grid-table mb-2"><thead><tr><th>Material</th><th className="num">Per piece</th><th className="num">Wastage</th><th /></tr></thead><tbody>
           {rows.map((r, i) => <tr key={i}>
-            <td><select aria-label={`Material ${i + 1}`} className="input" value={r.material_id} onChange={(e) => set(i, "material_id", e.target.value)}><option value="">Choose…</option>{list.map((m) => <option key={m.id} value={m.id}>{m.code} {m.name}</option>)}</select></td>
+            <td><select aria-label={`Material ${i + 1}`} className="input min-w-0" value={r.material_id} onChange={(e) => set(i, "material_id", e.target.value)}><option value="">Choose…</option>{list.map((m) => <option key={m.id} value={m.id}>{m.code} {m.name}</option>)}</select></td>
             <td className="num"><span className="flex items-center gap-1"><input aria-label={`Quantity per piece ${i + 1}`} className="input w-24" type="number" step="any" min="0" value={r.qty_per_unit} onChange={(e) => set(i, "qty_per_unit", e.target.value)} /><span className="w-8 text-left text-dim">{uom(r.material_id)}</span></span></td>
             <td className="num"><input aria-label={`Wastage ${i + 1}`} className="input w-20" type="number" step="0.01" min="0" max="0.5" value={r.wastage_rate} onChange={(e) => set(i, "wastage_rate", e.target.value)} /></td>
             <td><button type="button" className="link cursor-pointer" aria-label={`Remove line ${i + 1}`} onClick={() => setRows(rows.filter((_, n) => n !== i))}>Remove</button></td>

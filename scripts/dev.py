@@ -216,10 +216,22 @@ def reset(args: argparse.Namespace) -> None:
     seed(args)
 
 
+def has_data() -> bool:
+    from sqlalchemy import text
+    from textileflow.db import get_engine
+
+    with get_engine().connect() as c:
+        return bool(c.execute(text("SELECT count(*) FROM factory")).scalar())
+
+
 def setup(args: argparse.Namespace) -> None:
+    """Safe to run again: starts the database, applies new migrations, loads data only into an empty database."""
     db_start()
     migrate()
-    seed(args)
+    if has_data():
+        print("The database already has data; nothing was loaded. Use `make reset` to start again.")
+    else:
+        seed(args)
 
 
 def api_command() -> list[str]:
@@ -233,6 +245,21 @@ def api_command() -> list[str]:
         "8010",
         "--no-access-log",
     ]
+
+
+def wait_for(*urls: str) -> None:
+    """Wait up to 30 seconds for each local address to answer. Vite listens on localhost, which may be IPv6."""
+    import urllib.request
+
+    for url in urls:
+        for _ in range(60):
+            try:
+                urllib.request.urlopen(url, timeout=2).close()  # noqa: S310 - fixed local address
+                break
+            except OSError:
+                time.sleep(0.5)
+        else:
+            sys.exit(f"{url} did not answer within 30 seconds; see .data/logs")
 
 
 def node_env() -> dict[str, str]:
@@ -280,7 +307,6 @@ def test(args: argparse.Namespace) -> None:
 
 def e2e(args: argparse.Namespace) -> None:
     """Browser tests against their own database, API and web build. The demo data is not touched."""
-    import urllib.request
 
     db_start()
     with admin_connection() as c:
@@ -307,13 +333,7 @@ def e2e(args: argparse.Namespace) -> None:
             ),
         ]
         try:
-            for url in ("http://127.0.0.1:8011/ready", "http://127.0.0.1:3011/login"):
-                for _ in range(60):
-                    try:
-                        urllib.request.urlopen(url, timeout=2).close()  # noqa: S310 - fixed local address
-                        break
-                    except OSError:
-                        time.sleep(0.5)
+            wait_for("http://127.0.0.1:8011/ready", "http://localhost:3011/login")
             code = subprocess.run(
                 ["npx", "playwright", "test", *args.extra], cwd=FRONTEND, env=web_env, check=False
             ).returncode
@@ -323,14 +343,150 @@ def e2e(args: argparse.Namespace) -> None:
     sys.exit(code)
 
 
+# --- background start and stop -------------------------------------------------------------------------
+RUN = DATA / "run"
+
+
+def _pid(name: str) -> int | None:
+    file = RUN / f"{name}.pid"
+    if not file.exists():
+        return None
+    pid = int(file.read_text())
+    try:
+        os.kill(pid, 0)
+        return pid
+    except ProcessLookupError:
+        file.unlink()
+        return None
+
+
+def start(_: argparse.Namespace) -> None:
+    """Run the API and web app in the background. Logs go to .data/logs; `stop` ends only these processes."""
+    db_start()
+    migrate()
+    RUN.mkdir(parents=True, exist_ok=True)
+    (DATA / "logs").mkdir(exist_ok=True)
+    for name, command, cwd, env in (
+        ("api", api_command(), ROOT, os.environ.copy()),
+        ("web", ["npm", "run", "dev"], FRONTEND, node_env()),
+    ):
+        if _pid(name):
+            print(f"{name} is already running")
+            continue
+        with (DATA / "logs" / f"{name}.log").open("a") as log:
+            child = subprocess.Popen(
+                command, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True
+            )
+        (RUN / f"{name}.pid").write_text(str(child.pid))
+    wait_for("http://127.0.0.1:8010/ready", "http://localhost:3010/login")
+    print(
+        "Web: http://localhost:3010    API docs: http://localhost:8010/api/v1/docs    `make stop` stops them"
+    )
+
+
+def stop(_: argparse.Namespace) -> None:
+    for name in ("web", "api"):
+        pid = _pid(name)
+        if pid:
+            os.killpg(pid, signal.SIGTERM)  # the whole group: npm starts vite as a child
+            for _ in range(30):
+                if not _pid(name):
+                    break
+                time.sleep(0.2)
+            (RUN / f"{name}.pid").unlink(missing_ok=True)
+            print(f"Stopped {name}")
+    db_stop(_)
+    print("Stopped PostgreSQL")
+
+
+def demo(args: argparse.Namespace) -> None:
+    """Everything needed to try TextileFlow: database, data, API and web app."""
+    setup(args)
+    start(args)
+    print("Sign in with any address printed by `make seed` (for example merchandiser@demo.example)")
+    print("and the DEMO_PASSWORD in .env. All data is synthetic; mode is OFFLINE_DEMO.")
+
+
+def evaluate(_: argparse.Namespace) -> None:
+    subprocess.run(
+        [
+            sys.executable,
+            "scripts/evaluation/evaluate_extraction.py",
+            "--seeds",
+            "101",
+            "102",
+            "103",
+            "104",
+            "105",
+            "106",
+        ],
+        cwd=ROOT,
+        check=True,
+    )
+
+
+# --- backup and restore --------------------------------------------------------------------------------
+BACKUPS = DATA / "backups"
+
+
+def backup(_: argparse.Namespace) -> None:
+    """Dump each application's database (custom format) and copy its uploaded files into .data/backups/<time>."""
+    from datetime import UTC, datetime
+
+    db_start()
+    folder = BACKUPS / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    folder.mkdir(parents=True)
+    for app in APPS:
+        url = os.environ[f"{app.upper()}_DATABASE_URL"].replace("postgresql+psycopg://", "postgresql://")
+        pg("pg_dump", "--format=custom", "--no-owner", f"--file={folder / f'{app}.dump'}", url)
+    uploads = Path(os.environ["TEXTILEFLOW_UPLOAD_DIR"])
+    if uploads.exists():
+        shutil.make_archive(str(folder / "textileflow-uploads"), "gztar", uploads)
+    print(f"Backup written to {folder.relative_to(ROOT)}")
+
+
+def restore(args: argparse.Namespace) -> None:
+    """Replace an application database with a backup. Restoring into another database name leaves the live one alone."""
+    folder = (BACKUPS / args.backup) if not Path(args.backup).is_absolute() else Path(args.backup)
+    dump = folder / "textileflow.dump"
+    if not dump.exists():
+        sys.exit(f"No textileflow.dump in {folder}")
+    target = args.database
+    live = target == "textileflow"
+    if (
+        live
+        and not args.yes
+        and input(
+            f"This replaces all TextileFlow data and uploads with the backup in {folder.name}. Type 'restore' to continue: "
+        )
+        != "restore"
+    ):
+        sys.exit("Cancelled")
+    db_start()
+    with admin_connection() as c:
+        c.execute(f'DROP DATABASE IF EXISTS "{target}" WITH (FORCE)')
+    create_database(target, owner="textileflow")
+    url = app_url("textileflow", os.environ["TEXTILEFLOW_DB_PASSWORD"], target).replace("+psycopg", "")
+    pg("pg_restore", "--no-owner", "--exit-on-error", f"--dbname={url}", str(dump))
+    archive = folder / "textileflow-uploads.tar.gz"
+    if live and archive.exists():
+        uploads = Path(os.environ["TEXTILEFLOW_UPLOAD_DIR"])
+        shutil.rmtree(uploads, ignore_errors=True)
+        shutil.unpack_archive(archive, uploads)
+    print(f"Restored {folder.name} into database {target}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     commands = parser.add_subparsers(dest="command", required=True)
     for name, function, text in [
-        ("setup", setup, "start the database, migrate and load the demo data"),
-        ("up", up, "run the API and the web app"),
+        ("setup", setup, "start the database, migrate and load the demo data if it is empty"),
+        ("demo", demo, "setup, then start everything in the background"),
+        ("start", start, "start the database, API and web app in the background"),
+        ("stop", stop, "stop what start started, and the database"),
+        ("up", up, "run the API and the web app in this terminal"),
         ("api", api, "run only the API"),
         ("web", web, "run only the web app"),
         ("test", test, "run the Python tests"),
@@ -341,13 +497,19 @@ def main() -> None:
         ("generate", generate, "write a dataset to datasets/synthetic"),
         ("seed", seed, "load a dataset into an empty database"),
         ("reset", reset, "delete the demo data and load it again"),
+        ("evaluate", evaluate, "score document extraction; writes evaluations/textileflow"),
+        ("backup", backup, "dump the databases and uploads to .data/backups"),
+        ("restore", restore, "restore a backup (asks first when replacing live data)"),
     ]:
         sub = commands.add_parser(name, help=text)
         sub.set_defaults(function=function)
-        if name in ("setup", "generate", "seed", "reset"):
+        if name in ("setup", "demo", "generate", "seed", "reset"):
             sub.add_argument("--size", choices=["small", "medium", "large"], default="medium")
-        if name == "reset":
-            sub.add_argument("--yes", action="store_true")
+        if name in ("reset", "restore"):
+            sub.add_argument("--yes", action="store_true", help="skip the confirmation")
+        if name == "restore":
+            sub.add_argument("backup", help="folder name under .data/backups, or a full path")
+            sub.add_argument("--database", default="textileflow", help="restore into this database instead")
         if name in ("test", "e2e"):
             sub.add_argument("extra", nargs="*")
     args = parser.parse_args()

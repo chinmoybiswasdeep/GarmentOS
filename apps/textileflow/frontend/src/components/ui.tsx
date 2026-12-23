@@ -74,12 +74,12 @@ export function Field({ label, error, hint, children }: { label: string; error?:
   );
 }
 
-export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Dialog({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => { ref.current?.showModal(); }, []);
   return (
-    <dialog ref={ref} aria-labelledby={id} onClose={onClose} className="m-auto w-[min(34rem,calc(100vw-2rem))] rounded border border-line bg-sheet p-5 backdrop:bg-ink/40">
+    <dialog ref={ref} aria-labelledby={id} onClose={onClose} className={`m-auto ${wide ? "w-[min(52rem,calc(100vw-2rem))]" : "w-[min(34rem,calc(100vw-2rem))]"} rounded border border-line bg-sheet p-5 backdrop:bg-ink/40`}>
       <h2 id={id} className="mb-3 text-lg font-semibold">{title}</h2>
       {children}
     </dialog>
