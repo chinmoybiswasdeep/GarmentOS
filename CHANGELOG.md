@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.0, 23 December 2026
+
+Brought the first slice in line with the complete master specification (milestones M0 to M2).
+
+- Catalogue is knitwear only (T-shirts, polos, sweatpants, hoodies); medium has 200 SKUs; fabric in KG, elastic and thread in M, cartons in CTN
+- Monorepo layout of section 3: `packages/contracts`, `packages/demo-data`, `infrastructure/`, `datasets/`, `evaluations/`, `apps/textileflow/tests`
+- Each application has its own database and a login role without superuser rights; PUBLIC may not connect
+- Web app moved from Next.js to Vite, React Router and TanStack Query; same pages and tests
+- Times shown in the factory's zone (`factory.timezone`, migration 0002); page header names the operating mode
+- Physical stock goes through `services/stock.py`, labelled as the standalone local adapter until FactoryTrack exists
+- Rework from quality control back to production, with a reason and no stock movement
+- Create, edit and delete for buyers, products, SKUs, bills of materials and supplier quotations, audited; new permissions `catalogue.write` and `procurement.write`
+- Makefile: setup, start, stop, seed, reset, test, e2e, lint, evaluate, backup, restore, demo; `scripts/bootstrap/bootstrap.sh`
+- Extraction evaluation writes JSON and markdown to `evaluations/textileflow`
+- CLAUDE.md, `.env.example`, known limitations, PRD and domain map
+
+Fixed, each found by a test, an evaluation or a screenshot:
+
+- A scan whose table header read "ItemCode" lost its order line, so the document could not become an order
+- The readiness check for the web server used 127.0.0.1 while Vite listened on IPv6 localhost, and the browser test runner waited silently instead of failing
+
 ## 0.1.0, 21 December 2026
 
 First working slice of TextileFlow.

@@ -1,40 +1,40 @@
 # GarmentOS
 
-Software for running a garment factory: orders, documents, material and approvals in one place. It is a portfolio project built around a fictional Bangladeshi factory. **All data is synthetic**, and no real factory uses it.
+Software for running a knitwear garment factory: buyer orders, purchase order documents, materials, stock and approvals in one place. It is a portfolio project built around a fictional Bangladeshi factory that makes T-shirts, polo shirts, sweatpants and hoodies. **All data is synthetic**, and no real factory uses it.
 
-GarmentOS is planned as three applications and a shared control tower. **Only the first slice of TextileFlow works today.**
+GarmentOS is planned as three applications and a shared control tower ([specification](docs/MASTER_SPEC.md)). **Only TextileFlow's core works today.**
 
 | Application | Purpose | State |
 |---|---|---|
-| TextileFlow | Orders, documents, inventory, approvals | Core slice working. No AI agents, forecasting or scheduling yet |
+| TextileFlow | Orders, documents, catalogue, stock, approvals | Core working (milestones M0 to M2). No AI, forecasting or scheduling yet |
 | VisionQC | Fabric inspection with computer vision | Not started |
-| FactoryTrack | Material tracking and factory simulation | Not started. Its demo data is already generated |
+| FactoryTrack | Material tracking, IoT simulation, digital twin | Not started. Its synthetic data is already generated |
 | Control tower | One view across all three | Not started |
 
-![Overview page with order, delivery and margin figures](docs/images/overview.png)
+![Overview page with order, delivery and margin figures, in offline demo mode](docs/images/overview.png)
 
 ## What works
 
-- **Purchase order intake.** Upload a PDF, XLSX, CSV, text file or scan. TextileFlow reads it, checks every field against the catalogue, and asks a person about anything doubtful. A second person approves it before an order exists.
-- **Order lifecycle.** Thirteen states with enforced transitions, amendments with version history, and gross margin per order.
-- **Stock ledger.** Balances are sums of movements that the database refuses to edit or delete. Reservations, quarantine, counts and approved adjustments are built on it.
-- **Approvals.** Each one covers a single version of a record. If the record changes, the approval no longer counts.
+- **Purchase order intake.** Upload a PDF, XLSX, CSV, text file or scan. TextileFlow reads it, checks every field against the catalogue, and asks a person about anything doubtful. A second person approves before an order exists.
+- **Order lifecycle.** Thirteen states with enforced transitions, cancellation with a reason, rework from quality control, amendments with version history, and estimated gross margin per order.
+- **Catalogue.** Create, edit and delete buyers, products, colour and size variants, bills of materials and supplier quotations. Every change is audited with before and after values; records in use cannot be deleted.
+- **Stock.** Balances are sums of movements that the database refuses to edit or delete. Reservations, quarantine, counts and approved adjustments are built on it. The ledger is TextileFlow's **standalone local adapter**, labelled as such, until FactoryTrack owns stock.
+- **Approvals.** Each covers one version of a record. If the record changes, the approval no longer counts.
 - **Overview.** Every figure shows its definition, calculation, source and period, and links to its records.
+- **Separation.** Ten roles, permissions checked on the server, one database and one non-superuser login role per application.
 
-![A scanned order next to the fields read from it](docs/images/review.png)
+![A scanned purchase order next to the fields read from it](docs/images/review.png)
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/) and Node 20.9 or later. PostgreSQL is installed as a Python package, so Docker is not required.
+You need `python3` (any 3.x), `make` and internet access the first time. Docker is not required: PostgreSQL runs from a Python package inside the project folder.
 
 ```sh
-uv sync --all-extras --all-packages
-(cd apps/textileflow/frontend && npm ci)
-uv run python scripts/dev.py setup     # database, migrations, about 200,000 demo rows
-uv run python scripts/dev.py up        # http://localhost:3010
+make bootstrap   # uv, Python 3.12, Node 26, packages and Chromium, all inside this folder
+make demo        # database, migrations, about 200,000 demo rows, API and web app
 ```
 
-`setup` prints the ten demo accounts, one per role. They share the random `DEMO_PASSWORD` written to `.env`.
+Open http://localhost:3010. When it loads data, `make demo` prints the ten demo accounts (one per role, such as `merchandiser@demo.example`); they share the random `DEMO_PASSWORD` written to `.env`. `make stop` stops everything.
 
 ### Try the main flow
 
@@ -43,41 +43,35 @@ uv run python scripts/dev.py up        # http://localhost:3010
 3. In a private window, sign in as `factory.owner@demo.example` and approve it under **Approvals**.
 4. Open the new order and select **Check and reserve materials**.
 
-### Other commands
+### Commands
 
-| Command (after `uv run python scripts/dev.py`) | Effect |
+| `make …` | Effect |
 |---|---|
-| `test` | Python tests against real PostgreSQL |
-| `e2e` | Browser tests on a separate database. Needs `generate --size small` and `npx playwright install chromium` once |
-| `reset` | Delete the demo data and load it again |
-| `generate --size small\|medium\|large` | Write a dataset to `datasets/synthetic` |
-| `db-stop` | Stop PostgreSQL |
-
-`uv run python scripts/evaluate_extraction.py` scores document extraction.
+| `setup` | Create `.env`, start PostgreSQL, migrate, load demo data if the database is empty |
+| `start`, `stop` | Run or stop PostgreSQL, the API (port 8010) and the web app (port 3010) in the background |
+| `seed SIZE=small` | Load a dataset into an empty database |
+| `reset` | **Delete** all demo data and uploads and load again. Asks first |
+| `test` | Python tests against real PostgreSQL, then the TypeScript check |
+| `e2e` | Browser tests on their own database and ports |
+| `lint` | ruff, formatting and mypy |
+| `evaluate` | Score document extraction; writes `evaluations/textileflow` |
+| `backup`, `restore BACKUP=…` | Dump and restore the database and uploads. Restore asks first, or restores beside the live data with `DATABASE=name` |
 
 ## Measured results
 
-Measured on an Apple M5 with 24 GB of memory. These are software measurements on synthetic data, not factory results.
+Measured on an Apple M5 with 24 GB of memory, one user, synthetic data. These are software measurements, not factory results.
 
-| Purchase orders from seeds not used during development | Documents | Exact field match | Every field right |
+| Purchase orders from seeds held out from rule writing | Documents | Exact field match | Every field right |
 |---|---|---|---|
-| Digital files | 156 | 100.0% | 100.0% |
-| Scanned images | 24 | 90.4% | 16.7% |
+| Digital files | 154 | 100.0% | 100.0% |
+| Scanned images | 26 | 95.8% | 19.2% |
 
-The digital score is high because the test files share three layouts with the files used in development. **It does not predict accuracy on a real buyer's documents.** Of the 47 wrong scan fields, 21 differ only in spaces or letter case, mostly buyer names. The other 26 are wrong or missing values, usually a whole order line that a person has to type in. See the [full evaluation](evaluations/textileflow/extraction.md).
+The digital score is high because the test files share three layouts with the files used in development. **It does not predict accuracy on a real buyer's documents.** Of the 21 wrong scan fields, 20 differ only in spaces or letter case, mostly buyer names, so a person confirms scanned values. See the [full evaluation](evaluations/textileflow/extraction.md) ([JSON](evaluations/textileflow/extraction.json)).
 
-On the medium dataset, the ten pages measured had a 95th percentile API time between 3 and 90 ms, with one user.
+## Limits
 
-## Known limits
-
-- Only purchase orders are read into fields. Other document types are recognised and stored.
-- Reading is rule based. No language model is connected.
-- Events are written to an outbox table, but nothing publishes them yet.
-- Login throttling is per process, so several API workers would need a shared store.
-- The Docker files and the CI workflow have never been run, because this machine has no Docker and the project has no remote repository.
-- One factory is loaded. Tests confirm that a second factory cannot see its data, but this is not a multi-tenant product.
-- Margins are estimates for demonstration. This is not an accounting system.
+The main ones: no AI or prediction yet, stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## More
 
-[Status](PROJECT_STATUS.md) · [Tasks](TASKS.md) · [Architecture](docs/architecture/ARCHITECTURE.md) · [Decisions and assumptions](docs/DECISIONS.md) · [Integration contract](docs/architecture/INTEGRATION_CONTRACT.md) · [Changes](CHANGELOG.md)
+[Status](PROJECT_STATUS.md) · [Tasks](TASKS.md) · [Architecture](docs/architecture/ARCHITECTURE.md) · [Domain map](docs/architecture/DOMAIN_MAP.md) · [Product requirements](docs/business/PRD.md) · [Decisions](docs/DECISIONS.md) · [Integration contract](docs/architecture/INTEGRATION_CONTRACT.md) · [Changes](CHANGELOG.md)

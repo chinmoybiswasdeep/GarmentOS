@@ -27,7 +27,7 @@ All are version 1, produced by TextileFlow and written to `outbox_event` in the 
 | `material.requirement.created` | Materials are checked for an order |
 | `inventory.updated` | A stock movement is posted |
 
-Other names from Part 12.3 are listed in `PLANNED_EVENTS`. A producer cannot emit one until its schema exists.
+Other names from section 10 of [the master specification](../MASTER_SPEC.md) are listed in `PLANNED_EVENTS`. A producer cannot emit one until its schema exists.
 
 ## Changing a schema
 

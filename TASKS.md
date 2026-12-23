@@ -1,25 +1,45 @@
 # Tasks
 
-## Before Slice 2
-- [ ] Get Parts 1 to 5 of the specification and check the assumed choices
+Ordered by milestone (section 18 of [the specification](docs/MASTER_SPEC.md)). Done items stay listed until the milestone closes.
 
-## Left from Slice 1
-- [ ] Run the Docker images and the CI workflow, then fix what breaks
-- [ ] Add an optional language model extractor for layouts the rules cannot read
-- [ ] Add supplier returns so quarantined stock can leave
-- [ ] Add screens to register buyers, products and quotations. They come only from the dataset today
+## M0 to M2: TextileFlow slice (done)
+- [x] Knitwear catalogue, 200 SKUs, explicit units and BDT/USD rates
+- [x] Monorepo layout, Makefile and all section 12 commands
+- [x] One database and non-superuser role per application
+- [x] Vite, React Router and TanStack Query frontend
+- [x] UTC storage, factory time zone display, operating mode label
+- [x] Stock behind the labelled standalone adapter
+- [x] Rework transition; cancellation rules documented
+- [x] Create, edit, delete buyers, products, SKUs, BOMs, quotations
 
-## Slice 2: TextileFlow AI
-- [ ] Three-way matching of supplier order, receipt and invoice, scored against the ground truth
-- [ ] Supplier scoring and purchase requisitions
-- [ ] Document search with pgvector, access rules and citations, plus a question set
-- [ ] Copilot with typed tools and a query router
-- [ ] Agent workflows in LangGraph with limits, approval and run logs
+## Left over from M2
+- [ ] Optimistic version checks on catalogue records (today last write wins; see KNOWN_LIMITATIONS)
+- [ ] Supplier returns and write-offs, so quarantined stock can leave
+- [ ] Search in the quotation form's supplier list (the first 100 only)
 
-## Later slices
-- [ ] 3 and 4: VisionQC
-- [ ] 5 and 6: FactoryTrack
-- [ ] 7: Event relay, integration workflows and control tower
-- [ ] 8: Reliability tests, monitoring, ROI model, learning guide and portfolio documents
+## M3: TextileFlow AI
+- [ ] Three-way matching of supplier order, receipt and invoice, scored against the generated labels
+- [ ] Supplier ranking with adjustable weights; requisition drafts for approval
+- [ ] OpenAI-compatible provider setting; choose and document a local model for offline use (a download the user must allow)
+- [ ] Retrieval over documents with pgvector, permission filters and citations; question set with Recall@k, MRR and citation accuracy
+- [ ] LangGraph workflows (purchase order, procurement, finance, production) with budgets, approval gates and run traces
+- [ ] Copilot with the typed tools of section 6; trace page and replay tests
+- [ ] OR-Tools schedule with FCFS and EDD baselines
+- [ ] Demand forecast, delay risk and inventory anomaly baselines
 
-Production planning (Part 7.6) and prediction (Part 9) are not in any slice of Part 22. Decide where they belong.
+## M4 to M5: VisionQC
+- [ ] Check the current licence and access terms of MVTec AD and AITEX; record them before any download
+- [ ] Image-processing baseline and one fitted anomaly model; evaluation report
+- [ ] Upload, inference, heatmap, review, quarantine through approval; edge loop with MQTT and offline buffering
+
+## M6 to M7: FactoryTrack
+- [ ] Authoritative ledger; switch TextileFlow's stock adapter to it
+- [ ] QR labels, virtual devices over Mosquitto, floor map
+- [ ] SimPy twin, virtual fleet, dispatch policy comparison, genealogy
+
+## M8 to M10
+- [ ] Outbox relay, idempotent consumers, the four scenarios A to D
+- [ ] Control tower and cross-domain copilot
+- [ ] Run Docker, Compose and CI; fix what breaks
+- [ ] ROI calculator, FDE documents, learning guide, case study, demo scripts, interview questions
+- [ ] `docs/AUDIT_REPORT.md` from an independent review

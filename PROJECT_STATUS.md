@@ -1,59 +1,50 @@
 # Project status
 
-Last updated: 21 December 2026
+Last updated: 23 December 2026, on branch `dev`.
 
-**Slice 1 (TextileFlow core) works, apart from the gaps listed below. Slices 2 to 8 have not been started.** The MVP is not complete.
+**Milestones M0 to M2 (TextileFlow vertical slice) meet their acceptance criteria below. M3 to M10 have not been started.** The minimum MVP of section 13 is not met: it needs AI, vision, tracking, simulation and integration.
 
-## Decide before Slice 2
+## Milestones (section 18 of the specification)
 
-Parts 1 to 5 of the specification were not provided. Check the assumed choices in [DECISIONS.md](docs/DECISIONS.md) against them first.
-
-## Slice 1
-
-| Item | State |
-|---|---|
-| Synthetic dataset, documents and ground truth | Done |
-| Database and migrations | Done |
-| Order management | Done |
-| Inventory management | Done. No supplier returns, so quarantine only grows |
-| Purchase order upload | Done |
-| Structured extraction | Rules and OCR done. The language model option is not built |
-| Human approval | Done |
-| Dashboard | Done |
-
-## Acceptance criteria (Part 23)
-
-| # | Criterion | State |
+| Milestone | State | Evidence |
 |---|---|---|
-| 1 | Order becomes an approved record | Met |
-| 2, 3 | Document questions, agent workflow | Not started |
-| 4, 5 | Computer vision inspection | Not started |
-| 6, 7, 8 | Material tracking, simulation, transport policies | Not started |
-| 9 | Events link the applications | Contract and outbox only |
-| 10 | Unified dashboard | TextileFlow dashboard only |
-| 11 | Documented launch commands | Met for TextileFlow |
-| 12 | Core workflows pass automated tests | Met for Slice 1 |
-| 13, 14, 15 | Accurate documentation, limits, simulated parts labelled | Met for Slice 1 |
+| M0 Environment, decisions, PRD, domain map, contracts, tracker | Done | [DECISIONS](docs/DECISIONS.md), [PRD](docs/business/PRD.md), [domain map](docs/architecture/DOMAIN_MAP.md), `packages/contracts`, this file and [TASKS](TASKS.md) |
+| M1 Shared infrastructure, migrations, seed, auth, UI shell | Done for TextileFlow | Alembic 0001 and 0002; deterministic generator; 10 roles; Vite shell with mode and time zone. One database and role per application |
+| M2 TextileFlow slice: upload, extraction, review, approval, requirements, standalone stock adapter, dashboard, real browser and API tests | Done | 118 Python tests and 9 browser tests, below |
+| M3 TextileFlow AI | Not started | |
+| M4, M5 VisionQC | Not started | Dataset licences (MVTec AD, AITEX) not yet checked |
+| M6, M7 FactoryTrack | Not started | Synthetic floor data exists |
+| M8 Integration and control tower | Not started | Outbox rows are written; nothing publishes them |
+| M9 Security, resilience, CI, deployment, ROI | Partly | Commands, backups and permissions exist; CI and Docker never run; no ROI calculator |
+| M10 Documentation, demo scripts, audit | Partly | No `docs/AUDIT_REPORT.md` yet |
 
-## Last verified
+## Last verified, 23 December 2026
 
-| Check | Result |
+| Command | Result |
 |---|---|
-| Python tests on PostgreSQL 16 | 98 passed |
-| Browser tests | 7 passed |
-| Ruff, mypy, TypeScript, production web build | Clean |
-| Extraction on six unseen seeds | See [the evaluation](evaluations/textileflow/extraction.md) |
-| Docker images, Compose, CI workflow | **Never run** |
+| `make lint` | ruff clean, 61 files formatted, mypy: no issues in 30 files. Exit 0 |
+| `make test` | **118 passed** on PostgreSQL 16.15 (4 workers, 22 s), TypeScript check clean. Exit 0 |
+| `npm run build` (web) | Built: 420 kB JavaScript, 128 kB gzipped |
+| `make e2e` | **9 passed** (Chromium), run 3 times in a row this session |
+| `make evaluate` | Seeds 101 to 106, 990 documents: type 100%; digital purchase orders 100% of fields; scans 95.8% exact, 99.8% ignoring spaces and case, 19.2% fully right. [Report](evaluations/textileflow/extraction.md) |
+| `make start`, `make stop` | Web and API answered; afterwards no process was left and ports 3010, 8010 and 54329 were free |
+| `make backup`, then `make restore BACKUP=… DATABASE=textileflow_restore_check` | 34 tables, 196,811 rows identical to the live database |
+| Generator, medium preset | 30 buyers, 50 suppliers, 200 SKUs, 2,000 orders, ~4,700 invoices, ~50,600 production records, ~92,500 movements, on-time 92% |
+| Docker images, Compose, GitHub Actions | **Never run** (no Docker on this machine, no remote) |
 | Large dataset | **Never loaded** |
+
+OCR median time per scan was 1.8 s in one evaluation run and 3.4 s in a later one, while the app and a browser ran alongside. Machine load affects it; neither run was isolated.
+
+## Changed in this session
+
+Catalogue moved to knitwear with 200 SKUs and explicit units; monorepo layout of section 3; one database and non-superuser role per app; Next.js replaced by Vite, React Router and TanStack Query; factory time zone and operating mode; stock behind a labelled adapter; rework transition; catalogue and quotation create, edit and delete; Makefile with all section 12 commands; a header-matching bug in scan extraction fixed. See [CHANGELOG](CHANGELOG.md).
 
 ## Continue from here
 
 ```sh
-uv run python scripts/dev.py up      # run the app
-uv run python scripts/dev.py test    # Python tests
-uv run python scripts/dev.py e2e     # browser tests
+make demo     # http://localhost:3010
+make test
+make e2e
 ```
 
-On the machine used so far, uv and Node are inside the project: `.tools/bootstrap/bin/uv` and `.tools/node/bin`. `dev.py` finds Node there by itself.
-
-Next step: Slice 2, starting with three-way invoice matching. It is deterministic, its data and ground truth already exist, and the finance agent depends on it.
+**Next task: M3, starting with three-way invoice matching** (purchase order, goods receipt, supplier invoice). It is deterministic, its data and labelled anomalies already exist, and the finance agent depends on it. Then the OpenAI-compatible provider, which needs a decision on a local model download (see TASKS).

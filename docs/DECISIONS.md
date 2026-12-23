@@ -1,34 +1,52 @@
-# Decisions and assumptions
+# Decisions
 
-## Missing specification
+The complete specification is in [MASTER_SPEC.md](MASTER_SPEC.md). The first slice was built from a partial copy (sections 6 to 24 of an earlier numbering), so some early choices were assumptions. The table below records each choice, what the master specification says, and whether the code now matches it.
 
-The specification received starts at Part 6. **Parts 1 to 5 were not provided.** The choices marked "assumed" may conflict with them and should be checked before Slice 2.
+## Stack
 
-| Choice | Why | Assumed |
+| Choice | Reason | Matches the master spec |
 |---|---|---|
-| Python 3.12, FastAPI, SQLAlchemy, Alembic | The specification asks for Python services, Pydantic schemas and migrations | Yes |
-| Next.js, TypeScript, Tailwind | The specification asks for a separate frontend per application but names no framework | Yes |
-| One repository, one folder per application | Separate deployment with shared event schemas | Yes |
-| PostgreSQL 16 with pgvector | Named in the specification. pgvector is available but unused until Slice 2 | No |
-| "200 products and SKUs" means 200 products with 6 SKUs each | The wording allows either reading | Yes |
-| "Purchase orders" means orders from buyers | 2,000 of them. Orders to suppliers are generated from material demand | Yes |
+| Python 3.12, FastAPI, Pydantic 2, SQLAlchemy 2.1, Alembic, pytest | Named in section 3 | Yes |
+| React 19, TypeScript, Vite 8, Tailwind 4, React Router 8, TanStack Query 5 | Named in section 3. The first slice used Next.js; it was migrated on 23 December 2026 with the same pages and tests | Yes |
+| PostgreSQL 16 with pgvector | Named in section 3. pgvector is installed but unused until retrieval (M3) | Yes |
+| One database and one non-superuser login role per application | Section 3 allows separate schemas or databases with ownership permissions. Separate databases make "no direct cross-application writes" a permission, not a convention | Yes |
+| Monorepo layout of section 3 | Created as the folders are needed. Empty placeholder folders for unbuilt applications are not committed | Partly: VisionQC, FactoryTrack and Control Tower folders do not exist yet |
+| uv workspace and `uv.lock`; npm with `package-lock.json` | Reproducible installs (section 2) | Yes |
+| Makefile over `scripts/dev.py` | Section 12 lists the commands. Python holds the logic, so it also runs where `make` is missing | Yes |
 
 ## Build or buy
 
 | Need | Chosen | Rejected | Reason |
 |---|---|---|---|
-| Local PostgreSQL | Binaries from `pixeltable-pgserver` | Docker, Homebrew | Neither was installed. Nothing outside the project folder changes |
-| PDF text and tables | pdfplumber | Paid document APIs | Runs locally, and digital files are read correctly |
-| OCR | RapidOCR, optional | Tesseract, cloud OCR | Installs with pip and keeps documents on the machine. It often drops spaces, so a person confirms scanned values |
-| Password hashing | Argon2 | Custom code | Established library |
-| Field extraction | Our own rules | Language model | Repeatable, free and testable. A model becomes useful for layouts the rules cannot read |
+| Local PostgreSQL without Docker | Binaries from the `pixeltable-pgserver` wheel, run by `scripts/dev.py` | Docker, Homebrew | Neither was installed on the development machine. Nothing outside the project folder changes. Compose uses the official `pgvector/pgvector:pg16` image instead |
+| PDF text and tables | pdfplumber | Paid document APIs | Local, and reads digital files correctly |
+| OCR | RapidOCR (ONNX Runtime), optional extra | Tesseract, cloud OCR | Installs with pip and keeps documents on the machine. It often drops spaces, so a person confirms scanned values |
+| Password hashing | Argon2 (argon2-cffi) | Custom code | Established library |
+| Field extraction | Deterministic rules | Language model first | Repeatable, free and testable. Section 5.2 asks for schema-validated LLM extraction "when appropriate"; that comes with the provider in M3 |
+| Email checks on forms | A simple pattern | `email-validator` dependency | Only shape matters here; nothing is sent |
 
-## Data modelling
+## Domain
 
-- `invoice_no` is not unique. A duplicate supplier invoice has to be stored before it can be flagged.
-- The demo has a fixed clock (`factory.business_date`), so figures do not drift as real time passes. The interface says so.
-- Generated orders get a material allowance 3% above plan. The surplus is sold monthly as a stock lot, as an ordinary ledger movement.
+| Decision | Reason |
+|---|---|
+| Products are T-shirts, polo shirts, sweatpants and hoodies (section 4) | The first slice also had woven garments; they were removed |
+| Medium dataset has 200 SKUs: 50 styles with 4 colour and size variants each | Section 4 says "200 SKUs". The first slice read the older wording as 200 products |
+| Knit fabric is bought and issued in KG; thread and elastic in M; cartons in CTN; everything else in PCS | Units are explicit on every material and never converted (section 4) |
+| Exchange rates are a table of fixed demo rates (USD, EUR, GBP, BDT), marked as synthetic | Section 4 asks for explicit BDT/USD rates. Live rates would make the demo drift |
+| `factory.timezone` (default `Asia/Dhaka`) controls display; storage is UTC | Section 4 |
+| The demo clock is fixed (`factory.business_date`, 15 December 2026) | Figures do not drift as real time passes. The header says so |
+| `invoice_no` is not unique | A duplicate supplier invoice must be stored before it can be flagged |
+| Rework: `QUALITY_CONTROL -> IN_PRODUCTION`, reason required, no stock movement | Section 5.1 asks for legal rework transitions. Pieces stay booked as finished goods and are reworked in place |
+| No cancellation after quality control | Finished goods exist by then; disposing of them needs a stock decision this workflow does not model |
+| A bill of materials cannot change while orders of that product hold reserved or issued material | Those reservations were sized from the current bill. Orders that have not checked materials yet use the new bill |
+| Generated orders get a 3% material allowance; the monthly surplus is sold as a stock lot | Keeps the generated ledger plausible without stock piling up forever |
 
 ## Stock ownership
 
-TextileFlow owns the stock ledger today. When FactoryTrack is built it will report physical movements as events, and TextileFlow will post each one once, using the event's ID as the movement key. FactoryTrack will not write to this database.
+Section 4 makes FactoryTrack the owner of physical movements and the stock ledger. FactoryTrack does not exist yet. Until it does, TextileFlow uses the **standalone local adapter** that section 5.3 allows: its own append-only ledger, reached only through `services/stock.py` and labelled in the session, API and inventory page. A test stops other modules importing the ledger directly.
+
+When FactoryTrack is built (M6), a second adapter will read balances from its API or a projection and send it movement requests. TextileFlow will then stop writing physical movements, and its local ledger will be retired by a migration that replays nothing: the demo data will be loaded into FactoryTrack instead.
+
+## Operating modes
+
+`TEXTILEFLOW_MODE` is `OFFLINE_DEMO`, `FULL_AI` or `FACTORY_PILOT`, shown in the page header and `/health`. Today it is only a label: no AI provider exists yet, so `FULL_AI` switches nothing on. The offline demo needs no keys and no model downloads.
