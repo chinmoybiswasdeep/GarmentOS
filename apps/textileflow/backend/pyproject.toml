@@ -8,6 +8,10 @@ dependencies = [
 ]
 [project.optional-dependencies]
 ocr = ["rapidocr-onnxruntime"]
+ai = [
+    "fastembed>=0.10.0",
+    "pgvector>=0.5.1",
+]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

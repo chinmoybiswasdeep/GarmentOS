@@ -11,4 +11,6 @@ CREATE ROLE :"app" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'password
 CREATE DATABASE :"app" OWNER :"app";
 REVOKE ALL ON DATABASE :"app" FROM PUBLIC;
 SQL
+  # pgvector needs a superuser to install; the application role then uses it.
+  psql -v ON_ERROR_STOP=1 --username postgres --dbname "$app" -c 'CREATE EXTENSION IF NOT EXISTS vector'
 done

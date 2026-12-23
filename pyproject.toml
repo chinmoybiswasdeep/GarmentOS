@@ -6,6 +6,9 @@ dependencies = ["garmentos-contracts", "garmentos-demo-data", "textileflow"]
 
 [dependency-groups]
 dev = ["pytest", "pytest-xdist", "httpx", "ruff", "mypy", "pixeltable-pgserver"]
+local-ai = [
+    "mlx-lm>=0.32.2 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+]
 
 [tool.uv.workspace]
 members = ["packages/*", "apps/*/backend"]
@@ -29,7 +32,7 @@ ignore = ["B008", "S311", "E501"]  # FastAPI Depends defaults; seeded `random` i
 # SQL here is assembled only from constants and our own table names; values are always bound.
 "**/services/metrics.py" = ["S608"]
 "**/seed.py" = ["S608"]
-"scripts/*" = ["S603", "S607"]
+"scripts/*" = ["S603", "S606", "S607"]  # developer commands start our own tools
 
 [tool.pytest.ini_options]
 testpaths = ["packages", "apps"]

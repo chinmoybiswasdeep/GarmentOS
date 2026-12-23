@@ -1,0 +1,93 @@
+{
+ "evaluated_at_utc": "2026-12-23T02:48:35+00:00",
+ "embedding_model": "BAAI/bge-small-en-v1.5",
+ "handbook": [
+  {
+   "key": "finance-ap",
+   "version": "2.1",
+   "sha256": "4d5a67650c3c7d83a8fde0da69b1fb1730f986ae8e27049fe395625685f5bff8"
+  },
+  {
+   "key": "procurement",
+   "version": "3.0",
+   "sha256": "7a2af14df64a522284060f75e99e62169b9dc371b87b4cdcfbf571e36a9c1d16"
+  },
+  {
+   "key": "production",
+   "version": "1.4",
+   "sha256": "2dfcfbb44475d4a0ef31df9e4e560f3bd1c1ee744c6422baafdf65b9f71e73c2"
+  },
+  {
+   "key": "quality",
+   "version": "4.2",
+   "sha256": "f2da2392a02030a16e1b596e5c1807f018e39317e81ce19f4f8d8ea678bb0db7"
+  },
+  {
+   "key": "warehouse",
+   "version": "2.0",
+   "sha256": "043b35cb68b7daa3117e6cb37595ecbc92441d3640293bacfc8e79e4900cb1d2"
+  }
+ ],
+ "sections_indexed": 26,
+ "platform": "macOS-26.6-arm64-arm-64bit",
+ "results": {
+  "vector": {
+   "questions": 33,
+   "recall@1": 0.9697,
+   "recall@3": 0.9697,
+   "recall@5": 1.0,
+   "mrr": 0.9773,
+   "latency_ms_p50": 3.9,
+   "latency_ms_p95": 4.6
+  },
+  "text": {
+   "questions": 33,
+   "recall@1": 0.8788,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "mrr": 0.9394,
+   "latency_ms_p50": 0.8,
+   "latency_ms_p95": 0.9
+  },
+  "hybrid": {
+   "questions": 33,
+   "recall@1": 0.9091,
+   "recall@3": 1.0,
+   "recall@5": 1.0,
+   "mrr": 0.9545,
+   "latency_ms_p50": 4.1,
+   "latency_ms_p95": 4.7
+  }
+ },
+ "misses_outside_top3": {
+  "vector": [
+   {
+    "question": "How much above the PO price can a supplier invoice be before we dispute it?",
+    "expected": [
+     "fin-2"
+    ],
+    "got": [
+     "fin-6",
+     "fin-1",
+     "fin-3"
+    ]
+   }
+  ],
+  "text": [],
+  "hybrid": []
+ },
+ "top_similarity": {
+  "answerable": {
+   "min": 0.747,
+   "median": 0.8237,
+   "max": 0.9075
+  },
+  "unanswerable": {
+   "min": 0.5295,
+   "median": 0.6341000000000001,
+   "max": 0.7387
+  }
+ },
+ "permission_checks": 9,
+ "permission_leaks": []
+}

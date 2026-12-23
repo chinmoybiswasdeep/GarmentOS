@@ -3,6 +3,7 @@
 textileflow/    rows TextileFlow loads
 factorytrack/   rows FactoryTrack will load
 documents/      files to upload
+knowledge/      handbook TextileFlow indexes for document search
 ground_truth/   answers, kept away from every application
 """
 
@@ -19,6 +20,7 @@ from . import NOTICE
 from .config import PRESETS, SynthConfig, preset
 from .documents import dump_truth, write_documents
 from .generate import generate
+from .knowledge import write_knowledge
 
 
 def _write_csv(path: Path, rows: list[dict]) -> None:
@@ -43,6 +45,7 @@ def write_dataset(config: SynthConfig, out: Path, documents: bool = True) -> dic
         truth = write_documents(ds, out / "documents")
         (out / "ground_truth").mkdir(exist_ok=True)
         dump_truth(truth, out / "ground_truth" / "document_fields.jsonl")
+    write_knowledge(out)
     files = sorted(p for p in out.rglob("*") if p.is_file())
     manifest = {
         "notice": NOTICE,

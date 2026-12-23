@@ -7,9 +7,11 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Any
 
+from pgvector.sqlalchemy import VECTOR
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
+    Computed,
     DateTime,
     ForeignKey,
     Index,
@@ -20,7 +22,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 Money = Numeric(16, 4)
@@ -622,3 +624,100 @@ class OutboxEvent(Scoped, Base):
     envelope: Mapped[dict[str, Any]]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     published_at: Mapped[datetime | None]
+
+
+EMBED_DIM = 384  # bge-small-en-v1.5
+
+
+class KnowledgeDocument(Scoped, Base):
+    """One version of a handbook or policy. Only the current version of each key is searched."""
+
+    __tablename__ = "knowledge_document"
+    __table_args__ = (UniqueConstraint("factory_id", "key", "version"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str]
+    title: Mapped[str]
+    department: Mapped[str] = mapped_column(String(32), index=True)
+    version: Mapped[str] = mapped_column(String(16))
+    sha256: Mapped[str] = mapped_column(String(64))
+    source: Mapped[str]
+    is_current: Mapped[bool] = mapped_column(default=True)
+    embed_model: Mapped[str]
+    indexed_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class KnowledgeChunk(Scoped, Base):
+    """A section of a document, with its embedding and a full-text vector for hybrid search."""
+
+    __tablename__ = "knowledge_chunk"
+    __table_args__ = (
+        Index("ix_knowledge_chunk_tsv", "tsv", postgresql_using="gin"),
+        Index(
+            "ix_knowledge_chunk_embedding",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("knowledge_document.id"), index=True)
+    anchor: Mapped[str] = mapped_column(String(32))  # section reference used in citations
+    heading: Mapped[str]
+    body: Mapped[str] = mapped_column(Text)
+    position: Mapped[int]
+    embedding: Mapped[list[float]] = mapped_column(VECTOR(EMBED_DIM))
+    tsv: Mapped[Any] = mapped_column(
+        TSVECTOR, Computed("to_tsvector('english', heading || ' ' || body)", persisted=True)
+    )
+
+
+class AiRun(Scoped, Base):
+    """One run of an AI workflow: what was asked, which model answered, what it cost and how it ended."""
+
+    __tablename__ = "ai_run"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('RUNNING', 'COMPLETED', 'INSUFFICIENT_EVIDENCE', 'AWAITING_APPROVAL', "
+            "'APPROVED', 'REJECTED', 'FAILED')",
+            name="status",
+        ),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("app_user.id"))
+    workflow: Mapped[str] = mapped_column(String(48), index=True)
+    workflow_version: Mapped[str] = mapped_column(String(16))
+    provider: Mapped[str]
+    model: Mapped[str]
+    status: Mapped[str] = mapped_column(String(24))
+    subject_type: Mapped[str | None] = mapped_column(String(32))
+    subject_id: Mapped[str | None] = mapped_column(String(64))
+    input: Mapped[dict[str, Any]]
+    output: Mapped[dict[str, Any] | None]
+    error: Mapped[str | None] = mapped_column(Text)
+    prompt_tokens: Mapped[int] = mapped_column(default=0)
+    completion_tokens: Mapped[int] = mapped_column(default=0)
+    latency_ms: Mapped[int] = mapped_column(default=0)
+    correlation_id: Mapped[str]
+    started_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    finished_at: Mapped[datetime | None]
+    decided_by: Mapped[int | None] = mapped_column(ForeignKey("app_user.id"))
+    decided_at: Mapped[datetime | None]
+    decision_comment: Mapped[str | None] = mapped_column(Text)
+
+
+class AiStep(Base):
+    """A step of a run: a retrieval, a tool call, a model call or a check. Kept for the trace page."""
+
+    __tablename__ = "ai_step"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("ai_run.id"), index=True)
+    position: Mapped[int]
+    kind: Mapped[str] = mapped_column(String(16))
+    name: Mapped[str]
+    input: Mapped[dict[str, Any]]
+    output: Mapped[dict[str, Any] | None]
+    error: Mapped[str | None] = mapped_column(Text)
+    latency_ms: Mapped[int] = mapped_column(default=0)
+    prompt_tokens: Mapped[int] = mapped_column(default=0)
+    completion_tokens: Mapped[int] = mapped_column(default=0)
+    at: Mapped[datetime] = mapped_column(server_default=func.now())

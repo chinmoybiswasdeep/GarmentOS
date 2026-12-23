@@ -13,7 +13,7 @@ if [ ! -x .tools/bootstrap/bin/uv ]; then
   python3 -m venv .tools/bootstrap
   .tools/bootstrap/bin/pip install --quiet "uv==$UV_VERSION"
 fi
-UV_PYTHON_INSTALL_DIR="$PWD/.tools/python" .tools/bootstrap/bin/uv sync --all-extras --all-packages --frozen
+UV_PYTHON_INSTALL_DIR="$PWD/.tools/python" .tools/bootstrap/bin/uv sync --all-extras --all-packages --group local-ai --frozen
 
 if [ -x .tools/node/bin/node ]; then
   :

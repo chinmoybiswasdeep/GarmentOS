@@ -51,6 +51,7 @@ def load_env() -> dict[str, str]:
         "TEXTILEFLOW_JWT_SECRET": lambda: secrets.token_hex(32),
         "TEXTILEFLOW_UPLOAD_DIR": lambda: str(DATA / "uploads"),
         "DEMO_PASSWORD": lambda: secrets.token_urlsafe(9),
+        "TEXTILEFLOW_EMBED_MODEL_DIR": lambda: str(ROOT / ".tools/models/embed"),
     }
     added = [k for k in wanted if k not in values]
     values |= {k: wanted[k]() for k in added}
@@ -153,6 +154,8 @@ def create_database(name: str, owner: str) -> None:
 
     url = os.environ["GARMENTOS_ADMIN_DATABASE_URL"].rsplit("/", 1)[0] + f"/{name}"
     with psycopg.connect(url) as c:
+        # pgvector can only be installed by a superuser; the application role then uses it.
+        c.execute("CREATE EXTENSION IF NOT EXISTS vector")
         foreign = c.execute(
             "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tableowner<>%s", (owner,)
         ).fetchone()
@@ -196,8 +199,26 @@ def seed(args: argparse.Namespace) -> None:
         generate(args)
     counts = load_dataset(get_engine(), folder)
     emails = create_demo_users(get_engine(), os.environ["DEMO_PASSWORD"])
+    index(args)
     print(f"Loaded {sum(counts.values()):,} rows. Sign in with the DEMO_PASSWORD from .env as one of:")
     print("\n".join(f"  {e}" for e in emails))
+
+
+def index(args: argparse.Namespace) -> None:
+    """Index the handbook for document search. Needs the embedding model; without it, search says so."""
+    from garmentos_demo_data.knowledge import write_knowledge
+    from textileflow.ai import embeddings
+    from textileflow.db import get_engine
+    from textileflow.seed import load_knowledge
+
+    if not embeddings.available():
+        print("Document search is off: the embedding model is missing. Run `make models`, then `make index`.")
+        return
+    dataset = ROOT / "datasets/synthetic" / getattr(args, "size", "medium")
+    if not (dataset / "knowledge").exists():  # datasets generated before the handbook existed
+        write_knowledge(dataset)
+    results = load_knowledge(get_engine(), dataset / "knowledge")
+    print("Handbook: " + ", ".join(f"{k} {v}" for k, v in results.items()))
 
 
 def reset(args: argparse.Namespace) -> None:
@@ -428,6 +449,66 @@ def evaluate(_: argparse.Namespace) -> None:
         cwd=ROOT,
         check=True,
     )
+    subprocess.run([sys.executable, "scripts/evaluation/evaluate_retrieval.py"], cwd=ROOT, check=True)
+
+
+# --- local models ---------------------------------------------------------------------------------------
+# Pinned to a revision so every machine runs the same weights. Both licences were checked on 22 December 2026.
+MODELS_DIR = ROOT / ".tools/models"
+MODELS = {
+    "chat": (  # Apache-2.0, 2.28 GB, 4-bit MLX build of Qwen/Qwen3-4B-Instruct-2507; Apple silicon only
+        "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    ),
+    "embed": (  # MIT, 67 MB, quantised ONNX build of BAAI/bge-small-en-v1.5; runs anywhere
+        "Qdrant/bge-small-en-v1.5-onnx-Q",
+        "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+    ),
+}
+LLM_PORT = "8090"
+
+
+def models(args: argparse.Namespace) -> None:
+    """Download the local models once. Nothing else in GarmentOS downloads weights."""
+    from huggingface_hub import snapshot_download
+
+    for name, (repo, revision) in MODELS.items():
+        if args.only and name != args.only:
+            continue
+        target = MODELS_DIR / name
+        started = time.monotonic()
+        snapshot_download(repo, revision=revision, local_dir=target)
+        size = sum(f.stat().st_size for f in target.rglob("*") if f.is_file())
+        print(
+            f"{name}: {repo}@{revision[:8]} in {target}, {size / 1e9:.2f} GB, {time.monotonic() - started:.0f} s"
+        )
+
+
+def llm_env() -> dict[str, str]:
+    # Offline, so the server never fetches weights; the cache folder keeps its model list inside the project.
+    return os.environ | {"HF_HUB_OFFLINE": "1", "HF_HUB_CACHE": str(MODELS_DIR / "hub")}
+
+
+def llm_command() -> list[str]:
+    model = MODELS_DIR / "chat"
+    if not (model / "config.json").exists():
+        sys.exit("The local model is not downloaded. Run `make models` first.")
+    return [
+        sys.executable,
+        "-m",
+        "mlx_lm.server",
+        "--model",
+        str(model),
+        "--host",
+        "127.0.0.1",
+        "--port",
+        LLM_PORT,
+    ]
+
+
+def llm(_: argparse.Namespace) -> None:
+    (MODELS_DIR / "hub").mkdir(parents=True, exist_ok=True)
+    os.execve(sys.executable, llm_command(), llm_env())
 
 
 # --- backup and restore --------------------------------------------------------------------------------
@@ -502,13 +583,22 @@ def main() -> None:
         ("generate", generate, "write a dataset to datasets/synthetic"),
         ("seed", seed, "load a dataset into an empty database"),
         ("reset", reset, "delete the demo data and load it again"),
-        ("evaluate", evaluate, "score document extraction; writes evaluations/textileflow"),
+        (
+            "evaluate",
+            evaluate,
+            "score extraction, invoice matching and document search; writes evaluations/textileflow",
+        ),
+        ("index", index, "index the handbook for document search (needs `make models`)"),
+        ("models", models, "download the local chat and embedding models (about 2.3 GB)"),
+        ("llm", llm, "run the local model server on 127.0.0.1:8090 in this terminal"),
         ("backup", backup, "dump the databases and uploads to .data/backups"),
         ("restore", restore, "restore a backup (asks first when replacing live data)"),
     ]:
         sub = commands.add_parser(name, help=text)
         sub.set_defaults(function=function)
-        if name in ("setup", "demo", "generate", "seed", "reset"):
+        if name == "models":
+            sub.add_argument("--only", choices=list(MODELS), help="download one model only")
+        if name in ("setup", "demo", "generate", "seed", "reset", "index"):
             sub.add_argument("--size", choices=["small", "medium", "large"], default="medium")
         if name in ("reset", "restore"):
             sub.add_argument("--yes", action="store_true", help="skip the confirmation")

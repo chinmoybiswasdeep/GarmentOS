@@ -68,3 +68,16 @@ def create_demo_users(engine: Engine, password: str, factory_id: int = 1) -> lis
     with Session(engine) as session, session.begin():
         session.add_all(users)
         return [u.email for u in users]
+
+
+def load_knowledge(engine: Engine, folder: Path, factory_id: int = 1) -> dict[str, str]:
+    """Index the handbook files of a dataset. Safe to repeat: an unchanged version is skipped."""
+    from .services.knowledge import index_markdown
+
+    results = {}
+    with Session(engine) as db, db.begin():
+        for path in sorted(folder.glob("*.md")):
+            results[path.stem] = index_markdown(
+                db, factory_id, path.stem, path.read_text(encoding="utf-8"), path.name
+            )
+    return results

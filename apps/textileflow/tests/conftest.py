@@ -48,16 +48,22 @@ def dataset(tmp_path_factory):
 @pytest.fixture(scope="session")
 def template(base_url, admin, dataset):
     from sqlalchemy import create_engine
-    from textileflow.seed import create_demo_users, load_dataset
+    from textileflow.ai import embeddings
+    from textileflow.seed import create_demo_users, load_dataset, load_knowledge
 
     name = f"tf_template_{uuid.uuid4().hex[:10]}"
     admin.execute(f'CREATE DATABASE "{name}" OWNER "{base_url.username}"')
+    admin_url = make_url(os.environ["GARMENTOS_ADMIN_DATABASE_URL"]).set(database=name)
+    with psycopg.connect(admin_url.render_as_string(hide_password=False), autocommit=True) as c:
+        c.execute("CREATE EXTENSION IF NOT EXISTS vector")  # needs a superuser, like in setup
     url = base_url.set(database=name)
     env = os.environ | {"TEXTILEFLOW_DATABASE_URL": url.render_as_string(hide_password=False)}
     subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=BACKEND, env=env, check=True)
     engine = create_engine(url)
     load_dataset(engine, dataset / "textileflow")
     create_demo_users(engine, PASSWORD)
+    if embeddings.available():  # without the model, the search tests fail and say why
+        load_knowledge(engine, dataset / "knowledge")
     engine.dispose()
     yield name
     admin.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
@@ -173,3 +179,13 @@ def approve():
         return r.json()
 
     return run
+
+
+@pytest.fixture
+def search_model():
+    from textileflow.ai import embeddings
+
+    if not embeddings.available():
+        pytest.fail(
+            "Document search tests need the embedding model: run `python scripts/dev.py models --only embed`"
+        )

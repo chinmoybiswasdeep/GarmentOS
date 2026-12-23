@@ -5,7 +5,7 @@ DEV := $(PY) scripts/dev.py
 WEB := apps/textileflow/frontend
 NODE_PATH := $(CURDIR)/.tools/node/bin:$(PATH)
 
-.PHONY: help bootstrap setup start stop seed reset test e2e lint evaluate backup restore demo
+.PHONY: help bootstrap setup start stop seed reset test e2e lint evaluate backup restore demo models llm index
 
 help:  ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 12
@@ -41,7 +41,7 @@ lint:  ## ruff, ruff format check and mypy
 	.venv/bin/ruff format --check .
 	.venv/bin/mypy apps/textileflow/backend/textileflow packages/contracts/garmentos_contracts
 
-evaluate:  ## score document extraction (six unseen seeds) and invoice matching (three); writes evaluations/textileflow
+evaluate:  ## score extraction, invoice matching and document search; writes evaluations/textileflow
 	$(DEV) evaluate
 
 backup:  ## dump databases and uploads to .data/backups/<UTC time>
@@ -50,6 +50,15 @@ backup:  ## dump databases and uploads to .data/backups/<UTC time>
 restore:  ## restore BACKUP=<folder> (asks first); DATABASE=<name> restores beside the live data
 	@test -n "$(BACKUP)" || (echo "Usage: make restore BACKUP=<folder under .data/backups> [DATABASE=name]"; exit 2)
 	$(DEV) restore "$(BACKUP)" --database $(or $(DATABASE),textileflow)
+
+models:  ## download the local chat model (2.28 GB, Apple silicon) and embedding model (67 MB)
+	$(DEV) models
+
+llm:  ## run the local model server on 127.0.0.1:8090 in this terminal (for TEXTILEFLOW_MODE=FULL_AI)
+	$(DEV) llm
+
+index:  ## index the handbook for document search into an existing database
+	$(DEV) index
 
 demo:  ## setup, then start everything in the background
 	@test -x $(PY) || sh scripts/bootstrap/bootstrap.sh

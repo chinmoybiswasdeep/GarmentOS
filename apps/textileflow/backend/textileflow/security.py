@@ -102,3 +102,20 @@ class LoginThrottle:
 
 
 throttle = LoginThrottle()
+
+
+# Departments whose documents each role may search. The filter is applied in the database query, before
+# ranking, so a document outside these departments can never reach a prompt or an answer.
+DEPARTMENTS = ("finance", "procurement", "quality", "production", "warehouse")
+DOCUMENT_ACCESS: dict[str, tuple[str, ...]] = {
+    R.OWNER: DEPARTMENTS,
+    R.ADMIN: DEPARTMENTS,
+    R.AUDITOR: DEPARTMENTS,
+    R.FINANCE: ("finance", "procurement"),
+    R.PROCUREMENT: ("procurement", "quality", "warehouse", "finance"),
+    R.MERCHANDISER: ("procurement", "production", "quality"),
+    R.PRODUCTION: ("production", "quality", "warehouse"),
+    R.QUALITY: ("quality", "production", "warehouse"),
+    R.WAREHOUSE: ("warehouse", "quality"),
+    R.LOGISTICS: ("warehouse",),
+}
