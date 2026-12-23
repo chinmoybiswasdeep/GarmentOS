@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from functools import cached_property
 
-from garmentos_shared.events import Payload, build_event
+from garmentos_contracts.events import Payload, build_event
 from sqlalchemy.orm import Session
 
 from .errors import Forbidden, NotFound

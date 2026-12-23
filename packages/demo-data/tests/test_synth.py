@@ -4,9 +4,9 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
-from garmentos_synth.cli import write_dataset
-from garmentos_synth.config import AnomalyRates, SynthConfig, preset
-from garmentos_synth.generate import generate
+from garmentos_demo_data.cli import write_dataset
+from garmentos_demo_data.config import AnomalyRates, SynthConfig, preset
+from garmentos_demo_data.generate import generate
 
 CLEAN = AnomalyRates(*[0.0] * 12)
 

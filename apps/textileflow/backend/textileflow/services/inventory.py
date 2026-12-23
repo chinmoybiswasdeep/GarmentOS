@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from garmentos_shared.events import InventoryUpdated
+from garmentos_contracts.events import InventoryUpdated
 from sqlalchemy import func, select, text
 
 from ..context import Context

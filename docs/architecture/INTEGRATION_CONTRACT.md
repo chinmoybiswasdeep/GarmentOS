@@ -1,6 +1,6 @@
 # Integration contract
 
-Applications exchange data through versioned REST APIs and events. No application writes to another's database. The schemas are in `packages/shared/garmentos_shared/events.py`.
+Applications exchange data through versioned REST APIs and events. No application writes to another's database. The schemas are in `packages/contracts/garmentos_contracts/events.py`.
 
 ## Envelope
 

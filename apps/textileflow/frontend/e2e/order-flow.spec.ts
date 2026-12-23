@@ -61,7 +61,7 @@ test("a generated PDF is read, and uploading it twice is refused", async ({ brow
   await confirmAll(page);
   await expect(page.getByRole("button", { name: "Send for approval" })).toBeEnabled();
   await page.goto("/documents");
-  await page.locator("input[type=file]").setInputFiles(`../../../data/generated/small/documents/${doc.filename}`);
+  await page.locator("input[type=file]").setInputFiles(`../../../datasets/synthetic/small/documents/${doc.filename}`);
   await expect(page.getByText("already uploaded")).toBeVisible();
   await page.getByRole("link", { name: "Open the existing document" }).click();
   await expect(page.getByLabel("Buyer reference")).toHaveValue(doc.fields.buyer_po_ref);

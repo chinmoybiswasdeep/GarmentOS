@@ -40,7 +40,7 @@ export default function Documents() {
       <Load from={documents}>{(d) => <Sheet>
         {d.items.length ? <table className="grid-table"><thead><tr><th>File</th><th>Type</th><th>Status</th><th>Read with</th><th>Uploaded by</th><th>Uploaded</th></tr></thead>
           <tbody>{d.items.map((x) => <tr key={x.id}><td><Link className="link" href={`/documents/${x.id}`}>{x.filename}</Link></td><td>{words(x.doc_type)}</td><td><Tag value={x.status} /></td><td>{METHODS[x.method]}</td><td>{x.uploaded_by}</td><td className="whitespace-nowrap">{dateTime(x.uploaded_at)}</td></tr>)}</tbody></table>
-          : <Empty>{status ? "No document has this status." : "No documents yet. Sample files are in data/generated/medium/documents."}</Empty>}
+          : <Empty>{status ? "No document has this status." : "No documents yet. Sample files are in datasets/synthetic/medium/documents."}</Empty>}
         <Pager {...d} go={setPage} /></Sheet>}</Load>
     </>
   );

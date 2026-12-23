@@ -1,5 +1,5 @@
 import pytest
-from garmentos_shared.events import (
+from garmentos_contracts.events import (
     EVENT_SCHEMAS,
     PLANNED_EVENTS,
     EventEnvelope,

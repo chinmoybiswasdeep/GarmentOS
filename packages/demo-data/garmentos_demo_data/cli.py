@@ -78,7 +78,7 @@ def main() -> None:
         parser.add_argument(f"--{name}", type=int)
     args = vars(parser.parse_args())
     size, out = args.pop("size"), args.pop("out")
-    manifest = write_dataset(preset(size, **args), out or Path("data/generated") / size)
+    manifest = write_dataset(preset(size, **args), out or Path("datasets/synthetic") / size)
     for table, count in manifest["row_counts"].items():
         print(f"{table:24}{count:>10,}")
 

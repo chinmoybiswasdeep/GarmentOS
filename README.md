@@ -38,7 +38,7 @@ uv run python scripts/dev.py up        # http://localhost:3010
 
 ### Try the main flow
 
-1. Sign in as `merchandiser@demo.example`. Under **Documents**, upload a `purchase_order` file from `data/generated/medium/documents`.
+1. Sign in as `merchandiser@demo.example`. Under **Documents**, upload a `purchase_order` file from `datasets/synthetic/medium/documents`.
 2. Check the highlighted fields, then select **Send for approval**.
 3. In a private window, sign in as `factory.owner@demo.example` and approve it under **Approvals**.
 4. Open the new order and select **Check and reserve materials**.
@@ -50,7 +50,7 @@ uv run python scripts/dev.py up        # http://localhost:3010
 | `test` | Python tests against real PostgreSQL |
 | `e2e` | Browser tests on a separate database. Needs `generate --size small` and `npx playwright install chromium` once |
 | `reset` | Delete the demo data and load it again |
-| `generate --size small\|medium\|large` | Write a dataset to `data/generated` |
+| `generate --size small\|medium\|large` | Write a dataset to `datasets/synthetic` |
 | `db-stop` | Stop PostgreSQL |
 
 `uv run python scripts/evaluate_extraction.py` scores document extraction.
@@ -64,7 +64,7 @@ Measured on an Apple M5 with 24 GB of memory. These are software measurements on
 | Digital files | 156 | 100.0% | 100.0% |
 | Scanned images | 24 | 90.4% | 16.7% |
 
-The digital score is high because the test files share three layouts with the files used in development. **It does not predict accuracy on a real buyer's documents.** Of the 47 wrong scan fields, 21 differ only in spaces or letter case, mostly buyer names. The other 26 are wrong or missing values, usually a whole order line that a person has to type in. See the [full evaluation](docs/EXTRACTION_EVALUATION.md).
+The digital score is high because the test files share three layouts with the files used in development. **It does not predict accuracy on a real buyer's documents.** Of the 47 wrong scan fields, 21 differ only in spaces or letter case, mostly buyer names. The other 26 are wrong or missing values, usually a whole order line that a person has to type in. See the [full evaluation](evaluations/textileflow/extraction.md).
 
 On the medium dataset, the ten pages measured had a 95th percentile API time between 3 and 90 ms, with one user.
 
@@ -80,4 +80,4 @@ On the medium dataset, the ten pages measured had a 95th percentile API time bet
 
 ## More
 
-[Status](PROJECT_STATUS.md) · [Tasks](TASKS.md) · [Architecture](docs/architecture/ARCHITECTURE.md) · [Decisions and assumptions](docs/architecture/DECISIONS.md) · [Integration contract](docs/architecture/INTEGRATION_CONTRACT.md) · [Changes](CHANGELOG.md)
+[Status](PROJECT_STATUS.md) · [Tasks](TASKS.md) · [Architecture](docs/architecture/ARCHITECTURE.md) · [Decisions and assumptions](docs/DECISIONS.md) · [Integration contract](docs/architecture/INTEGRATION_CONTRACT.md) · [Changes](CHANGELOG.md)

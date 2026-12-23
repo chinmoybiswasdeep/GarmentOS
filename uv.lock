@@ -5,8 +5,8 @@ requires-python = "==3.12.*"
 [manifest]
 members = [
     "garmentos",
-    "garmentos-shared",
-    "garmentos-synth",
+    "garmentos-contracts",
+    "garmentos-demo-data",
     "textileflow",
 ]
 
@@ -350,8 +350,8 @@ name = "garmentos"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "garmentos-shared" },
-    { name = "garmentos-synth" },
+    { name = "garmentos-contracts" },
+    { name = "garmentos-demo-data" },
     { name = "textileflow" },
 ]
 
@@ -367,8 +367,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "garmentos-shared", editable = "packages/shared" },
-    { name = "garmentos-synth", editable = "packages/synth" },
+    { name = "garmentos-contracts", editable = "packages/contracts" },
+    { name = "garmentos-demo-data", editable = "packages/demo-data" },
     { name = "textileflow", editable = "apps/textileflow/backend" },
 ]
 
@@ -383,9 +383,9 @@ dev = [
 ]
 
 [[package]]
-name = "garmentos-shared"
+name = "garmentos-contracts"
 version = "0.1.0"
-source = { editable = "packages/shared" }
+source = { editable = "packages/contracts" }
 dependencies = [
     { name = "pydantic" },
 ]
@@ -394,9 +394,9 @@ dependencies = [
 requires-dist = [{ name = "pydantic", specifier = ">=2" }]
 
 [[package]]
-name = "garmentos-synth"
+name = "garmentos-demo-data"
 version = "0.1.0"
-source = { editable = "packages/synth" }
+source = { editable = "packages/demo-data" }
 dependencies = [
     { name = "openpyxl" },
     { name = "pillow" },
@@ -1156,7 +1156,7 @@ dependencies = [
     { name = "alembic" },
     { name = "argon2-cffi" },
     { name = "fastapi" },
-    { name = "garmentos-shared" },
+    { name = "garmentos-contracts" },
     { name = "openpyxl" },
     { name = "pdfplumber" },
     { name = "pillow" },
@@ -1178,7 +1178,7 @@ requires-dist = [
     { name = "alembic" },
     { name = "argon2-cffi" },
     { name = "fastapi" },
-    { name = "garmentos-shared", editable = "packages/shared" },
+    { name = "garmentos-contracts", editable = "packages/contracts" },
     { name = "openpyxl" },
     { name = "pdfplumber" },
     { name = "pillow" },

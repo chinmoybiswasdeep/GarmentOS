@@ -6,7 +6,7 @@ Last updated: 21 December 2026
 
 ## Decide before Slice 2
 
-Parts 1 to 5 of the specification were not provided. Check the assumed choices in [DECISIONS.md](docs/architecture/DECISIONS.md) against them first.
+Parts 1 to 5 of the specification were not provided. Check the assumed choices in [DECISIONS.md](docs/DECISIONS.md) against them first.
 
 ## Slice 1
 
@@ -42,7 +42,7 @@ Parts 1 to 5 of the specification were not provided. Check the assumed choices i
 | Python tests on PostgreSQL 16 | 98 passed |
 | Browser tests | 7 passed |
 | Ruff, mypy, TypeScript, production web build | Clean |
-| Extraction on six unseen seeds | See [the evaluation](docs/EXTRACTION_EVALUATION.md) |
+| Extraction on six unseen seeds | See [the evaluation](evaluations/textileflow/extraction.md) |
 | Docker images, Compose, CI workflow | **Never run** |
 | Large dataset | **Never loaded** |
 

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from decimal import ROUND_UP, Decimal
 
-from garmentos_shared.events import (
+from garmentos_contracts.events import (
     MaterialRequirement,
     MaterialRequirementCreated,
     OrderApproved,

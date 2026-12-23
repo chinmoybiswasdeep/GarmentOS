@@ -1,9 +1,9 @@
 FROM python:3.12-slim
 WORKDIR /app
 RUN useradd --create-home app && mkdir /data && chown app /data
-COPY packages/shared packages/shared
+COPY packages/contracts packages/contracts
 COPY apps/textileflow/backend apps/textileflow/backend
-RUN pip install --no-cache-dir ./packages/shared "./apps/textileflow/backend"
+RUN pip install --no-cache-dir ./packages/contracts "./apps/textileflow/backend"
 USER app
 WORKDIR /app/apps/textileflow/backend
 EXPOSE 8010

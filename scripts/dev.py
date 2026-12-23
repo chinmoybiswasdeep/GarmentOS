@@ -126,11 +126,11 @@ def generate(args: argparse.Namespace) -> None:
         [
             sys.executable,
             "-m",
-            "garmentos_synth.cli",
+            "garmentos_demo_data.cli",
             "--size",
             args.size,
             "--out",
-            str(ROOT / "data/generated" / args.size),
+            str(ROOT / "datasets/synthetic" / args.size),
         ],
         check=True,
     )
@@ -140,7 +140,7 @@ def seed(args: argparse.Namespace) -> None:
     from textileflow.db import get_engine
     from textileflow.seed import create_demo_users, load_dataset
 
-    folder = ROOT / "data/generated" / args.size / "textileflow"
+    folder = ROOT / "datasets/synthetic" / args.size / "textileflow"
     if not folder.exists():
         generate(args)
     counts = load_dataset(get_engine(), folder)
@@ -297,7 +297,7 @@ def main() -> None:
         ("db-start", db_start, "start PostgreSQL"),
         ("db-stop", db_stop, "stop PostgreSQL"),
         ("migrate", migrate, "apply migrations"),
-        ("generate", generate, "write a dataset to data/generated"),
+        ("generate", generate, "write a dataset to datasets/synthetic"),
         ("seed", seed, "load a dataset into an empty database"),
         ("reset", reset, "delete the demo data and load it again"),
     ]:

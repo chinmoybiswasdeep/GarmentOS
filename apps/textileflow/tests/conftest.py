@@ -13,7 +13,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.engine import make_url
 
-BACKEND = Path(__file__).resolve().parent.parent
+BACKEND = Path(__file__).resolve().parent.parent / "backend"
 PASSWORD = "correct horse battery"
 
 
@@ -34,8 +34,8 @@ def admin(base_url):
 
 @pytest.fixture(scope="session")
 def dataset(tmp_path_factory):
-    from garmentos_synth.cli import write_dataset
-    from garmentos_synth.config import preset
+    from garmentos_demo_data.cli import write_dataset
+    from garmentos_demo_data.config import preset
 
     out = tmp_path_factory.mktemp("synth") / "small"
     write_dataset(preset("small"), out)

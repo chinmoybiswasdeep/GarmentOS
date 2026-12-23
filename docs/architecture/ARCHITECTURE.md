@@ -25,8 +25,8 @@ flowchart LR
 
 | Path | Responsibility |
 |---|---|
-| `packages/shared` | Event envelope and payload schemas. No business logic |
-| `packages/synth` | Dataset, documents and ground truth. No application imports it at run time |
+| `packages/contracts` | Event envelope and payload schemas. No business logic |
+| `packages/demo-data` | Dataset, documents and ground truth. No application imports it at run time |
 | `textileflow/services` | Business rules. Each function takes a `Context` holding the user, factory and transaction |
 | `textileflow/docintel` | Reading files and extracting fields. Knows nothing about the database |
 | `textileflow/api` | HTTP input, output and sessions |

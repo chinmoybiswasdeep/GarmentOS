@@ -11,7 +11,7 @@ services:
     healthcheck: {test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 20}
     profiles: [textileflow]
   textileflow-api:
-    build: {context: ., dockerfile: infra/textileflow-api.Dockerfile}
+    build: {context: ., dockerfile: infrastructure/docker/textileflow-api.Dockerfile}
     environment:
       TEXTILEFLOW_DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@postgres:5432/textileflow
       TEXTILEFLOW_JWT_SECRET: ${TEXTILEFLOW_JWT_SECRET:?}
@@ -20,7 +20,7 @@ services:
     depends_on: {postgres: {condition: service_healthy}}
     profiles: [textileflow]
   textileflow-web:
-    build: {context: ., dockerfile: infra/textileflow-web.Dockerfile}
+    build: {context: ., dockerfile: infrastructure/docker/textileflow-web.Dockerfile}
     ports: ["127.0.0.1:3010:3010"]
     depends_on: [textileflow-api]
     profiles: [textileflow]

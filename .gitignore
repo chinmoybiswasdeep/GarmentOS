@@ -1,7 +1,7 @@
 .tools/
 .venv/
 .data/
-data/generated/
+datasets/synthetic/
 node_modules/
 .next/
 .next-e2e/

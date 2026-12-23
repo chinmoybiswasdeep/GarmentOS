@@ -12,7 +12,7 @@ jobs:
       - run: uv sync --all-extras --all-packages
       - run: uv run ruff check apps packages scripts
       - run: uv run ruff format --check apps packages scripts
-      - run: uv run mypy apps/textileflow/backend/textileflow packages/shared/garmentos_shared
+      - run: uv run mypy apps/textileflow/backend/textileflow packages/contracts/garmentos_contracts
       - run: uv run python scripts/dev.py test
   web:
     runs-on: ubuntu-latest
@@ -30,5 +30,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -f infra/textileflow-api.Dockerfile .
-      - run: docker build -f infra/textileflow-web.Dockerfile .
+      - run: docker build -f infrastructure/docker/textileflow-api.Dockerfile .
+      - run: docker build -f infrastructure/docker/textileflow-web.Dockerfile .
