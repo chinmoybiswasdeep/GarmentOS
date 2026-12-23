@@ -16,7 +16,7 @@ from ..models import (
     User,
 )
 from ..security import Perm, allowed
-from ..services import finance
+from ..services import finance, finance_agent
 from .deps import Ctx, Paged, requires
 
 router = APIRouter(prefix="/finance", tags=["finance"], dependencies=[requires(Perm.FINANCE_READ)])
@@ -195,3 +195,9 @@ def match_detail(ctx: Ctx, match_id: int) -> dict:
 def review_match(ctx: Ctx, match_id: int, body: ReviewIn) -> dict:
     row = finance.review(ctx, match_id, body.decision, body.comment)
     return {"id": row.id, "review": row.review}
+
+
+@router.post("/matches/{match_id}/dispute-draft")
+def dispute_draft(ctx: Ctx, match_id: int) -> dict:
+    """Ask the finance agent for a reviewer note and supplier letter. Needs FULL_AI; the result waits for approval."""
+    return finance_agent.run(ctx, match_id)

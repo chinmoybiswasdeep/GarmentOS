@@ -1,10 +1,14 @@
+from typing import Literal
+
 from fastapi import APIRouter
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from ..ai import provider
 from ..errors import NotFound
 from ..models import AiRun, AiStep, User
 from ..security import Perm, allowed
+from ..services import finance_agent
 from .deps import Ctx, Paged
 
 router = APIRouter(prefix="/ai", tags=["ai"])
@@ -85,4 +89,19 @@ def run(ctx: Ctx, run_id: int) -> dict:
             }
             for s in steps
         ],
+        "can_decide": r.status == "AWAITING_APPROVAL"
+        and r.user_id != ctx.user.id
+        and allowed(ctx.user.role, Perm.FINANCE_WRITE),
     }
+
+
+class DecisionIn(BaseModel):
+    decision: Literal["approve", "reject"]
+    comment: str = Field(max_length=1000)
+    payload_sha256: str = Field(min_length=64, max_length=64)  # the draft the reviewer read
+
+
+@router.post("/runs/{run_id}/decision")
+def decide(ctx: Ctx, run_id: int, body: DecisionIn) -> dict:
+    """Approve or reject a drafted dispute. Approval records the dispute; nothing is sent to the supplier."""
+    return finance_agent.decide(ctx, run_id, body.decision, body.comment, body.payload_sha256)

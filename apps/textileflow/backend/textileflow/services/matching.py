@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
-RULES_VERSION = "1"
+RULES_VERSION = "2"  # 2: amount at risk no longer counts overlapping issues twice
 PRICE_TOLERANCE = Decimal("0.005")  # 0.5% above the ordered unit price is accepted as rounding
 CENT = Decimal("0.01")
 HALF_CENT = Decimal("0.005")
@@ -85,6 +85,9 @@ class Issue:
 @dataclass
 class Result:
     issues: list[Issue] = field(default_factory=list)
+    # What would be overpaid if the invoice were paid as billed. Issues can overlap (a quantity above both the
+    # receipt and the order, or a price and a quantity on one line), so this is not the sum of their amounts.
+    exposure: Decimal = Decimal(0)
 
     @property
     def status(self) -> str:
@@ -92,7 +95,7 @@ class Result:
 
     @property
     def amount_at_risk(self) -> Decimal:
-        return sum((i.amount_at_risk for i in self.issues), Decimal(0)).quantize(CENT)
+        return self.exposure.quantize(CENT) if self.issues else Decimal("0.00")
 
 
 def same_number(a: str, b: str) -> bool:
@@ -160,6 +163,7 @@ def match(
                 MISSING_RECEIPT, "No purchase order is linked to this invoice", amount_at_risk=invoice.total
             )
         )
+        result.exposure = invoice.total
         return result
     if order.currency != invoice.currency:
         add(
@@ -173,6 +177,15 @@ def match(
         )
 
     ordered = {x.material_id: x for x in order.lines}
+    # Quantities still payable per material, shared across lines of the same material.
+    accepted_left = {
+        m: sum((r.qty_accepted for r in receipts if r.material_id == m), Decimal(0)) for m in ordered
+    }
+    ordered_left = {m: line.quantity for m, line in ordered.items()}
+    exposure = max(invoice.total - lines_total, Decimal(0))  # billed above the sum of the lines
+    for x in invoice.lines:
+        payable = _payable(x, ordered, accepted_left, ordered_left)
+        exposure += max(x.amount - payable, Decimal(0))
     for x in invoice.lines:
         line = ordered.get(x.material_id) if x.material_id is not None else None
         if line is None:
@@ -227,4 +240,26 @@ def match(
                     amount_at_risk=((x.unit_price - line.unit_price) * x.quantity).quantize(CENT),
                 )
             )
+    whole = {DUPLICATE_INVOICE, CURRENCY_MISMATCH}  # nothing on such an invoice is payable as billed
+    result.exposure = (
+        invoice.total if whole & {i.code for i in result.issues} else min(exposure, invoice.total)
+    )
     return result
+
+
+def _payable(
+    x: InvoiceLine,
+    ordered: dict[int, OrderLine],
+    accepted_left: dict[int, Decimal],
+    ordered_left: dict[int, Decimal],
+) -> Decimal:
+    """What the rules would pay for one invoice line: accepted and ordered quantity, at no more than the order price."""
+    material = x.material_id
+    line = ordered.get(material) if material is not None else None
+    if line is None or material is None:
+        return Decimal(0)  # an unsupported charge
+    quantity = min(x.quantity, accepted_left[material], ordered_left[material])
+    accepted_left[material] -= quantity
+    ordered_left[material] -= quantity
+    price = x.unit_price if x.unit_price <= line.unit_price * (1 + PRICE_TOLERANCE) else line.unit_price
+    return quantity * price

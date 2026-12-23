@@ -88,3 +88,20 @@ def test_a_line_amount_may_round_half_cents_either_way_but_not_more():
         line = m.InvoiceLine("Thread", 3, D("3"), D("0.0050"), D(amount))
         bill = m.SupplierInvoice(1, "SI-2", 7, "USD", date(2026, 11, 2), D(amount), (line,))
         assert (m.match(bill, order, [receipt], []).status == "MATCHED") is ok, amount
+
+
+def test_overlapping_issues_are_not_counted_twice():
+    # 520 billed, 480 accepted, 500 ordered: the 20 over the order are part of the 40 over the receipt.
+    over_both = m.match(invoice(quantity="520"), ORDER, [RECEIPT], [])
+    assert codes(over_both) == [m.QUANTITY_OVER_RECEIPT, m.QUANTITY_OVER_ORDER]
+    assert [i.amount_at_risk for i in over_both.issues] == [D("160.00"), D("80.00")]  # each on its own
+    assert over_both.amount_at_risk == D("160.00")  # what would actually be overpaid
+    # 10 too many at a price 0.50 too high: 2205.00 billed, 480 x 4.00 = 1920.00 payable.
+    both = m.match(invoice(quantity="490", price="4.5000"), ORDER, [RECEIPT], [])
+    assert both.amount_at_risk == D("285.00")
+    # A repeated invoice puts its whole total at risk, once, whatever else is wrong with it.
+    first = invoice(number="SI-9", invoice_id=1)
+    repeat = m.match(
+        invoice(quantity="490", price="4.5000", number="SI-9", invoice_id=2), ORDER, [RECEIPT], [first]
+    )
+    assert repeat.amount_at_risk == D("2205.00")
