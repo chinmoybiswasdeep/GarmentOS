@@ -25,7 +25,7 @@ Target: the minimum MVP of section 13. Work in this order.
 - [x] Screens: Handbook, AI runs with traces and approval, draft button in the invoice dialog; `make e2e-ai`
 - [x] VisionQC demo: synthetic fabric images, image-processing baseline, one fitted anomaly model, stored inspection, review
 - [x] FactoryTrack demo: virtual scans and movement, SimPy simulation comparing two dispatch policies with fixed seeds
-- [ ] Integration: outbox relay and idempotent consumers for order, batch and inspection events
+- [x] Integration: outbox relay and idempotent consumers for order, batch and inspection events
 - [ ] Demo script, `docs/AUDIT_REPORT.md`, final status
 
 ## M3: TextileFlow AI (full scope, after the faster option)
@@ -48,7 +48,8 @@ Target: the minimum MVP of section 13. Work in this order.
 - [x] Upload, inference, heat map, review by a second person; replay client with an offline queue and dead-letter file
 - [ ] Fit each fabric article on its own, with its own thresholds (one shared line sends 94% of good jersey to a person)
 - [ ] Evaluate on real or public fabric images once a dataset's terms allow it
-- [ ] Quarantine through approval, reaching TextileFlow's stock (needs the integration task)
+- [x] A person's rejection holds the batch in FactoryTrack and shows on the TextileFlow order
+- [ ] Quarantine reaching TextileFlow's stock ledger (needs the stock owner decided first)
 - [ ] Edge loop over MQTT; restore of the VisionQC database and images
 
 ## M6 to M7: FactoryTrack
@@ -60,7 +61,10 @@ Target: the minimum MVP of section 13. Work in this order.
 - [ ] Vehicle task list and live fleet view; genealogy and split or merge of batches
 
 ## M8 to M10
-- [ ] Outbox relay, idempotent consumers, the four scenarios A to D
+- [x] Outbox relay, signed events, idempotent consumers (order, batch, inspection)
+- [ ] The four scenarios A to D end to end
+- [ ] A screen to see and resend dead events; consumers for procurement and stock events
+- [ ] Copy orders that existed before the relay ran (the loaded dataset never produced events)
 - [ ] Control tower and cross-domain copilot
 - [ ] Run Docker, Compose and CI; fix what breaks
 - [ ] ROI calculator, FDE documents, learning guide, case study, demo scripts, interview questions

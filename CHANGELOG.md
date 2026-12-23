@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Integration between the applications (`packages/integration`): each application's relay (`scripts/relay.py`, started by `make start`) sends its outbox over HTTP to the applications that subscribe, signed with HMAC-SHA256 under `GARMENTOS_EVENT_SECRET`, retried with exponential backoff and set aside as dead after 12 failures
+- `POST /api/v1/events` in TextileFlow and FactoryTrack: refuses unsigned or forged events, events off contract and events from the wrong publisher; applies each event id once (`inbox_event`) and records older events as stale
+- FactoryTrack keeps a copy of TextileFlow's orders and flags batches for cancelled orders; a person's REJECT in VisionQC puts the named batch on hold and a later accepting review releases it, announced as `quality.batch.quarantined` and `quality.batch.released` v1
+- TextileFlow keeps copies of FactoryTrack's batches and VisionQC's results; the order page shows them under "On the floor" and "Fabric inspection"
+- Migrations: TextileFlow 0006, VisionQC 0002, FactoryTrack 0002 (outbox retry columns, inboxes, copies)
+
 - FactoryTrack service (`apps/factorytrack`, port 8030) with its own database, login role and migration: stations from a layout file, labelled batches, scans from virtual readers with per-device HMAC credentials and heartbeats, append-only movements, moves by hand with a reason, alerts for late and unknown reads and silent readers
 - Events `material.received` and `material.moved` v1 in the contracts package, written to FactoryTrack's outbox
 - `python -m factorytrack.devices` plays the readers, with an offline queue, dead letters and, unless `--no-faults`, a repeated, a late and an unknown read

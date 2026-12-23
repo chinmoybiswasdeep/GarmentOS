@@ -7,7 +7,8 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 - **The Control Tower does not exist.** Their synthetic FactoryTrack data is generated (stations, devices, AGVs, scans), but no application uses it.
 - **AI covers two workflows only**: cited answers from the handbook and the invoice dispute draft. There is no copilot, forecasting, delay prediction, scheduling solver, or agent for purchase orders, procurement or production.
 - **No procurement workflow** beyond quotations and invoice matching: no requisitions or supplier ranking yet.
-- **Events are written to outbox tables (TextileFlow and VisionQC), but nothing publishes or consumes them.** A rejected fabric roll does not reach TextileFlow's stock.
+- **Only order, batch and inspection events are delivered.** Material requirements, stock movements and invoice results have no consumer, and the relay marks them published without sending them. A rejected fabric roll is held in FactoryTrack and shown on the TextileFlow order, but TextileFlow's stock does not move to quarantine.
+- **No screen for events that failed delivery.** After 12 failed attempts a row gets `dead_at` and its last error and is not tried again; it can only be seen and reset in the database.
 - **FactoryTrack does not own stock.** It tracks where labelled batches are, not quantities in a ledger; TextileFlow's standalone ledger is still the only stock record, and the two are not reconciled. Batches are not split, merged or consumed.
 - **FactoryTrack's readers are simulated and speak HTTP, not MQTT.** `python -m factorytrack.devices` plays them; no real reader, tag or camera was connected. Each reader's credential is derived from one secret in `.env`, so anyone with that secret can act as any reader. Labels are codes; no QR image is printed or scanned.
 - **A late read is kept but not placed in the history.** A read dated before a batch's last movement is stored and shown as an alert, but it does not insert an earlier stop into the batch's history.
@@ -39,6 +40,9 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 - **VisionQC depends on TextileFlow for sign-in.** It asks TextileFlow's session API who the user is and keeps the answer for 30 s, so a revoked session can still inspect for up to 30 s, and VisionQC refuses every request while TextileFlow is down.
 - **`make restore` restores TextileFlow only.** `make backup` dumps the VisionQC and FactoryTrack databases and archives VisionQC's images, but nothing restores them yet.
 - **The VisionQC and FactoryTrack screens live in TextileFlow's web app** (under `/quality` and `/floor`, proxied to each service), not in separate frontends.
+- **All three applications share one event secret.** A consumer checks that each event type comes from its own publisher, but an application that holds the secret could still send any event type it publishes with made-up content. Rotating the secret means restarting all three.
+- **Orders loaded from the dataset are unknown to FactoryTrack.** Loading writes no events, so FactoryTrack only knows orders created or changed after the relay first ran. A batch for an older order shows "not yet reported by TextileFlow".
+- **Events between applications were tested on one machine.** The relay was checked with all services up, with a consumer refusing (HTTP 503) and with a consumer unreachable, using a stand-in HTTP transport in tests. A real network outage, a consumer down for hours, or two relays running at once were not tried. Event order is judged by the producer's clock.
 - **Margins are estimates for demonstration.** This is not an accounting system and executes no payments.
 
 ## Never run

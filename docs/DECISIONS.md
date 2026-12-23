@@ -92,6 +92,14 @@ The dispute agent first used the server's tool calls. mlx-lm's tool-call parser 
 - **Location, not quantity.** FactoryTrack records where a batch is. The authoritative stock ledger stays in TextileFlow (its labelled standalone adapter) until it moves here; doing both at once would double-count.
 - **Simulation design**: each seed draws one list of requests and one starting fleet, shared by every policy (common random numbers), so paired differences isolate the policy. The default load (3 vehicles, 36 requests an hour) was chosen after a first try at 60 an hour left the queue growing under both rules, which compares nothing useful.
 
+## Integration (23 December 2026)
+
+- **HTTP from a relay, not a message broker.** The faster option needs events to reach the other applications, not a broker. Each application already writes an outbox row in the same transaction as the change; a small relay posts those rows to the consumers' `/api/v1/events` and marks them published. Nothing new to install or run besides the relay. Kafka, NATS or MQTT could replace the HTTP post later without changing the outbox or the inbox.
+- **At least once, applied once.** The relay may send an event twice (a reply lost after the consumer committed); the consumer's inbox table, written in the same transaction as the change, makes the second delivery a no-op.
+- **Copies, not shared tables.** FactoryTrack keeps `known_order`; TextileFlow keeps `floor_batch` and `quality_result`. Each is read-only, updated only by events, and says it is a copy. No application reads another's database.
+- **Last change wins, judged per record.** Orders by the event time, moves by the move time, holds by the inspection id. An older event is recorded as stale. This assumes the producers' clocks agree, which holds on one machine.
+- **The hold goes through FactoryTrack.** VisionQC knows the inspection, FactoryTrack knows the batch. FactoryTrack decides whether a review changes the batch and announces the result, so TextileFlow shows what the floor actually did, not what VisionQC asked for.
+
 ## Answer prompt history
 
 `document_answer` v1 followed a planted instruction in 2 of 3 probes. v2 fenced each source and added indexing-time screening, but copied the prompt's example citation. v3 removed the example and requires at least three words besides citations. Every version was scored on the same 33 questions, so the scores are tuned to them.
