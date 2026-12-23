@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     max_upload_mb: int = 10
     max_pdf_pages: int = 50
     login_attempts_per_minute: int = 10
+    # Signs and checks events between GarmentOS services; shared by all of them.
+    event_secret: str = Field(default="", validation_alias="GARMENTOS_EVENT_SECRET")
 
 
 @lru_cache

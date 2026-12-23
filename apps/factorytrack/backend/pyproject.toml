@@ -3,7 +3,7 @@ name = "factorytrack"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-  "garmentos-contracts", "fastapi", "uvicorn[standard]", "sqlalchemy>=2", "alembic", "psycopg[binary]",
+  "garmentos-contracts", "garmentos-integration", "fastapi", "uvicorn[standard]", "sqlalchemy>=2", "alembic", "psycopg[binary]",
   "pydantic-settings", "httpx",
   # The transport simulation and shortest paths on the floor graph.
   "simpy", "networkx",
@@ -15,3 +15,4 @@ build-backend = "hatchling.build"
 packages = ["factorytrack"]
 [tool.uv.sources]
 garmentos-contracts = { workspace = true }
+garmentos-integration = { workspace = true }

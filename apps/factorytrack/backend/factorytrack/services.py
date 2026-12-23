@@ -26,7 +26,7 @@ from .config import get_settings
 from .context import Context, outbox
 from .errors import Conflict, DomainError, NotFound, Unauthenticated
 from .identity import Perm
-from .models import Batch, Device, Movement, Scan, SimRun, Station, now
+from .models import Batch, Device, KnownOrder, Movement, Scan, SimRun, Station, now
 from .sim import engine
 
 CODE = re.compile(r"[A-Z0-9][A-Z0-9-]{2,39}")
@@ -306,6 +306,24 @@ def _codes(ctx: Context) -> dict[int, str]:
     )
 
 
+def _order_view(ctx: Context, order_no: str | None) -> dict | None:
+    """The order as TextileFlow's events last described it; known is False if no event about it arrived."""
+    if not order_no:
+        return None
+    o = ctx.db.scalar(
+        select(KnownOrder).where(KnownOrder.factory_id == ctx.factory_id, KnownOrder.order_no == order_no)
+    )
+    if o is None:
+        return {"order_no": order_no, "known": False}
+    return {
+        "order_no": o.order_no,
+        "known": True,
+        "status": o.status,
+        "delivery_date": o.delivery_date,
+        "as_of": o.last_event_at,
+    }
+
+
 def batch_detail(ctx: Context, code: str) -> dict:
     ctx.require(Perm.READ)
     b = _batch(ctx, code)
@@ -317,6 +335,8 @@ def batch_detail(ctx: Context, code: str) -> dict:
     return {
         **_batch_row(b, codes),
         "registered_by": b.registered_by_name,
+        "order": _order_view(ctx, b.order_ref),
+        "review_inspection_id": b.review_inspection_id,
         "movements": [
             {
                 "id": m.id,
@@ -406,6 +426,38 @@ def floor(ctx: Context) -> dict:
                 "subject": s.label,
                 "message": f"{codes[s.station_id]} reported {what}: {s.label}",
                 "at": s.received_at,
+            }
+        )
+    held = ctx.db.scalars(
+        select(Batch)
+        .where(Batch.factory_id == ctx.factory_id, Batch.status == "QUARANTINED")
+        .order_by(Batch.code)
+    )
+    for b in held:
+        alerts.append(
+            {
+                "kind": "QUARANTINED",
+                "subject": b.code,
+                "message": f"{b.code} at {codes[b.station_id]} is on hold: a person rejected it in VisionQC "
+                f"inspection {b.review_inspection_id}",
+                "at": None,
+            }
+        )
+    cancelled = ctx.db.execute(
+        select(Batch.code, Batch.order_ref, Batch.station_id)
+        .join(
+            KnownOrder, (KnownOrder.factory_id == Batch.factory_id) & (KnownOrder.order_no == Batch.order_ref)
+        )
+        .where(Batch.factory_id == ctx.factory_id, KnownOrder.status == "CANCELLED")
+        .where(Batch.status.in_(["AVAILABLE", "QUARANTINED"]))
+    ).all()
+    for bcode, order_no, sid in cancelled:
+        alerts.append(
+            {
+                "kind": "ORDER_CANCELLED",
+                "subject": bcode,
+                "message": f"{bcode} at {codes[sid]} is for order {order_no}, which TextileFlow reports cancelled",
+                "at": None,
             }
         )
     return {

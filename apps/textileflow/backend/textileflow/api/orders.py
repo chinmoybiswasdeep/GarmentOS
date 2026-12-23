@@ -8,10 +8,12 @@ from sqlalchemy import func, or_, select
 
 from ..models import (
     Buyer,
+    FloorBatch,
     OrderAmendment,
     OrderStatus,
     OrderStatusHistory,
     ProductionRecord,
+    QualityResult,
     SalesOrder,
     SalesOrderLine,
     User,
@@ -235,6 +237,57 @@ def get_order(ctx: Ctx, order_id: int) -> dict:
         "amendments": [
             {"version": a.to_version, "changes": a.changes, "reason": a.reason, "who": who, "at": a.at}
             for a, who in amendments
+        ],
+        **floor_and_quality(ctx, order.order_no),
+    }
+
+
+def floor_and_quality(ctx: Ctx, order_no: str) -> dict:
+    """What FactoryTrack and VisionQC reported about this order, from their events (read-only copies)."""
+    batches = list(
+        ctx.db.scalars(
+            select(FloorBatch)
+            .where(FloorBatch.factory_id == ctx.factory_id, FloorBatch.order_ref == order_no)
+            .order_by(FloorBatch.batch_code)
+        )
+    )
+    codes = [b.batch_code for b in batches]
+    results = ctx.db.scalars(
+        select(QualityResult)
+        .where(
+            QualityResult.factory_id == ctx.factory_id,
+            or_(QualityResult.order_ref == order_no, QualityResult.batch_ref.in_(codes or [""])),
+        )
+        .order_by(QualityResult.inspection_id.desc())
+        .limit(50)
+    )
+    return {
+        "floor": [
+            {
+                "batch_code": b.batch_code,
+                "description": b.description,
+                "quantity": b.quantity,
+                "uom": b.uom,
+                "station": b.station,
+                "status": b.status,
+                "hold_inspection_id": b.hold_inspection_id,
+                "last_moved_at": b.last_moved_at,
+            }
+            for b in batches
+        ],
+        "quality": [
+            {
+                "inspection_id": q.inspection_id,
+                "batch_ref": q.batch_ref,
+                "station": q.station_code,
+                "status": q.status,
+                "decision": q.decision,
+                "score": q.score,
+                "disposition": q.disposition,
+                "inspected_at": q.inspected_at,
+                "reviewed_at": q.reviewed_at,
+            }
+            for q in results
         ],
     }
 

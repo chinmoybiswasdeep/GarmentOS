@@ -7,7 +7,7 @@ UPDATE and DELETE on them.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 
 from sqlalchemy import (
@@ -99,6 +99,8 @@ class Batch(Base):
     status: Mapped[str] = mapped_column(String(20), default="AVAILABLE")
     station_id: Mapped[int] = mapped_column(ForeignKey("station.id"))
     last_moved_at: Mapped[datetime] = mapped_column(When)
+    # The newest VisionQC inspection whose review was applied here; older reviews arriving late are ignored.
+    review_inspection_id: Mapped[int | None]
     registered_by: Mapped[int] = mapped_column(BigInteger)
     registered_by_name: Mapped[str] = mapped_column(String(120))
     created_at: Mapped[datetime] = mapped_column(When, default=now)
@@ -192,4 +194,33 @@ class OutboxEvent(Base):
     created_at: Mapped[datetime] = mapped_column(When, default=now)
     published_at: Mapped[datetime | None] = mapped_column(When)
     attempts: Mapped[int] = mapped_column(Integer, default=0)
+    last_attempt_at: Mapped[datetime | None] = mapped_column(When)
+    last_error: Mapped[str | None] = mapped_column(Text)
+    dead_at: Mapped[datetime | None] = mapped_column(When)  # given up after repeated failures; needs a person
     __table_args__ = (Index("ix_outbox_unpublished", "id", postgresql_where="published_at IS NULL"),)
+
+
+class InboxEvent(Base):
+    """Every event received from another application, by id, so a repeat is applied once at most."""
+
+    __tablename__ = "inbox_event"
+    event_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    factory_id: Mapped[int]
+    event_type: Mapped[str] = mapped_column(String(80))
+    producer: Mapped[str] = mapped_column(String(40))
+    outcome: Mapped[str] = mapped_column(String(20))
+    received_at: Mapped[datetime] = mapped_column(When, default=now)
+
+
+class KnownOrder(Base):
+    """TextileFlow's orders as its events describe them. TextileFlow owns orders; this is a read-only copy."""
+
+    __tablename__ = "known_order"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    factory_id: Mapped[int]
+    order_no: Mapped[str] = mapped_column(String(40))
+    status: Mapped[str] = mapped_column(String(30))
+    buyer_code: Mapped[str | None] = mapped_column(String(40))
+    delivery_date: Mapped[date | None]
+    last_event_at: Mapped[datetime] = mapped_column(When)
+    __table_args__ = (UniqueConstraint("factory_id", "order_no"),)

@@ -15,6 +15,7 @@ from sqlalchemy.engine import make_url
 
 BACKEND = Path(__file__).resolve().parent.parent / "backend"
 PASSWORD = "correct horse battery"
+EVENT_SECRET = "test-event-secret"
 
 
 @pytest.fixture(scope="session")
@@ -81,6 +82,7 @@ def app(base_url, admin, template, tmp_path, monkeypatch):
     )
     monkeypatch.setenv("TEXTILEFLOW_JWT_SECRET", "t" * 40)
     monkeypatch.setenv("TEXTILEFLOW_UPLOAD_DIR", str(tmp_path / "uploads"))
+    monkeypatch.setenv("GARMENTOS_EVENT_SECRET", EVENT_SECRET)
     security.throttle._hits.clear()
     config.get_settings.cache_clear()
     db.get_engine.cache_clear()
@@ -189,3 +191,37 @@ def search_model():
         pytest.fail(
             "Document search tests need the embedding model: run `python scripts/dev.py models --only embed`"
         )
+
+
+@pytest.fixture
+def deliver(app):
+    """deliver(producer, event_type, payload, ...) -> the response to a signed event, as a relay sends it."""
+    from garmentos_contracts.events import build_event
+    from garmentos_integration.signing import PRODUCER, REQUESTED_WITH, SIGNATURE, sign
+
+    client = TestClient(app)
+
+    def send(producer, event_type, payload, *, at=None, secret=EVENT_SECRET, envelope=None):
+        env = envelope or build_event(
+            payload,
+            event_type=event_type,
+            producer=producer,
+            factory_id=1,
+            correlation_id="test-correlation",
+            entity_type="test",
+            entity_id="1",
+        )
+        if at is not None:
+            env = env.model_copy(update={"occurred_at": at})
+        body = env.model_dump_json().encode()
+        headers = {
+            "Content-Type": "application/json",
+            PRODUCER: producer,
+            SIGNATURE: sign(secret, producer, body),
+            "X-Requested-With": REQUESTED_WITH,
+        }
+        response = client.post("/api/v1/events", content=body, headers=headers)
+        response.envelope = env
+        return response
+
+    return send

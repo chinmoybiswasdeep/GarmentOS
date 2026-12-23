@@ -2,7 +2,7 @@
 name = "garmentos"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["garmentos-contracts", "garmentos-demo-data", "textileflow", "visionqc", "factorytrack"]
+dependencies = ["garmentos-contracts", "garmentos-integration", "garmentos-demo-data", "textileflow", "visionqc", "factorytrack"]
 
 [dependency-groups]
 dev = ["pytest", "pytest-xdist", "httpx", "ruff", "mypy", "pixeltable-pgserver"]
@@ -15,6 +15,7 @@ members = ["packages/*", "apps/*/backend"]
 
 [tool.uv.sources]
 garmentos-contracts = { workspace = true }
+garmentos-integration = { workspace = true }
 garmentos-demo-data = { workspace = true }
 textileflow = { workspace = true }
 visionqc = { workspace = true }

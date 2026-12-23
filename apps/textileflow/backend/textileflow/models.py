@@ -624,6 +624,61 @@ class OutboxEvent(Scoped, Base):
     envelope: Mapped[dict[str, Any]]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     published_at: Mapped[datetime | None]
+    attempts: Mapped[int] = mapped_column(default=0, server_default="0")
+    last_attempt_at: Mapped[datetime | None]
+    last_error: Mapped[str | None] = mapped_column(Text)
+    dead_at: Mapped[datetime | None]  # given up after repeated failures; needs a person
+
+
+class InboxEvent(Base):
+    """Every event received from another application, by id, so a repeat is applied once at most."""
+
+    __tablename__ = "inbox_event"
+    event_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    factory_id: Mapped[int] = mapped_column(ForeignKey("factory.id"))
+    event_type: Mapped[str] = mapped_column(String(80))
+    producer: Mapped[str] = mapped_column(String(40))
+    outcome: Mapped[str] = mapped_column(String(20))
+    received_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class FloorBatch(Scoped, Base):
+    """A batch on the floor as FactoryTrack's events describe it. FactoryTrack owns it; this is a copy.
+
+    Not stock: quantities here are what FactoryTrack registered, and nothing posts them to the ledger."""
+
+    __tablename__ = "floor_batch"
+    __table_args__ = (UniqueConstraint("factory_id", "batch_code"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    batch_code: Mapped[str] = mapped_column(String(40))
+    order_ref: Mapped[str | None] = mapped_column(String(60), index=True)
+    description: Mapped[str | None] = mapped_column(String(200))
+    quantity: Mapped[Decimal | None] = mapped_column(Qty)
+    uom: Mapped[str | None] = mapped_column(String(10))
+    station: Mapped[str] = mapped_column(String(40))
+    last_moved_at: Mapped[datetime]
+    status: Mapped[str] = mapped_column(String(20), default="AVAILABLE")
+    hold_inspection_id: Mapped[int | None]
+    updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
+
+
+class QualityResult(Scoped, Base):
+    """A VisionQC inspection as its events describe it: the model's recommendation, then a person's decision."""
+
+    __tablename__ = "quality_result"
+    __table_args__ = (UniqueConstraint("factory_id", "inspection_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    inspection_id: Mapped[int]
+    batch_ref: Mapped[str | None] = mapped_column(String(60), index=True)
+    order_ref: Mapped[str | None] = mapped_column(String(60), index=True)
+    station_code: Mapped[str | None] = mapped_column(String(40))
+    status: Mapped[str | None] = mapped_column(String(20))
+    decision: Mapped[str | None] = mapped_column(String(20))
+    score: Mapped[float | None]
+    model_version: Mapped[str] = mapped_column(String(60))
+    inspected_at: Mapped[datetime | None]
+    disposition: Mapped[str | None] = mapped_column(String(30))
+    reviewed_at: Mapped[datetime | None]
 
 
 EMBED_DIM = 384  # bge-small-en-v1.5

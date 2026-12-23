@@ -130,6 +130,24 @@ class MaterialMoved(Payload):
     source: Literal["SCAN", "MANUAL"]
 
 
+class QualityBatchHold(Payload):
+    """FactoryTrack put a batch on hold, or released it, because a person decided on its inspection."""
+
+    batch_code: str
+    order_ref: str | None = None
+    inspection_id: int
+    disposition: Literal["ACCEPT", "REJECT", "REPAIR_RECOMMENDED"]
+    station_code: str
+
+
+class QualityBatchQuarantined(QualityBatchHold):
+    pass
+
+
+class QualityBatchReleased(QualityBatchHold):
+    pass
+
+
 EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("order.created", 1): OrderCreated,
     ("order.approved", 1): OrderApproved,
@@ -142,12 +160,14 @@ EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("quality.review.completed", 1): QualityReviewCompleted,
     ("material.received", 1): MaterialReceived,
     ("material.moved", 1): MaterialMoved,
+    ("quality.batch.quarantined", 1): QualityBatchQuarantined,
+    ("quality.batch.released", 1): QualityBatchReleased,
 }
 
 PLANNED_EVENTS = frozenset(
     """procurement.requested procurement.approved production.schedule.created production.order.released
     quality.inspection.requested
-    quality.review.required quality.batch.quarantined quality.batch.released
+    quality.review.required
     material.consumed material.split material.merged
     transport.task.created transport.task.completed production.stage.completed device.health.updated
     shipment.completed""".split()

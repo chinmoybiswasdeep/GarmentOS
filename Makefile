@@ -42,7 +42,7 @@ e2e-ai:  ## browser tests of the AI screens with the real local model (needs `ma
 lint:  ## ruff, ruff format check and mypy
 	.venv/bin/ruff check .
 	.venv/bin/ruff format --check .
-	.venv/bin/mypy apps/textileflow/backend/textileflow apps/visionqc/backend/visionqc apps/factorytrack/backend/factorytrack packages/contracts/garmentos_contracts
+	.venv/bin/mypy apps/textileflow/backend/textileflow apps/visionqc/backend/visionqc apps/factorytrack/backend/factorytrack packages/contracts/garmentos_contracts packages/integration/garmentos_integration scripts/relay.py
 
 evaluate:  ## score extraction, invoice matching and document search; writes evaluations/textileflow
 	$(DEV) evaluate

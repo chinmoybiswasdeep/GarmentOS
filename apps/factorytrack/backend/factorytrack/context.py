@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
+from uuid import UUID
 
 from garmentos_contracts.events import Payload, build_event
 from sqlalchemy.orm import Session
@@ -50,6 +51,7 @@ def outbox(
     payload: Payload,
     entity_type: str,
     entity_id: object,
+    causation_id: UUID | None = None,
 ) -> None:
     """Add an event to the outbox in the caller's transaction. Devices use this directly: they have no user."""
     envelope = build_event(
@@ -60,6 +62,7 @@ def outbox(
         correlation_id=correlation_id,
         entity_type=entity_type,
         entity_id=str(entity_id),
+        causation_id=causation_id,
     )
     db.add(
         OutboxEvent(

@@ -10,6 +10,7 @@ from uuid import uuid4
 from fastapi import FastAPI, Form, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from garmentos_integration.signing import REQUESTED_WITH
 from sqlalchemy import select, text
 
 from ..config import get_settings
@@ -17,7 +18,7 @@ from ..errors import DomainError
 from ..models import User
 from ..security import GRANTS, issue_token, throttle, verify_password
 from ..services import stock
-from . import ai, approvals, catalogue, documents, finance, inventory, knowledge, orders
+from . import ai, approvals, catalogue, documents, events, finance, inventory, knowledge, orders
 from .deps import COOKIE, Ctx, Db, Unauthenticated
 
 log = logging.getLogger("textileflow")
@@ -66,7 +67,10 @@ def create_app() -> FastAPI:
         cid = given if re.fullmatch(r"[A-Za-z0-9-]{8,64}", given) else str(uuid4())
         request.state.correlation_id = cid
         # A cross-site form cannot set this header, so its presence rules out request forgery.
-        if request.method not in SAFE_METHODS and request.headers.get("x-requested-with") != "textileflow":
+        if request.method not in SAFE_METHODS and request.headers.get("x-requested-with") not in (
+            "textileflow",
+            REQUESTED_WITH,  # the event relay of another GarmentOS service; its events are signed
+        ):
             return _error(403, "missing_header", "The X-Requested-With header is required", cid)
         started = time.perf_counter()
         try:
@@ -170,6 +174,6 @@ def create_app() -> FastAPI:
     def sign_out(response: Response) -> None:
         response.delete_cookie(COOKIE)
 
-    for module in (catalogue, orders, inventory, documents, approvals, finance, knowledge, ai):
+    for module in (catalogue, orders, inventory, documents, approvals, finance, knowledge, ai, events):
         app.include_router(module.router, prefix="/api/v1")
     return app

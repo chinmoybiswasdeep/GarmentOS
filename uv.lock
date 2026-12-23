@@ -8,6 +8,7 @@ members = [
     "garmentos",
     "garmentos-contracts",
     "garmentos-demo-data",
+    "garmentos-integration",
     "textileflow",
     "visionqc",
 ]
@@ -328,6 +329,7 @@ dependencies = [
     { name = "alembic" },
     { name = "fastapi" },
     { name = "garmentos-contracts" },
+    { name = "garmentos-integration" },
     { name = "httpx" },
     { name = "networkx" },
     { name = "psycopg", extra = ["binary"] },
@@ -342,6 +344,7 @@ requires-dist = [
     { name = "alembic" },
     { name = "fastapi" },
     { name = "garmentos-contracts", editable = "packages/contracts" },
+    { name = "garmentos-integration", editable = "packages/integration" },
     { name = "httpx" },
     { name = "networkx" },
     { name = "psycopg", extras = ["binary"] },
@@ -434,6 +437,7 @@ dependencies = [
     { name = "factorytrack" },
     { name = "garmentos-contracts" },
     { name = "garmentos-demo-data" },
+    { name = "garmentos-integration" },
     { name = "textileflow" },
     { name = "visionqc" },
 ]
@@ -456,6 +460,7 @@ requires-dist = [
     { name = "factorytrack", editable = "apps/factorytrack/backend" },
     { name = "garmentos-contracts", editable = "packages/contracts" },
     { name = "garmentos-demo-data", editable = "packages/demo-data" },
+    { name = "garmentos-integration", editable = "packages/integration" },
     { name = "textileflow", editable = "apps/textileflow/backend" },
     { name = "visionqc", editable = "apps/visionqc/backend" },
 ]
@@ -501,6 +506,23 @@ requires-dist = [
     { name = "openpyxl" },
     { name = "pillow" },
     { name = "reportlab" },
+]
+
+[[package]]
+name = "garmentos-integration"
+version = "0.1.0"
+source = { editable = "packages/integration" }
+dependencies = [
+    { name = "garmentos-contracts" },
+    { name = "httpx" },
+    { name = "sqlalchemy" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "garmentos-contracts", editable = "packages/contracts" },
+    { name = "httpx" },
+    { name = "sqlalchemy", specifier = ">=2" },
 ]
 
 [[package]]
@@ -1805,6 +1827,7 @@ dependencies = [
     { name = "argon2-cffi" },
     { name = "fastapi" },
     { name = "garmentos-contracts" },
+    { name = "garmentos-integration" },
     { name = "openpyxl" },
     { name = "pdfplumber" },
     { name = "pillow" },
@@ -1833,6 +1856,7 @@ requires-dist = [
     { name = "fastapi" },
     { name = "fastembed", marker = "extra == 'ai'", specifier = ">=0.10.0" },
     { name = "garmentos-contracts", editable = "packages/contracts" },
+    { name = "garmentos-integration", editable = "packages/integration" },
     { name = "langgraph", marker = "extra == 'ai'", specifier = ">=1.3.6" },
     { name = "openpyxl" },
     { name = "pdfplumber" },
@@ -2052,6 +2076,7 @@ dependencies = [
     { name = "alembic" },
     { name = "fastapi" },
     { name = "garmentos-contracts" },
+    { name = "garmentos-integration" },
     { name = "httpx" },
     { name = "numpy" },
     { name = "onnx" },
@@ -2069,6 +2094,7 @@ requires-dist = [
     { name = "alembic" },
     { name = "fastapi" },
     { name = "garmentos-contracts", editable = "packages/contracts" },
+    { name = "garmentos-integration", editable = "packages/integration" },
     { name = "httpx" },
     { name = "numpy" },
     { name = "onnx" },

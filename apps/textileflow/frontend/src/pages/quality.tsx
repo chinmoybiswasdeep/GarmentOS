@@ -5,9 +5,9 @@ import { Empty, Field, Heading, Load, Pager, Problem, Sheet, Tag } from "@/compo
 import { api, type ApiError, dateTime, number, type Paged, useApi, words } from "@/lib/api";
 
 const V = "/vqc/api/v1";
-const DECISION_TONE: Record<string, "good" | "warn" | "bad"> = { ACCEPT: "good", MANUAL_REVIEW: "warn", REJECT: "bad", UNUSABLE: "bad" };
-const DECISION_TEXT: Record<string, string> = { ACCEPT: "Accept", MANUAL_REVIEW: "Needs a person", REJECT: "Reject proposed", UNUSABLE: "Unusable image" };
-const DISPOSITION_TEXT: Record<string, string> = { ACCEPT: "Accepted", REJECT: "Rejected", REPAIR_RECOMMENDED: "Repair recommended", RECAPTURE: "Capture again" };
+export const DECISION_TONE: Record<string, "good" | "warn" | "bad"> = { ACCEPT: "good", MANUAL_REVIEW: "warn", REJECT: "bad", UNUSABLE: "bad" };
+export const DECISION_TEXT: Record<string, string> = { ACCEPT: "Accept", MANUAL_REVIEW: "Needs a person", REJECT: "Reject proposed", UNUSABLE: "Unusable image" };
+export const DISPOSITION_TEXT: Record<string, string> = { ACCEPT: "Accepted", REJECT: "Rejected", REPAIR_RECOMMENDED: "Repair recommended", RECAPTURE: "Capture again" };
 const RECOMMENDED: Record<string, string> = { MANUAL_REVIEW: "asked for a person's review", REJECT: "proposed rejection", ACCEPT: "accepted it" };
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? "–" : `${number(v * 100, 1)}%`);
 

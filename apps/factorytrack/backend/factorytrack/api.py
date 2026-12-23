@@ -9,16 +9,20 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from garmentos_integration.inbox import Refused, receive
+from garmentos_integration.signing import PRODUCER, REQUESTED_WITH, SIGNATURE
 from pydantic import AwareDatetime, BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from . import services
+from .config import get_settings
+from .consumers import HANDLERS
 from .context import Context
 from .db import get_session
-from .errors import DomainError
+from .errors import DomainError, Unauthenticated
 from .identity import COOKIE, User, lookup
-from .models import Device
+from .models import Device, InboxEvent
 from .sim import engine
 
 log = logging.getLogger("factorytrack")
@@ -127,6 +131,26 @@ def beat(db: Db, device: DeviceDep) -> dict:
     return services.heartbeat(db, device)
 
 
+# --- events from other GarmentOS applications (signed; see garmentos_integration) ---------------------------
+@router.post("/events")
+async def events(request: Request, db: Db) -> JSONResponse:
+    body = await request.body()
+    try:
+        result = receive(
+            db,
+            InboxEvent,
+            body=body,
+            producer=request.headers.get(PRODUCER, ""),
+            signature=request.headers.get(SIGNATURE, ""),
+            secret=get_settings().event_secret,
+            expected_factory=None,
+            handlers=HANDLERS,
+        )
+    except Refused as e:
+        raise DomainError(e.code, e.message) if e.status == 422 else Unauthenticated(e.code, e.message) from e
+    return JSONResponse(result, status_code=200 if result["duplicate"] else 202)
+
+
 # --- simulation ------------------------------------------------------------------------------------------
 class ScenarioIn(BaseModel):
     vehicles: int = Field(default=3, ge=1, le=20)
@@ -190,6 +214,7 @@ def create_app() -> FastAPI:
         if request.method not in SAFE and request.headers.get("x-requested-with") not in (
             "textileflow",
             "factorytrack",
+            REQUESTED_WITH,
         ):
             return _error(403, "missing_header", "The X-Requested-With header is required", cid)
         try:

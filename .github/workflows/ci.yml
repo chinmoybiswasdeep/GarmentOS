@@ -12,7 +12,7 @@ jobs:
       - run: uv sync --all-extras --all-packages --frozen
       - run: uv run ruff check apps packages scripts
       - run: uv run ruff format --check apps packages scripts
-      - run: uv run mypy apps/textileflow/backend/textileflow apps/visionqc/backend/visionqc apps/factorytrack/backend/factorytrack packages/contracts/garmentos_contracts
+      - run: uv run mypy apps/textileflow/backend/textileflow apps/visionqc/backend/visionqc apps/factorytrack/backend/factorytrack packages/contracts/garmentos_contracts packages/integration/garmentos_integration scripts/relay.py
       - run: uv run python scripts/dev.py models --only embed
       - run: uv run python scripts/dev.py models --only vision
       - run: uv run python scripts/dev.py test

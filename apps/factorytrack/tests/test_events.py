@@ -1,0 +1,254 @@
+"""Events from TextileFlow and VisionQC, received over HTTP as their relays send them, and FactoryTrack's own
+relay. The database and the API are real; the relay tests replace only the consumers' HTTP replies."""
+
+from __future__ import annotations
+
+from datetime import UTC, date, datetime, timedelta
+
+import httpx
+from garmentos_contracts.events import (
+    OrderCancelled,
+    OrderCreated,
+    OrderLinePayload,
+    OrderUpdated,
+    QualityReviewCompleted,
+)
+from garmentos_integration.relay import MAX_ATTEMPTS, relay_once
+from garmentos_integration.signing import PRODUCER, SIGNATURE, verify
+
+EVENT_SECRET = "test-event-secret"
+T0 = datetime(2026, 12, 1, 8, 0, tzinfo=UTC)
+
+
+def created(order_no="SO-9001"):
+    return OrderCreated(
+        order_no=order_no,
+        buyer_code="BUY-01",
+        delivery_date=date(2027, 2, 1),
+        lines=[OrderLinePayload(sku_code="TS-BLK-M", quantity=100)],
+    )
+
+
+def review(inspection_id, disposition, batch_ref="ROLL-66001"):
+    return QualityReviewCompleted(
+        inspection_id=inspection_id,
+        batch_ref=batch_ref,
+        order_ref="SO-9001",
+        model_decision="MANUAL_REVIEW",
+        disposition=disposition,
+        reviewer_id=7,
+        model_version="patchcore-test",
+    )
+
+
+def register(as_user, code="ROLL-66001", order_ref="SO-9001"):
+    r = as_user("logistics").post(
+        "/api/v1/batches",
+        json={
+            "code": code,
+            "description": "Single jersey, black",
+            "quantity": "20",
+            "uom": "KG",
+            "station": "QC",
+            "order_ref": order_ref,
+        },
+    )
+    assert r.status_code == 201, r.text
+
+
+def outbox(sql, kind):
+    return sql(
+        "SELECT envelope, published_at, attempts, last_error, dead_at FROM outbox_event "
+        "WHERE event_type = :k ORDER BY id",
+        k=kind,
+    )
+
+
+def test_an_order_event_is_applied_once_and_shown_on_its_batch(deliver, as_user, sql):
+    register(as_user)
+    first = deliver("textileflow", "order.created", created(), at=T0)
+    assert first.status_code == 202 and first.json()["outcome"] == "APPLIED"
+    again = deliver("textileflow", "order.created", None, envelope=first.envelope)
+    assert again.status_code == 200 and again.json() == {
+        "event_id": str(first.envelope.event_id),
+        "duplicate": True,
+        "outcome": "APPLIED",
+    }
+    assert sql("SELECT count(*) FROM known_order")[0][0] == 1
+    order = as_user("logistics").get("/api/v1/batches/ROLL-66001").json()["order"]
+    assert order["known"] is True and order["status"] == "CREATED" and order["delivery_date"] == "2027-02-01"
+
+
+def test_an_older_order_event_arriving_late_changes_nothing(deliver, sql):
+    deliver("textileflow", "order.created", created(), at=T0)
+    newer = OrderUpdated(order_no="SO-9001", order_version=3, status="IN_PRODUCTION")
+    assert (
+        deliver("textileflow", "order.updated", newer, at=T0 + timedelta(hours=2)).json()["outcome"]
+        == "APPLIED"
+    )
+    older = OrderUpdated(order_no="SO-9001", order_version=2, status="APPROVED")
+    late = deliver("textileflow", "order.updated", older, at=T0 + timedelta(hours=1))
+    assert late.status_code == 202 and late.json()["outcome"] == "STALE"
+    assert sql("SELECT status FROM known_order WHERE order_no = 'SO-9001'") == [("IN_PRODUCTION",)]
+    assert sql("SELECT outcome FROM inbox_event ORDER BY received_at") == [
+        ("APPLIED",),
+        ("APPLIED",),
+        ("STALE",),
+    ]
+
+
+def test_a_batch_for_a_cancelled_order_is_flagged_on_the_floor(deliver, as_user):
+    register(as_user)
+    deliver("textileflow", "order.created", created(), at=T0)
+    deliver("textileflow", "order.cancelled", OrderCancelled(order_no="SO-9001", reason="buyer"), at=T0)
+    alerts = as_user("logistics").get("/api/v1/floor").json()["alerts"]
+    assert [(a["kind"], a["subject"]) for a in alerts if a["kind"] == "ORDER_CANCELLED"] == [
+        ("ORDER_CANCELLED", "ROLL-66001")
+    ]
+
+
+def test_events_that_are_unsigned_forged_or_off_contract_are_refused(deliver, sql):
+    wrong_key = deliver("textileflow", "order.created", created(), secret="not-the-secret")
+    assert wrong_key.status_code == 401 and wrong_key.json()["code"] == "bad_signature"
+    # VisionQC holds the shared secret too, but order events are TextileFlow's to publish.
+    impostor = deliver("visionqc", "order.created", created())
+    assert impostor.status_code == 422 and impostor.json()["code"] == "wrong_producer"
+    from garmentos_contracts.events import EventEnvelope
+
+    bad = EventEnvelope(
+        event_type="order.created",
+        producer="textileflow",
+        factory_id=1,
+        correlation_id="c",
+        entity_type="order",
+        entity_id="1",
+        payload={"order_no": "SO-1"},  # no buyer, date or lines
+    )
+    off_contract = deliver("textileflow", "order.created", None, envelope=bad)
+    assert off_contract.status_code == 422 and off_contract.json()["code"] == "bad_event"
+    assert sql("SELECT count(*) FROM inbox_event")[0][0] == 0
+
+
+def test_a_persons_reject_quarantines_the_batch_and_tells_textileflow(deliver, as_user, sql):
+    register(as_user)
+    r = deliver("visionqc", "quality.review.completed", review(41, "REJECT"))
+    assert r.status_code == 202 and r.json()["outcome"] == "APPLIED"
+    batch = as_user("logistics").get("/api/v1/batches/ROLL-66001").json()
+    assert batch["status"] == "QUARANTINED" and batch["review_inspection_id"] == 41
+    [(envelope, published, *_)] = outbox(sql, "quality.batch.quarantined")
+    assert published is None  # the relay sends it later
+    assert envelope["causation_id"] == str(r.envelope.event_id)
+    assert envelope["correlation_id"] == "test-correlation"
+    assert envelope["payload"] == {
+        "batch_code": "ROLL-66001",
+        "order_ref": "SO-9001",
+        "inspection_id": 41,
+        "disposition": "REJECT",
+        "station_code": "QC",
+    }
+    assert sql(
+        "SELECT action, user_id, detail->>'inspection_id' FROM audit_log WHERE entity_id = 'ROLL-66001' "
+        "AND action LIKE 'batch.%' AND action <> 'batch.registered'"
+    ) == [("batch.quarantined", None, "41")]
+    alerts = as_user("logistics").get("/api/v1/floor").json()["alerts"]
+    assert ("QUARANTINED", "ROLL-66001") in [(a["kind"], a["subject"]) for a in alerts]
+
+
+def test_a_newer_accept_releases_the_batch_and_an_older_decision_is_ignored(deliver, as_user, sql):
+    register(as_user)
+    deliver("visionqc", "quality.review.completed", review(41, "REJECT"))
+    assert (
+        deliver("visionqc", "quality.review.completed", review(42, "ACCEPT")).json()["outcome"] == "APPLIED"
+    )
+    late = deliver("visionqc", "quality.review.completed", review(40, "REJECT"))
+    assert late.json()["outcome"] == "STALE"
+    batch = as_user("logistics").get("/api/v1/batches/ROLL-66001").json()
+    assert batch["status"] == "AVAILABLE" and batch["review_inspection_id"] == 42
+    assert len(outbox(sql, "quality.batch.quarantined")) == 1
+    [(released, *_)] = outbox(sql, "quality.batch.released")
+    assert released["payload"]["inspection_id"] == 42 and released["payload"]["disposition"] == "ACCEPT"
+
+
+def test_a_review_of_an_unknown_batch_is_recorded_but_changes_nothing(deliver, sql):
+    r = deliver("visionqc", "quality.review.completed", review(41, "REJECT", batch_ref="ROLL-00000"))
+    assert r.status_code == 202 and r.json()["outcome"] == "NO_MATCH"
+    assert outbox(sql, "quality.batch.quarantined") == []
+
+
+# --- FactoryTrack's relay ----------------------------------------------------------------------------------
+def test_the_relay_sends_each_event_signed_to_its_subscribers_and_marks_it_published(
+    app, deliver, as_user, sql, monkeypatch
+):
+    from factorytrack.db import get_engine
+    from factorytrack.models import OutboxEvent
+
+    monkeypatch.setenv("GARMENTOS_TEXTILEFLOW_URL", "http://textileflow.test")
+    register(as_user)
+    deliver("visionqc", "quality.review.completed", review(41, "REJECT"))
+    sent = []
+
+    def consumer(request: httpx.Request) -> httpx.Response:
+        sent.append(request)
+        return httpx.Response(202, json={"outcome": "APPLIED"})
+
+    with httpx.Client(transport=httpx.MockTransport(consumer)) as client:
+        counts = relay_once(get_engine(), OutboxEvent, "factorytrack", EVENT_SECRET, client)
+        again = relay_once(get_engine(), OutboxEvent, "factorytrack", EVENT_SECRET, client)
+    # material.received (registration) and quality.batch.quarantined, both for TextileFlow
+    assert counts == {"published": 2, "failed": 0, "dead": 0}
+    assert again == {"published": 0, "failed": 0, "dead": 0}
+    assert {str(r.url) for r in sent} == {"http://textileflow.test/api/v1/events"}
+    assert all(verify(EVENT_SECRET, "factorytrack", r.content, r.headers[SIGNATURE]) for r in sent)
+    assert {r.headers[PRODUCER] for r in sent} == {"factorytrack"}
+    [(_, published, attempts, error, dead)] = outbox(sql, "quality.batch.quarantined")
+    assert published is not None and attempts == 0 and error is None and dead is None
+
+
+def test_a_failed_delivery_is_retried_later_and_given_up_after_repeated_failures(
+    app, as_user, sql, monkeypatch
+):
+    from factorytrack.db import get_engine
+    from factorytrack.models import OutboxEvent
+
+    monkeypatch.setenv("GARMENTOS_TEXTILEFLOW_URL", "http://textileflow.test")
+    register(as_user)
+
+    def down(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(503, text="maintenance")
+
+    with httpx.Client(transport=httpx.MockTransport(down)) as client:
+        assert relay_once(get_engine(), OutboxEvent, "factorytrack", EVENT_SECRET, client)["failed"] == 1
+        # Not due yet: the next try waits 2^attempts seconds after the last one.
+        assert relay_once(get_engine(), OutboxEvent, "factorytrack", EVENT_SECRET, client)["failed"] == 0
+        [(_, published, attempts, error, dead)] = outbox(sql, "material.received")
+        assert published is None and attempts == 1 and dead is None
+        assert error == "textileflow: HTTP 503 maintenance"
+        # Make it due again, and fail it until it is set aside.
+        for _ in range(MAX_ATTEMPTS - 1):
+            sql("UPDATE outbox_event SET last_attempt_at = now() - interval '1 day'")
+            relay_once(get_engine(), OutboxEvent, "factorytrack", EVENT_SECRET, client)
+    [(_, published, attempts, _, dead)] = outbox(sql, "material.received")
+    assert published is None and attempts == MAX_ATTEMPTS and dead is not None
+    sql("UPDATE outbox_event SET last_attempt_at = now() - interval '1 day'")
+    with httpx.Client(transport=httpx.MockTransport(down)) as client:
+        assert relay_once(get_engine(), OutboxEvent, "factorytrack", EVENT_SECRET, client) == {
+            "published": 0,
+            "failed": 0,
+            "dead": 0,
+        }
+
+
+def test_an_unreachable_consumer_counts_as_a_failure(app, as_user, sql, monkeypatch):
+    from factorytrack.db import get_engine
+    from factorytrack.models import OutboxEvent
+
+    monkeypatch.setenv("GARMENTOS_TEXTILEFLOW_URL", "http://textileflow.test")
+    register(as_user)
+
+    def refuse(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("connection refused", request=request)
+
+    with httpx.Client(transport=httpx.MockTransport(refuse)) as client:
+        assert relay_once(get_engine(), OutboxEvent, "factorytrack", EVENT_SECRET, client)["failed"] == 1
+    [(_, _, attempts, error, _)] = outbox(sql, "material.received")
+    assert attempts == 1 and error == "textileflow: ConnectError: connection refused"

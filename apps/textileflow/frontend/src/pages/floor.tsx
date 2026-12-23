@@ -143,9 +143,10 @@ export function FloorBatch() {
     <Load from={batch}>{(b) => (
       <>
         <Heading title={`Batch ${b.code}`} note={b.description}><Link className="btn" to="/floor">Floor</Link></Heading>
+        {b.status === "QUARANTINED" && <p role="alert" className="mb-4 rounded border border-bad/40 bg-bad-wash p-3 text-bad">On hold: a person rejected this batch in fabric inspection {b.review_inspection_id}. A later accepting review releases it.</p>}
         <Sheet>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-2 p-3.5 sm:grid-cols-4">
-            {[["Station now", b.station], ["Quantity", `${number(b.quantity, b.uom === "KG" || b.uom === "M" ? 3 : 0)} ${b.uom}`], ["Status", words(b.status)], ["Order", b.order_ref ?? "–"],
+            {[["Station now", b.station], ["Quantity", `${number(b.quantity, b.uom === "KG" || b.uom === "M" ? 3 : 0)} ${b.uom}`], ["Status", words(b.status)], ["Order", !b.order ? "–" : b.order.known ? `${b.order.order_no} (${words(b.order.status)})` : `${b.order.order_no} (not yet reported by TextileFlow)`],
               ["Material", b.material_ref ?? "–"], ["Registered by", b.registered_by], ["Last moved", dateTime(b.last_moved_at)]].map(([k, v]) => (
               <div key={k}><dt className="text-xs text-dim">{k}</dt><dd>{v}</dd></div>))}
           </dl>

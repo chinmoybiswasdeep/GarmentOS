@@ -148,4 +148,7 @@ class OutboxEvent(Base):
     created_at: Mapped[datetime] = mapped_column(When, default=now)
     published_at: Mapped[datetime | None] = mapped_column(When)
     attempts: Mapped[int] = mapped_column(Integer, default=0)
+    last_attempt_at: Mapped[datetime | None] = mapped_column(When)
+    last_error: Mapped[str | None] = mapped_column(Text)
+    dead_at: Mapped[datetime | None] = mapped_column(When)  # given up after repeated failures; needs a person
     __table_args__ = (Index("ix_outbox_unpublished", "id", postgresql_where="published_at IS NULL"),)

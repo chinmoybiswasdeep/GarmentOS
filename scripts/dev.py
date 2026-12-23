@@ -59,6 +59,7 @@ def load_env() -> dict[str, str]:
         "VISIONQC_IMAGE_DIR": lambda: str(DATA / "visionqc/images"),
         "FACTORYTRACK_DB_PASSWORD": lambda: secrets.token_hex(16),
         "FACTORYTRACK_DEVICE_SECRET": lambda: secrets.token_hex(32),
+        "GARMENTOS_EVENT_SECRET": lambda: secrets.token_hex(32),
     }
     added = [k for k in wanted if k not in values]
     values |= {k: wanted[k]() for k in added}
@@ -421,6 +422,10 @@ def e2e(args: argparse.Namespace) -> None:
         "factorytrack", os.environ["FACTORYTRACK_DB_PASSWORD"], "factorytrack_e2e"
     )
     os.environ["FACTORYTRACK_IDENTITY_URL"] = "http://127.0.0.1:8011/api/v1/session"
+    for app, port in (("TEXTILEFLOW", 8011), ("VISIONQC", 8021), ("FACTORYTRACK", 8031)):
+        os.environ[f"GARMENTOS_{app}_URL"] = (
+            f"http://127.0.0.1:{port}"  # the relay delivers to the e2e services
+        )
     os.environ["VISIONQC_DATABASE_URL"] = app_url(
         "visionqc", os.environ["VISIONQC_DB_PASSWORD"], "visionqc_e2e"
     )
@@ -463,6 +468,11 @@ def e2e(args: argparse.Namespace) -> None:
                 "http://127.0.0.1:8031/ready",
                 "http://localhost:3011/login",
             )
+            children.append(  # delivers events between the e2e services, as in `start`
+                subprocess.Popen(
+                    [sys.executable, "scripts/relay.py", "--interval", "0.5"], cwd=ROOT, stderr=log
+                )
+            )
             code = subprocess.run(
                 ["npx", "playwright", "test", *args.extra], cwd=FRONTEND, env=web_env, check=False
             ).returncode
@@ -495,33 +505,36 @@ def start(_: argparse.Namespace) -> None:
     migrate()
     RUN.mkdir(parents=True, exist_ok=True)
     (DATA / "logs").mkdir(exist_ok=True)
-    for name, command, cwd, env in (
-        ("api", api_command(), ROOT, os.environ.copy()),
-        ("visionqc", vqc_command(), ROOT, os.environ.copy()),
-        ("factorytrack", ft_command(), ROOT, os.environ.copy()),
-        ("web", ["npm", "run", "dev"], FRONTEND, node_env()),
-    ):
+
+    def launch(name: str, command: list[str], cwd: Path, env: dict[str, str]) -> None:
         if _pid(name):
             print(f"{name} is already running")
-            continue
+            return
         with (DATA / "logs" / f"{name}.log").open("a") as log:
             child = subprocess.Popen(
                 command, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True
             )
         (RUN / f"{name}.pid").write_text(str(child.pid))
+
+    launch("api", api_command(), ROOT, os.environ.copy())
+    launch("visionqc", vqc_command(), ROOT, os.environ.copy())
+    launch("factorytrack", ft_command(), ROOT, os.environ.copy())
+    launch("web", ["npm", "run", "dev"], FRONTEND, node_env())
     wait_for(
         "http://127.0.0.1:8010/ready",
         "http://127.0.0.1:8020/ready",
         "http://127.0.0.1:8030/ready",
         "http://localhost:3010/login",
     )
+    # The relay last, once its consumers answer (it would retry anyway, but the log stays clean).
+    launch("relay", [sys.executable, "scripts/relay.py"], ROOT, os.environ.copy())
     print(
         "Web: http://localhost:3010    API docs: http://localhost:8010/api/v1/docs    `make stop` stops them"
     )
 
 
 def stop(_: argparse.Namespace) -> None:
-    for name in ("web", "factorytrack", "visionqc", "api"):
+    for name in ("web", "relay", "factorytrack", "visionqc", "api"):
         pid = _pid(name)
         if pid:
             os.killpg(pid, signal.SIGTERM)  # the whole group: npm starts vite as a child

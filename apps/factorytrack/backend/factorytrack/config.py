@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,6 +17,8 @@ class Settings(BaseSettings):
     # A device seen within this many seconds is online; a scan dated further ahead than this is refused.
     device_online_seconds: int = 120
     clock_skew_seconds: int = 300
+    # Signs and checks events between GarmentOS services; shared by all of them.
+    event_secret: str = Field(default="", validation_alias="GARMENTOS_EVENT_SECRET")
 
 
 @lru_cache

@@ -4,6 +4,7 @@ import { Decision } from "@/components/decision";
 import { useUser } from "@/components/shell";
 import { Confirm, Dialog, Field, Heading, Load, Problem, Sheet, Tag } from "@/components/ui";
 import { api, type ApiError, date, dateTime, money, number, useApi, words } from "@/lib/api";
+import { DECISION_TEXT, DECISION_TONE, DISPOSITION_TEXT } from "@/pages/quality";
 
 const ACTIONS: Record<string, { label: string; body: string }> = {
   submit: { label: "Submit for validation", body: "The order leaves draft." },
@@ -45,6 +46,7 @@ export default function OrderPage() {
               <tbody>{o.materials.map((m: any) => <tr key={m.code}><td>{m.name} <span className="text-dim">({m.uom})</span></td><td className="num">{number(m.required, 2)}</td><td className="num">{number(m.reserved, 2)}</td><td className="num">{number(m.available, 2)}</td>
                 <td className={`num ${Number(m.shortage) > 0 && ["APPROVED", "MATERIAL_PENDING", "PRODUCTION_READY"].includes(o.status) ? "font-medium text-bad" : "text-dim"}`}>{number(m.shortage, 2)}</td></tr>)}</tbody>
             </table></Sheet>
+            <FloorAndQuality o={o} canFloor={user.floor.includes("floor.read")} canQuality={user.quality.includes("quality.read")} />
             {o.amendments.length > 0 && <Sheet title="Amendments"><ul className="divide-y divide-line">{o.amendments.map((a: any) => (
               <li key={a.version} className="p-3"><p className="font-medium">Version {a.version} by {a.who}, {dateTime(a.at)}</p><p>{a.reason}</p>
                 <ul className="mt-1 text-dim">{a.changes.map((c: any) => <li key={c.field}>{words(c.field)}: {c.from} to {c.to}</li>)}</ul></li>))}</ul></Sheet>}
@@ -68,6 +70,37 @@ export default function OrderPage() {
         {amending && <Amend order={o} close={() => { setAmending(false); order.reload(); }} />}
       </>
     )}</Load>
+  );
+}
+
+/** Copies of what FactoryTrack and VisionQC reported about this order, received as events. Read-only here. */
+function FloorAndQuality({ o, canFloor, canQuality }: { o: any; canFloor: boolean; canQuality: boolean }) {
+  const held = o.floor.filter((b: any) => b.status === "QUARANTINED").length;
+  return (
+    <>
+      <Sheet title="On the floor" note="Batches FactoryTrack has registered for this order, as its last events reported them">
+        {held > 0 && <p role="alert" className="border-b border-line bg-bad-wash px-3 py-2 text-bad">{held === 1 ? "One batch is" : `${held} batches are`} on hold: a person rejected it in fabric inspection.</p>}
+        {o.floor.length === 0 ? <p className="p-3 text-dim">FactoryTrack has reported no batch for this order.</p> : <table className="grid-table">
+          <thead><tr><th>Batch</th><th>Description</th><th className="num">Quantity</th><th>Station</th><th>Status</th><th>Last moved</th></tr></thead>
+          <tbody>{o.floor.map((b: any) => <tr key={b.batch_code}>
+            <td className="whitespace-nowrap">{canFloor ? <Link className="link" to={`/floor/batches/${b.batch_code}`}>{b.batch_code}</Link> : b.batch_code}</td>
+            <td>{b.description ?? ""}</td><td className="num whitespace-nowrap">{b.quantity === null ? "" : `${number(b.quantity, 3)} ${b.uom}`}</td><td>{b.station}</td>
+            <td><Tag value={b.status === "QUARANTINED" ? `On hold (inspection ${b.hold_inspection_id})` : words(b.status)} tone={b.status === "QUARANTINED" ? "bad" : "plain"} /></td>
+            <td className="whitespace-nowrap">{dateTime(b.last_moved_at)}</td></tr>)}</tbody>
+        </table>}
+      </Sheet>
+      <Sheet title="Fabric inspection" note="VisionQC results for this order or its batches. The model recommends; a person decides.">
+        {o.quality.length === 0 ? <p className="p-3 text-dim">VisionQC has reported no inspection for this order.</p> : <table className="grid-table">
+          <thead><tr><th>Inspection</th><th>Batch</th><th>Model</th><th className="num">Score</th><th>Person's decision</th><th>Inspected</th></tr></thead>
+          <tbody>{o.quality.map((q: any) => <tr key={q.inspection_id}>
+            <td>{canQuality ? <Link className="link" to={`/quality/${q.inspection_id}`}>{q.inspection_id}</Link> : q.inspection_id}</td><td>{q.batch_ref ?? ""}</td>
+            <td>{q.status === "UNUSABLE" ? <Tag value={DECISION_TEXT.UNUSABLE} tone="bad" /> : q.decision ? <Tag value={DECISION_TEXT[q.decision]} tone={DECISION_TONE[q.decision]} /> : ""}</td>
+            <td className="num">{q.score === null ? "" : number(q.score, 3)}</td>
+            <td>{q.disposition ? <Tag value={DISPOSITION_TEXT[q.disposition] ?? words(q.disposition)} tone={q.disposition === "ACCEPT" ? "good" : "bad"} /> : <span className="text-dim">Not reviewed</span>}</td>
+            <td className="whitespace-nowrap">{q.inspected_at ? dateTime(q.inspected_at) : ""}</td></tr>)}</tbody>
+        </table>}
+      </Sheet>
+    </>
   );
 }
 
