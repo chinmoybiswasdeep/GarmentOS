@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Three-way matching of supplier invoices against purchase orders and accepted goods receipts: duplicate numbers, currency, header total, missing receipt, quantity over receipt or order, price above order, unsupported charges
+- Results stored per invoice (migration 0003); finance accepts or disputes a discrepancy with a reason, audited; a later run with different issues clears the review. Nothing is paid or sent to a supplier
+- Invoice matching page, for roles with `finance.read`; running and reviewing need the new `finance.write`
+- Event `invoice.reconciliation.completed` v1 in the contracts package, written to the outbox
+- `make evaluate` also scores matching on seeds 201 to 203
+
+Fixed, found by the evaluation: line amounts rounded half-up by the generator were reported as total mismatches on 86 clean invoices.
+
 ## 0.2.0, 23 December 2026
 
 Brought the first slice in line with the complete master specification (milestones M0 to M2).

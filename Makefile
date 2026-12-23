@@ -41,7 +41,7 @@ lint:  ## ruff, ruff format check and mypy
 	.venv/bin/ruff format --check .
 	.venv/bin/mypy apps/textileflow/backend/textileflow packages/contracts/garmentos_contracts
 
-evaluate:  ## score document extraction on six unseen seeds; writes evaluations/textileflow
+evaluate:  ## score document extraction (six unseen seeds) and invoice matching (three); writes evaluations/textileflow
 	$(DEV) evaluate
 
 backup:  ## dump databases and uploads to .data/backups/<UTC time>

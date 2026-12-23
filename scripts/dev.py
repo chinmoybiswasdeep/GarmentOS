@@ -423,6 +423,11 @@ def evaluate(_: argparse.Namespace) -> None:
         cwd=ROOT,
         check=True,
     )
+    subprocess.run(
+        [sys.executable, "scripts/evaluation/evaluate_matching.py", "--seeds", "201", "202", "203"],
+        cwd=ROOT,
+        check=True,
+    )
 
 
 # --- backup and restore --------------------------------------------------------------------------------

@@ -18,7 +18,7 @@ Ordered by milestone (section 18 of [the specification](docs/MASTER_SPEC.md)). D
 - [ ] Search in the quotation form's supplier list (the first 100 only)
 
 ## M3: TextileFlow AI
-- [ ] Three-way matching of supplier order, receipt and invoice, scored against the generated labels
+- [x] Three-way matching of supplier order, receipt and invoice, scored against the generated labels; finance review page
 - [ ] Supplier ranking with adjustable weights; requisition drafts for approval
 - [ ] OpenAI-compatible provider setting; choose and document a local model for offline use (a download the user must allow)
 - [ ] Retrieval over documents with pgvector, permission filters and citations; question set with Recall@k, MRR and citation accuracy

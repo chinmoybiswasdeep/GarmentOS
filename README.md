@@ -19,6 +19,7 @@ GarmentOS is planned as three applications and a shared control tower ([specific
 - **Order lifecycle.** Thirteen states with enforced transitions, cancellation with a reason, rework from quality control, amendments with version history, and estimated gross margin per order.
 - **Catalogue.** Create, edit and delete buyers, products, colour and size variants, bills of materials and supplier quotations. Every change is audited with before and after values; records in use cannot be deleted.
 - **Stock.** Balances are sums of movements that the database refuses to edit or delete. Reservations, quarantine, counts and approved adjustments are built on it. The ledger is TextileFlow's **standalone local adapter**, labelled as such, until FactoryTrack owns stock.
+- **Invoice matching.** Each supplier invoice is checked against its purchase order and the goods accepted: repeated numbers, prices above the order, quantities above what was received, charges not on the order, and totals that do not add up. Finance accepts or disputes each discrepancy with a reason. Nothing is paid or sent to a supplier.
 - **Approvals.** Each covers one version of a record. If the record changes, the approval no longer counts.
 - **Overview.** Every figure shows its definition, calculation, source and period, and links to its records.
 - **Separation.** Ten roles, permissions checked on the server, one database and one non-superuser login role per application.
@@ -54,7 +55,7 @@ Open http://localhost:3010. When it loads data, `make demo` prints the ten demo 
 | `test` | Python tests against real PostgreSQL, then the TypeScript check |
 | `e2e` | Browser tests on their own database and ports |
 | `lint` | ruff, formatting and mypy |
-| `evaluate` | Score document extraction; writes `evaluations/textileflow` |
+| `evaluate` | Score document extraction and invoice matching; writes `evaluations/textileflow` |
 | `backup`, `restore BACKUP=…` | Dump and restore the database and uploads. Restore asks first, or restores beside the live data with `DATABASE=name` |
 
 ## Measured results
@@ -68,9 +69,15 @@ Measured on an Apple M5 with 24 GB of memory, one user, synthetic data. These ar
 
 The digital score is high because the test files share three layouts with the files used in development. **It does not predict accuracy on a real buyer's documents.** Of the 21 wrong scan fields, 20 differ only in spaces or letter case, mostly buyer names, so a person confirms scanned values. See the [full evaluation](evaluations/textileflow/extraction.md) ([JSON](evaluations/textileflow/extraction.json)).
 
+| Supplier invoices, seeds 201 to 203 (8,229 invoices; 387 carry 389 injected errors) | Precision | Recall |
+|---|---|---|
+| Each of: duplicate number, price above order, quantity over receipt, unsupported charge | 100% | 100% |
+
+The rules and the injected errors were written by the same author, so this shows the rules catch those kinds of error, not how they would do on real invoices. See the [matching evaluation](evaluations/textileflow/matching.md).
+
 ## Limits
 
-The main ones: no AI or prediction yet, stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+The main ones: no language model, retrieval or prediction yet, stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## More
 

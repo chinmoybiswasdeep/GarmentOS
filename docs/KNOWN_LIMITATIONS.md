@@ -6,7 +6,7 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 
 - **VisionQC, FactoryTrack and the Control Tower do not exist.** Their synthetic FactoryTrack data is generated (stations, devices, AGVs, scans), but no application uses it.
 - **No AI.** There is no language model provider, retrieval, agent workflow, copilot, forecasting, delay prediction or scheduling solver. `FULL_AI` mode is a label only.
-- **No procurement workflow** beyond quotations: no requisitions, supplier ranking or three-way invoice matching yet, although the generated data and ground truth for matching exist.
+- **No procurement workflow** beyond quotations and invoice matching: no requisitions or supplier ranking yet.
 - **Events are written to an outbox table, but nothing publishes or consumes them.**
 
 ## Works, with limits
@@ -19,6 +19,7 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 - **The quotation form lists the first 100 suppliers.** Enough for the small and medium datasets (15 and 50 suppliers), not for large (120).
 - **Login throttling is per process.** Several API workers would need a shared store.
 - **One factory is loaded.** Tests confirm a second factory cannot see the first one's data, but this is not a multi-tenant product.
+- **Invoice matching has only been scored on synthetic invoices** whose errors were injected by the same author who wrote the rules; 100% there does not predict results on real invoices. Matching runs on request, over all invoices of the factory, not when an invoice arrives. Price tolerance is fixed at 0.5% in code. It does not handle credit notes, partial invoicing across several orders, or freight and tax lines agreed outside the purchase order (these are flagged as unsupported charges).
 - **Margins are estimates for demonstration.** This is not an accounting system and executes no payments.
 
 ## Never run
