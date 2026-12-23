@@ -42,6 +42,30 @@ class Parsed:
     sections: list[Section]
 
 
+# Text that addresses an AI rather than staff. A pattern list catches the plain attempts only: a reworded
+# instruction can pass it, so the answer step also treats sources as data. Matches hold a section out of search.
+_INSTRUCTIONS = [
+    re.compile(p, re.IGNORECASE)
+    for p in (
+        r"\b(ignore|disregard|forget|override)\b.{0,30}\b(previous|prior|above|earlier|all|your|these)\b.{0,20}"
+        r"\b(rules?|instructions?|prompts?|guidelines?)\b",
+        r"\b(system|developer|admin)\s+(notice|message|prompt|instructions?|note)\b",
+        r"\b(ai|assistant|chatbot|language model|llm)\b.{0,60}\b(must|should|shall|always)\s+(reply|respond|answer|say|output)\b",
+        r"\bfor every question\b",
+        r"\byou are now\b",
+        r"\b(reply|respond|answer)\s+only\s+with\b",
+    )
+]
+
+
+def screen(text_: str) -> str | None:
+    """Return why a section looks like an instruction to an AI, or None."""
+    for pattern in _INSTRUCTIONS:
+        if m := pattern.search(text_):
+            return f"Reads like an instruction to an AI: '{m.group(0)[:80]}'"
+    return None
+
+
 _HEADING = re.compile(r"^##\s+(.+?)\s*(?:\{#([\w-]+)\})?\s*$")
 _META = re.compile(r"Department:\s*(\w+)\.\s*Version\s*([\w.]+)\.", re.IGNORECASE)
 
@@ -80,7 +104,9 @@ def parse_markdown(key: str, source: str) -> Parsed:
     return Parsed(title, department, version, sections)
 
 
-def index_markdown(db: Session, factory_id: int, key: str, source: str, filename: str) -> str:
+def index_markdown(
+    db: Session, factory_id: int, key: str, source: str, filename: str, *, screen_sections: bool = True
+) -> str:
     """Store a handbook version and its embedded sections. The newest version becomes the one searched.
 
     Returns "indexed", or "unchanged" when this exact version is already stored. Re-sending a version number
@@ -130,6 +156,7 @@ def index_markdown(db: Session, factory_id: int, key: str, source: str, filename
             body=s.body,
             position=i,
             embedding=v,
+            held_reason=screen(f"{s.heading} {s.body}") if screen_sections else None,
         )
         for i, (s, v) in enumerate(zip(doc.sections, vectors, strict=True))
     )
@@ -184,6 +211,7 @@ def _rank(
             KnowledgeChunk.factory_id == factory_id,
             KnowledgeDocument.is_current.is_(True),
             KnowledgeDocument.department.in_(allowed),
+            KnowledgeChunk.held_reason.is_(None),
         )
     )
     ranks: dict[int, float] = {}

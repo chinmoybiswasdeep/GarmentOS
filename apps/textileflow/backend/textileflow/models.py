@@ -669,6 +669,9 @@ class KnowledgeChunk(Scoped, Base):
     tsv: Mapped[Any] = mapped_column(
         TSVECTOR, Computed("to_tsvector('english', heading || ' ' || body)", persisted=True)
     )
+    # Set when the section reads like instructions to an AI. Such sections are never searched until a person
+    # has reviewed them; the text gives the reason.
+    held_reason: Mapped[str | None] = mapped_column(Text)
 
 
 class AiRun(Scoped, Base):

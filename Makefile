@@ -5,7 +5,7 @@ DEV := $(PY) scripts/dev.py
 WEB := apps/textileflow/frontend
 NODE_PATH := $(CURDIR)/.tools/node/bin:$(PATH)
 
-.PHONY: help bootstrap setup start stop seed reset test e2e lint evaluate backup restore demo models llm index
+.PHONY: help bootstrap setup start stop seed reset test e2e lint evaluate evaluate-ai backup restore demo models llm index
 
 help:  ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 12
@@ -43,6 +43,9 @@ lint:  ## ruff, ruff format check and mypy
 
 evaluate:  ## score extraction, invoice matching and document search; writes evaluations/textileflow
 	$(DEV) evaluate
+
+evaluate-ai:  ## score handbook answers with the real model (needs `make llm` running); writes evaluations/textileflow
+	TEXTILEFLOW_MODE=FULL_AI $(PY) scripts/evaluation/evaluate_answers.py
 
 backup:  ## dump databases and uploads to .data/backups/<UTC time>
 	$(DEV) backup
