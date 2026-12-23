@@ -16,6 +16,7 @@ test("finance runs invoice matching and disputes a discrepancy with a reason", a
   await expect(dialog.getByRole("heading", { name: `Invoice ${invoice}` })).toBeVisible();
   await expect(dialog.getByText("What does not match")).toBeVisible();
   await expect(dialog.getByText("Goods received")).toBeVisible();
+  await expect(dialog.getByText("AI dispute drafts are off in Offline demo mode")).toBeVisible();
   await dialog.getByLabel("Dispute with the supplier").check();
   await dialog.getByLabel("Reason").fill("Billed above the purchase order; credit note requested");
   await dialog.getByRole("button", { name: "Record decision" }).click();

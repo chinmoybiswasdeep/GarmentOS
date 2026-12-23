@@ -327,8 +327,12 @@ def test(args: argparse.Namespace) -> None:
 
 
 def e2e(args: argparse.Namespace) -> None:
-    """Browser tests against their own database, API and web build. The demo data is not touched."""
+    """Browser tests against their own database, API and web build. The demo data is not touched.
 
+    The API runs in OFFLINE_DEMO mode, whatever .env says, so the tests do not depend on a model.
+    E2E_FULL_AI=1 runs it in FULL_AI mode instead, for e2e/ai-full.spec.ts (needs `make llm`).
+    """
+    os.environ["TEXTILEFLOW_MODE"] = "FULL_AI" if os.environ.get("E2E_FULL_AI") == "1" else "OFFLINE_DEMO"
     db_start()
     with admin_connection() as c:
         c.execute("DROP DATABASE IF EXISTS textileflow_e2e WITH (FORCE)")

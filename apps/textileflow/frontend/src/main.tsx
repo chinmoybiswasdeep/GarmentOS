@@ -6,12 +6,14 @@ import { RouterProvider } from "react-router/dom";
 import { Shell } from "@/components/shell";
 import { NotFound } from "@/components/ui";
 import { queryClient } from "@/lib/api";
+import { AiRun, AiRuns } from "@/pages/ai-runs";
 import Approvals from "@/pages/approvals";
 import Audit from "@/pages/audit";
 import Catalogue from "@/pages/catalogue";
 import Document from "@/pages/document";
 import Documents from "@/pages/documents";
 import Finance from "@/pages/finance";
+import Handbook from "@/pages/handbook";
 import Inventory from "@/pages/inventory";
 import Login from "@/pages/login";
 import Order from "@/pages/order";
@@ -38,6 +40,9 @@ const router = createBrowserRouter([
       { path: "suppliers", Component: Suppliers },
       { path: "catalogue", Component: Catalogue },
       { path: "finance", Component: Finance },
+      { path: "handbook", Component: Handbook },
+      { path: "ai", Component: AiRuns },
+      { path: "ai/:id", Component: AiRun },
       { path: "audit", Component: Audit },
       { path: "*", Component: NotFound },
     ],

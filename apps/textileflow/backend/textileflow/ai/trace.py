@@ -30,6 +30,7 @@ class Trace:
     ):
         info = provider.describe()
         self.ctx, self.started = ctx, time.perf_counter()
+        self.mark = self.started  # each step is timed from the end of the previous one
         self.run = AiRun(
             factory_id=ctx.factory_id,
             user_id=ctx.user.id,
@@ -55,10 +56,16 @@ class Trace:
         output: dict | None = None,
         *,
         error: str | None = None,
-        latency_ms: int = 0,
+        latency_ms: int | None = None,
         reply: provider.Reply | None = None,
     ) -> None:
         self.position += 1
+        now = time.perf_counter()
+        if reply:
+            latency_ms = reply.latency_ms
+        elif latency_ms is None:
+            latency_ms = round((now - self.mark) * 1000)
+        self.mark = now
         tokens = (reply.prompt_tokens, reply.completion_tokens) if reply else (0, 0)
         self.run.prompt_tokens += tokens[0]
         self.run.completion_tokens += tokens[1]
@@ -71,7 +78,7 @@ class Trace:
                 input=redact(inputs),
                 output=redact(output) if output is not None else None,
                 error=error,
-                latency_ms=reply.latency_ms if reply else latency_ms,
+                latency_ms=latency_ms,
                 prompt_tokens=tokens[0],
                 completion_tokens=tokens[1],
             )

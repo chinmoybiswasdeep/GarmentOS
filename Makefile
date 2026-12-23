@@ -5,7 +5,7 @@ DEV := $(PY) scripts/dev.py
 WEB := apps/textileflow/frontend
 NODE_PATH := $(CURDIR)/.tools/node/bin:$(PATH)
 
-.PHONY: help bootstrap setup start stop seed reset test e2e lint evaluate evaluate-ai backup restore demo models llm index
+.PHONY: e2e-ai help bootstrap setup start stop seed reset test e2e lint evaluate evaluate-ai backup restore demo models llm index
 
 help:  ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 12
@@ -35,6 +35,9 @@ test:  ## Python tests, then the TypeScript type check
 
 e2e:  ## browser tests on their own database and ports (8011, 3011)
 	$(DEV) e2e
+
+e2e-ai:  ## browser tests of the AI screens with the real local model (needs `make llm` running)
+	E2E_FULL_AI=1 $(DEV) e2e ai-full
 
 lint:  ## ruff, ruff format check and mypy
 	.venv/bin/ruff check .

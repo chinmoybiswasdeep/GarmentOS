@@ -1,4 +1,4 @@
-import { useNavigate, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { Suspense, useEffect, useState } from "react";
 import { useUser } from "@/components/shell";
 import { Dialog, Empty, Field, Heading, Load, Loading, Pager, Problem, Sheet, Tag, useSettled } from "@/components/ui";
@@ -113,6 +113,7 @@ function Detail({ id, onClose, done }: { id: number; onClose: () => void; done: 
               <div className="lg:col-span-2"><Lines title="Invoice" rows={d.invoice.lines} columns={[["Line", (r) => material(r) || r.description], ["Quantity", (r) => number(r.quantity, 2), true], ["Price", (r) => number(r.unit_price, 4), true], ["Amount", (r) => number(r.amount, 2), true]]} /></div>
             </div>
             {d.review && <p><Tag value={d.review} tone={REVIEW[d.review]} /> by {d.reviewed_by}, {dateTime(d.reviewed_at)}: {d.review_comment}</p>}
+            {d.can_review && d.status === "DISCREPANCY" && <Draft id={id} />}
             {d.can_review && <form onSubmit={submit} className="border-t border-line pt-3">
               <fieldset className="mb-3"><legend className="mb-1 font-medium">Decision</legend>
                 <label className="mr-4"><input type="radio" name="decision" value="DISPUTED" checked={decision === "DISPUTED"} onChange={() => setDecision("DISPUTED")} /> Dispute with the supplier</label>
@@ -128,6 +129,32 @@ function Detail({ id, onClose, done }: { id: number; onClose: () => void; done: 
         );
       }}</Load>
     </Dialog>
+  );
+}
+
+/** Ask the local model for a dispute draft. It waits for another person's approval and is never sent. */
+function Draft({ id }: { id: number }) {
+  const user = useUser();
+  const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<any>();
+  const [error, setError] = useState<ApiError>();
+  if (user.mode !== "FULL_AI") return <p className="text-dim">AI dispute drafts are off in {words(user.mode)} mode.</p>;
+  async function draft() {
+    setBusy(true); setError(undefined);
+    try { setResult(await api(`/finance/matches/${id}/dispute-draft`, {})); } catch (e) { setError(e as ApiError); }
+    setBusy(false);
+  }
+  return (
+    <section className="rounded border border-line p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-dim">A local model can draft a note and a supplier letter from these records and the finance handbook. Someone else with finance rights must approve it.</p>
+        <button className="btn" disabled={busy} onClick={draft}>{busy ? "Drafting, up to 2 minutes…" : "Draft dispute with AI"}</button>
+      </div>
+      {error && <div className="mt-2"><Problem error={error} /></div>}
+      {result && (result.status === "AWAITING_APPROVAL"
+        ? <p className="mt-2"><Tag value={result.status} /> The draft passed the checks. <Link className="link" to={`/ai/${result.run_id}`}>Read the draft (run {result.run_id})</Link></p>
+        : <p className="mt-2"><Tag value={result.status} /> {result.error} <Link className="link" to={`/ai/${result.run_id}`}>See what happened</Link></p>)}
+    </section>
   );
 }
 

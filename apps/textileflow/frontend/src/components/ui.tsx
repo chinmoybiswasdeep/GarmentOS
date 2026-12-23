@@ -10,6 +10,7 @@ const STATUS: Record<string, keyof typeof TONES> = {
   IN_PRODUCTION: "info", QUALITY_CONTROL: "info", PACKAGING: "info", READY_TO_SHIP: "info", SHIPPED: "good", COMPLETED: "good", CANCELLED: "bad",
   NEEDS_REVIEW: "warn", COMMITTED: "good", REJECTED: "bad", FAILED: "bad", STORED: "plain", PENDING: "warn", CHANGES_REQUESTED: "warn", STALE: "bad",
   VALID: "good", UNCERTAIN: "warn", MISSING: "bad", INVALID: "bad",
+  RUNNING: "info", AWAITING_APPROVAL: "warn", INSUFFICIENT_EVIDENCE: "warn",
 };
 export const Tag = ({ value, tone }: { value: string; tone?: keyof typeof TONES }) => (
   <span className={`inline-block rounded-sm px-1.5 py-0.5 text-xs font-medium whitespace-nowrap ${TONES[tone ?? STATUS[value] ?? "plain"]}`}>{words(value)}</span>
