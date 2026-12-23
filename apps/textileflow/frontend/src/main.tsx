@@ -1,0 +1,51 @@
+import { QueryClientProvider } from "@tanstack/react-query";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+import { Shell } from "@/components/shell";
+import { NotFound } from "@/components/ui";
+import { queryClient } from "@/lib/api";
+import Approvals from "@/pages/approvals";
+import Audit from "@/pages/audit";
+import Catalogue from "@/pages/catalogue";
+import Document from "@/pages/document";
+import Documents from "@/pages/documents";
+import Inventory from "@/pages/inventory";
+import Login from "@/pages/login";
+import Order from "@/pages/order";
+import OrderNew from "@/pages/order-new";
+import Orders from "@/pages/orders";
+import Overview from "@/pages/overview";
+import Suppliers from "@/pages/suppliers";
+import "./styles.css";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: Shell,
+    children: [
+      { index: true, Component: Overview },
+      { path: "login", Component: Login },
+      { path: "orders", Component: Orders },
+      { path: "orders/new", Component: OrderNew },
+      { path: "orders/:id", Component: Order },
+      { path: "documents", Component: Documents },
+      { path: "documents/:id", Component: Document },
+      { path: "approvals", Component: Approvals },
+      { path: "inventory", Component: Inventory },
+      { path: "suppliers", Component: Suppliers },
+      { path: "catalogue", Component: Catalogue },
+      { path: "audit", Component: Audit },
+      { path: "*", Component: NotFound },
+    ],
+  },
+]);
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>
+  </StrictMode>,
+);

@@ -195,7 +195,6 @@ def test_app_role_is_confined_to_its_own_database(app, admin, base_url):
     import uuid
 
     import psycopg
-
     from textileflow.db import get_engine
 
     with get_engine().connect() as c:
@@ -217,3 +216,25 @@ def test_app_role_is_confined_to_its_own_database(app, admin, base_url):
             psycopg.connect(url).close()
     finally:
         admin.execute(f'DROP DATABASE "{foreign}"')
+
+
+def test_session_reports_factory_time_zone_and_operating_mode(app, merch):
+    me = merch.get("/api/v1/session").json()
+    assert me["timezone"] == "Asia/Dhaka"
+    assert me["mode"] == "OFFLINE_DEMO"
+    assert TestClient(app).get("/health").json() == {"status": "ok", "mode": "OFFLINE_DEMO"}
+
+
+def test_timestamps_are_stored_with_time_zone(engine):
+    with engine.connect() as c:
+        naive = (
+            c.execute(
+                text(
+                    "SELECT table_name || '.' || column_name FROM information_schema.columns "
+                    "WHERE table_schema = 'public' AND data_type = 'timestamp without time zone'"
+                )
+            )
+            .scalars()
+            .all()
+        )
+    assert naive == []

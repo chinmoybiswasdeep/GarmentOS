@@ -1,5 +1,4 @@
-"use client";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigate, useSearchParams } from "react-router";
 import { Suspense, useState } from "react";
 import { useUser } from "@/components/shell";
 import { Dialog, Empty, Field, Heading, Load, Loading, Pager, Problem, Sheet, useSettled } from "@/components/ui";
@@ -8,13 +7,13 @@ import { api, type ApiError, date, dateTime, number, type Paged, useApi, words }
 const TABS = [["", "Materials"], ["short", "Short materials"], ["quarantine", "Quarantine"], ["finished", "Finished goods"], ["movements", "Movement ledger"], ["counts", "Count differences"]];
 
 function Inventory() {
-  const router = useRouter();
-  const view = useSearchParams().get("view") ?? "";
+  const navigate = useNavigate();
+  const view = useSearchParams()[0].get("view") ?? "";
   return (
     <>
       <Heading title="Inventory" note="Balances are always the sum of the movement ledger. TextileFlow owns this ledger until FactoryTrack is connected." />
       <nav aria-label="Inventory views" className="mb-3 flex flex-wrap gap-1 border-b border-line">{TABS.map(([key, label]) => (
-        <button key={key} aria-current={view === key ? "page" : undefined} onClick={() => router.replace(key ? `/inventory?view=${key}` : "/inventory")} className={`-mb-px cursor-pointer border-b-2 px-3 py-2 ${view === key ? "border-indigo font-medium" : "border-transparent text-dim hover:text-ink"}`}>{label}</button>))}</nav>
+        <button key={key} aria-current={view === key ? "page" : undefined} onClick={() => navigate(key ? `/inventory?view=${key}` : "/inventory", { replace: true })} className={`-mb-px cursor-pointer border-b-2 px-3 py-2 ${view === key ? "border-indigo font-medium" : "border-transparent text-dim hover:text-ink"}`}>{label}</button>))}</nav>
       {view === "finished" ? <Finished /> : view === "movements" ? <Movements /> : view === "counts" ? <Counts /> : <Materials view={view} />}
     </>
   );

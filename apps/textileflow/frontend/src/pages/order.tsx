@@ -1,6 +1,4 @@
-"use client";
-import Link from "next/link";
-import { useParams } from "next/navigation";
+import { Link, useParams } from "react-router";
 import { useState } from "react";
 import { Decision } from "@/components/decision";
 import { useUser } from "@/components/shell";
@@ -54,7 +52,7 @@ export default function OrderPage() {
             <Sheet title="Dates and progress"><dl className="grid grid-cols-2 gap-y-2 p-3 [&_dt]:text-dim">
               <dt>Ordered</dt><dd>{date(o.order_date)}</dd><dt>Delivery date</dt><dd>{date(o.delivery_date)}</dd><dt>Shipped</dt><dd>{date(o.shipped_date)}</dd>
               <dt>Pieces from line records</dt><dd className="tabular-nums">{number(o.production.good)} good, {number(o.production.defect)} defective</dd>
-              {o.source_document_id && <><dt>Source</dt><dd><Link className="link" href={`/documents/${o.source_document_id}`}>Purchase order document</Link></dd></>}
+              {o.source_document_id && <><dt>Source</dt><dd><Link className="link" to={`/documents/${o.source_document_id}`}>Purchase order document</Link></dd></>}
             </dl></Sheet>
             {o.margin && <Sheet title="Gross margin" note={o.margin.basis === "actual" ? "Actual material and line hours, in USD" : "Estimate from standard costs and minutes, in USD"}><table className="grid-table"><tbody>
               <tr><td>Revenue</td><td className="num">{number(o.margin.revenue_usd, 2)}</td></tr><tr><td>Material</td><td className="num">−{number(o.margin.material_usd, 2)}</td></tr>

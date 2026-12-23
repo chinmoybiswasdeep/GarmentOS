@@ -1,4 +1,3 @@
-"use client";
 import { type ReactNode, useState } from "react";
 import { type Paged, useApi } from "@/lib/api";
 import { Empty, Load, Pager, Sheet, useSettled } from "./ui";

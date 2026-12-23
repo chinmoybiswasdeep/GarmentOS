@@ -158,6 +158,7 @@ class Generator:
             business_date=c.as_of,
             labour_cost_per_minute_usd=D("0.0550"),
             overhead_rate=D("0.1200"),
+            timezone="Asia/Dhaka",
         )
         for currency, rate in FX.items():
             ds.textileflow["fx_rate"].append(

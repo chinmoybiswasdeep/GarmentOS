@@ -1,4 +1,3 @@
-"use client";
 import { SimpleList } from "@/components/simple-list";
 import { Heading } from "@/components/ui";
 import { number, words } from "@/lib/api";

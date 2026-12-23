@@ -1,11 +1,10 @@
-"use client";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router";
 import { useState } from "react";
 import { Field, Problem } from "@/components/ui";
 import { api, type ApiError } from "@/lib/api";
 
 export default function Login() {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [error, setError] = useState<ApiError>();
   const [busy, setBusy] = useState(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -14,7 +13,7 @@ export default function Login() {
     setError(undefined);
     try {
       await api("/session", new URLSearchParams(new FormData(e.currentTarget) as any));
-      router.replace("/");
+      navigate("/", { replace: true });
     } catch (err) { setError(err as ApiError); setBusy(false); }
   }
   return (

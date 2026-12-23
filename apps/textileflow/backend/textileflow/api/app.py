@@ -109,7 +109,7 @@ def create_app() -> FastAPI:
 
     @app.get("/health", tags=["operations"])
     def health() -> dict:
-        return {"status": "ok"}
+        return {"status": "ok", "mode": get_settings().mode}
 
     @app.get("/ready", tags=["operations"])
     def ready(db: Db) -> dict:
@@ -156,7 +156,12 @@ def create_app() -> FastAPI:
 
     @app.get("/api/v1/session", tags=["session"])
     def current(ctx: Ctx) -> dict:
-        return me(ctx.user) | {"factory": ctx.factory.name, "today": ctx.today}
+        return me(ctx.user) | {
+            "factory": ctx.factory.name,
+            "today": ctx.today,
+            "timezone": ctx.factory.timezone,
+            "mode": get_settings().mode,
+        }
 
     @app.delete("/api/v1/session", tags=["session"], status_code=204)
     def sign_out(response: Response) -> None:

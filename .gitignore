@@ -3,8 +3,8 @@
 .data/
 datasets/synthetic/
 node_modules/
-.next/
-.next-e2e/
+dist/
+dist-e2e/
 test-results/
 playwright-report/
 __pycache__/
@@ -14,4 +14,3 @@ __pycache__/
 *.egg-info/
 .env
 *.tsbuildinfo
-next-env.d.ts

@@ -128,6 +128,8 @@ class Factory(Base):
     business_date: Mapped[date | None]
     labour_cost_per_minute_usd: Mapped[Decimal] = mapped_column(Money)
     overhead_rate: Mapped[Decimal] = mapped_column(Numeric(6, 4))
+    # IANA zone used to display times. Storage is always UTC.
+    timezone: Mapped[str] = mapped_column(server_default="Asia/Dhaka")
 
 
 class Scoped:

@@ -1,5 +1,4 @@
-"use client";
-import Link from "next/link";
+import { Link } from "react-router";
 import { useState } from "react";
 import { SimpleList } from "@/components/simple-list";
 import { Dialog, Heading, Load } from "@/components/ui";
@@ -12,7 +11,7 @@ export default function Catalogue() {
     <>
       <Heading title="Buyers and products" />
       <div className="mb-3 flex gap-2">{(["buyers", "products"] as const).map((t) => <button key={t} aria-pressed={tab === t} className={`btn ${tab === t ? "border-indigo! bg-wash" : ""}`} onClick={() => setTab(t)}>{words(t)}</button>)}</div>
-      {tab === "buyers" ? <SimpleList key="b" path="/buyers" search="Buyer name or code" columns={[{ label: "Buyer", cell: (b) => <><Link className="link" href={`/orders?q=${encodeURIComponent(b.name)}`}>{b.name}</Link> <span className="text-dim">{b.code}</span></> }, { label: "Country", cell: (b) => b.country }, { label: "Currency", cell: (b) => b.currency },
+      {tab === "buyers" ? <SimpleList key="b" path="/buyers" search="Buyer name or code" columns={[{ label: "Buyer", cell: (b) => <><Link className="link" to={`/orders?q=${encodeURIComponent(b.name)}`}>{b.name}</Link> <span className="text-dim">{b.code}</span></> }, { label: "Country", cell: (b) => b.country }, { label: "Currency", cell: (b) => b.currency },
         { label: "Payment terms", num: true, cell: (b) => `${b.payment_terms_days} days` }, { label: "Active orders", num: true, cell: (b) => number(b.open_orders) }, { label: "All orders", num: true, cell: (b) => number(b.orders) }]} />
         : <SimpleList key="p" path="/products" search="Product name or code" columns={[{ label: "Product", cell: (p) => <button className="link cursor-pointer" onClick={() => setOpen(p.id)}>{p.code}</button> }, { label: "Category", cell: (p) => p.category }, { label: "Standard minutes", num: true, cell: (p) => number(p.standard_minutes, 2) }, { label: "List price (USD)", num: true, cell: (p) => number(p.list_price_usd, 2) }]} />}
       {open && <Product id={open} close={() => setOpen(undefined)} />}

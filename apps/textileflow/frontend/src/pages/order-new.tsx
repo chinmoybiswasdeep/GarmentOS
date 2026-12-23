@@ -1,5 +1,4 @@
-"use client";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router";
 import { useState } from "react";
 import { useUser } from "@/components/shell";
 import { Field, Heading, Load, Problem, Sheet, useSettled } from "@/components/ui";
@@ -9,7 +8,7 @@ type Line = { sku_id: number; code: string; quantity: string; unit_price: string
 
 export default function NewOrder() {
   const user = useUser();
-  const router = useRouter();
+  const navigate = useNavigate();
   const buyers = useApi<Paged<any>>("/buyers?size=100");
   const [form, setForm] = useState({ buyer_id: "", buyer_po_ref: "", order_date: user.today, delivery_date: "" });
   const [lines, setLines] = useState<Line[]>([]);
@@ -31,7 +30,7 @@ export default function NewOrder() {
     try {
       const order = await api("/orders", { ...form, buyer_id: Number(form.buyer_id), currency: buyer.currency,
         lines: lines.map((l) => ({ sku_id: l.sku_id, quantity: Number(l.quantity), unit_price: l.unit_price })) });
-      router.push(`/orders/${order.id}`);
+      navigate(`/orders/${order.id}`);
     } catch (err) { setError(err as ApiError); setBusy(false); }
   }
   return (

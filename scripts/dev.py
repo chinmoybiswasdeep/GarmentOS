@@ -294,13 +294,13 @@ def e2e(args: argparse.Namespace) -> None:
     args.size = "small"
     migrate()
     seed(args)
-    web_env = node_env() | {"TEXTILEFLOW_API_URL": "http://127.0.0.1:8011", "NEXT_DIST_DIR": ".next-e2e"}
-    subprocess.run(["npx", "next", "build"], cwd=FRONTEND, env=web_env, check=True, stdout=subprocess.DEVNULL)
+    web_env = node_env() | {"TEXTILEFLOW_API_URL": "http://127.0.0.1:8011", "VITE_OUT_DIR": "dist-e2e"}
+    subprocess.run(["npx", "vite", "build"], cwd=FRONTEND, env=web_env, check=True, stdout=subprocess.DEVNULL)
     with (DATA / "e2e-api.log").open("w") as log:
         children = [
             subprocess.Popen([x if x != "8010" else "8011" for x in api_command()], stderr=log),
             subprocess.Popen(
-                ["node", "node_modules/next/dist/bin/next", "start", "-p", "3011"],
+                ["npx", "vite", "preview", "--port", "3011", "--strictPort"],
                 cwd=FRONTEND,
                 env=web_env,
                 stdout=subprocess.DEVNULL,

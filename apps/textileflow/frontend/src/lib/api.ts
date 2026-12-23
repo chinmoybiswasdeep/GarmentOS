@@ -1,5 +1,4 @@
-"use client";
-import { useCallback, useEffect, useState } from "react";
+import { QueryClient, useQuery } from "@tanstack/react-query";
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public detail: Record<string, any> = {}, public correlationId = "") {
@@ -28,20 +27,19 @@ export async function api<T = any>(path: string, body?: unknown, method = body =
   return data as T;
 }
 
+export const queryClient = new QueryClient({
+  defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false, staleTime: 0 } },
+});
+
+/** Read an API path. A null path waits. After a change, call reload() or invalidate the path in queryClient. */
 export function useApi<T = any>(path: string | null) {
-  const [state, set] = useState<{ data?: T; error?: ApiError; loading: boolean }>({ loading: true });
-  const [turn, setTurn] = useState(0);
-  useEffect(() => {
-    if (!path) return;
-    let current = true;
-    set((s) => ({ ...s, loading: true }));
-    api<T>(path).then(
-      (data) => current && set({ data, loading: false }),
-      (error) => current && set({ error, loading: false }),
-    );
-    return () => { current = false; };
-  }, [path, turn]);
-  return { ...state, reload: useCallback(() => setTurn((n) => n + 1), []) };
+  const query = useQuery<T, ApiError>({ queryKey: [path], queryFn: () => api<T>(path!), enabled: path !== null });
+  return {
+    data: query.data,
+    error: query.error ?? undefined,
+    loading: path !== null && (query.isPending || query.isFetching),
+    reload: query.refetch,
+  };
 }
 
 export type Paged<T> = { items: T[]; total: number; page: number; size: number };
@@ -49,7 +47,13 @@ export type Paged<T> = { items: T[]; total: number; page: number; size: number }
 export const number = (v: any, digits = 0) =>
   v === null || v === undefined ? "–" : Number(v).toLocaleString("en-GB", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 export const money = (v: any, currency: string) => `${currency} ${number(v, 2)}`;
+// Times are stored in UTC and shown in the factory's own time zone, which the session supplies.
+let zone = "Asia/Dhaka";
+export const setTimeZone = (value: string) => { zone = value; };
 export const date = (v: string | null | undefined) =>
-  v ? new Date(v.length === 10 ? `${v}T00:00:00` : v).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "–";
-export const dateTime = (v: string) => new Date(v).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  !v ? "–" : v.length === 10
+    ? new Date(`${v}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+    : new Date(v).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: zone });
+export const dateTime = (v: string) =>
+  new Date(v).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: zone, timeZoneName: "short" });
 export const words = (v: string) => { const s = v.replaceAll("_", " ").toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };

@@ -1,5 +1,4 @@
-"use client";
-import Link from "next/link";
+import { Link } from "react-router";
 import { useState } from "react";
 import { Decision } from "@/components/decision";
 import { Empty, Heading, Load, Pager, Problem, Sheet, Tag } from "@/components/ui";
@@ -35,7 +34,7 @@ function Request({ a, reload }: { a: any; reload: () => void }) {
         <div><h2 className="font-semibold">{a.title}</h2>
           <p className="mt-0.5 text-dim"><Tag value={a.status} /> <span className="ml-1">Asked by {a.requested_by}, {dateTime(a.created_at)}. Version {a.entity_version}.</span></p>
           {a.assigned_to && <p className="text-dim">Assigned to {a.assigned_to}</p>}
-          {LINKS[a.entity_type] && <Link className="link" href={LINKS[a.entity_type](a.entity_id)}>Review the record</Link>}</div>
+          {LINKS[a.entity_type] && <Link className="link" to={LINKS[a.entity_type](a.entity_id)}>Review the record</Link>}</div>
         {a.can_decide ? <div className="flex flex-wrap gap-2"><Decision approvalId={a.id} version={a.entity_version} done={reload} /></div> : a.blocked_reason && <p className="max-w-60 text-dim">{a.blocked_reason}</p>}
       </div>
       <details className="mt-2"><summary className="cursor-pointer text-dim">History and comments ({a.events.length})</summary>

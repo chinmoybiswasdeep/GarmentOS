@@ -1,4 +1,3 @@
-"use client";
 import { useState } from "react";
 
 type Row = { month: string; on_time: number; late: number };

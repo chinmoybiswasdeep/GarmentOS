@@ -1,5 +1,5 @@
-"use client";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { Link } from "react-router";
 import { ApiError, words } from "@/lib/api";
 
 const TONES: Record<string, string> = {
@@ -39,6 +39,9 @@ export const Problem = ({ error, retry }: { error: ApiError; retry?: () => void 
   </div>
 );
 export const Loading = () => <p role="status" className="p-6 text-center text-dim">Loading…</p>;
+export const NotFound = () => (
+  <div className="p-6"><h1 className="mb-2 text-xl font-semibold">Page not found</h1><p className="text-dim">There is nothing at this address. <Link className="link" to="/">Go to the overview</Link></p></div>
+);
 export const Empty = ({ children }: { children: ReactNode }) => <p className="p-6 text-center text-dim">{children}</p>;
 
 export function Load<T>({ from, children }: { from: { data?: T; error?: ApiError; loading: boolean; reload: () => void }; children: (data: T) => ReactNode }) {

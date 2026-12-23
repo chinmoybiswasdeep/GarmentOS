@@ -1,11 +1,9 @@
-"use client";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
-import { api, ApiError, date, words } from "@/lib/api";
+import { Link, Outlet, useLocation, useNavigate } from "react-router";
+import { createContext, useContext, useEffect, useState } from "react";
+import { api, ApiError, date, queryClient, setTimeZone, words } from "@/lib/api";
 import { Loading, Problem } from "./ui";
 
-export type User = { id: number; name: string; role: string; permissions: string[]; factory: string; today: string };
+export type User = { id: number; name: string; role: string; permissions: string[]; factory: string; today: string; timezone: string; mode: string };
 const UserContext = createContext<User | null>(null);
 export const useUser = () => useContext(UserContext)!;
 
@@ -15,23 +13,25 @@ const NAV = [
   ["/suppliers", "Suppliers"], ["/catalogue", "Buyers and products"], ["/audit", "Audit trail", "audit.read"],
 ] as const;
 
-export function Shell({ children }: { children: ReactNode }) {
-  const path = usePathname();
-  const router = useRouter();
+const MODES: Record<string, string> = { OFFLINE_DEMO: "Offline demo", FULL_AI: "Full AI", FACTORY_PILOT: "Factory pilot" };
+
+export function Shell() {
+  const path = useLocation().pathname;
+  const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [error, setError] = useState<ApiError>();
   const [open, setOpen] = useState(false);
   const atLogin = path === "/login";
   useEffect(() => {
     if (atLogin) { setUser(null); return; }
-    if (!user) api<User>("/session").then(setUser, (e: ApiError) => (e.status === 401 ? router.replace("/login") : setError(e)));
-    const leave = () => { setUser(null); router.replace("/login"); };
+    if (!user) api<User>("/session").then((u) => { setTimeZone(u.timezone); setUser(u); }, (e: ApiError) => (e.status === 401 ? navigate("/login", { replace: true }) : setError(e)));
+    const leave = () => { setUser(null); queryClient.clear(); navigate("/login", { replace: true }); };
     window.addEventListener("signed-out", leave);
     return () => window.removeEventListener("signed-out", leave);
-  }, [atLogin, user, router]);
+  }, [atLogin, user, navigate]);
   useEffect(() => setOpen(false), [path]);
 
-  if (atLogin) return <>{children}</>;
+  if (atLogin) return <Outlet />;
   if (error) return <main className="p-6"><Problem error={error} retry={() => location.reload()} /></main>;
   if (!user) return <Loading />;
   return (
@@ -40,24 +40,24 @@ export function Shell({ children }: { children: ReactNode }) {
       <div className="min-h-dvh md:grid md:grid-cols-[13.5rem_1fr]">
         <aside className="bg-ink text-white md:sticky md:top-0 md:h-dvh md:overflow-y-auto">
           <div className="flex items-center justify-between px-4 py-3.5">
-            <Link href="/" className="leading-tight"><span className="block font-semibold">TextileFlow</span><span className="text-xs text-white/65">GarmentOS</span></Link>
+            <Link to="/" className="leading-tight"><span className="block font-semibold">TextileFlow</span><span className="text-xs text-white/65">GarmentOS</span></Link>
             <button className="rounded border border-white/40 px-3 py-1.5 md:hidden" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>Menu</button>
           </div>
           <nav id="nav" aria-label="Main" className={`${open ? "block" : "hidden"} pb-4 md:block`}>
             {NAV.filter(([, , need]) => !need || user.permissions.includes(need)).map(([href, label]) => {
               const here = href === "/" ? path === "/" : path.startsWith(href);
-              return <Link key={href} href={href} aria-current={here ? "page" : undefined}
+              return <Link key={href} to={href} aria-current={here ? "page" : undefined}
                 className={`block border-l-3 px-4 py-2 ${here ? "border-[#7db1f2] bg-white/10 font-medium" : "border-transparent text-white/80 hover:bg-white/5"}`}>{label}</Link>;
             })}
           </nav>
         </aside>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line bg-sheet px-4 py-2 md:px-6">
-            <p className="text-dim"><strong className="font-medium text-warn">Synthetic demo data.</strong> The demo clock is set to {date(user.today)}.</p>
+            <p className="text-dim"><strong className="font-medium text-warn">{MODES[user.mode] ?? user.mode} mode, synthetic data.</strong> The demo clock is set to {date(user.today)}. Times are shown in {user.timezone}.</p>
             <p className="flex items-center gap-3"><span>{user.name} <span className="text-dim">({words(user.role)})</span></span>
-              <button className="link" onClick={() => api("/session", undefined, "DELETE").finally(() => router.replace("/login"))}>Sign out</button></p>
+              <button className="link" onClick={() => api("/session", undefined, "DELETE").finally(() => { queryClient.clear(); navigate("/login", { replace: true }); })}>Sign out</button></p>
           </div>
-          <main id="main" className="mx-auto max-w-[88rem] p-4 md:p-6">{children}</main>
+          <main id="main" className="mx-auto max-w-[88rem] p-4 md:p-6"><Outlet /></main>
         </div>
       </div>
     </UserContext>

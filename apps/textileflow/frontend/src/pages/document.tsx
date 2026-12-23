@@ -1,6 +1,4 @@
-"use client";
-import Link from "next/link";
-import { useParams } from "next/navigation";
+import { Link, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import { Decision } from "@/components/decision";
 import { useUser } from "@/components/shell";
@@ -31,7 +29,7 @@ export default function DocumentPage() {
             {d.editable && <><button className="btn btn-main" disabled={d.open_fields > 0} onClick={() => change("submit", {}).catch(() => {})}>{d.open_fields ? `${d.open_fields} to check` : "Send for approval"}</button>
               <button className="btn btn-bad" onClick={() => setRejecting(true)}>Reject document</button></>}
             {d.approval_id && user.permissions.includes("order.approve") && <Decision approvalId={d.approval_id} version={d.version} done={from.reload} />}
-            {d.order && <Link className="btn btn-main" href={`/orders/${d.order.id}`}>Open {d.order.order_no}</Link>}
+            {d.order && <Link className="btn btn-main" to={`/orders/${d.order.id}`}>Open {d.order.order_no}</Link>}
           </Heading>
           {error && <div className="mb-4"><Problem error={error} /></div>}
           {d.error && <p className="mb-4 rounded border border-bad/40 bg-bad-wash p-3 text-bad">{d.error}</p>}
