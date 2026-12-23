@@ -20,6 +20,7 @@ import Order from "@/pages/order";
 import OrderNew from "@/pages/order-new";
 import Orders from "@/pages/orders";
 import Overview from "@/pages/overview";
+import { Inspection, Quality, QualityModel } from "@/pages/quality";
 import Suppliers from "@/pages/suppliers";
 import "./styles.css";
 
@@ -40,6 +41,9 @@ const router = createBrowserRouter([
       { path: "suppliers", Component: Suppliers },
       { path: "catalogue", Component: Catalogue },
       { path: "finance", Component: Finance },
+      { path: "quality", Component: Quality },
+      { path: "quality/model", Component: QualityModel },
+      { path: "quality/:id", Component: Inspection },
       { path: "handbook", Component: Handbook },
       { path: "ai", Component: AiRuns },
       { path: "ai/:id", Component: AiRun },

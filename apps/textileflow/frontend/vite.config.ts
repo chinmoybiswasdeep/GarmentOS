@@ -4,7 +4,11 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
 // The browser calls /api on its own origin; Vite forwards it to the API, so the session cookie stays first-party.
-const api = { "/api": { target: process.env.TEXTILEFLOW_API_URL ?? "http://127.0.0.1:8010" } };
+// /vqc/api goes to the VisionQC API, a separate service with its own database.
+const api = {
+  "/api": { target: process.env.TEXTILEFLOW_API_URL ?? "http://127.0.0.1:8010" },
+  "/vqc": { target: process.env.VISIONQC_API_URL ?? "http://127.0.0.1:8020", rewrite: (p: string) => p.replace(/^\/vqc/, "") },
+};
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

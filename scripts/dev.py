@@ -385,7 +385,17 @@ def e2e(args: argparse.Namespace) -> None:
     db_start()
     with admin_connection() as c:
         c.execute("DROP DATABASE IF EXISTS textileflow_e2e WITH (FORCE)")
+        c.execute("DROP DATABASE IF EXISTS visionqc_e2e WITH (FORCE)")
     create_database("textileflow_e2e", owner="textileflow")
+    create_database("visionqc_e2e", owner="visionqc")
+    os.environ["VISIONQC_DATABASE_URL"] = app_url(
+        "visionqc", os.environ["VISIONQC_DB_PASSWORD"], "visionqc_e2e"
+    )
+    os.environ["VISIONQC_IMAGE_DIR"] = str(DATA / "visionqc-e2e-images")
+    os.environ["VISIONQC_IDENTITY_URL"] = "http://127.0.0.1:8011/api/v1/session"
+    shutil.rmtree(DATA / "visionqc-e2e-images", ignore_errors=True)
+    if not (Path(os.environ["VISIONQC_MODEL_DIR"]) / "current").exists():
+        fit_vision(args)  # the e2e tests inspect real images, so they need a fitted model
     os.environ["TEXTILEFLOW_DATABASE_URL"] = (
         os.environ["TEXTILEFLOW_DATABASE_URL"].rsplit("/", 1)[0] + "/textileflow_e2e"
     )
@@ -394,11 +404,16 @@ def e2e(args: argparse.Namespace) -> None:
     args.size = "small"
     migrate()
     seed(args)
-    web_env = node_env() | {"TEXTILEFLOW_API_URL": "http://127.0.0.1:8011", "VITE_OUT_DIR": "dist-e2e"}
+    web_env = node_env() | {
+        "TEXTILEFLOW_API_URL": "http://127.0.0.1:8011",
+        "VISIONQC_API_URL": "http://127.0.0.1:8021",
+        "VITE_OUT_DIR": "dist-e2e",
+    }
     subprocess.run(["npx", "vite", "build"], cwd=FRONTEND, env=web_env, check=True, stdout=subprocess.DEVNULL)
     with (DATA / "e2e-api.log").open("w") as log:
         children = [
             subprocess.Popen([x if x != "8010" else "8011" for x in api_command()], stderr=log),
+            subprocess.Popen(vqc_command("8021"), stderr=log),
             subprocess.Popen(
                 ["npx", "vite", "preview", "--port", "3011", "--strictPort"],
                 cwd=FRONTEND,
@@ -407,7 +422,9 @@ def e2e(args: argparse.Namespace) -> None:
             ),
         ]
         try:
-            wait_for("http://127.0.0.1:8011/ready", "http://localhost:3011/login")
+            wait_for(
+                "http://127.0.0.1:8011/ready", "http://127.0.0.1:8021/ready", "http://localhost:3011/login"
+            )
             code = subprocess.run(
                 ["npx", "playwright", "test", *args.extra], cwd=FRONTEND, env=web_env, check=False
             ).returncode

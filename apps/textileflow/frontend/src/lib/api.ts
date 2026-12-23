@@ -10,7 +10,8 @@ export async function api<T = any>(path: string, body?: unknown, method = body =
   const form = body instanceof FormData || body instanceof URLSearchParams;
   let response: Response;
   try {
-    response = await fetch(`/api/v1${path}`, {
+    // Paths under /vqc/ go to the VisionQC service (see vite.config.ts); the rest to TextileFlow.
+    response = await fetch(path.startsWith("/vqc/") ? path : `/api/v1${path}`, {
       method,
       headers: { "X-Requested-With": "textileflow", ...(body && !form ? { "Content-Type": "application/json" } : {}) },
       body: body === undefined ? undefined : form ? (body as BodyInit) : JSON.stringify(body),

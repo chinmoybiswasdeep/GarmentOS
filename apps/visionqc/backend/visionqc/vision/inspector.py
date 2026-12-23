@@ -162,10 +162,11 @@ class Inspector:
 
 
 def heatmap(amap: np.ndarray, policy: Policy) -> bytes:
-    """A colour map with transparency, scaled so the review threshold sits a third of the way up."""
-    scale = np.clip(amap / (policy.review_from * 1.5), 0, 1)
+    """Colour where the score nears or passes the review threshold; elsewhere fully transparent."""
+    scale = np.clip(amap / policy.reject_from, 0, 1)
     colour = cv2.applyColorMap((scale * 255).astype(np.uint8), cv2.COLORMAP_INFERNO)
-    alpha = (np.clip((scale - 0.35) / 0.65, 0, 1) * 200).astype(np.uint8)
+    start = 0.8 * policy.review_from / policy.reject_from  # nothing shows below 80% of the review line
+    alpha = (np.clip((scale - start) / (1 - start), 0, 1) * 190).astype(np.uint8)
     ok, png = cv2.imencode(".png", np.dstack([colour, alpha]))
     if not ok:
         raise RuntimeError("Could not encode the heat map")
