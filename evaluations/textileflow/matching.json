@@ -1,0 +1,52 @@
+{
+  "evaluated_at_utc": "2026-12-23T00:49:45+00:00",
+  "rules_version": "1",
+  "price_tolerance": "0.005",
+  "seeds": [
+    201,
+    202,
+    203
+  ],
+  "preset": "medium",
+  "supplier_invoices": 8229,
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "by_issue": {
+    "DUPLICATE_INVOICE": {
+      "true_positive": 90,
+      "false_negative": 0,
+      "false_positive": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "PRICE_ABOVE_ORDER": {
+      "true_positive": 80,
+      "false_negative": 0,
+      "false_positive": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "QUANTITY_OVER_RECEIPT": {
+      "true_positive": 152,
+      "false_negative": 0,
+      "false_positive": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "UNSUPPORTED_CHARGE": {
+      "true_positive": 67,
+      "false_negative": 0,
+      "false_positive": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "any_discrepancy": {
+    "true_positive": 387,
+    "false_negative": 0,
+    "false_positive": 0,
+    "true_negative": 7842,
+    "precision": 1.0,
+    "recall": 1.0
+  },
+  "errors": []
+}

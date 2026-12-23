@@ -11,6 +11,7 @@ import Audit from "@/pages/audit";
 import Catalogue from "@/pages/catalogue";
 import Document from "@/pages/document";
 import Documents from "@/pages/documents";
+import Finance from "@/pages/finance";
 import Inventory from "@/pages/inventory";
 import Login from "@/pages/login";
 import Order from "@/pages/order";
@@ -36,6 +37,7 @@ const router = createBrowserRouter([
       { path: "inventory", Component: Inventory },
       { path: "suppliers", Component: Suppliers },
       { path: "catalogue", Component: Catalogue },
+      { path: "finance", Component: Finance },
       { path: "audit", Component: Audit },
       { path: "*", Component: NotFound },
     ],

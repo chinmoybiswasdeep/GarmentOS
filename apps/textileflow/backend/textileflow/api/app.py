@@ -17,7 +17,7 @@ from ..errors import DomainError
 from ..models import User
 from ..security import GRANTS, issue_token, throttle, verify_password
 from ..services import stock
-from . import approvals, catalogue, documents, inventory, orders
+from . import approvals, catalogue, documents, finance, inventory, orders
 from .deps import COOKIE, Ctx, Db, Unauthenticated
 
 log = logging.getLogger("textileflow")
@@ -169,6 +169,6 @@ def create_app() -> FastAPI:
     def sign_out(response: Response) -> None:
         response.delete_cookie(COOKIE)
 
-    for module in (catalogue, orders, inventory, documents, approvals):
+    for module in (catalogue, orders, inventory, documents, approvals, finance):
         app.include_router(module.router, prefix="/api/v1")
     return app

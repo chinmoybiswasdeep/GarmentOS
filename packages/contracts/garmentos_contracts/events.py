@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
@@ -66,6 +67,18 @@ class InventoryUpdated(Payload):
     uom: str
 
 
+class InvoiceReconciliationCompleted(Payload):
+    """A supplier invoice reached a final match state: matched by the rules, or accepted or disputed by finance."""
+
+    invoice_no: str
+    supplier_po_no: str
+    outcome: Literal["MATCHED", "ACCEPTED", "DISPUTED"]
+    issue_codes: list[str]
+    amount_at_risk: Decimal
+    currency: str
+    rules_version: str
+
+
 EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("order.created", 1): OrderCreated,
     ("order.approved", 1): OrderApproved,
@@ -73,11 +86,12 @@ EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("order.cancelled", 1): OrderCancelled,
     ("material.requirement.created", 1): MaterialRequirementCreated,
     ("inventory.updated", 1): InventoryUpdated,
+    ("invoice.reconciliation.completed", 1): InvoiceReconciliationCompleted,
 }
 
 PLANNED_EVENTS = frozenset(
     """procurement.requested procurement.approved production.schedule.created production.order.released
-    invoice.reconciliation.completed quality.inspection.requested quality.inspection.completed
+    quality.inspection.requested quality.inspection.completed
     quality.review.required quality.review.completed quality.batch.quarantined quality.batch.released
     material.received material.moved material.consumed material.split material.merged
     transport.task.created transport.task.completed production.stage.completed device.health.updated

@@ -28,6 +28,7 @@ class Perm(StrEnum):
     STOCK_WRITE = "stock.write"
     STOCK_APPROVE = "stock.approve"
     FINANCE_READ = "finance.read"
+    FINANCE_WRITE = "finance.write"
     AUDIT_READ = "audit.read"
 
 
@@ -44,6 +45,7 @@ GRANTS: dict[Perm, set[R]] = {
     Perm.STOCK_WRITE: _BOSS | {R.WAREHOUSE},
     Perm.STOCK_APPROVE: _BOSS | {R.PRODUCTION},
     Perm.FINANCE_READ: _BOSS | {R.FINANCE, R.MERCHANDISER, R.AUDITOR},
+    Perm.FINANCE_WRITE: _BOSS | {R.FINANCE},
     Perm.AUDIT_READ: _BOSS | {R.AUDITOR},
 }
 

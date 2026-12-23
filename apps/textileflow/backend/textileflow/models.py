@@ -380,6 +380,27 @@ class Invoice(Scoped, Base):
     total: Mapped[Decimal] = mapped_column(Money)
 
 
+class InvoiceMatch(Scoped, Base):
+    """The latest three-way match of a supplier invoice, and a finance reviewer's decision on it."""
+
+    __tablename__ = "invoice_match"
+    __table_args__ = (
+        CheckConstraint("status IN ('MATCHED', 'DISCREPANCY')", name="status"),
+        CheckConstraint("review IS NULL OR review IN ('ACCEPTED', 'DISPUTED')", name="review"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    invoice_id: Mapped[int] = mapped_column(ForeignKey("invoice.id"), unique=True)
+    status: Mapped[str] = mapped_column(String(16), index=True)
+    issues: Mapped[dict[str, Any]]  # {"items": [issue, ...]}
+    amount_at_risk: Mapped[Decimal] = mapped_column(Money)
+    rules_version: Mapped[str]
+    checked_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    review: Mapped[str | None] = mapped_column(String(16))
+    review_comment: Mapped[str | None] = mapped_column(Text)
+    reviewed_by: Mapped[int | None] = mapped_column(ForeignKey("app_user.id"))
+    reviewed_at: Mapped[datetime | None]
+
+
 class InvoiceLine(Base):
     __tablename__ = "invoice_line"
     id: Mapped[int] = mapped_column(primary_key=True)

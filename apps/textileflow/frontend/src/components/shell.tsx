@@ -10,7 +10,7 @@ export const useUser = () => useContext(UserContext)!;
 // Only what works today is listed. Other GarmentOS areas appear here when they are built.
 const NAV = [
   ["/", "Overview"], ["/orders", "Orders"], ["/documents", "Documents"], ["/approvals", "Approvals"], ["/inventory", "Inventory"],
-  ["/suppliers", "Suppliers"], ["/catalogue", "Buyers and products"], ["/audit", "Audit trail", "audit.read"],
+  ["/suppliers", "Suppliers"], ["/catalogue", "Buyers and products"], ["/finance", "Invoice matching", "finance.read"], ["/audit", "Audit trail", "audit.read"],
 ] as const;
 
 const MODES: Record<string, string> = { OFFLINE_DEMO: "Offline demo", FULL_AI: "Full AI", FACTORY_PILOT: "Factory pilot" };
