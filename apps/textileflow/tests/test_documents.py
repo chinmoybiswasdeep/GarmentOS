@@ -308,3 +308,14 @@ def test_cells_joined_by_ocr_are_split_again(joined):
 def test_a_title_is_not_read_as_a_label():
     content = reader.read(b"Buyer Order Sheet - Purchase Order\nCustomer: Acme\n", "text/plain", 5)
     assert extract.extract_purchase_order(content)["buyer_name"].value == "Acme"
+
+
+@pytest.mark.parametrize("item", ["ItemCode", "Item Code", "item  code"])
+def test_column_headers_survive_dropped_spaces(item):
+    """OCR read "Item Code" as "ItemCode" on 0023_purchase_order.png, and the order line vanished."""
+    header = reader.TableRow(["#", item, "Colour", "Size", "Qty", "UnitPrice", "LineTotal"], 1, "row 1")
+    row = reader.TableRow(["1", "ST-0024-BLA-L", "Black", "L", "400", "7.40", "2,960.00"], 1, "row 2")
+    found = extract.extract_purchase_order(reader.Content("image/png", "ocr", rows=[header, row]))
+    assert found["lines.1.sku_code"].value == "ST-0024-BLA-L"
+    assert (found["lines.1.quantity"].value, found["lines.1.unit_price"].value) == ("400", "7.40")
+    assert found["lines.1.amount"].value == "2960.00"
