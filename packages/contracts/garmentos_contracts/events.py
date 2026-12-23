@@ -79,6 +79,33 @@ class InvoiceReconciliationCompleted(Payload):
     rules_version: str
 
 
+class QualityInspectionCompleted(Payload):
+    """VisionQC scored an image, or refused it as unusable. The decision is the model's recommendation."""
+
+    inspection_id: int
+    station_code: str
+    source: Literal["UPLOAD", "REPLAY", "SIMULATED"]
+    batch_ref: str | None = None
+    order_ref: str | None = None
+    status: Literal["SCORED", "UNUSABLE"]
+    score: float | None = None
+    decision: Literal["ACCEPT", "MANUAL_REVIEW", "REJECT"] | None = None
+    model_version: str
+    image_sha256: str
+
+
+class QualityReviewCompleted(Payload):
+    """A person decided what happens to an inspected item. Only this, never the model alone, may reject."""
+
+    inspection_id: int
+    batch_ref: str | None = None
+    order_ref: str | None = None
+    model_decision: Literal["ACCEPT", "MANUAL_REVIEW", "REJECT"]
+    disposition: Literal["ACCEPT", "REJECT", "REPAIR_RECOMMENDED"]
+    reviewer_id: int
+    model_version: str
+
+
 EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("order.created", 1): OrderCreated,
     ("order.approved", 1): OrderApproved,
@@ -87,12 +114,14 @@ EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("material.requirement.created", 1): MaterialRequirementCreated,
     ("inventory.updated", 1): InventoryUpdated,
     ("invoice.reconciliation.completed", 1): InvoiceReconciliationCompleted,
+    ("quality.inspection.completed", 1): QualityInspectionCompleted,
+    ("quality.review.completed", 1): QualityReviewCompleted,
 }
 
 PLANNED_EVENTS = frozenset(
     """procurement.requested procurement.approved production.schedule.created production.order.released
-    quality.inspection.requested quality.inspection.completed
-    quality.review.required quality.review.completed quality.batch.quarantined quality.batch.released
+    quality.inspection.requested
+    quality.review.required quality.batch.quarantined quality.batch.released
     material.received material.moved material.consumed material.split material.merged
     transport.task.created transport.task.completed production.stage.completed device.health.updated
     shipment.completed""".split()

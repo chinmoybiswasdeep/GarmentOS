@@ -158,6 +158,7 @@ def create_app() -> FastAPI:
     @app.get("/api/v1/session", tags=["session"])
     def current(ctx: Ctx) -> dict:
         return me(ctx.user) | {
+            "factory_id": ctx.factory.id,
             "factory": ctx.factory.name,
             "today": ctx.today,
             "timezone": ctx.factory.timezone,

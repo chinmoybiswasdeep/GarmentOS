@@ -5,7 +5,7 @@ DEV := $(PY) scripts/dev.py
 WEB := apps/textileflow/frontend
 NODE_PATH := $(CURDIR)/.tools/node/bin:$(PATH)
 
-.PHONY: e2e-ai help bootstrap setup start stop seed reset test e2e lint evaluate evaluate-ai backup restore demo models llm index
+.PHONY: fit-vision e2e-ai help bootstrap setup start stop seed reset test e2e lint evaluate evaluate-ai backup restore demo models llm index
 
 help:  ## list the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | sed 's/:.*## /\t/' | expand -t 12
@@ -42,7 +42,7 @@ e2e-ai:  ## browser tests of the AI screens with the real local model (needs `ma
 lint:  ## ruff, ruff format check and mypy
 	.venv/bin/ruff check .
 	.venv/bin/ruff format --check .
-	.venv/bin/mypy apps/textileflow/backend/textileflow packages/contracts/garmentos_contracts
+	.venv/bin/mypy apps/textileflow/backend/textileflow apps/visionqc/backend/visionqc packages/contracts/garmentos_contracts
 
 evaluate:  ## score extraction, invoice matching and document search; writes evaluations/textileflow
 	$(DEV) evaluate
@@ -57,8 +57,11 @@ restore:  ## restore BACKUP=<folder> (asks first); DATABASE=<name> restores besi
 	@test -n "$(BACKUP)" || (echo "Usage: make restore BACKUP=<folder under .data/backups> [DATABASE=name]"; exit 2)
 	$(DEV) restore "$(BACKUP)" --database $(or $(DATABASE),textileflow)
 
-models:  ## download the local chat model (2.28 GB, Apple silicon) and embedding model (67 MB)
+models:  ## download the local chat model (2.28 GB, Apple silicon), embedding model (67 MB) and vision backbone (47 MB)
 	$(DEV) models
+
+fit-vision:  ## fit VisionQC's anomaly model on synthetic fabric images (needs `make models`)
+	$(DEV) fit-vision
 
 llm:  ## run the local model server on 127.0.0.1:8090 in this terminal (for TEXTILEFLOW_MODE=FULL_AI)
 	$(DEV) llm

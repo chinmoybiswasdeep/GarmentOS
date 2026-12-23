@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKEND = ROOT / "apps/textileflow/backend"
+VQC_BACKEND = ROOT / "apps/visionqc/backend"
 FRONTEND = ROOT / "apps/textileflow/frontend"
 DATA, ENV = ROOT / ".data", ROOT / ".env"
 PG_PORT = "54329"
@@ -26,7 +27,7 @@ PG_PORT = "54329"
 
 # Each application gets its own database, owned by its own login role. Roles are not superusers and
 # cannot create databases or roles; PUBLIC may not connect, so no application can open another's data.
-APPS = ["textileflow"]
+APPS = ["textileflow", "visionqc"]
 
 
 def admin_url(password: str) -> str:
@@ -52,12 +53,16 @@ def load_env() -> dict[str, str]:
         "TEXTILEFLOW_UPLOAD_DIR": lambda: str(DATA / "uploads"),
         "DEMO_PASSWORD": lambda: secrets.token_urlsafe(9),
         "TEXTILEFLOW_EMBED_MODEL_DIR": lambda: str(ROOT / ".tools/models/embed"),
+        "VISIONQC_DB_PASSWORD": lambda: secrets.token_hex(16),
+        "VISIONQC_MODEL_DIR": lambda: str(DATA / "visionqc/models"),
+        "VISIONQC_IMAGE_DIR": lambda: str(DATA / "visionqc/images"),
     }
     added = [k for k in wanted if k not in values]
     values |= {k: wanted[k]() for k in added}
     urls = {
         "GARMENTOS_ADMIN_DATABASE_URL": admin_url(values["POSTGRES_PASSWORD"]),
         "TEXTILEFLOW_DATABASE_URL": app_url("textileflow", values["TEXTILEFLOW_DB_PASSWORD"]),
+        "VISIONQC_DATABASE_URL": app_url("visionqc", values["VISIONQC_DB_PASSWORD"]),
     }
     changed = [k for k, v in urls.items() if values.get(k) != v]
     values |= urls
@@ -154,8 +159,8 @@ def create_database(name: str, owner: str) -> None:
 
     url = os.environ["GARMENTOS_ADMIN_DATABASE_URL"].rsplit("/", 1)[0] + f"/{name}"
     with psycopg.connect(url) as c:
-        # pgvector can only be installed by a superuser; the application role then uses it.
-        c.execute("CREATE EXTENSION IF NOT EXISTS vector")
+        if owner == "textileflow":  # pgvector can only be installed by a superuser; the role then uses it
+            c.execute("CREATE EXTENSION IF NOT EXISTS vector")
         foreign = c.execute(
             "SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tableowner<>%s", (owner,)
         ).fetchone()
@@ -172,7 +177,8 @@ def db_stop(_: argparse.Namespace) -> None:
 
 
 def migrate(_: argparse.Namespace | None = None) -> None:
-    subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=BACKEND, check=True)
+    for folder in (BACKEND, VQC_BACKEND):
+        subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=folder, check=True)
 
 
 def generate(args: argparse.Namespace) -> None:
@@ -200,6 +206,7 @@ def seed(args: argparse.Namespace) -> None:
     counts = load_dataset(get_engine(), folder)
     emails = create_demo_users(get_engine(), os.environ["DEMO_PASSWORD"])
     index(args)
+    seed_visionqc()
     print(f"Loaded {sum(counts.values()):,} rows. Sign in with the DEMO_PASSWORD from .env as one of:")
     print("\n".join(f"  {e}" for e in emails))
 
@@ -221,6 +228,32 @@ def index(args: argparse.Namespace) -> None:
     print("Handbook: " + ", ".join(f"{k} {v}" for k, v in results.items()))
 
 
+def seed_visionqc() -> None:
+    from visionqc.db import get_engine
+    from visionqc.seed import load
+
+    load(get_engine())
+    if not (Path(os.environ["VISIONQC_MODEL_DIR"]) / "current").exists():
+        print("VisionQC has no fitted model yet: run `make models`, then `make fit-vision`.")
+
+
+def fit_vision(_: argparse.Namespace) -> None:
+    """Generate the synthetic fabric images if missing, fit PatchCore and set its thresholds."""
+    from visionqc.vision.inspector import fit
+
+    dataset = ROOT / "datasets/synthetic/fabric"
+    if not (dataset / "manifest.json").exists():
+        subprocess.run(
+            [sys.executable, "-m", "garmentos_demo_data.fabric", "--out", str(dataset)], check=True
+        )
+    meta = fit(dataset, MODELS_DIR / "vision", Path(os.environ["VISIONQC_MODEL_DIR"]))
+    p = meta["policy"]
+    print(
+        f"Fitted {meta['version']} on {meta['dataset']['train_images']} synthetic images in "
+        f"{meta['fit']['fit_seconds']} s. Review from score {p['review_from']:.3f}, propose rejection from {p['reject_from']:.3f}."
+    )
+
+
 def reset(args: argparse.Namespace) -> None:
     """Delete the demo database contents and uploads, then load the dataset again."""
     if (
@@ -231,8 +264,11 @@ def reset(args: argparse.Namespace) -> None:
     db_start()
     with admin_connection() as c:
         c.execute("DROP DATABASE IF EXISTS textileflow WITH (FORCE)")
+        c.execute("DROP DATABASE IF EXISTS visionqc WITH (FORCE)")
     create_database("textileflow", owner="textileflow")
+    create_database("visionqc", owner="visionqc")
     shutil.rmtree(DATA / "uploads", ignore_errors=True)
+    shutil.rmtree(Path(os.environ["VISIONQC_IMAGE_DIR"]), ignore_errors=True)
     migrate()
     seed(args)
 
@@ -264,6 +300,19 @@ def api_command() -> list[str]:
         "textileflow.api.app:create_app",
         "--port",
         "8010",
+        "--no-access-log",
+    ]
+
+
+def vqc_command(port: str = "8020") -> list[str]:
+    return [
+        sys.executable,
+        "-m",
+        "uvicorn",
+        "--factory",
+        "visionqc.api:create_app",
+        "--port",
+        port,
         "--no-access-log",
     ]
 
@@ -393,6 +442,7 @@ def start(_: argparse.Namespace) -> None:
     (DATA / "logs").mkdir(exist_ok=True)
     for name, command, cwd, env in (
         ("api", api_command(), ROOT, os.environ.copy()),
+        ("visionqc", vqc_command(), ROOT, os.environ.copy()),
         ("web", ["npm", "run", "dev"], FRONTEND, node_env()),
     ):
         if _pid(name):
@@ -403,14 +453,14 @@ def start(_: argparse.Namespace) -> None:
                 command, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True
             )
         (RUN / f"{name}.pid").write_text(str(child.pid))
-    wait_for("http://127.0.0.1:8010/ready", "http://localhost:3010/login")
+    wait_for("http://127.0.0.1:8010/ready", "http://127.0.0.1:8020/ready", "http://localhost:3010/login")
     print(
         "Web: http://localhost:3010    API docs: http://localhost:8010/api/v1/docs    `make stop` stops them"
     )
 
 
 def stop(_: argparse.Namespace) -> None:
-    for name in ("web", "api"):
+    for name in ("web", "visionqc", "api"):
         pid = _pid(name)
         if pid:
             os.killpg(pid, signal.SIGTERM)  # the whole group: npm starts vite as a child
@@ -454,6 +504,7 @@ def evaluate(_: argparse.Namespace) -> None:
         check=True,
     )
     subprocess.run([sys.executable, "scripts/evaluation/evaluate_retrieval.py"], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, "scripts/evaluation/evaluate_vision.py"], cwd=ROOT, check=True)
 
 
 # --- local models ---------------------------------------------------------------------------------------
@@ -467,6 +518,10 @@ MODELS = {
     "embed": (  # MIT, 67 MB, quantised ONNX build of BAAI/bge-small-en-v1.5; runs anywhere
         "Qdrant/bge-small-en-v1.5-onnx-Q",
         "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+    ),
+    "vision": (  # Apache-2.0, 47 MB, ImageNet ResNet-18 v1 (ONNX model zoo); the PatchCore backbone
+        "onnxmodelzoo/resnet18-v1-7",
+        "e7cb849a949bdceba02356b8b923d53cc01108e1",
     ),
 }
 LLM_PORT = "8090"
@@ -532,6 +587,9 @@ def backup(_: argparse.Namespace) -> None:
     uploads = Path(os.environ["TEXTILEFLOW_UPLOAD_DIR"])
     if uploads.exists():
         shutil.make_archive(str(folder / "textileflow-uploads"), "gztar", uploads)
+    images = Path(os.environ["VISIONQC_IMAGE_DIR"])
+    if images.exists():
+        shutil.make_archive(str(folder / "visionqc-images"), "gztar", images)
     print(f"Backup written to {folder.relative_to(ROOT)}")
 
 
@@ -593,7 +651,8 @@ def main() -> None:
             "score extraction, invoice matching and document search; writes evaluations/textileflow",
         ),
         ("index", index, "index the handbook for document search (needs `make models`)"),
-        ("models", models, "download the local chat and embedding models (about 2.3 GB)"),
+        ("models", models, "download the local chat, embedding and vision models (about 2.4 GB)"),
+        ("fit-vision", fit_vision, "fit VisionQC's PatchCore model on the synthetic fabric images"),
         ("llm", llm, "run the local model server on 127.0.0.1:8090 in this terminal"),
         ("backup", backup, "dump the databases and uploads to .data/backups"),
         ("restore", restore, "restore a backup (asks first when replacing live data)"),

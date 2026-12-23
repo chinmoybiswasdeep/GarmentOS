@@ -1,0 +1,715 @@
+{
+ "run_at": "2026-12-23T04:48:58+00:00",
+ "machine": {
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "processor": "arm",
+  "cpus": 10
+ },
+ "model": {
+  "version": "patchcore-r18-c40b7659ec",
+  "algorithm": "PatchCore (Roth et al. 2022), layers 2 and 3, 3x3 neighbourhood, greedy coreset",
+  "backbone": {
+   "name": "ResNet-18 v1, ImageNet (ONNX model zoo, converted from MXNet)",
+   "repo": "onnxmodelzoo/resnet18-v1-7",
+   "revision": "e7cb849a949bdceba02356b8b923d53cc01108e1",
+   "file": "resnet18-v1-7.onnx",
+   "sha256": "4e8f8653e7a2222b3904cc3fe8e304cd8b339ce1d05fd24688162f86fb6df52c",
+   "license": "Apache-2.0"
+  },
+  "settings": {
+   "tiles": 1,
+   "bank_size": 2000,
+   "max_patches": 100000,
+   "seed": 0,
+   "target_recall": 0.95
+  },
+  "fit": {
+   "tiles": 1,
+   "patches": 94080,
+   "sampled": 94080,
+   "bank": 2000,
+   "fit_seconds": 10.2
+  },
+  "policy": {
+   "review_from": 0.910519,
+   "reject_from": 1.3616,
+   "target_recall": 0.95
+  },
+  "quality": {
+   "min_sharpness": 0.00778,
+   "min_brightness": 0.12,
+   "max_brightness": 0.88,
+   "min_contrast": 0.03
+  }
+ },
+ "dataset": {
+  "path": "/Users/chinime/Documents/ai projects/2-garments/datasets/synthetic/fabric",
+  "generator": "garmentos_demo_data.fabric",
+  "generator_version": "1",
+  "seed": 7,
+  "synthetic": true,
+  "images_sha256": "3e211f5b6fe36a486c8ab9a73ce034c5efbdf4675647c8050beb412f7b5c7540",
+  "train_images": 120,
+  "validation_images": 80
+ },
+ "patchcore": {
+  "policy": {
+   "review_from": 0.910519,
+   "reject_from": 1.3616,
+   "target_recall": 0.95
+  },
+  "splits": {
+   "test": {
+    "auroc": 0.845679012345679,
+    "average_precision": 0.8813706570463941,
+    "at_thresholds": {
+     "images": 144,
+     "recall": 0.9861111111111112,
+     "precision_of_flagged": 0.5772357723577236,
+     "false_accept_rate": 0.013888888888888888,
+     "false_reject_rate": 0.05555555555555555,
+     "good_sent_to_review": 0.6666666666666666,
+     "share_sent_to_review": 0.5277777777777778,
+     "decisions": {
+      "ACCEPT": 21,
+      "MANUAL_REVIEW": 76,
+      "REJECT": 47
+     }
+    },
+    "per_defect": {
+     "hole": {
+      "images": 18,
+      "auroc_vs_good": 1.0,
+      "recall": 1.0
+     },
+     "stain": {
+      "images": 18,
+      "auroc_vs_good": 0.8657407407407407,
+      "recall": 1.0
+     },
+     "broken_yarn": {
+      "images": 12,
+      "auroc_vs_good": 0.7013888888888888,
+      "recall": 0.9166666666666666
+     },
+     "slub": {
+      "images": 12,
+      "auroc_vs_good": 0.7245370370370371,
+      "recall": 1.0
+     },
+     "oil_spot": {
+      "images": 12,
+      "auroc_vs_good": 0.8495370370370371,
+      "recall": 1.0
+     }
+    },
+    "per_texture": {
+     "jersey": {
+      "auroc": 0.9328703703703703,
+      "images": 72,
+      "recall": 1.0,
+      "precision_of_flagged": 0.5,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.05555555555555555,
+      "good_sent_to_review": 0.9444444444444444,
+      "share_sent_to_review": 0.6111111111111112,
+      "decisions": {
+       "ACCEPT": 0,
+       "MANUAL_REVIEW": 44,
+       "REJECT": 28
+      }
+     },
+     "plain": {
+      "auroc": 0.8333333333333334,
+      "images": 72,
+      "recall": 0.9722222222222222,
+      "precision_of_flagged": 0.6862745098039216,
+      "false_accept_rate": 0.027777777777777776,
+      "false_reject_rate": 0.05555555555555555,
+      "good_sent_to_review": 0.3888888888888889,
+      "share_sent_to_review": 0.4444444444444444,
+      "decisions": {
+       "ACCEPT": 21,
+       "MANUAL_REVIEW": 32,
+       "REJECT": 19
+      }
+     }
+    },
+    "pixel_auroc": 0.9390237477756735,
+    "sensitivity": [
+     {
+      "review_from_x": 0.8,
+      "images": 144,
+      "recall": 1.0,
+      "precision_of_flagged": 0.5,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.05555555555555555,
+      "good_sent_to_review": 0.9444444444444444,
+      "share_sent_to_review": 0.6736111111111112,
+      "decisions": {
+       "ACCEPT": 0,
+       "MANUAL_REVIEW": 97,
+       "REJECT": 47
+      }
+     },
+     {
+      "review_from_x": 0.9,
+      "images": 144,
+      "recall": 1.0,
+      "precision_of_flagged": 0.5,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.05555555555555555,
+      "good_sent_to_review": 0.9444444444444444,
+      "share_sent_to_review": 0.6736111111111112,
+      "decisions": {
+       "ACCEPT": 0,
+       "MANUAL_REVIEW": 97,
+       "REJECT": 47
+      }
+     },
+     {
+      "review_from_x": 1.0,
+      "images": 144,
+      "recall": 0.9861111111111112,
+      "precision_of_flagged": 0.5772357723577236,
+      "false_accept_rate": 0.013888888888888888,
+      "false_reject_rate": 0.05555555555555555,
+      "good_sent_to_review": 0.6666666666666666,
+      "share_sent_to_review": 0.5277777777777778,
+      "decisions": {
+       "ACCEPT": 21,
+       "MANUAL_REVIEW": 76,
+       "REJECT": 47
+      }
+     },
+     {
+      "review_from_x": 1.1,
+      "images": 144,
+      "recall": 0.8888888888888888,
+      "precision_of_flagged": 0.5981308411214953,
+      "false_accept_rate": 0.1111111111111111,
+      "false_reject_rate": 0.05555555555555555,
+      "good_sent_to_review": 0.5416666666666666,
+      "share_sent_to_review": 0.4166666666666667,
+      "decisions": {
+       "ACCEPT": 37,
+       "MANUAL_REVIEW": 60,
+       "REJECT": 47
+      }
+     },
+     {
+      "review_from_x": 1.2,
+      "images": 144,
+      "recall": 0.8333333333333334,
+      "precision_of_flagged": 0.6741573033707865,
+      "false_accept_rate": 0.16666666666666666,
+      "false_reject_rate": 0.05555555555555555,
+      "good_sent_to_review": 0.3472222222222222,
+      "share_sent_to_review": 0.2916666666666667,
+      "decisions": {
+       "ACCEPT": 55,
+       "MANUAL_REVIEW": 42,
+       "REJECT": 47
+      }
+     }
+    ],
+    "missed": [
+     {
+      "image": "images/test/plain-r20-005.png",
+      "defect": "broken_yarn",
+      "score": 0.892
+     }
+    ]
+   },
+   "unseen": {
+    "auroc": 0.7222222222222222,
+    "average_precision": 0.7837270099418436,
+    "at_thresholds": {
+     "images": 24,
+     "recall": 1.0,
+     "precision_of_flagged": 0.5,
+     "false_accept_rate": 0.0,
+     "false_reject_rate": 1.0,
+     "good_sent_to_review": 0.0,
+     "share_sent_to_review": 0.0,
+     "decisions": {
+      "ACCEPT": 0,
+      "MANUAL_REVIEW": 0,
+      "REJECT": 24
+     }
+    },
+    "per_defect": {
+     "hole": {
+      "images": 3,
+      "auroc_vs_good": 1.0,
+      "recall": 1.0
+     },
+     "stain": {
+      "images": 3,
+      "auroc_vs_good": 0.7777777777777778,
+      "recall": 1.0
+     },
+     "broken_yarn": {
+      "images": 2,
+      "auroc_vs_good": 0.4583333333333333,
+      "recall": 1.0
+     },
+     "slub": {
+      "images": 2,
+      "auroc_vs_good": 0.3333333333333333,
+      "recall": 1.0
+     },
+     "oil_spot": {
+      "images": 2,
+      "auroc_vs_good": 0.875,
+      "recall": 1.0
+     }
+    },
+    "per_texture": {
+     "twill": {
+      "auroc": 0.7222222222222222,
+      "images": 24,
+      "recall": 1.0,
+      "precision_of_flagged": 0.5,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 1.0,
+      "good_sent_to_review": 0.0,
+      "share_sent_to_review": 0.0,
+      "decisions": {
+       "ACCEPT": 0,
+       "MANUAL_REVIEW": 0,
+       "REJECT": 24
+      }
+     }
+    }
+   }
+  }
+ },
+ "baseline": {
+  "policy": {
+   "review_from": 1.467154,
+   "reject_from": 3.71249,
+   "target_recall": 0.95
+  },
+  "splits": {
+   "test": {
+    "auroc": 0.8070987654320988,
+    "average_precision": 0.8510578262384166,
+    "at_thresholds": {
+     "images": 144,
+     "recall": 0.9444444444444444,
+     "precision_of_flagged": 0.5862068965517241,
+     "false_accept_rate": 0.05555555555555555,
+     "false_reject_rate": 0.0,
+     "good_sent_to_review": 0.6666666666666666,
+     "share_sent_to_review": 0.6388888888888888,
+     "decisions": {
+      "ACCEPT": 28,
+      "MANUAL_REVIEW": 92,
+      "REJECT": 24
+     }
+    },
+    "per_defect": {
+     "hole": {
+      "images": 18,
+      "auroc_vs_good": 0.9992283950617284,
+      "recall": 1.0
+     },
+     "stain": {
+      "images": 18,
+      "auroc_vs_good": 0.9251543209876543,
+      "recall": 1.0
+     },
+     "broken_yarn": {
+      "images": 12,
+      "auroc_vs_good": 0.5335648148148148,
+      "recall": 0.6666666666666666
+     },
+     "slub": {
+      "images": 12,
+      "auroc_vs_good": 0.6585648148148148,
+      "recall": 1.0
+     },
+     "oil_spot": {
+      "images": 12,
+      "auroc_vs_good": 0.7638888888888888,
+      "recall": 1.0
+     }
+    },
+    "per_texture": {
+     "jersey": {
+      "auroc": 0.7916666666666666,
+      "images": 72,
+      "recall": 1.0,
+      "precision_of_flagged": 0.5,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "good_sent_to_review": 1.0,
+      "share_sent_to_review": 0.8055555555555556,
+      "decisions": {
+       "ACCEPT": 0,
+       "MANUAL_REVIEW": 58,
+       "REJECT": 14
+      }
+     },
+     "plain": {
+      "auroc": 0.8487654320987654,
+      "images": 72,
+      "recall": 0.8888888888888888,
+      "precision_of_flagged": 0.7272727272727273,
+      "false_accept_rate": 0.1111111111111111,
+      "false_reject_rate": 0.0,
+      "good_sent_to_review": 0.3333333333333333,
+      "share_sent_to_review": 0.4722222222222222,
+      "decisions": {
+       "ACCEPT": 28,
+       "MANUAL_REVIEW": 34,
+       "REJECT": 10
+      }
+     }
+    },
+    "pixel_auroc": 0.7619560909865495,
+    "sensitivity": [
+     {
+      "review_from_x": 0.8,
+      "images": 144,
+      "recall": 1.0,
+      "precision_of_flagged": 0.5142857142857142,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "good_sent_to_review": 0.9444444444444444,
+      "share_sent_to_review": 0.8055555555555556,
+      "decisions": {
+       "ACCEPT": 4,
+       "MANUAL_REVIEW": 116,
+       "REJECT": 24
+      }
+     },
+     {
+      "review_from_x": 0.9,
+      "images": 144,
+      "recall": 0.9583333333333334,
+      "precision_of_flagged": 0.5390625,
+      "false_accept_rate": 0.041666666666666664,
+      "false_reject_rate": 0.0,
+      "good_sent_to_review": 0.8194444444444444,
+      "share_sent_to_review": 0.7222222222222222,
+      "decisions": {
+       "ACCEPT": 16,
+       "MANUAL_REVIEW": 104,
+       "REJECT": 24
+      }
+     },
+     {
+      "review_from_x": 1.0,
+      "images": 144,
+      "recall": 0.9444444444444444,
+      "precision_of_flagged": 0.5862068965517241,
+      "false_accept_rate": 0.05555555555555555,
+      "false_reject_rate": 0.0,
+      "good_sent_to_review": 0.6666666666666666,
+      "share_sent_to_review": 0.6388888888888888,
+      "decisions": {
+       "ACCEPT": 28,
+       "MANUAL_REVIEW": 92,
+       "REJECT": 24
+      }
+     },
+     {
+      "review_from_x": 1.1,
+      "images": 144,
+      "recall": 0.9305555555555556,
+      "precision_of_flagged": 0.5826086956521739,
+      "false_accept_rate": 0.06944444444444445,
+      "false_reject_rate": 0.0,
+      "good_sent_to_review": 0.6666666666666666,
+      "share_sent_to_review": 0.6319444444444444,
+      "decisions": {
+       "ACCEPT": 29,
+       "MANUAL_REVIEW": 91,
+       "REJECT": 24
+      }
+     },
+     {
+      "review_from_x": 1.2,
+      "images": 144,
+      "recall": 0.9166666666666666,
+      "precision_of_flagged": 0.5789473684210527,
+      "false_accept_rate": 0.08333333333333333,
+      "false_reject_rate": 0.0,
+      "good_sent_to_review": 0.6666666666666666,
+      "share_sent_to_review": 0.625,
+      "decisions": {
+       "ACCEPT": 30,
+       "MANUAL_REVIEW": 90,
+       "REJECT": 24
+      }
+     }
+    ],
+    "missed": [
+     {
+      "image": "images/test/plain-r20-005.png",
+      "defect": "broken_yarn",
+      "score": 1.3081
+     },
+     {
+      "image": "images/test/plain-r20-010.png",
+      "defect": "broken_yarn",
+      "score": 1.2564
+     },
+     {
+      "image": "images/test/plain-r21-008.png",
+      "defect": "broken_yarn",
+      "score": 1.2805
+     },
+     {
+      "image": "images/test/plain-r21-021.png",
+      "defect": "broken_yarn",
+      "score": 1.3421
+     }
+    ]
+   },
+   "unseen": {
+    "auroc": 0.8472222222222222,
+    "average_precision": 0.880132394838277,
+    "at_thresholds": {
+     "images": 24,
+     "recall": 1.0,
+     "precision_of_flagged": 0.5,
+     "false_accept_rate": 0.0,
+     "false_reject_rate": 0.0,
+     "good_sent_to_review": 1.0,
+     "share_sent_to_review": 0.7916666666666666,
+     "decisions": {
+      "ACCEPT": 0,
+      "MANUAL_REVIEW": 19,
+      "REJECT": 5
+     }
+    },
+    "per_defect": {
+     "hole": {
+      "images": 3,
+      "auroc_vs_good": 1.0,
+      "recall": 1.0
+     },
+     "stain": {
+      "images": 3,
+      "auroc_vs_good": 0.8333333333333334,
+      "recall": 1.0
+     },
+     "broken_yarn": {
+      "images": 2,
+      "auroc_vs_good": 0.625,
+      "recall": 1.0
+     },
+     "slub": {
+      "images": 2,
+      "auroc_vs_good": 1.0,
+      "recall": 1.0
+     },
+     "oil_spot": {
+      "images": 2,
+      "auroc_vs_good": 0.7083333333333334,
+      "recall": 1.0
+     }
+    },
+    "per_texture": {
+     "twill": {
+      "auroc": 0.8472222222222222,
+      "images": 24,
+      "recall": 1.0,
+      "precision_of_flagged": 0.5,
+      "false_accept_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "good_sent_to_review": 1.0,
+      "share_sent_to_review": 0.7916666666666666,
+      "decisions": {
+       "ACCEPT": 0,
+       "MANUAL_REVIEW": 19,
+       "REJECT": 5
+      }
+     }
+    }
+   }
+  },
+  "fit": {
+   "mean_mu": 0.5254561901092529,
+   "mean_sd": 0.045006051659584045,
+   "std_mu": 0.13138888776302338,
+   "std_sd": 0.0356757752597332
+  }
+ },
+ "robustness": {
+  "blur (Gaussian, sigma 1.5 px)": {
+   "refused_by_quality_check": 1.0,
+   "patchcore": {
+    "auroc": 0.8022762345679012,
+    "images": 144,
+    "recall": 1.0,
+    "precision_of_flagged": 0.5,
+    "false_accept_rate": 0.0,
+    "false_reject_rate": 1.0,
+    "good_sent_to_review": 0.0,
+    "share_sent_to_review": 0.0,
+    "decisions": {
+     "ACCEPT": 0,
+     "MANUAL_REVIEW": 0,
+     "REJECT": 144
+    }
+   },
+   "baseline": {
+    "auroc": 0.7912808641975309,
+    "images": 144,
+    "recall": 1.0,
+    "precision_of_flagged": 0.5,
+    "false_accept_rate": 0.0,
+    "false_reject_rate": 0.0,
+    "good_sent_to_review": 1.0,
+    "share_sent_to_review": 0.8472222222222222,
+    "decisions": {
+     "ACCEPT": 0,
+     "MANUAL_REVIEW": 122,
+     "REJECT": 22
+    }
+   }
+  },
+  "noise (sigma 0.05)": {
+   "refused_by_quality_check": 0.0,
+   "patchcore": {
+    "auroc": 0.7862654320987654,
+    "images": 144,
+    "recall": 1.0,
+    "precision_of_flagged": 0.5,
+    "false_accept_rate": 0.0,
+    "false_reject_rate": 0.3888888888888889,
+    "good_sent_to_review": 0.6111111111111112,
+    "share_sent_to_review": 0.4375,
+    "decisions": {
+     "ACCEPT": 0,
+     "MANUAL_REVIEW": 63,
+     "REJECT": 81
+    }
+   },
+   "baseline": {
+    "auroc": 0.8070987654320988,
+    "images": 144,
+    "recall": 0.9722222222222222,
+    "precision_of_flagged": 0.5223880597014925,
+    "false_accept_rate": 0.027777777777777776,
+    "false_reject_rate": 0.0,
+    "good_sent_to_review": 0.8888888888888888,
+    "share_sent_to_review": 0.7638888888888888,
+    "decisions": {
+     "ACCEPT": 10,
+     "MANUAL_REVIEW": 110,
+     "REJECT": 24
+    }
+   }
+  },
+  "brighter (x1.25)": {
+   "refused_by_quality_check": 0.0,
+   "patchcore": {
+    "auroc": 0.8161651234567902,
+    "images": 144,
+    "recall": 1.0,
+    "precision_of_flagged": 0.5142857142857142,
+    "false_accept_rate": 0.0,
+    "false_reject_rate": 0.1527777777777778,
+    "good_sent_to_review": 0.7916666666666666,
+    "share_sent_to_review": 0.5833333333333334,
+    "decisions": {
+     "ACCEPT": 4,
+     "MANUAL_REVIEW": 84,
+     "REJECT": 56
+    }
+   },
+   "baseline": {
+    "auroc": 0.6325231481481481,
+    "images": 144,
+    "recall": 1.0,
+    "precision_of_flagged": 0.5,
+    "false_accept_rate": 0.0,
+    "false_reject_rate": 0.75,
+    "good_sent_to_review": 0.25,
+    "share_sent_to_review": 0.2013888888888889,
+    "decisions": {
+     "ACCEPT": 0,
+     "MANUAL_REVIEW": 29,
+     "REJECT": 115
+    }
+   }
+  },
+  "darker (x0.75)": {
+   "refused_by_quality_check": 0.0,
+   "patchcore": {
+    "auroc": 0.8310185185185185,
+    "images": 144,
+    "recall": 0.9861111111111112,
+    "precision_of_flagged": 0.5298507462686567,
+    "false_accept_rate": 0.013888888888888888,
+    "false_reject_rate": 0.013888888888888888,
+    "good_sent_to_review": 0.8611111111111112,
+    "share_sent_to_review": 0.6319444444444444,
+    "decisions": {
+     "ACCEPT": 10,
+     "MANUAL_REVIEW": 91,
+     "REJECT": 43
+    }
+   },
+   "baseline": {
+    "auroc": 0.8016975308641975,
+    "images": 144,
+    "recall": 1.0,
+    "precision_of_flagged": 0.5,
+    "false_accept_rate": 0.0,
+    "false_reject_rate": 0.3888888888888889,
+    "good_sent_to_review": 0.6111111111111112,
+    "share_sent_to_review": 0.3888888888888889,
+    "decisions": {
+     "ACCEPT": 0,
+     "MANUAL_REVIEW": 56,
+     "REJECT": 88
+    }
+   }
+  },
+  "uneven light (x0.75 to x1.25 across)": {
+   "refused_by_quality_check": 0.0,
+   "patchcore": {
+    "auroc": 0.8140432098765432,
+    "images": 144,
+    "recall": 1.0,
+    "precision_of_flagged": 0.5217391304347826,
+    "false_accept_rate": 0.0,
+    "false_reject_rate": 0.1111111111111111,
+    "good_sent_to_review": 0.8055555555555556,
+    "share_sent_to_review": 0.6041666666666666,
+    "decisions": {
+     "ACCEPT": 6,
+     "MANUAL_REVIEW": 87,
+     "REJECT": 51
+    }
+   },
+   "baseline": {
+    "auroc": 0.7233796296296297,
+    "images": 144,
+    "recall": 1.0,
+    "precision_of_flagged": 0.5,
+    "false_accept_rate": 0.0,
+    "false_reject_rate": 0.041666666666666664,
+    "good_sent_to_review": 0.9583333333333334,
+    "share_sent_to_review": 0.8194444444444444,
+    "decisions": {
+     "ACCEPT": 0,
+     "MANUAL_REVIEW": 118,
+     "REJECT": 26
+    }
+   }
+  }
+ },
+ "latency": {
+  "single_image_ms_p50": 12.3,
+  "single_image_ms_p95": 15.4,
+  "batch16_images_per_second": 103.2,
+  "device": "CPU (ONNX Runtime CPUExecutionProvider)"
+ }
+}
