@@ -131,13 +131,18 @@ class MaterialMoved(Payload):
 
 
 class QualityBatchHold(Payload):
-    """FactoryTrack put a batch on hold, or released it, because a person decided on its inspection."""
+    """FactoryTrack put a batch on hold because a person rejected its inspection, or a person released it.
+
+    For a hold, `inspection_id` is the rejected inspection. For a release, it is the newest inspection the
+    hold covered, `disposition` is ACCEPT, and `reason` and `released_by` say who lifted it and why."""
 
     batch_code: str
     order_ref: str | None = None
     inspection_id: int
     disposition: Literal["ACCEPT", "REJECT", "REPAIR_RECOMMENDED"]
     station_code: str
+    reason: str | None = None
+    released_by: str | None = None
 
 
 class QualityBatchQuarantined(QualityBatchHold):

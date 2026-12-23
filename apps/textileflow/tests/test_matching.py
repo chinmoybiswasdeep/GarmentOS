@@ -105,3 +105,42 @@ def test_overlapping_issues_are_not_counted_twice():
         invoice(quantity="490", price="4.5000", number="SI-9", invoice_id=2), ORDER, [RECEIPT], [first]
     )
     assert repeat.amount_at_risk == D("2205.00")
+
+
+def test_a_second_invoice_for_the_same_goods_under_a_new_number_is_flagged():
+    # The audit's case: the order was received and billed in full, then billed again as SI-2.
+    first = m.SupplierInvoice(10, "SI-1", 7, "USD", date(2026, 11, 2), D("1920.00"), invoice().lines, "SPO-1")
+    again = m.SupplierInvoice(11, "SI-2", 7, "USD", date(2026, 11, 9), D("1920.00"), invoice().lines, "SPO-1")
+    assert m.match(first, ORDER, [RECEIPT], []).status == "MATCHED"
+    result = m.match(again, ORDER, [RECEIPT], [first])
+    assert codes(result) == [m.QUANTITY_OVER_RECEIPT, m.QUANTITY_OVER_ORDER]
+    over = result.issues[0]
+    assert (over.expected, over.actual) == ("480", "960") and "480 billed on earlier invoices" in over.message
+    assert result.amount_at_risk == D("1920.00")
+
+
+def test_partial_invoices_are_fine_until_they_add_up_to_more_than_was_received():
+    def part(invoice_id, number, quantity):
+        x = invoice(quantity=quantity)
+        return m.SupplierInvoice(invoice_id, number, 7, "USD", date(2026, 11, 2), x.total, x.lines, "SPO-1")
+
+    a, b, c = part(10, "SI-1", "200"), part(11, "SI-2", "280"), part(12, "SI-3", "10")
+    assert m.match(a, ORDER, [RECEIPT], []).status == "MATCHED"
+    assert m.match(b, ORDER, [RECEIPT], [a]).status == "MATCHED"  # 480 billed, 480 received
+    result = m.match(c, ORDER, [RECEIPT], [a, b])
+    assert codes(result) == [
+        m.QUANTITY_OVER_RECEIPT
+    ]  # 490 billed: above the 480 received, within the 500 ordered
+    assert result.amount_at_risk == D("40.00")  # 10 more than received, at 4.00
+
+
+def test_earlier_invoices_on_another_order_or_repeated_numbers_do_not_count():
+    other = m.SupplierInvoice(10, "SI-1", 7, "USD", date(2026, 11, 2), D("1920.00"), invoice().lines, "SPO-9")
+    first = m.SupplierInvoice(11, "SI-2", 7, "USD", date(2026, 11, 3), D("1920.00"), invoice().lines, "SPO-1")
+    copy = m.SupplierInvoice(12, "si 2", 7, "USD", date(2026, 11, 4), D("1920.00"), invoice().lines, "SPO-1")
+    assert m.match(first, ORDER, [RECEIPT], [other]).status == "MATCHED"
+    # The copy is flagged once, as a duplicate, not again for the quantities it repeats.
+    assert codes(m.match(copy, ORDER, [RECEIPT], [other, first])) == [m.DUPLICATE_INVOICE]
+    # A later invoice is judged against the one real bill, not against the rejected copy as well.
+    later = m.SupplierInvoice(13, "SI-3", 7, "USD", date(2026, 11, 5), D("0.00"), (), "SPO-1")
+    assert m.match(later, ORDER, [RECEIPT], [other, first, copy]).status == "MATCHED"

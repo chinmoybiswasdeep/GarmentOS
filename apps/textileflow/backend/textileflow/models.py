@@ -659,6 +659,10 @@ class FloorBatch(Scoped, Base):
     last_moved_at: Mapped[datetime]
     status: Mapped[str] = mapped_column(String(20), default="AVAILABLE")
     hold_inspection_id: Mapped[int | None]
+    hold_changed_at: Mapped[
+        datetime | None
+    ]  # when FactoryTrack last held or released it; older events are stale
+    hold_reason: Mapped[str | None] = mapped_column(String(500))  # why a person released it
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
 
 

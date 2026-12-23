@@ -70,6 +70,7 @@ def run(seed: int) -> dict:
             i["issue_date"],
             i["total"],
             tuple(inv_lines[i["id"]]),
+            po["po_no"],
         )
         order = m.PurchaseOrder(
             po["po_no"],
@@ -144,6 +145,10 @@ def main() -> None:
         "",
         "The labels come from the same synthetic generator, written by the same author as the rules. A high score",
         "shows the rules catch the injected kinds of error; it does not predict results on real invoices.",
+        "",
+        "The generator never bills the same goods twice under different invoice numbers, and never splits a",
+        "delivery across invoices. Rules version 3 checks quantities billed on earlier invoices of the same",
+        "order; only unit tests cover that, so this table says nothing about it.",
         "",
         "| Issue | Labelled | Caught | Missed | Flagged without a label | Precision | Recall |",
         "|---|---|---|---|---|---|---|",

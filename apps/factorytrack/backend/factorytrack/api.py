@@ -117,6 +117,15 @@ class ScanIn(BaseModel):
     scanned_at: AwareDatetime
 
 
+class ReleaseIn(BaseModel):
+    reason: str = Field(max_length=500)
+
+
+@router.post("/batches/{code}/release")
+def release(ctx: Ctx, code: str, body: ReleaseIn) -> dict:
+    return services.release_batch(ctx, code, body.reason)
+
+
 @router.post("/device/scans")
 def scan(request: Request, response: Response, db: Db, device: DeviceDep, body: ScanIn) -> dict:
     result, created = services.record_scan(

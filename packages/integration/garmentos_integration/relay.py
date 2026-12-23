@@ -1,8 +1,8 @@
 """Publish one application's outbox: send each unpublished event to every subscriber, at least once.
 
 An event is marked published only when every subscriber accepted it (2xx). A failure is retried with
-exponential backoff (2, 4, 8 ... seconds after the last try); after MAX_ATTEMPTS the event is set aside as
-dead with its last error, for a person to look at. Consumers ignore repeats, so sending twice is safe.
+exponential backoff (2, 4, 8 ... seconds after the last try, then every MAX_BACKOFF_S); after MAX_ATTEMPTS,
+about a day of failures, the event is set aside as dead with its last error, for a person to look at. Consumers ignore repeats, so sending twice is safe.
 """
 
 from __future__ import annotations
@@ -18,7 +18,8 @@ from sqlalchemy.orm import Session
 from .routes import SUBSCRIPTIONS, consumer_url
 from .signing import PRODUCER, REQUESTED_WITH, SIGNATURE, sign
 
-MAX_ATTEMPTS = 12
+MAX_BACKOFF_S = 300  # a consumer that comes back is reached within five minutes
+MAX_ATTEMPTS = 296  # 2 + 4 + ... + 256 s, then 288 tries 300 s apart: about 24 hours before giving up
 
 
 def relay_once(
@@ -37,11 +38,12 @@ def relay_once(
         rows = db.scalars(
             select(outbox)
             .where(outbox.published_at.is_(None), outbox.dead_at.is_(None))
-            .where(  # due: never tried, or 2^attempts seconds since the last try
+            .where(  # due: never tried, or min(2^attempts, MAX_BACKOFF_S) seconds since the last try
                 or_(
                     outbox.last_attempt_at.is_(None),
                     outbox.last_attempt_at
-                    + func.power(2, outbox.attempts) * literal_column("interval '1 second'")
+                    + func.least(func.power(2, outbox.attempts), MAX_BACKOFF_S)
+                    * literal_column("interval '1 second'")
                     <= now,
                 )
             )

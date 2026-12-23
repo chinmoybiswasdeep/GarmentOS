@@ -25,6 +25,7 @@ class Perm(StrEnum):
     READ = "floor.read"
     MOVE = "floor.move"  # register batches and record movements by hand
     SIMULATE = "floor.simulate"  # run and save transport simulations
+    RELEASE = "floor.release"  # lift a hold that a rejected inspection put on a batch
 
 
 _BOSS = {"FACTORY_OWNER", "ADMINISTRATOR"}
@@ -40,6 +41,7 @@ GRANTS: dict[Perm, set[str]] = {
     },
     Perm.MOVE: _BOSS | {"WAREHOUSE_OPERATOR", "LOGISTICS_OPERATOR", "PRODUCTION_MANAGER"},
     Perm.SIMULATE: _BOSS | {"PRODUCTION_MANAGER", "LOGISTICS_OPERATOR"},
+    Perm.RELEASE: _BOSS | {"QUALITY_INSPECTOR"},
 }
 
 

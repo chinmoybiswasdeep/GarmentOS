@@ -39,13 +39,14 @@ def moved(order_no, to, at, code="ROLL-66001"):
     return MaterialMoved(batch_code=code, order_ref=order_no, to_station=to, moved_at=at, source="SCAN")
 
 
-def hold(kind, order_no, inspection_id, disposition):
+def hold(kind, order_no, inspection_id, disposition, **extra):
     return kind(
         batch_code="ROLL-66001",
         order_ref=order_no,
         inspection_id=inspection_id,
         disposition=disposition,
         station_code="QC",
+        **extra,
     )
 
 
@@ -102,18 +103,31 @@ def test_quality_results_and_holds_appear_on_the_order(deliver, merch, new_order
         model_version="patchcore-test",
     )
     assert deliver("visionqc", "quality.review.completed", review).json()["outcome"] == "APPLIED"
-    deliver("factorytrack", "quality.batch.quarantined", hold(QualityBatchQuarantined, no, 41, "REJECT"))
+    deliver(
+        "factorytrack",
+        "quality.batch.quarantined",
+        hold(QualityBatchQuarantined, no, 41, "REJECT"),
+        at=T0 + timedelta(hours=1),
+    )
     page = merch.get(f"/api/v1/orders/{order['id']}").json()
     assert page["floor"][0]["status"] == "QUARANTINED" and page["floor"][0]["hold_inspection_id"] == 41
     [result] = page["quality"]
     assert result["batch_ref"] == "ROLL-66001"
     assert (result["decision"], result["disposition"], result["score"]) == ("MANUAL_REVIEW", "REJECT", 0.91)
-    # A release for a newer inspection lifts the hold; an older hold that arrives late does not restore it.
-    deliver("factorytrack", "quality.batch.released", hold(QualityBatchReleased, no, 42, "ACCEPT"))
+    # FactoryTrack orders holds and releases in time: a release lifts the hold, and a hold event older than
+    # the release that arrives late does not restore it.
+    released = hold(
+        QualityBatchReleased, no, 41, "ACCEPT", reason="Hole cut out", released_by="Quality Inspector"
+    )
+    deliver("factorytrack", "quality.batch.released", released, at=T0 + timedelta(hours=3))
     late = deliver(
-        "factorytrack", "quality.batch.quarantined", hold(QualityBatchQuarantined, no, 41, "REJECT")
+        "factorytrack",
+        "quality.batch.quarantined",
+        hold(QualityBatchQuarantined, no, 43, "REJECT"),
+        at=T0 + timedelta(hours=2),
     )
     assert late.json()["outcome"] == "STALE"
+    assert merch.get(f"/api/v1/orders/{order['id']}").json()["floor"][0]["hold_reason"] == "Hole cut out"
     assert merch.get(f"/api/v1/orders/{order['id']}").json()["floor"][0]["status"] == "AVAILABLE"
 
 

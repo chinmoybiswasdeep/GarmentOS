@@ -121,7 +121,7 @@ export function Inspection() {
                 {d.review ? <p><Tag value={DISPOSITION_TEXT[d.review.disposition]} tone={d.review.disposition === "ACCEPT" ? "good" : "bad"} /> by {d.review.reviewer}, {dateTime(d.review.reviewed_at)}: {d.review.comment}. {d.review.model_decision ? <>The model had {RECOMMENDED[d.review.model_decision]}.</> : <>The image could not be scored.</>}</p>
                   : d.disposition ? <p><Tag value="Accepted" tone="good" /> by the model, below the review threshold. No person was asked.</p>
                   : d.can_review ? <Review d={d} done={insp.reload} />
-                  : <p className="text-dim">{d.blocked_reason ?? "Waiting for a decision"}{!user.quality.includes("quality.review") && "."}</p>}
+                  : <p className="text-dim">{d.blocked_reason ?? "Waiting for a decision"}.</p>}
               </div>
             </Sheet>
           </div>

@@ -16,7 +16,7 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
-from garmentos_contracts.events import MaterialMoved, MaterialReceived
+from garmentos_contracts.events import MaterialMoved, MaterialReceived, QualityBatchReleased
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -30,6 +30,7 @@ from .models import Batch, Device, KnownOrder, Movement, Scan, SimRun, Station, 
 from .sim import engine
 
 CODE = re.compile(r"[A-Z0-9][A-Z0-9-]{2,39}")
+HOLD_STATIONS = {"INSPECTION", "QC"}  # where a batch on hold may go
 UNITS = {"KG", "M", "PCS", "BUNDLE", "CTN", "ROLL"}
 
 
@@ -88,6 +89,8 @@ def record_scan(
         outcome = "LATE"  # an older read arriving after a newer one: kept, but it does not move the batch
     elif batch.station_id == device.station_id:
         outcome = "SAME_PLACE"
+    elif batch.status == "QUARANTINED" and db.get_one(Station, device.station_id).kind not in HOLD_STATIONS:
+        outcome = "HELD"  # seen away from inspection while on hold: kept and flagged, but not moved
     else:
         outcome = "MOVED"
     scan = Scan(
@@ -177,12 +180,47 @@ def move_by_hand(ctx: Context, code: str, station_code: str, note: str) -> dict:
     station = _station(ctx, station_code)
     if station.id == batch.station_id:
         raise Conflict("same_place", f"{batch.code} is already at {station.code}")
+    if batch.status == "QUARANTINED" and station.kind not in HOLD_STATIONS:
+        raise Conflict(
+            "on_hold",
+            f"{batch.code} is on hold after a rejected inspection. It can go only to inspection until a person "
+            "with quality rights releases it",
+        )
     at = max(now(), batch.last_moved_at)
     m = _move(
         ctx.db, batch, station.id, at, "MANUAL", ctx.correlation_id, user_id=ctx.user.id, note=note.strip()
     )
     ctx.audit(
         "batch.moved_by_hand", "batch", batch.code, to=station.code, movement_id=m.id, note=note.strip()
+    )
+    return batch_detail(ctx, batch.code)
+
+
+def release_batch(ctx: Context, code: str, reason: str) -> dict:
+    """A person with quality rights lifts a hold, saying why. Accepting another image never does this."""
+    ctx.require(Perm.RELEASE)
+    if len(reason.strip()) < 5:
+        raise DomainError("reason_required", "Say in a few words why the batch may be used again")
+    batch = _batch(ctx, code, lock=True)
+    if batch.status != "QUARANTINED":
+        raise Conflict("not_on_hold", f"{batch.code} is not on hold")
+    held = list(batch.held_inspections)
+    batch.status, batch.held_inspections = "AVAILABLE", []
+    station = ctx.db.get_one(Station, batch.station_id)
+    ctx.audit("batch.released", "batch", batch.code, inspections=held, reason=reason.strip())
+    ctx.emit(
+        "quality.batch.released",
+        QualityBatchReleased(
+            batch_code=batch.code,
+            order_ref=batch.order_ref,
+            inspection_id=max(held, default=batch.review_inspection_id or 0),
+            disposition="ACCEPT",
+            station_code=station.code,
+            reason=reason.strip(),
+            released_by=ctx.user.name,
+        ),
+        "batch",
+        batch.code,
     )
     return batch_detail(ctx, batch.code)
 
@@ -337,6 +375,7 @@ def batch_detail(ctx: Context, code: str) -> dict:
         "registered_by": b.registered_by_name,
         "order": _order_view(ctx, b.order_ref),
         "review_inspection_id": b.review_inspection_id,
+        "held_inspections": b.held_inspections,
         "movements": [
             {
                 "id": m.id,
@@ -398,7 +437,7 @@ def floor(ctx: Context) -> dict:
         .where(
             Scan.factory_id == ctx.factory_id,
             Scan.received_at >= since,
-            Scan.outcome.in_(["LATE", "UNKNOWN_LABEL"]),
+            Scan.outcome.in_(["LATE", "UNKNOWN_LABEL", "HELD"]),
         )
         .order_by(Scan.id.desc())
         .limit(20)
@@ -415,11 +454,11 @@ def floor(ctx: Context) -> dict:
         if health(d, at) == "OFFLINE"
     ]
     for s in odd:
-        what = (
-            "an unknown label"
-            if s.outcome == "UNKNOWN_LABEL"
-            else "a read older than the batch's last movement"
-        )
+        what = {
+            "UNKNOWN_LABEL": "an unknown label",
+            "LATE": "a read older than the batch's last movement",
+            "HELD": "a batch on hold, away from inspection; it was not moved",
+        }[s.outcome]
         alerts.append(
             {
                 "kind": s.outcome,
@@ -439,7 +478,7 @@ def floor(ctx: Context) -> dict:
                 "kind": "QUARANTINED",
                 "subject": b.code,
                 "message": f"{b.code} at {codes[b.station_id]} is on hold: a person rejected it in VisionQC "
-                f"inspection {b.review_inspection_id}",
+                f"inspection {', '.join(str(i) for i in b.held_inspections)}",
                 "at": None,
             }
         )

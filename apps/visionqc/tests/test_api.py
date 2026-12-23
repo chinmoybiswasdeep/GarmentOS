@@ -117,6 +117,33 @@ def test_the_submitter_cannot_confirm_a_rejection(as_user, fabric, labels):
         f"/api/v1/inspections/{d['id']}/review",
         json={"disposition": "REPAIR_RECOMMENDED", "comment": "Darn the hole"},
     )
+    if d["decision"] == "REJECT":  # the model proposed rejection: the submitter may not overturn it either
+        assert r.status_code == 403 and r.json()["code"] == "own_submission"
+    else:  # sent to a person: the submitter may accept or recommend repair, never reject
+        assert r.status_code == 200
+
+
+def test_the_submitter_cannot_overturn_a_proposed_rejection(as_user, fabric, labels):
+    c = as_user("inspector")
+    proposed = None
+    for row in [r for r in labels if r["split"] == "test" and r["defect"] != "none"]:
+        d = submit(c, png(fabric, row["image"])).json()
+        if d["decision"] == "REJECT":
+            proposed = d
+            break
+    assert proposed, "no test image was proposed for rejection"
+    view = c.get(f"/api/v1/inspections/{proposed['id']}").json()
+    assert view["can_review"] is False and "someone else must decide" in view["blocked_reason"]
+    for disposition in ("ACCEPT", "REPAIR_RECOMMENDED"):
+        r = c.post(
+            f"/api/v1/inspections/{proposed['id']}/review",
+            json={"disposition": disposition, "comment": "Looks fine to me"},
+        )
+        assert r.status_code == 403 and r.json()["code"] == "own_submission"
+    r = as_user("reviewer").post(
+        f"/api/v1/inspections/{proposed['id']}/review",
+        json={"disposition": "ACCEPT", "comment": "Checked the roll: a crease, not a hole"},
+    )
     assert r.status_code == 200
 
 

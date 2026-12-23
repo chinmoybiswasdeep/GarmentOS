@@ -88,6 +88,7 @@ def run_matching(ctx: Context) -> dict[str, int]:
             inv.issue_date,
             inv.total,
             tuple(inv_lines[inv.id]),
+            po.po_no if po else None,
         )
         order = (
             m.PurchaseOrder(

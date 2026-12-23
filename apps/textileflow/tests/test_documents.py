@@ -185,6 +185,14 @@ def test_missing_value_cannot_simply_be_confirmed(merch, hand_written):
         ),
         ({"row": "1 | {sku} | {color} | {size} | -5 | {price} | {amount}"}, "lines.1.quantity", "INVALID"),
         ({"row": "1 | {sku} | {color} | 100"}, "lines.1.sku_code", "MISSING"),
+        # Beyond what an order can hold: refused here, not with an error when the approved order is created.
+        (
+            {"row": "1 | {sku} | {color} | {size} | 3000000000 | {price} | {amount}"},
+            "lines.1.quantity",
+            "INVALID",
+        ),
+        # More decimals than an order keeps: refused, so the approved price is never silently rounded.
+        ({"row": "1 | {sku} | {color} | {size} | 100 | 4.864949 | 486.49"}, "lines.1.unit_price", "INVALID"),
     ],
 )
 def test_problems_are_flagged_on_the_right_field(hand_written, changes, path, status):

@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
-RULES_VERSION = "2"  # 2: amount at risk no longer counts overlapping issues twice
+RULES_VERSION = "3"  # 2: overlapping issues not counted twice; 3: quantities billed on earlier invoices count
 PRICE_TOLERANCE = Decimal("0.005")  # 0.5% above the ordered unit price is accepted as rounding
 CENT = Decimal("0.01")
 HALF_CENT = Decimal("0.005")
@@ -68,6 +68,7 @@ class SupplierInvoice:
     issue_date: date
     total: Decimal
     lines: tuple[InvoiceLine, ...]
+    po_no: str | None = None  # the purchase order it bills, so earlier invoices on that order can be counted
 
 
 @dataclass(frozen=True)
@@ -177,11 +178,19 @@ def match(
         )
 
     ordered = {x.material_id: x for x in order.lines}
+    # Quantity already billed per material on earlier invoices for this order: a second invoice for the same
+    # goods under a new number, or partial invoices adding up to more than was received, are caught here.
+    # A repeated invoice number is already flagged as a whole; its quantities are the same bill again.
+    before = {} if first else _billed_before(invoice, order, earlier)
     # Quantities still payable per material, shared across lines of the same material.
     accepted_left = {
-        m: sum((r.qty_accepted for r in receipts if r.material_id == m), Decimal(0)) for m in ordered
+        m: max(
+            sum((r.qty_accepted for r in receipts if r.material_id == m), Decimal(0)) - before.get(m, 0),
+            Decimal(0),
+        )
+        for m in ordered
     }
-    ordered_left = {m: line.quantity for m, line in ordered.items()}
+    ordered_left = {m: max(line.quantity - before.get(m, 0), Decimal(0)) for m, line in ordered.items()}
     exposure = max(invoice.total - lines_total, Decimal(0))  # billed above the sum of the lines
     for x in invoice.lines:
         payable = _payable(x, ordered, accepted_left, ordered_left)
@@ -200,6 +209,9 @@ def match(
             )
             continue
         accepted = sum((r.qty_accepted for r in receipts if r.material_id == x.material_id), Decimal(0))
+        earlier_qty = before.get(line.material_id, Decimal(0))
+        billed = earlier_qty + x.quantity  # on this order so far, this invoice included
+        so_far = f", counting {earlier_qty} billed on earlier invoices" if earlier_qty else ""
         if not any(r.material_id == x.material_id for r in receipts):
             add(
                 Issue(
@@ -210,24 +222,24 @@ def match(
                     amount_at_risk=x.amount,
                 )
             )
-        elif x.quantity > accepted:
+        elif billed > accepted:
             add(
                 Issue(
                     QUANTITY_OVER_RECEIPT,
-                    "Billed more than was accepted on receipt",
+                    f"Billed more than was accepted on receipt{so_far}",
                     expected=str(accepted),
-                    actual=str(x.quantity),
-                    amount_at_risk=((x.quantity - accepted) * x.unit_price).quantize(CENT),
+                    actual=str(billed),
+                    amount_at_risk=(min(billed - accepted, x.quantity) * x.unit_price).quantize(CENT),
                 )
             )
-        if x.quantity > line.quantity:
+        if billed > line.quantity:
             add(
                 Issue(
                     QUANTITY_OVER_ORDER,
-                    "Billed more than was ordered",
+                    f"Billed more than was ordered{so_far}",
                     expected=str(line.quantity),
-                    actual=str(x.quantity),
-                    amount_at_risk=((x.quantity - line.quantity) * x.unit_price).quantize(CENT),
+                    actual=str(billed),
+                    amount_at_risk=(min(billed - line.quantity, x.quantity) * x.unit_price).quantize(CENT),
                 )
             )
         if x.unit_price > line.unit_price * (1 + PRICE_TOLERANCE):
@@ -245,6 +257,26 @@ def match(
         invoice.total if whole & {i.code for i in result.issues} else min(exposure, invoice.total)
     )
     return result
+
+
+def _billed_before(
+    invoice: SupplierInvoice, order: PurchaseOrder, earlier: list[SupplierInvoice]
+) -> dict[int, Decimal]:
+    """Quantity per material on the supplier's earlier invoices for the same order. A repeated invoice number
+    is left out: it is flagged as a duplicate on its own and is not payable, so it has not used anything up."""
+    billed: dict[int, Decimal] = {}
+    numbers: list[str] = []
+    for e in earlier:
+        if e.supplier_id != invoice.supplier_id or e.id == invoice.id:
+            continue
+        repeat = any(same_number(e.invoice_no, n) for n in numbers)
+        numbers.append(e.invoice_no)
+        if repeat or e.po_no is None or e.po_no != order.po_no:
+            continue
+        for x in e.lines:
+            if x.material_id is not None:
+                billed[x.material_id] = billed.get(x.material_id, Decimal(0)) + x.quantity
+    return billed
 
 
 def _payable(

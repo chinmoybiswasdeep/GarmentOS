@@ -2,9 +2,10 @@
 
 - TextileFlow's order events keep a read-only copy of each order's status (`known_order`), so a batch can
   show what it is for and a batch for a cancelled order can be flagged.
-- VisionQC's review decisions hold or release a batch: a person's REJECT quarantines it; a later ACCEPT or
-  repair recommendation releases it. FactoryTrack then announces the hold, so TextileFlow learns of it.
-  Only a person's review does this, never the model's recommendation alone.
+- VisionQC's review decisions hold a batch: a person's REJECT of any of its inspections quarantines it, and
+  FactoryTrack announces the hold, so TextileFlow learns of it. Only a person's review does this, never the
+  model's recommendation alone. Accepting another image of the batch does not release it: a person with
+  quality rights releases a hold explicitly (services.release_batch), with a reason.
 
 Each handler returns "STALE" when the event is older than what was already applied (it arrived out of order),
 or "NO_MATCH" when it names nothing held here; otherwise the change is applied.
@@ -21,7 +22,6 @@ from garmentos_contracts.events import (
     OrderCreated,
     OrderUpdated,
     QualityBatchQuarantined,
-    QualityBatchReleased,
     QualityReviewCompleted,
 )
 from sqlalchemy import select
@@ -79,19 +79,20 @@ def review_completed(db: Session, env: EventEnvelope, p: QualityReviewCompleted)
     )
     if batch is None:
         return "NO_MATCH"
-    if batch.review_inspection_id is not None and p.inspection_id <= batch.review_inspection_id:
-        return "STALE"  # a decision on an older inspection; the newer one stands
-    batch.review_inspection_id = p.inspection_id
-    hold = p.disposition == "REJECT"
-    if hold == (batch.status == "QUARANTINED") or batch.status not in ("AVAILABLE", "QUARANTINED"):
-        return None  # already in the right state, or consumed or shipped
-    batch.status = "QUARANTINED" if hold else "AVAILABLE"
+    batch.review_inspection_id = max(batch.review_inspection_id or 0, p.inspection_id)
+    if p.disposition != "REJECT" or p.inspection_id in batch.held_inspections:
+        return None  # an accepted image says nothing about the rest of the batch
+    # Each rejection counts, whatever order the reviews arrive in; only a release clears them.
+    batch.held_inspections = [*batch.held_inspections, p.inspection_id]
+    if batch.status != "AVAILABLE":
+        return None  # already on hold (the new rejection is recorded), or consumed or shipped
+    batch.status = "QUARANTINED"
     station = db.get(Station, batch.station_id)
     db.add(
         AuditLog(
             factory_id=batch.factory_id,
             user_id=None,
-            action="batch.quarantined" if hold else "batch.released",
+            action="batch.quarantined",
             entity_type="batch",
             entity_id=batch.code,
             detail={
@@ -102,7 +103,7 @@ def review_completed(db: Session, env: EventEnvelope, p: QualityReviewCompleted)
             correlation_id=env.correlation_id,
         )
     )
-    payload = (QualityBatchQuarantined if hold else QualityBatchReleased)(
+    payload = QualityBatchQuarantined(
         batch_code=batch.code,
         order_ref=batch.order_ref or p.order_ref,
         inspection_id=p.inspection_id,
@@ -113,7 +114,7 @@ def review_completed(db: Session, env: EventEnvelope, p: QualityReviewCompleted)
         db,
         batch.factory_id,
         env.correlation_id,
-        "quality.batch.quarantined" if hold else "quality.batch.released",
+        "quality.batch.quarantined",
         payload,
         "batch",
         batch.code,

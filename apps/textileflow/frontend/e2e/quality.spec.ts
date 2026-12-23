@@ -17,8 +17,9 @@ test("an inspector uploads a defective image; someone else confirms the rejectio
   await expect(inspector.getByRole("heading", { name: /Inspection \d+/ })).toBeVisible();
   await expect(inspector.getByText("Reject proposed")).toBeVisible();
   await expect(inspector.getByRole("img", { name: /Inspected image/ })).toBeVisible();
-  // The person who submitted the image may not confirm its rejection.
-  await expect(inspector.getByLabel("Reject")).toBeDisabled();
+  // The person who submitted the image may neither confirm nor overturn the proposed rejection.
+  await expect(inspector.getByText(/someone else must decide/)).toBeVisible();
+  await expect(inspector.getByRole("button", { name: "Record decision" })).toHaveCount(0);
   const url = inspector.url();
 
   const owner = await signIn(browser, "factory.owner");

@@ -86,7 +86,7 @@ function FloorAndQuality({ o, canFloor, canQuality }: { o: any; canFloor: boolea
             <td className="whitespace-nowrap">{canFloor ? <Link className="link" to={`/floor/batches/${b.batch_code}`}>{b.batch_code}</Link> : b.batch_code}</td>
             <td>{b.description ?? ""}</td><td className="num whitespace-nowrap">{b.quantity === null ? "" : `${number(b.quantity, 3)} ${b.uom}`}</td><td>{b.station}</td>
             <td><Tag value={b.status === "QUARANTINED" ? `On hold (inspection ${b.hold_inspection_id})` : words(b.status)} tone={b.status === "QUARANTINED" ? "bad" : "plain"} /></td>
-            <td className="whitespace-nowrap">{dateTime(b.last_moved_at)}</td></tr>)}</tbody>
+            <td className="whitespace-nowrap">{dateTime(b.last_moved_at)}{b.status !== "QUARANTINED" && b.hold_reason && <div className="text-xs text-dim">Hold released: {b.hold_reason}</div>}</td></tr>)}</tbody>
         </table>}
       </Sheet>
       <Sheet title="Fabric inspection" note="VisionQC results for this order or its batches. The model recommends; a person decides.">

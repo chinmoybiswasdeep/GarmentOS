@@ -54,4 +54,14 @@ test("a person's rejection in inspection puts the batch on hold on the floor and
   await eventually(merch, () => expect(merch.getByRole("alert")).toContainText("One batch is on hold", { timeout: 1000 }));
   const result = merch.getByRole("row").filter({ hasText: "E2E-ROLL-9" }).filter({ hasText: "Rejected" });
   await expect(result).toHaveCount(1);
+
+  // Only an explicit release, by someone with quality rights, lifts the hold.
+  await logistics.goto("/floor/batches/E2E-ROLL-9");
+  await expect(logistics.getByRole("heading", { name: "Release the hold" })).toHaveCount(0);
+  await inspector.goto("/floor/batches/E2E-ROLL-9");
+  await inspector.getByLabel("Why it may be used").fill("Hole cut out, rest of the roll checked");
+  await inspector.getByRole("button", { name: "Release" }).click();
+  await expect(inspector.getByRole("alert")).toHaveCount(0);
+  await merch.goto(orderUrl);
+  await eventually(merch, () => expect(merch.getByText("Hold released: Hole cut out, rest of the roll checked")).toBeVisible({ timeout: 1000 }));
 });

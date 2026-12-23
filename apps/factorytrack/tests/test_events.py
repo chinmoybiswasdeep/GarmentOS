@@ -145,6 +145,8 @@ def test_a_persons_reject_quarantines_the_batch_and_tells_textileflow(deliver, a
         "inspection_id": 41,
         "disposition": "REJECT",
         "station_code": "QC",
+        "reason": None,
+        "released_by": None,
     }
     assert sql(
         "SELECT action, user_id, detail->>'inspection_id' FROM audit_log WHERE entity_id = 'ROLL-66001' "
@@ -154,19 +156,86 @@ def test_a_persons_reject_quarantines_the_batch_and_tells_textileflow(deliver, a
     assert ("QUARANTINED", "ROLL-66001") in [(a["kind"], a["subject"]) for a in alerts]
 
 
-def test_a_newer_accept_releases_the_batch_and_an_older_decision_is_ignored(deliver, as_user, sql):
+def test_a_rejection_holds_the_batch_whatever_order_the_reviews_arrive_in(deliver, as_user, sql):
+    # The audit's case: inspection 49 accepted first, then 48 rejected. The rejection still counts.
+    register(as_user)
+    assert (
+        deliver("visionqc", "quality.review.completed", review(49, "ACCEPT")).json()["outcome"] == "APPLIED"
+    )
+    assert as_user("logistics").get("/api/v1/batches/ROLL-66001").json()["status"] == "AVAILABLE"
+    assert (
+        deliver("visionqc", "quality.review.completed", review(48, "REJECT")).json()["outcome"] == "APPLIED"
+    )
+    batch = as_user("logistics").get("/api/v1/batches/ROLL-66001").json()
+    assert batch["status"] == "QUARANTINED" and batch["held_inspections"] == [48]
+    assert batch["review_inspection_id"] == 49
+    [(held, *_)] = outbox(sql, "quality.batch.quarantined")
+    assert held["payload"]["inspection_id"] == 48
+
+
+def test_accepting_another_image_does_not_release_a_hold(deliver, as_user, sql):
     register(as_user)
     deliver("visionqc", "quality.review.completed", review(41, "REJECT"))
-    assert (
-        deliver("visionqc", "quality.review.completed", review(42, "ACCEPT")).json()["outcome"] == "APPLIED"
-    )
-    late = deliver("visionqc", "quality.review.completed", review(40, "REJECT"))
-    assert late.json()["outcome"] == "STALE"
+    deliver("visionqc", "quality.review.completed", review(42, "ACCEPT"))
+    deliver("visionqc", "quality.review.completed", review(43, "REJECT"))
     batch = as_user("logistics").get("/api/v1/batches/ROLL-66001").json()
-    assert batch["status"] == "AVAILABLE" and batch["review_inspection_id"] == 42
-    assert len(outbox(sql, "quality.batch.quarantined")) == 1
+    assert batch["status"] == "QUARANTINED" and batch["held_inspections"] == [41, 43]
+    assert len(outbox(sql, "quality.batch.quarantined")) == 1  # one hold, two reasons
+    assert outbox(sql, "quality.batch.released") == []
+
+
+def test_a_person_with_quality_rights_releases_a_hold_with_a_reason(deliver, as_user, sql):
+    register(as_user)
+    deliver("visionqc", "quality.review.completed", review(41, "REJECT"))
+    url = "/api/v1/batches/ROLL-66001/release"
+    assert as_user("logistics").post(url, json={"reason": "Looks fine"}).status_code == 403
+    assert as_user("quality").post(url, json={"reason": "ok"}).json()["code"] == "reason_required"
+    r = as_user("quality").post(url, json={"reason": "Hole cut out; rest of the roll checked"})
+    assert r.status_code == 200, r.text
+    assert r.json()["status"] == "AVAILABLE" and r.json()["held_inspections"] == []
     [(released, *_)] = outbox(sql, "quality.batch.released")
-    assert released["payload"]["inspection_id"] == 42 and released["payload"]["disposition"] == "ACCEPT"
+    assert released["payload"] | {"released_by": None} == {
+        "batch_code": "ROLL-66001",
+        "order_ref": "SO-9001",
+        "inspection_id": 41,
+        "disposition": "ACCEPT",
+        "station_code": "QC",
+        "reason": "Hole cut out; rest of the roll checked",
+        "released_by": None,
+    }
+    assert released["payload"]["released_by"]
+    assert sql("SELECT action, detail->>'reason' FROM audit_log WHERE action = 'batch.released'") == [
+        ("batch.released", "Hole cut out; rest of the roll checked")
+    ]
+    assert as_user("quality").post(url, json={"reason": "Again please"}).json()["code"] == "not_on_hold"
+
+
+def test_a_batch_on_hold_goes_only_to_inspection(deliver, as_user, device):
+    import uuid
+    from datetime import UTC, datetime
+
+    register(as_user)  # at QC
+    deliver("visionqc", "quality.review.completed", review(41, "REJECT"))
+    to_cut = as_user("logistics").post(
+        "/api/v1/batches/ROLL-66001/move", json={"station": "CUT", "note": "needed for cutting"}
+    )
+    assert to_cut.status_code == 409 and to_cut.json()["code"] == "on_hold"
+    to_inspection = as_user("logistics").post(
+        "/api/v1/batches/ROLL-66001/move", json={"station": "FAB-IN", "note": "back for a second look"}
+    )
+    assert to_inspection.status_code == 200 and to_inspection.json()["station"] == "FAB-IN"
+    seen = device("QR-CUT").post(
+        "/api/v1/device/scans",
+        json={
+            "event_id": str(uuid.uuid4()),
+            "label": "ROLL-66001",
+            "scanned_at": datetime.now(UTC).isoformat(),
+        },
+    )
+    assert seen.status_code == 201 and seen.json()["outcome"] == "HELD"
+    assert as_user("logistics").get("/api/v1/batches/ROLL-66001").json()["station"] == "FAB-IN"
+    alerts = as_user("logistics").get("/api/v1/floor").json()["alerts"]
+    assert ("HELD", "ROLL-66001") in [(a["kind"], a["subject"]) for a in alerts]
 
 
 def test_a_review_of_an_unknown_batch_is_recorded_but_changes_nothing(deliver, sql):

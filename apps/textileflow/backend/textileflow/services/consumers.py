@@ -88,9 +88,10 @@ def _hold(
             last_moved_at=env.occurred_at,
         )
         db.add(row)
-    elif row.hold_inspection_id is not None and p.inspection_id < row.hold_inspection_id:
-        return "STALE"
-    row.status, row.hold_inspection_id = status, p.inspection_id
+    elif row.hold_changed_at is not None and env.occurred_at <= row.hold_changed_at:
+        return "STALE"  # FactoryTrack held or released it later than this event says
+    row.status, row.hold_inspection_id, row.hold_changed_at = status, p.inspection_id, env.occurred_at
+    row.hold_reason = p.reason if status == "AVAILABLE" else None
     return None
 
 

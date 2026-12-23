@@ -6,7 +6,7 @@ import { api, type ApiError, dateTime, number, useApi, words } from "@/lib/api";
 
 const F = "/ft/api/v1";
 const HEALTH_TONE: Record<string, "good" | "bad" | "plain"> = { ONLINE: "good", OFFLINE: "bad", NEVER_SEEN: "plain" };
-const OUTCOME_TONE: Record<string, "good" | "warn" | "bad" | "plain"> = { MOVED: "good", SAME_PLACE: "plain", LATE: "warn", UNKNOWN_LABEL: "bad" };
+const OUTCOME_TONE: Record<string, "good" | "warn" | "bad" | "plain"> = { MOVED: "good", SAME_PLACE: "plain", LATE: "warn", UNKNOWN_LABEL: "bad", HELD: "bad" };
 const SOURCE_TEXT: Record<string, string> = { REGISTERED: "Registered", SCAN: "Device scan", MANUAL: "Recorded by hand" };
 const KIND_TEXT: Record<string, string> = { QR_SCANNER: "QR scanner", RFID_GATE: "RFID gate" };
 
@@ -143,7 +143,8 @@ export function FloorBatch() {
     <Load from={batch}>{(b) => (
       <>
         <Heading title={`Batch ${b.code}`} note={b.description}><Link className="btn" to="/floor">Floor</Link></Heading>
-        {b.status === "QUARANTINED" && <p role="alert" className="mb-4 rounded border border-bad/40 bg-bad-wash p-3 text-bad">On hold: a person rejected this batch in fabric inspection {b.review_inspection_id}. A later accepting review releases it.</p>}
+        {b.status === "QUARANTINED" && <p role="alert" className="mb-4 rounded border border-bad/40 bg-bad-wash p-3 text-bad">On hold: a person rejected this batch in fabric inspection {b.held_inspections.join(", ")}. It can go only to inspection until someone with quality rights releases it.</p>}
+        {b.status === "QUARANTINED" && user.floor.includes("floor.release") && <Release code={b.code} done={() => batch.reload()} />}
         <Sheet>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-2 p-3.5 sm:grid-cols-4">
             {[["Station now", b.station], ["Quantity", `${number(b.quantity, b.uom === "KG" || b.uom === "M" ? 3 : 0)} ${b.uom}`], ["Status", words(b.status)], ["Order", !b.order ? "–" : b.order.known ? `${b.order.order_no} (${words(b.order.status)})` : `${b.order.order_no} (not yet reported by TextileFlow)`],
@@ -166,6 +167,24 @@ export function FloorBatch() {
         {user.floor.includes("floor.move") && floor.data && <MoveByHand code={b.code} here={b.station} stations={floor.data.stations} done={() => batch.reload()} />}
       </>
     )}</Load>
+  );
+}
+
+function Release({ code, done }: { code: string; done: () => void }) {
+  const [error, setError] = useState<ApiError>();
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setError(undefined);
+    try { await api(`${F}/batches/${encodeURIComponent(code)}/release`, Object.fromEntries(new FormData(e.currentTarget))); done(); } catch (err) { setError(err as ApiError); }
+  }
+  return (
+    <Sheet title="Release the hold" note="Accepting another image does not release a batch. Say why it may be used again; this is audited and sent to TextileFlow.">
+      <form className="flex flex-wrap items-end gap-3 p-3.5" onSubmit={submit}>
+        <label className="grid gap-1"><span>Why it may be used</span><input name="reason" required minLength={5} className="input w-96" maxLength={500} /></label>
+        <button className="btn">Release</button>
+      </form>
+      {error && <div className="px-3.5 pb-3.5"><Problem error={error} /></div>}
+    </Sheet>
   );
 }
 

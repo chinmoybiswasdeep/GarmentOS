@@ -99,8 +99,10 @@ class Batch(Base):
     status: Mapped[str] = mapped_column(String(20), default="AVAILABLE")
     station_id: Mapped[int] = mapped_column(ForeignKey("station.id"))
     last_moved_at: Mapped[datetime] = mapped_column(When)
-    # The newest VisionQC inspection whose review was applied here; older reviews arriving late are ignored.
+    # The newest VisionQC inspection reviewed for this batch, for display.
     review_inspection_id: Mapped[int | None]
+    # Inspections a person rejected since the last release. Any one holds the batch; only a release clears them.
+    held_inspections: Mapped[list] = mapped_column(Json, default=list, server_default="[]")
     registered_by: Mapped[int] = mapped_column(BigInteger)
     registered_by_name: Mapped[str] = mapped_column(String(120))
     created_at: Mapped[datetime] = mapped_column(When, default=now)
@@ -128,7 +130,9 @@ class Scan(Base):
     __table_args__ = (
         UniqueConstraint("factory_id", "event_id"),
         Index("ix_scan_recent", "factory_id", "id"),
-        CheckConstraint("outcome IN ('MOVED','SAME_PLACE','LATE','UNKNOWN_LABEL')", name="scan_outcome"),
+        CheckConstraint(
+            "outcome IN ('MOVED','SAME_PLACE','LATE','UNKNOWN_LABEL','HELD')", name="scan_outcome"
+        ),
     )
 
 

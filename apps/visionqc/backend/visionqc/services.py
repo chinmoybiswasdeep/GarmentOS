@@ -237,9 +237,16 @@ def detail(ctx: Context, inspection_id: int) -> dict:
         if not ctx.user.can(Perm.REVIEW):
             out["blocked_reason"] = "Waiting for a quality reviewer"
         else:
-            out["can_review"] = True
-            if row.created_by == ctx.user.id:
-                out["blocked_reason"] = "You submitted this image, so someone else must confirm a rejection"
+            if row.created_by == ctx.user.id and row.decision == "REJECT":
+                out["blocked_reason"] = (
+                    "You submitted this image and the model proposed rejecting it, so someone else must decide"
+                )
+            else:
+                out["can_review"] = True
+                if row.created_by == ctx.user.id:
+                    out["blocked_reason"] = (
+                        "You submitted this image, so someone else must confirm a rejection"
+                    )
     return out
 
 
@@ -264,9 +271,12 @@ def review(ctx: Context, inspection_id: int, disposition: str, comment: str) -> 
     row = _load(ctx, inspection_id, lock=True)
     if not needs_review(row):
         raise Conflict("already_decided", "This inspection already has a final disposition")
-    if disposition == "REJECT" and row.created_by == ctx.user.id:
+    # A rejection, and any decision on an image the model proposed to reject, needs a second person: the one
+    # who submitted the image may neither confirm the rejection nor overturn it alone.
+    if row.created_by == ctx.user.id and (disposition == "REJECT" or row.decision == "REJECT"):
         raise Forbidden(
-            "own_submission", "Someone other than the person who submitted the image must confirm a rejection"
+            "own_submission",
+            "Someone other than the person who submitted the image must confirm or overturn a proposed rejection",
         )
     if row.status == "UNUSABLE" and disposition != "RECAPTURE":
         raise DomainError("unusable", "An unusable image can only be sent back for a new capture")

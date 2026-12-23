@@ -271,6 +271,7 @@ def floor_and_quality(ctx: Ctx, order_no: str) -> dict:
                 "station": b.station,
                 "status": b.status,
                 "hold_inspection_id": b.hold_inspection_id,
+                "hold_reason": b.hold_reason,
                 "last_moved_at": b.last_moved_at,
             }
             for b in batches

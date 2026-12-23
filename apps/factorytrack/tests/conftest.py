@@ -61,6 +61,7 @@ USERS = {
     "owner": (1, "Factory Owner", "FACTORY_OWNER"),
     "merchandiser": (3, "Merchandiser", "MERCHANDISER"),
     "finance": (6, "Finance Officer", "FINANCE_OFFICER"),
+    "quality": (7, "Quality Inspector", "QUALITY_INSPECTOR"),
 }
 
 
