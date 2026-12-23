@@ -20,14 +20,11 @@ FACTORY = 1
 D = Decimal
 
 GARMENTS = {
-    # category: (standard minutes, list price USD, fabric uom, fabric per piece, fastener)
-    "T-Shirt": (7, 2.9, "KG", 0.19, None),
-    "Polo Shirt": (13, 4.9, "KG", 0.26, "BUTTON"),
-    "Hoodie": (24, 7.2, "KG", 0.55, "ZIPPER"),
-    "Dress Shirt": (20, 7.4, "M", 1.6, "BUTTON"),
-    "Denim Jeans": (22, 6.9, "M", 1.35, "ZIPPER"),
-    "Chino Trousers": (19, 6.4, "M", 1.3, "ZIPPER"),
-    "Light Jacket": (32, 9.6, "M", 1.8, "ZIPPER"),
+    # category: (standard minutes, list price USD, knit fabric KG per piece, extra trims as (kind, qty per piece))
+    "T-Shirt": (7, 2.9, 0.19, ()),
+    "Polo Shirt": (13, 4.9, 0.26, (("BUTTON", 3),)),
+    "Sweatpants": (17, 5.8, 0.48, (("ELASTIC", "0.80"), ("DRAWCORD", 1))),
+    "Hoodie": (24, 7.0, 0.55, (("DRAWCORD", 1),)),
 }
 SEASON = {
     1: 1.15,
@@ -180,24 +177,30 @@ class Generator:
             )
 
         kinds = ["FABRIC"] * (c.materials // 2)
-        trims = ["THREAD", "BUTTON", "ZIPPER", "LABEL", "POLYBAG", "CARTON"]
-        kinds += [trims[i % 6] for i in range(c.materials - len(kinds))]
-        # (price range USD, unit, name)
+        trims = ["THREAD", "BUTTON", "ELASTIC", "DRAWCORD", "LABEL", "POLYBAG", "CARTON"]
+        kinds += [trims[i % len(trims)] for i in range(c.materials - len(kinds))]
+        # (price range USD per unit, unit, name). Units are explicit and never converted implicitly.
         trim_info = {
             "THREAD": (0.0009, 0.0015, "M", "Sewing thread"),
             "BUTTON": (0.01, 0.03, "PCS", "Button"),
-            "ZIPPER": (0.12, 0.3, "PCS", "Zipper"),
+            "ELASTIC": (0.05, 0.09, "M", "Waistband elastic"),
+            "DRAWCORD": (0.03, 0.07, "PCS", "Drawcord"),
             "LABEL": (0.015, 0.04, "PCS", "Woven label"),
             "POLYBAG": (0.02, 0.05, "PCS", "Polybag"),
-            "CARTON": (0.6, 1.1, "PCS", "Export carton"),
+            "CARTON": (0.6, 1.1, "CTN", "Export carton"),
         }
+        knits = [
+            "Cotton single jersey",
+            "Cotton pique",
+            "Cotton-poly fleece",
+            "Cotton French terry",
+            "CVC jersey",
+        ]
         self.by_kind: dict[str, list[Row]] = defaultdict(list)
         for i, kind in enumerate(kinds):
             if kind == "FABRIC":
-                uom = "KG" if i % 2 else "M"
-                cost = r.uniform(3.4, 5.6) if uom == "KG" else r.uniform(1.3, 2.4)
-                name = f"{r.choice(['Cotton', 'Poly-cotton', 'Stretch cotton'])} {'knit' if uom == 'KG' else 'woven'}"
-                key = f"FABRIC-{uom}"
+                uom, cost, key = "KG", r.uniform(3.4, 5.6), "FABRIC"
+                name = r.choice(knits)
             else:
                 low, high, uom, name = trim_info[kind]
                 cost, key = r.uniform(low, high), kind
@@ -253,9 +256,9 @@ class Generator:
         self.skus: dict[int, list[Row]] = {}
         variants = [(color, size) for color in COLORS for size in SIZES]
         for i in range(c.products):
-            category = r.choice(list(GARMENTS))
-            smv, price, uom, usage, fastener = GARMENTS[category]
-            fabric = r.choice(self.by_kind[f"FABRIC-{uom}"])
+            category = list(GARMENTS)[i % len(GARMENTS)]  # every garment type is represented
+            smv, price, usage, extras = GARMENTS[category]
+            fabric = r.choice(self.by_kind["FABRIC"])
             p = ds.add(
                 "product",
                 factory_id=FACTORY,
@@ -278,10 +281,8 @@ class Generator:
                 (r.choice(self.by_kind["POLYBAG"]), D(1), D("0.0100")),
                 (r.choice(self.by_kind["CARTON"]), D("0.025"), D("0.0100")),
             ]
-            if fastener:
-                parts.append(
-                    (r.choice(self.by_kind[fastener]), D(6 if fastener == "BUTTON" else 1), D("0.0200"))
-                )
+            for kind, per_piece in extras:
+                parts.append((r.choice(self.by_kind[kind]), D(per_piece), D("0.0200")))
             for m, qty, waste in parts:
                 ds.add(
                     "bom_item", product_id=p["id"], material_id=m["id"], qty_per_unit=qty, wastage_rate=waste
@@ -327,7 +328,7 @@ class Generator:
         for i, order_date in enumerate(dates):
             buyer = r.choices(ds.textileflow["buyer"], weights)[0]
             product = r.choice(favourites[buyer["id"]])
-            total = max(60, int(raw[i] * scale * 62 * 60 * 0.63 / float(product["standard_minutes"])))
+            total = max(60, int(raw[i] * scale * 62 * 60 * 0.56 / float(product["standard_minutes"])))
             delivery = order_date + timedelta(days=r.randint(48, 90))
             order = ds.add(
                 "sales_order",

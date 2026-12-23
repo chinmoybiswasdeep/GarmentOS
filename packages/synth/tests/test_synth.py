@@ -27,7 +27,7 @@ def test_medium_matches_the_sizes_in_the_specification():
     exact = {
         "buyer": 30,
         "supplier": 50,
-        "product": 200,
+        "sku": 200,
         "sales_order": 2000,
         "production_line": 10,
         "station": 20,
@@ -41,6 +41,15 @@ def test_medium_matches_the_sizes_in_the_specification():
     shipped = [o for o in d.textileflow["sales_order"] if o["shipped_date"]]
     on_time = sum(o["shipped_date"] <= o["delivery_date"] for o in shipped) / len(shipped)
     assert 0.8 < on_time < 0.97
+
+
+def test_catalogue_is_knitwear_with_explicit_units(t):
+    assert {p["category"] for p in t["product"]} == {"T-Shirt", "Polo Shirt", "Sweatpants", "Hoodie"}
+    units = {m["name"].rsplit(" ", 1)[0]: m["uom"] for m in t["material"]}
+    assert {m["uom"] for m in t["material"] if m["category"] == "FABRIC"} == {"KG"}
+    assert units["Export carton"] == "CTN"
+    assert units["Waistband elastic"] == "M"
+    assert {f["currency"] for f in t["fx_rate"]} >= {"USD", "BDT"}
 
 
 def test_same_seed_gives_identical_files_and_another_seed_does_not(tmp_path):

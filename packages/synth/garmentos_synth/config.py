@@ -30,8 +30,8 @@ class SynthConfig:
     buyers: int = 30
     suppliers: int = 50
     materials: int = 60
-    products: int = 200
-    skus_per_product: int = 6
+    products: int = 50
+    skus_per_product: int = 4  # medium: 50 styles x 4 colour/size variants = 200 SKUs
     orders: int = 2000
     lines: int = 10
     production_records: int = 50_000
@@ -51,8 +51,8 @@ class SynthConfig:
                 raise ValueError(f"{f.name} must be at least 1")
         if not 0.1 <= self.line_load <= 0.95:
             raise ValueError("line_load must be between 0.1 and 0.95")
-        if self.materials < 12:
-            raise ValueError("materials must be at least 12 so every BOM can be filled")
+        if self.materials < 14:
+            raise ValueError("materials must be at least 14 so every BOM can be filled")
         for name, rate in asdict(self.anomalies).items():
             if not 0 <= rate <= 1:
                 raise ValueError(f"anomaly rate {name} must be between 0 and 1")
@@ -64,7 +64,7 @@ PRESETS = {
         buyers=8,
         suppliers=15,
         materials=24,
-        products=30,
+        products=12,
         skus_per_product=4,
         orders=160,
         lines=4,
@@ -80,7 +80,7 @@ PRESETS = {
         buyers=80,
         suppliers=120,
         materials=120,
-        products=500,
+        products=250,
         orders=8_000,
         lines=25,
         production_records=200_000,
