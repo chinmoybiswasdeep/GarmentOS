@@ -24,7 +24,7 @@ Target: the minimum MVP of section 13. Work in this order.
 - [x] One bounded agent workflow (invoice discrepancy explanation and dispute draft) with tool budget, approval gate and run trace
 - [x] Screens: Handbook, AI runs with traces and approval, draft button in the invoice dialog; `make e2e-ai`
 - [x] VisionQC demo: synthetic fabric images, image-processing baseline, one fitted anomaly model, stored inspection, review
-- [ ] FactoryTrack demo: virtual scans and movement, SimPy simulation comparing two dispatch policies with fixed seeds
+- [x] FactoryTrack demo: virtual scans and movement, SimPy simulation comparing two dispatch policies with fixed seeds
 - [ ] Integration: outbox relay and idempotent consumers for order, batch and inspection events
 - [ ] Demo script, `docs/AUDIT_REPORT.md`, final status
 
@@ -53,8 +53,11 @@ Target: the minimum MVP of section 13. Work in this order.
 
 ## M6 to M7: FactoryTrack
 - [ ] Authoritative ledger; switch TextileFlow's stock adapter to it
-- [ ] QR labels, virtual devices over Mosquitto, floor map
-- [ ] SimPy twin, virtual fleet, dispatch policy comparison, genealogy
+- [x] Floor map from a layout file; virtual readers over HTTP with per-device credentials, heartbeats, offline queue and dead letters
+- [ ] QR label images, MQTT (Mosquitto) instead of HTTP, simulated RFID beyond gate readers
+- [x] SimPy transport model, virtual fleet with charging, FIFO and nearest-pair dispatch compared over fixed seeds
+- [ ] Manual transport and OR-Tools assignment policies; congestion, station buffers, breakdowns, shifts
+- [ ] Vehicle task list and live fleet view; genealogy and split or merge of batches
 
 ## M8 to M10
 - [ ] Outbox relay, idempotent consumers, the four scenarios A to D

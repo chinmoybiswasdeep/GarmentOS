@@ -4,10 +4,14 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 
 ## Not built
 
-- **FactoryTrack and the Control Tower do not exist.** Their synthetic FactoryTrack data is generated (stations, devices, AGVs, scans), but no application uses it.
+- **The Control Tower does not exist.** Their synthetic FactoryTrack data is generated (stations, devices, AGVs, scans), but no application uses it.
 - **AI covers two workflows only**: cited answers from the handbook and the invoice dispute draft. There is no copilot, forecasting, delay prediction, scheduling solver, or agent for purchase orders, procurement or production.
 - **No procurement workflow** beyond quotations and invoice matching: no requisitions or supplier ranking yet.
 - **Events are written to outbox tables (TextileFlow and VisionQC), but nothing publishes or consumes them.** A rejected fabric roll does not reach TextileFlow's stock.
+- **FactoryTrack does not own stock.** It tracks where labelled batches are, not quantities in a ledger; TextileFlow's standalone ledger is still the only stock record, and the two are not reconciled. Batches are not split, merged or consumed.
+- **FactoryTrack's readers are simulated and speak HTTP, not MQTT.** `python -m factorytrack.devices` plays them; no real reader, tag or camera was connected. Each reader's credential is derived from one secret in `.env`, so anyone with that secret can act as any reader. Labels are codes; no QR image is printed or scanned.
+- **A late read is kept but not placed in the history.** A read dated before a batch's last movement is stored and shown as an alert, but it does not insert an earlier stop into the batch's history.
+- **The transport simulation is not a twin of any floor.** Layout, demand, speeds, handling times and batteries are made up. It leaves out vehicles blocking each other, station buffers, breakdowns, shifts and people. Two dispatch rules exist (FIFO and nearest pair); manual transport and an optimised assignment do not. NEAREST's longer worst wait has a likely cause (far requests passed over) that was not measured separately.
 - **VisionQC has no MQTT or edge device path.** Captures arrive by upload or from the replay client, which reads files from a folder.
 
 ## Works, with limits
@@ -33,8 +37,8 @@ What does not work, or works only in a limited way, as of 23 December 2026. Each
 - **A new fabric breaks the model.** On an unseen twill PatchCore proposed rejecting every good image. Each fabric needs its own good images and thresholds.
 - **The image check does not catch every bad capture.** It refused all blurred test images, but none of the noisy or unevenly lit ones; noise made PatchCore propose rejecting 38.9% of good images.
 - **VisionQC depends on TextileFlow for sign-in.** It asks TextileFlow's session API who the user is and keeps the answer for 30 s, so a revoked session can still inspect for up to 30 s, and VisionQC refuses every request while TextileFlow is down.
-- **`make restore` restores TextileFlow only.** `make backup` dumps the VisionQC database and archives its images, but nothing restores them yet.
-- **The VisionQC screens live in TextileFlow's web app** (under `/quality`, proxied to VisionQC), not in a separate frontend.
+- **`make restore` restores TextileFlow only.** `make backup` dumps the VisionQC and FactoryTrack databases and archives VisionQC's images, but nothing restores them yet.
+- **The VisionQC and FactoryTrack screens live in TextileFlow's web app** (under `/quality` and `/floor`, proxied to each service), not in separate frontends.
 - **Margins are estimates for demonstration.** This is not an accounting system and executes no payments.
 
 ## Never run

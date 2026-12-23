@@ -2,13 +2,13 @@
 
 Software for running a knitwear garment factory: buyer orders, purchase order documents, materials, stock and approvals in one place. It is a portfolio project built around a fictional Bangladeshi factory that makes T-shirts, polo shirts, sweatpants and hoodies. **All data is synthetic**, and no real factory uses it.
 
-GarmentOS is planned as three applications and a shared control tower ([specification](docs/MASTER_SPEC.md)). **TextileFlow's core and a small VisionQC demo work today.**
+GarmentOS is planned as three applications and a shared control tower ([specification](docs/MASTER_SPEC.md)). **TextileFlow's core and small VisionQC and FactoryTrack demos work today.** They do not yet exchange events.
 
 | Application | Purpose | State |
 |---|---|---|
 | TextileFlow | Orders, documents, catalogue, stock, approvals, invoice matching, handbook answers | Core working (milestones M0 to M2), plus two AI workflows on a local model. No forecasting or scheduling yet |
 | VisionQC | Fabric inspection with computer vision | Small demo: an anomaly model inspects generated fabric images; a person reviews proposed rejections. Not tried on real fabric |
-| FactoryTrack | Material tracking, IoT simulation, digital twin | Not started. Its synthetic data is already generated |
+| FactoryTrack | Material tracking, IoT simulation, digital twin | Small demo: virtual readers move labelled batches on a floor map; a SimPy model compares two vehicle dispatch rules. Readers and vehicles are simulated |
 | Control tower | One view across all three | Not started |
 
 ![Overview page with order, delivery and margin figures, in offline demo mode](docs/images/overview.png)
@@ -23,6 +23,8 @@ GarmentOS is planned as three applications and a shared control tower ([specific
 - **Handbook answers (local model).** Search a synthetic factory handbook; each role sees only its departments. With the local model running, ask a question and get an answer that cites the sections it used, or a plain "not in the handbook".
 - **Dispute drafts (local model).** From an invoice discrepancy, a LangGraph workflow drafts a note and a supplier letter from the records and the finance policy. Code checks its citations and numbers; someone other than the requester approves it, which records the dispute. Nothing is sent. Every model run is listed under **AI runs** with each step's input and output.
 - **Fabric inspection (VisionQC).** Upload a fabric image, or replay a folder as a camera would. Blurred or blank captures are refused. A PatchCore model scores the rest and shows a heat map of where it looks wrong; a person other than the inspector confirms or overturns each proposed rejection. Trained and tested on generated images only.
+- **Floor tracking (FactoryTrack).** A map of the floor with the batches at each station. Simulated readers report scans; a repeated, late or unknown read is kept and flagged but moves nothing. Movements cannot be edited.
+- **Transport simulation.** Run a made-up shift of material requests on the same floor with a virtual vehicle fleet, under first-come-first-served and nearest-vehicle dispatch, on the same random seeds, and compare waits, empty driving and backlog with 95% intervals.
 - **Approvals.** Each covers one version of a record. If the record changes, the approval no longer counts.
 - **Overview.** Every figure shows its definition, calculation, source and period, and links to its records.
 - **Separation.** Ten roles, permissions checked on the server, one database and one non-superuser login role per application.
@@ -69,6 +71,15 @@ make stop && make start              # starts VisionQC on port 8020 as well
 
 Sign in as `quality.inspector@demo.example`, open **Fabric inspection** and upload an image from `datasets/synthetic/fabric/images/test`. Then sign in as `factory.owner@demo.example` to confirm or overturn the recommendation.
 
+### Try the floor
+
+```sh
+set -a; . ./.env; set +a
+.venv/bin/python -m factorytrack.devices --steps 10   # simulated readers move batches; needs `make start`
+```
+
+Sign in as `logistics.operator@demo.example` and open **Floor and movements**, then **Transport simulation** to run a comparison.
+
 ### Commands
 
 | `make …` | Effect |
@@ -113,7 +124,7 @@ The images and their defects come from the same author as the detector, and a te
 
 ## Limits
 
-The main ones: fabric inspection has only seen generated images; AI covers only handbook answers and dispute drafts, scored on a small synthetic handbook whose author also wrote the questions; no prediction or scheduling; stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+The main ones: the three applications do not exchange events yet; fabric inspection has only seen generated images; floor readers, vehicles and the simulated floor are made up; AI covers only handbook answers and dispute drafts, scored on a small synthetic handbook whose author also wrote the questions; no prediction or scheduling; stock is not yet owned by FactoryTrack, scans need a person, and the Docker files and CI have never been run. The full list is in [KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
 ## More
 

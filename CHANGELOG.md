@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- FactoryTrack service (`apps/factorytrack`, port 8030) with its own database, login role and migration: stations from a layout file, labelled batches, scans from virtual readers with per-device HMAC credentials and heartbeats, append-only movements, moves by hand with a reason, alerts for late and unknown reads and silent readers
+- Events `material.received` and `material.moved` v1 in the contracts package, written to FactoryTrack's outbox
+- `python -m factorytrack.devices` plays the readers, with an offline queue, dead letters and, unless `--no-faults`, a repeated, a late and an unknown read
+- Transport simulation (SimPy, NetworkX): a virtual fleet with charging under FIFO and nearest-pair dispatch, the same requests for both on each seed, 95% intervals and paired differences, saved in `sim_run`; `make evaluate` writes `evaluations/factorytrack/dispatch.md`
+- Floor and simulation screens in the web app (`/floor`, `/floor/simulation`)
+
 - VisionQC service (`apps/visionqc`, port 8020) with its own database, login role and migration: upload an image, get a score, a recommendation (accept, review, propose rejection or unusable) and a heat map; a person other than the submitter confirms or overturns a proposed rejection. Sign-in comes from TextileFlow's session API
 - Generated fabric images (jersey, plain weave, an unseen twill) with five painted defect kinds and masks; labels stay in `ground_truth/`
 - PatchCore on a pretrained ResNet-18 (ONNX model zoo, Apache-2.0, 47 MB, downloaded by `make models`), run with ONNX Runtime on CPU; a local-statistics baseline; thresholds set on validation. `make fit-vision`; `make evaluate` also scores vision

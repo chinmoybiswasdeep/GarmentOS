@@ -2,7 +2,7 @@
 
 Last updated: 23 December 2026, on branch `dev`.
 
-**Milestones M0 to M2 (TextileFlow vertical slice) meet their acceptance criteria below. Under the faster option chosen on 22 December 2026, two parts of the section 13 MVP are built and measured: TextileFlow AI (a local model, cited handbook answers, one approval-gated agent) and a small VisionQC (a fitted anomaly model inspecting synthetic fabric images, stored inspections, human review). FactoryTrack, integration and the demo script are not started**, so the minimum MVP of section 13 is not met yet.
+**Milestones M0 to M2 (TextileFlow vertical slice) meet their acceptance criteria below. Under the faster option chosen on 22 December 2026, three parts of the section 13 MVP are built and measured: TextileFlow AI (a local model, cited handbook answers, one approval-gated agent), a small VisionQC (a fitted anomaly model inspecting synthetic fabric images, stored inspections, human review) and a small FactoryTrack (virtual readers moving labelled batches, and a SimPy comparison of two dispatch rules). Integration between the applications and the demo script are not started**, so the minimum MVP of section 13 is not met yet.
 
 ## Milestones (section 18 of the specification)
 
@@ -13,7 +13,7 @@ Last updated: 23 December 2026, on branch `dev`.
 | M2 TextileFlow slice: upload, extraction, review, approval, requirements, standalone stock adapter, dashboard, real browser and API tests | Done | Python and browser tests, below |
 | M3 TextileFlow AI | Part done | Invoice matching ([report](evaluations/textileflow/matching.md)); local model behind an OpenAI-compatible setting; hybrid handbook search with role filters ([report](evaluations/textileflow/retrieval.md)); cited answers ([report](evaluations/textileflow/answers.md)); a LangGraph dispute-draft agent with approval and run traces ([report](evaluations/textileflow/agent.md)). Not built: supplier ranking, requisitions, copilot with typed tools, other workflows, scheduling, forecasting |
 | M4, M5 VisionQC | Small demo done | Own service, database and role (`apps/visionqc`); PatchCore on a pretrained ResNet-18 and a local-statistics baseline, fitted and scored on generated fabric images only ([report](evaluations/visionqc/vision.md)); stored inspections, heat maps, review by a second person; a replay client with an offline queue. Not built: real or public datasets (licences of MVTec AD and AITEX not checked), MQTT and edge devices, quarantine through approval, per-fabric models |
-| M6, M7 FactoryTrack | Not started | Synthetic floor data exists |
+| M6, M7 FactoryTrack | Small demo done | Own service, database and role (`apps/factorytrack`); layout file and NetworkX paths; virtual readers with their own credentials; append-only movements; late, repeated and unknown reads kept and shown; SimPy transport simulation comparing FIFO and nearest-pair dispatch with fixed seeds ([report](evaluations/factorytrack/dispatch.md)). Not built: the authoritative stock ledger (TextileFlow keeps its own), MQTT, QR images, genealogy, vehicle task screens, OR-Tools assignment |
 | M8 Integration and control tower | Not started | Outbox rows are written (now including `invoice.reconciliation.completed`); nothing publishes them |
 | M9 Security, resilience, CI, deployment, ROI | Partly | Commands, backups and permissions exist; CI and Docker never run; no ROI calculator |
 | M10 Documentation, demo scripts, audit | Partly | No `docs/AUDIT_REPORT.md` yet |
@@ -22,9 +22,9 @@ Last updated: 23 December 2026, on branch `dev`.
 
 | Command | Result |
 |---|---|
-| `make lint` | ruff clean, 118 files formatted, mypy: no issues in 60 files. Exit 0 |
-| `make test` | **185 passed** on PostgreSQL 16.15 with pgvector 0.8.7 (4 workers, 27 s), TypeScript check clean. Includes 26 VisionQC and contract tests that run a small fitted PatchCore model. Model replies in the TextileFlow AI tests are scripted; they test the checks, not the model |
-| `make e2e` | **17 passed, 2 skipped** (Chromium), including 3 fabric inspection tests against the real fitted vision model. The API is pinned to OFFLINE_DEMO; the 2 skipped are the FULL_AI tests |
+| `make lint` | ruff clean, 141 files formatted, mypy: no issues in 74 files. Exit 0 |
+| `make test` | **229 passed** on PostgreSQL 16.15 with pgvector 0.8.7 (4 workers, 29 s), TypeScript check clean. Includes 26 VisionQC and contract tests that run a small fitted PatchCore model and 44 FactoryTrack tests (simulation cases with known answers, scans, permissions, the reader queue). Model replies in the TextileFlow AI tests are scripted; they test the checks, not the model |
+| `make e2e` | **20 passed, 2 skipped** (Chromium), including 3 fabric inspection tests against the real fitted vision model and 3 floor and simulation tests against the FactoryTrack service. The API is pinned to OFFLINE_DEMO; the 2 skipped are the FULL_AI tests |
 | `make e2e-ai`, with `make llm` running | **2 passed** against the real local model: a cited answer and a refusal; a dispute drafted by finance, approved by the owner, invoice then disputed. Exit 0 |
 | Web build | 442 kB JavaScript, 132 kB gzipped |
 | `make evaluate` | Extraction: seeds 101 to 106, 990 documents: type 100%; digital purchase orders 100% of fields; scans 95.8% exact, 19.2% fully right ([report](evaluations/textileflow/extraction.md)). Matching, rules version 2: seeds 201 to 203, 8,229 invoices; the four labelled issue kinds each caught with 100% precision and recall ([report](evaluations/textileflow/matching.md)). Search: below |
@@ -32,6 +32,8 @@ Last updated: 23 December 2026, on branch `dev`.
 | `make evaluate-ai` (real model, temperature 0) | Answers correct 31 of 33 by a literal scorer (one was a correct paraphrase); 6 of 6 unanswerable questions refused; 0 of 3 permission leaks; planted instruction followed 1 of 3 times without screening, 0 of 3 with it; p50 661 ms ([report](evaluations/textileflow/answers.md)). The prompt was revised three times against these same questions, so the numbers are optimistic |
 | `scripts/evaluation/evaluate_agent.py` (real model) | 20 open discrepancies, 5 of each kind: 19 drafts reached approval, all on the first attempt; 1 failed the number check twice; p50 8.8 s, p95 12.7 s per run ([report](evaluations/textileflow/agent.md)) |
 | `make fit-vision`, then `scripts/evaluation/evaluate_vision.py` | Generated fabric only (seed 7): test split of 72 good and 72 defective images. PatchCore: image AUROC 0.846, pixel AUROC 0.939, 98.6% of defects sent to review or rejection, 5.6% of good images proposed for rejection, but 66.7% of good images sent to a person. Baseline: AUROC 0.807, pixel 0.762, 94.4% caught. On an unseen twill texture PatchCore proposed rejecting every good image. p50 12.3 ms per image on CPU ([report](evaluations/visionqc/vision.md)) |
+| `scripts/evaluation/evaluate_dispatch.py` (simulation, seeds 1 to 20) | 360 simulated shifts in 0.7 s; every request accounted for and in order in all of them. Base case (3 vehicles, 36 requests an hour): NEAREST cut the mean wait from 3.22 to 2.00 min (paired difference -1.22, 95% interval -1.81 to -0.63) and empty driving from 67.7% to 62.3%, but lengthened the longest wait from 15.2 to 21.5 min (+6.2, interval 0.9 to 11.5). Made-up layout and demand; no calibration ([report](evaluations/factorytrack/dispatch.md)) |
+| Device simulator on the demo stack | 12 reads gave 12 moves; the repeated read, the late read and the unknown label were each recognised. A first version dated reads ahead of time, so a run soon after another was reported late; fixed and tested |
 | Replay client on the demo stack | 40 test images sent twice: 40 inspections stored; the second run's 40 were recognised as already inspected |
 | Invoice matching on the demo database | 2,754 invoices checked, 129 discrepancies, USD 162,920.08 open at risk (USD 200,496.09 under rules version 1, which counted overlapping issues twice) |
 | Local models | Chat: Qwen3-4B-Instruct-2507, 4-bit MLX (Apache-2.0, 2.28 GB, 414 s to download). Embeddings: bge-small-en-v1.5, quantised ONNX (MIT, 67 MB, 13 s). Vision backbone: ResNet-18 v1, ONNX model zoo (Apache-2.0, 47 MB), run with ONNX Runtime on CPU. Served on 127.0.0.1 only; nothing leaves the machine |
@@ -51,6 +53,8 @@ OCR median time per scan was 1.8 s in one evaluation run and 3.4 s in a later on
 - **Screens**: Handbook, AI runs with step traces and approval, and "Draft dispute with AI" in the invoice dialog.
 - **VisionQC** (`apps/visionqc`): its own FastAPI service on port 8020 with its own database, role and Alembic migration. Generated fabric images with painted defects and masks (`garmentos_demo_data.fabric`); an image check that refuses blurred, dark, flat or small captures; PatchCore and a baseline; thresholds set on validation; inspections stored with the image, score, heat map and model version; a person other than the submitter confirms or overturns a proposed rejection. Sign-in is TextileFlow's: VisionQC asks TextileFlow's session API who the user is. Events `quality.inspection.completed` and `quality.review.completed` are written to its outbox; nothing publishes them yet.
 - **Fabric inspection screens** in the TextileFlow web app (`/quality`), shown only to roles with quality rights.
+- **FactoryTrack** (`apps/factorytrack`): its own service on port 8030 with its own database, role and migration. Stations come from `apps/factorytrack/layouts/knit-floor.json`. Virtual readers send scans with an HMAC credential per device; a scan at another station moves a batch, and repeated, late, same-place and unknown reads are stored but move nothing. Movements are append-only. Registering and moving write `material.received` and `material.moved` to its outbox; nothing publishes them yet. `python -m factorytrack.devices` plays the readers. A SimPy model runs a virtual fleet on the same layout under two dispatch rules; saved runs never touch operational tables.
+- **Floor screens** (`/floor`, `/floor/simulation`): map, batches, alerts, reader health, batch history, and the simulation form and results.
 
 See [CHANGELOG](CHANGELOG.md).
 
@@ -66,4 +70,6 @@ For the AI screens, in a second terminal: `make llm`, then start the API with `T
 
 For fabric inspection: `make models` (once) and `make fit-vision`, then `make start` runs VisionQC as well. `.venv/bin/python -m visionqc.replay --limit 20` sends test images as a camera would.
 
-**Next task: the FactoryTrack demo** of the faster option (see TASKS): virtual scans and movement, and a SimPy simulation comparing two dispatch policies with fixed seeds.
+For the floor: `make start` runs FactoryTrack too; `set -a; . ./.env; set +a; .venv/bin/python -m factorytrack.devices --steps 10` moves batches as the virtual readers would.
+
+**Next task: integration** (see TASKS): an outbox relay and idempotent consumers, so an order, a batch and an inspection result reach the other applications.

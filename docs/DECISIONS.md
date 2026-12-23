@@ -85,6 +85,13 @@ The dispute agent first used the server's tool calls. mlx-lm's tool-call parser 
 - **Two thresholds**, set on validation: send to review from the score that catches 95% of validation defects; propose rejection only above every good validation score. The model never rejects on its own; a second person decides.
 - **One web app.** The fabric inspection screens are part of the TextileFlow web app, which proxies `/vqc` to VisionQC. This avoids a second login and a second build. VisionQC keeps its own database and API; it learns who the user is from TextileFlow's session API and maps TextileFlow roles to its own permissions (`quality.read`, `quality.inspect`, `quality.review`).
 
+## FactoryTrack (23 December 2026)
+
+- **Readers speak HTTP, not MQTT.** The faster option asks for virtual scans and movement; Mosquitto would add a broker to install and run for no change in what the demo shows. The scan contract (event id, schema version, time, label) is what an MQTT bridge would forward. Idempotency is by event id in the database, which MQTT's delivery guarantees would not replace.
+- **Per-device credentials without a key table**: each reader's token is an HMAC of its factory and code under `FACTORYTRACK_DEVICE_SECRET`. Revoking one reader means rotating the secret for all; acceptable for simulated readers, not for real ones.
+- **Location, not quantity.** FactoryTrack records where a batch is. The authoritative stock ledger stays in TextileFlow (its labelled standalone adapter) until it moves here; doing both at once would double-count.
+- **Simulation design**: each seed draws one list of requests and one starting fleet, shared by every policy (common random numbers), so paired differences isolate the policy. The default load (3 vehicles, 36 requests an hour) was chosen after a first try at 60 an hour left the queue growing under both rules, which compares nothing useful.
+
 ## Answer prompt history
 
 `document_answer` v1 followed a planted instruction in 2 of 3 probes. v2 fenced each source and added indexing-time screening, but copied the prompt's example citation. v3 removed the example and requires at least three words besides citations. Every version was scored on the same 33 questions, so the scores are tuned to them.
