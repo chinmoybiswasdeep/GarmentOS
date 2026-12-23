@@ -76,7 +76,8 @@ def plan(
         batch = rng.choice(movable)
         lanes = [(b, w) for a, b, w in layout.lanes if a == places[batch]]
         to = rng.choices([b for b, _ in lanes], [w for _, w in lanes])[0]
-        at = now + timedelta(seconds=i)
+        # A millisecond apart and never in the future, so a run started right after another one is not late.
+        at = now - timedelta(milliseconds=steps - i)
         out.append(Read(str(uuid.uuid4()), f"QR-{to}", batch, at.isoformat()))
         places[batch] = to
     if faults and out:

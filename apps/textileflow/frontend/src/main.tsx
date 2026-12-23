@@ -21,6 +21,7 @@ import OrderNew from "@/pages/order-new";
 import Orders from "@/pages/orders";
 import Overview from "@/pages/overview";
 import { Inspection, Quality, QualityModel } from "@/pages/quality";
+import { Floor, FloorBatch, Simulation, SimulationRun } from "@/pages/floor";
 import Suppliers from "@/pages/suppliers";
 import "./styles.css";
 
@@ -44,6 +45,10 @@ const router = createBrowserRouter([
       { path: "quality", Component: Quality },
       { path: "quality/model", Component: QualityModel },
       { path: "quality/:id", Component: Inspection },
+      { path: "floor", Component: Floor },
+      { path: "floor/batches/:code", Component: FloorBatch },
+      { path: "floor/simulation", Component: Simulation },
+      { path: "floor/simulation/:id", Component: SimulationRun },
       { path: "handbook", Component: Handbook },
       { path: "ai", Component: AiRuns },
       { path: "ai/:id", Component: AiRun },

@@ -3,14 +3,14 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { api, ApiError, date, queryClient, setTimeZone, words } from "@/lib/api";
 import { Loading, Problem } from "./ui";
 
-export type User = { id: number; name: string; role: string; permissions: string[]; quality: string[]; factory: string; today: string; timezone: string; mode: string; stock_source: { adapter: string; label: string } };
+export type User = { id: number; name: string; role: string; permissions: string[]; quality: string[]; floor: string[]; factory: string; today: string; timezone: string; mode: string; stock_source: { adapter: string; label: string } };
 const UserContext = createContext<User | null>(null);
 export const useUser = () => useContext(UserContext)!;
 
 // Only what works today is listed. Other GarmentOS areas appear here when they are built.
 const NAV = [
   ["/", "Overview"], ["/orders", "Orders"], ["/documents", "Documents"], ["/approvals", "Approvals"], ["/inventory", "Inventory"],
-  ["/suppliers", "Suppliers"], ["/catalogue", "Buyers and products"], ["/finance", "Invoice matching", "finance.read"], ["/quality", "Fabric inspection", "quality.read"], ["/handbook", "Handbook"], ["/ai", "AI runs"], ["/audit", "Audit trail", "audit.read"],
+  ["/suppliers", "Suppliers"], ["/catalogue", "Buyers and products"], ["/finance", "Invoice matching", "finance.read"], ["/quality", "Fabric inspection", "quality.read"], ["/floor", "Floor and movements", "floor.read"], ["/floor/simulation", "Transport simulation", "floor.read"], ["/handbook", "Handbook"], ["/ai", "AI runs"], ["/audit", "Audit trail", "audit.read"],
 ] as const;
 
 const MODES: Record<string, string> = { OFFLINE_DEMO: "Offline demo", FULL_AI: "Full AI", FACTORY_PILOT: "Factory pilot" };
@@ -24,10 +24,11 @@ export function Shell() {
   const atLogin = path === "/login";
   useEffect(() => {
     if (atLogin) { setUser(null); return; }
-    // VisionQC owns its own permissions; if it is not running, its pages are simply not offered.
+    // VisionQC and FactoryTrack own their permissions; if one is not running, its pages are simply not offered.
     if (!user) api<User>("/session").then(async (u) => {
-      const quality = await api<{ permissions: string[] }>("/vqc/api/v1/session").then((q) => q.permissions, () => []);
-      setTimeZone(u.timezone); setUser({ ...u, quality });
+      const rights = (path: string) => api<{ permissions: string[] }>(path).then((q) => q.permissions, () => [] as string[]);
+      const [quality, floor] = await Promise.all([rights("/vqc/api/v1/session"), rights("/ft/api/v1/session")]);
+      setTimeZone(u.timezone); setUser({ ...u, quality, floor });
     }, (e: ApiError) => (e.status === 401 ? navigate("/login", { replace: true }) : setError(e)));
     const leave = () => { setUser(null); queryClient.clear(); navigate("/login", { replace: true }); };
     window.addEventListener("signed-out", leave);
@@ -48,8 +49,9 @@ export function Shell() {
             <button className="rounded border border-white/40 px-3 py-1.5 md:hidden" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>Menu</button>
           </div>
           <nav id="nav" aria-label="Main" className={`${open ? "block" : "hidden"} pb-4 md:block`}>
-            {NAV.filter(([, , need]) => !need || user.permissions.includes(need) || user.quality.includes(need)).map(([href, label]) => {
-              const here = href === "/" ? path === "/" : path.startsWith(href);
+            {NAV.filter(([, , need]) => !need || [...user.permissions, ...user.quality, ...user.floor].includes(need)).map(([href, label]) => {
+              // The longest matching entry is the current one, so /floor/simulation does not also mark /floor.
+              const here = href === "/" ? path === "/" : href === NAV.map(([h]) => h as string).filter((h) => h !== "/" && (path === h || path.startsWith(`${h}/`))).sort((a, b) => b.length - a.length)[0];
               return <Link key={href} to={href} aria-current={here ? "page" : undefined}
                 className={`block border-l-3 px-4 py-2 ${here ? "border-[#7db1f2] bg-white/10 font-medium" : "border-transparent text-white/80 hover:bg-white/5"}`}>{label}</Link>;
             })}

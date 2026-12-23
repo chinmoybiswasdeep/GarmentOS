@@ -63,3 +63,16 @@ def test_a_refused_read_goes_straight_to_the_dead_letter_file(device, tmp_path):
     queue.save([read])
     assert devices.flush(queue, device("QR-CUT"), "", SECRET)["dead_letter"] == 1
     assert "401" in queue.dead.read_text()
+
+
+def test_reads_are_in_order_and_never_dated_ahead():
+    """A run started right after another must not look late: reads end at the planning time, not after it."""
+    from datetime import UTC, datetime, timedelta
+
+    before = datetime.now(UTC)
+    reads = devices.plan(layouts.load(), {"ROLL-1": "WH-RAW"}, 5, random.Random(2), faults=False)
+    after = datetime.now(UTC)
+    times = [datetime.fromisoformat(r.scanned_at) for r in reads]
+    assert times == sorted(times) and len(set(times)) == len(times)
+    assert all(t <= after for t in times)
+    assert times[-1] >= before - timedelta(seconds=1)  # dated when planned, not long before
