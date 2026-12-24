@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PACKING LIST
+
+Supplier: Drayton Trims 14
+PO Reference: SPO-12199
+Batch: B260706-02199
+
+Material | Description | Unit | Quantity
+MAT-010 | Cotton pique 010 | KG | 1082
+
+Goods packed for sea or road transport.

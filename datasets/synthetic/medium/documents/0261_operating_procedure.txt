@@ -1,0 +1,8 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+FINAL INSPECTION PROCEDURE
+
+Document: Operating Procedure
+Version: 3.0
+
+Final inspection follows a sampling plan at AQL 2.5 for major defects and AQL 4.0 for minor defects. Critical defects are not accepted.

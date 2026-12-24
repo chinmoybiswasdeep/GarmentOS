@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Halden Mills 02
+Valid Until,2027-01-14
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-004,Cotton French terry 004,KG,5.2879,500,9
+Prices exclude local taxes.

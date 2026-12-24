@@ -1,0 +1,13 @@
+id,factory_id,code,name,category,standard_minutes,list_price_usd,specification
+1,1,ST-0001,T-Shirt 0001,T-Shirt,7.63,3.02,"{""fabric"": ""Cotton French terry 011"", ""gsm"": 320, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 12}"
+2,1,ST-0002,Polo Shirt 0002,Polo Shirt,13.07,4.62,"{""fabric"": ""Cotton pique 012"", ""gsm"": 150, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 10}"
+3,1,ST-0003,Sweatpants 0003,Sweatpants,16.68,6.01,"{""fabric"": ""CVC jersey 001"", ""gsm"": 300, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 10}"
+4,1,ST-0004,Hoodie 0004,Hoodie,24.39,7.35,"{""fabric"": ""Cotton French terry 003"", ""gsm"": 140, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 10}"
+5,1,ST-0005,T-Shirt 0005,T-Shirt,7.25,2.87,"{""fabric"": ""Cotton French terry 003"", ""gsm"": 160, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 12}"
+6,1,ST-0006,Polo Shirt 0006,Polo Shirt,11.79,4.56,"{""fabric"": ""Cotton-poly fleece 006"", ""gsm"": 240, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 12}"
+7,1,ST-0007,Sweatpants 0007,Sweatpants,17.58,6.03,"{""fabric"": ""Cotton pique 012"", ""gsm"": 170, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 10}"
+8,1,ST-0008,Hoodie 0008,Hoodie,23.55,6.49,"{""fabric"": ""Cotton French terry 002"", ""gsm"": 180, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 12}"
+9,1,ST-0009,T-Shirt 0009,T-Shirt,6.47,3.23,"{""fabric"": ""Cotton pique 005"", ""gsm"": 230, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 11}"
+10,1,ST-0010,Polo Shirt 0010,Polo Shirt,12.42,4.90,"{""fabric"": ""Cotton pique 010"", ""gsm"": 150, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 12}"
+11,1,ST-0011,Sweatpants 0011,Sweatpants,18.61,5.23,"{""fabric"": ""CVC jersey 001"", ""gsm"": 200, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 10}"
+12,1,ST-0012,Hoodie 0012,Hoodie,24.56,7.85,"{""fabric"": ""Cotton pique 010"", ""gsm"": 190, ""seam_allowance_mm"": 10, ""stitches_per_inch"": 10}"

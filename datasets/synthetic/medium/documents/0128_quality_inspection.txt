@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+QUALITY INSPECTION REPORT
+
+Batch: B260131-01709
+Supplier: Norvane Mills 01
+Inspection Date: 2026-01-31
+
+Material | Received | Accepted | Rejected
+MAT-025 | 8356 | 8311 | 45
+
+Result refers to the inspected batch only.

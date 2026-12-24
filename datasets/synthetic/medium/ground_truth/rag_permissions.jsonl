@@ -1,0 +1,3 @@
+{"q": "What are the standard payment terms for fabric suppliers?", "role": "WAREHOUSE_OPERATOR", "hidden": ["fin-7"]}
+{"q": "Below what score is a supplier put under review?", "role": "PRODUCTION_MANAGER", "hidden": ["pro-3"]}
+{"q": "What is the overtime limit per worker per day?", "role": "FINANCE_OFFICER", "hidden": ["prd-4"]}

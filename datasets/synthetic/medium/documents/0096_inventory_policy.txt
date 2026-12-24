@@ -1,0 +1,8 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+QUARANTINE POLICY
+
+Document: Inventory Policy
+Version: 1.0
+
+Rejected material moves to quarantine on the day of inspection. Quarantined material cannot be reserved for an order.

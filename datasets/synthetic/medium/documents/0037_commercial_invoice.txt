@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-11596
+Supplier: Kestrel Packaging 32
+Your PO: SPO-11596
+Invoice Date: 2025-12-25
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 990 | 0.7700 | 762.30
+
+Invoice Total: 762.30

@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-10764
+Supplier,Winmere Fabrics 47
+Your PO,SPO-10764
+Invoice Date,2025-03-30
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,10276,0.0122,125.37
+Invoice Total: 125.37

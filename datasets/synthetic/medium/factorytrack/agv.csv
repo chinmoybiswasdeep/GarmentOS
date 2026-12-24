@@ -1,0 +1,6 @@
+id,code,capacity_kg,battery_pct,station_id,simulated
+1,AGV-01,300,67,20,True
+2,AGV-02,500,76,20,True
+3,AGV-03,300,48,20,True
+4,AGV-04,300,50,20,True
+5,AGV-05,300,100,20,True

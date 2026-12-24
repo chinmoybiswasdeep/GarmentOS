@@ -1,0 +1,13 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Bill of Materials
+Style,ST-0038
+Description,Polo Shirt 0038
+
+Material,Description,Unit,Consumption,Wastage
+MAT-008,Cotton French terry 008,KG,0.2707,5.00%
+MAT-052,Sewing thread 052,M,150.0000,3.00%
+MAT-056,Woven label 056,PCS,1.0000,2.00%
+MAT-036,Polybag 036,PCS,1.0000,1.00%
+MAT-037,Export carton 037,CTN,0.0250,1.00%
+MAT-039,Button 039,PCS,3.0000,2.00%
+Consumption is per finished piece.

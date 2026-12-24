@@ -1,0 +1,15 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+BILL OF MATERIALS
+
+Style: ST-0005
+Description: T-Shirt 0005
+
+Material | Description | Unit | Consumption | Wastage
+MAT-003 | Cotton French terry 003 | KG | 0.1916 | 5.00%
+MAT-020 | Sewing thread 020 | M | 200.0000 | 3.00%
+MAT-017 | Woven label 017 | PCS | 1.0000 | 2.00%
+MAT-018 | Polybag 018 | PCS | 1.0000 | 1.00%
+MAT-019 | Export carton 019 | CTN | 0.0250 | 1.00%
+
+Consumption is per finished piece.

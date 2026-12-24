@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-12626
+Supplier,Lindqvist Textiles 43
+Your PO,SPO-12626
+Invoice Date,2026-10-27
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,3877640,0.0013,5040.93
+Invoice Total: 5040.93

@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Mirefield Trims 06
+Valid Until,2027-04-14
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-015,Cotton single jersey 015,KG,5.2833,200,14
+Prices exclude local taxes.

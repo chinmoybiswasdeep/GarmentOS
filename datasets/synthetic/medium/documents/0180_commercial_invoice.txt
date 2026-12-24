@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-10423
+Supplier: Halden Trims 18
+Your PO: SPO-10423
+Invoice Date: 2024-12-26
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 1137 | 5.6229 | 6393.24
+
+Invoice Total: 6393.24

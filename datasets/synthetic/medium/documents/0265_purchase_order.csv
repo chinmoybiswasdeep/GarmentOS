@@ -1,0 +1,14 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Purchase Order
+PO Number,NEW-024-0265
+Buyer,Velmora Clothing 24
+Order Date,2026-12-12
+Delivery Date,2027-02-27
+Currency,USD
+
+Line,SKU,Color,Size,Quantity,Unit Price,Amount
+1,ST-0002-OLI-S,Olive,S,"1,950",5.08,"9,906.00"
+2,ST-0002-GRE-L,Grey,L,600,5.08,"3,048.00"
+3,ST-0002-SKY-XL,Sky,XL,700,5.08,"3,556.00"
+4,ST-0002-SKY-M,Sky,M,"1,700",5.08,"8,636.00"
+"Order Total: 25,146.00"

@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PACKING LIST
+
+Supplier: Lindqvist Trims 11
+PO Reference: SPO-10118
+Batch: B260816-00118
+
+Material | Description | Unit | Quantity
+MAT-013 | Sewing thread 013 | M | 3405006
+
+Goods packed for sea or road transport.

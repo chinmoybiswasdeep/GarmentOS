@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-11472
+Supplier: Brixel Mills 03
+Your PO: SPO-11472
+Invoice Date: 2025-11-07
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 24120 | 0.0169 | 407.63
+
+Invoice Total: 407.63

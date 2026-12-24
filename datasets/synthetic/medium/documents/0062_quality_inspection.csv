@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Quality Inspection Report
+Batch,B250305-00652
+Supplier,Velmora Trims 40
+Inspection Date,2025-03-05
+
+Material,Received,Accepted,Rejected
+MAT-043,17606,17486,120
+Result refers to the inspected batch only.

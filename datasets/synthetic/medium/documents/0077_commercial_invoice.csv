@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-11512
+Supplier,Kestrel Packaging 16
+Your PO,SPO-11512
+Invoice Date,2025-11-12
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,23190,0.0434,1006.45
+Invoice Total: 1006.45

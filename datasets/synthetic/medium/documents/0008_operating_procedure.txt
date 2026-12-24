@@ -1,0 +1,8 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+FABRIC RELAXATION PROCEDURE
+
+Document: Operating Procedure
+Version: 1.0
+
+Knit fabric must rest unrolled for 24 hours before cutting. Woven fabric must rest for 12 hours. The cutting supervisor records the start time on the relaxation card.

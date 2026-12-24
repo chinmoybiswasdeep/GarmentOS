@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Norvane Textiles 17
+Valid Until,2026-11-28
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-007,CVC jersey 007,KG,4.4144,100,8
+Prices exclude local taxes.

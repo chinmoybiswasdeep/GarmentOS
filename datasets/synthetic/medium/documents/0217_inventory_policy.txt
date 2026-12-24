@@ -1,0 +1,8 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+CYCLE COUNT POLICY
+
+Document: Inventory Policy
+Version: 2.0
+
+Raw materials are counted once a month. A difference above 2 percent is investigated within 3 working days.

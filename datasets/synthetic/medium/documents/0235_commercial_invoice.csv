@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-10472
+Supplier,Brixel Fabrics 19
+Your PO,SPO-10472
+Invoice Date,2025-01-28
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,38396,0.0262,1005.98
+Invoice Total: 1005.98

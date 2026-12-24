@@ -1,0 +1,9 @@
+id,factory_id,code,name,country,currency,payment_terms_days,contact_email
+1,1,BUY-001,Norvane Retail 01,Germany,EUR,60,orders@buyer001.example
+2,1,BUY-002,Halden Retail 02,Netherlands,EUR,60,orders@buyer002.example
+3,1,BUY-003,Brixel Outfitters 03,Canada,USD,60,orders@buyer003.example
+4,1,BUY-004,Ostrava Fashion House 04,Netherlands,EUR,60,orders@buyer004.example
+5,1,BUY-005,Calder Retail 05,Sweden,EUR,45,orders@buyer005.example
+6,1,BUY-006,Mirefield Fashion House 06,Sweden,EUR,30,orders@buyer006.example
+7,1,BUY-007,Tarnlow Retail 07,Sweden,EUR,60,orders@buyer007.example
+8,1,BUY-008,Velmora Retail 08,Canada,USD,30,orders@buyer008.example

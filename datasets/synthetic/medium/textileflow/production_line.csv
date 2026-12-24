@@ -1,0 +1,11 @@
+id,factory_id,code,name,operators,hours_per_day
+1,1,LINE-01,Sewing line 1,54,8
+2,1,LINE-02,Sewing line 2,54,8
+3,1,LINE-03,Sewing line 3,62,8
+4,1,LINE-04,Sewing line 4,62,8
+5,1,LINE-05,Sewing line 5,54,8
+6,1,LINE-06,Sewing line 6,60,8
+7,1,LINE-07,Sewing line 7,56,8
+8,1,LINE-08,Sewing line 8,54,8
+9,1,LINE-09,Sewing line 9,68,8
+10,1,LINE-10,Sewing line 10,54,8

@@ -1,0 +1,11 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+MATERIAL SPECIFICATION
+
+Material: MAT-046
+Description: Button 046
+Unit: PCS
+Category: TRIM
+
+Colour fastness to washing must be grade 4 or better.
+Shrinkage must not exceed 5 percent.

@@ -1,0 +1,5 @@
+currency,usd_per_unit,source
+USD,1,synthetic fixed demo rate
+EUR,1.08,synthetic fixed demo rate
+GBP,1.26,synthetic fixed demo rate
+BDT,0.0083,synthetic fixed demo rate

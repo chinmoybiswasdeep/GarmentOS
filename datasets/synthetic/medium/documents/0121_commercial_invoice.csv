@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-10553
+Supplier,Lindqvist Mills 11
+Your PO,SPO-10553
+Invoice Date,2025-01-21
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,4170808,0.0013,5422.05
+Invoice Total: 5422.05

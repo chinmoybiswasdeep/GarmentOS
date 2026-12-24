@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-10148
+Supplier: Mirefield Fabrics 06
+Your PO: SPO-10148
+Invoice Date: 2026-09-22
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 3950 | 4.5671 | 18040.05
+
+Invoice Total: 18040.05

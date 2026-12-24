@@ -1,0 +1,12 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Buyer Order Sheet - Purchase Order
+Order Ref,NEW-001-0210
+Customer,Norvane Retail 01
+Date,12-12-2026
+Required Delivery,15-02-2027
+Payment Currency,EUR
+
+No,Style/SKU,Colour,Size,Order Qty,FOB Price,Line Total
+1,ST-0050-GRE-M,Grey,M,"1,300",4.70,"6,110.00"
+2,ST-0050-SAN-S,Sand,S,950,4.70,"4,465.00"
+"Order Total: 10,575.00"

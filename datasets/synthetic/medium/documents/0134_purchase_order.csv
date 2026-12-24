@@ -1,0 +1,14 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+PURCHASE ORDER
+P.O. No.,NEW-002-0134
+Ordered By,Halden Retail 02
+Issue Date,11 Dec 2026
+Ship By,24 Mar 2027
+Currency,EUR
+
+#,Item Code,Colour,Size,Qty,Price,Total
+1,ST-0037-SAN-M,Sand,M,300,2.47,741.00
+2,ST-0037-RED-M,Red,M,600,2.47,"1,482.00"
+3,ST-0037-OLI-M,Olive,M,"2,600",2.47,"6,422.00"
+4,ST-0037-NAV-L,Navy,L,750,2.47,"1,852.50"
+"Order Total: 10,647.50"

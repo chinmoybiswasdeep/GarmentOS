@@ -1,0 +1,15 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+BUYER ORDER SHEET - PURCHASE ORDER
+
+Order Ref: NEW-004-0045
+Customer: Ostrava Fashion House 04
+Date: 12-12-2026
+Required Delivery: 23-03-2027
+Payment Currency: EUR
+
+No | Style/SKU | Colour | Size | Order Qty | FOB Price | Line Total
+1 | ST-0009-GRE-XL | Grey | XL | 2,500 | 2.99 | 7,475.00
+2 | ST-0009-RED-XL | Red | XL | 800 | 2.99 | 2,392.00
+
+Order Total: 9,867.00

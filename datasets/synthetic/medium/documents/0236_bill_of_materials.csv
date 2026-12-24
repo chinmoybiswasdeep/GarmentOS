@@ -1,0 +1,14 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Bill of Materials
+Style,ST-0035
+Description,Sweatpants 0035
+
+Material,Description,Unit,Consumption,Wastage
+MAT-006,Cotton French terry 006,KG,0.4831,5.00%
+MAT-052,Sewing thread 052,M,130.0000,3.00%
+MAT-035,Woven label 035,PCS,1.0000,2.00%
+MAT-050,Polybag 050,PCS,1.0000,1.00%
+MAT-037,Export carton 037,CTN,0.0250,1.00%
+MAT-054,Waistband elastic 054,M,0.8000,2.00%
+MAT-048,Drawcord 048,PCS,1.0000,2.00%
+Consumption is per finished piece.

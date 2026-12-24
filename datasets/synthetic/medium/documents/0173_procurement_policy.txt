@@ -1,0 +1,8 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PURCHASE APPROVAL POLICY
+
+Document: Procurement Policy
+Version: 2.0
+
+Purchases above USD 25,000 require approval from the factory owner. No purchase order is sent to a supplier before approval.

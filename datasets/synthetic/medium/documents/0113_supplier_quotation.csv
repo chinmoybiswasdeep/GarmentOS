@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Calder Packaging 21
+Valid Until,2026-12-05
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-030,Cotton French terry 030,KG,4.9153,100,20
+Prices exclude local taxes.

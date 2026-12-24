@@ -1,0 +1,21 @@
+id,code,zone,x_m,y_m,queue_limit
+1,STN-01,Raw material warehouse,0,12,8
+2,STN-02,Fabric inspection,18,12,8
+3,STN-03,Cutting,36,12,10
+4,STN-04,Sewing,54,12,6
+5,STN-05,Finishing,72,12,8
+6,STN-06,Quality control,90,12,4
+7,STN-07,Packaging,108,12,4
+8,STN-08,Finished goods warehouse,126,12,10
+9,STN-09,Dispatch,144,12,8
+10,STN-10,Charging,162,12,8
+11,STN-11,Raw material warehouse,0,32,10
+12,STN-12,Fabric inspection,18,32,8
+13,STN-13,Cutting,36,32,10
+14,STN-14,Sewing,54,32,10
+15,STN-15,Finishing,72,32,8
+16,STN-16,Quality control,90,32,8
+17,STN-17,Packaging,108,32,8
+18,STN-18,Finished goods warehouse,126,32,8
+19,STN-19,Dispatch,144,32,10
+20,STN-20,Charging,162,32,10

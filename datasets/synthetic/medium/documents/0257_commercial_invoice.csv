@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-11201
+Supplier,Velmora Trims 40
+Your PO,SPO-11201
+Invoice Date,2025-08-24
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,40891,0.0486,1987.30
+Invoice Total: 1987.30

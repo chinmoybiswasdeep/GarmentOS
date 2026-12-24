@@ -1,0 +1,8 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+LINE CHANGEOVER PROCEDURE
+
+Document: Operating Procedure
+Version: 3.0
+
+The line chief confirms approved samples, thread cones and machine settings before a changeover. The target changeover time is 90 minutes.

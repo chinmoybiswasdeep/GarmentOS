@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-11057
+Supplier,Lindqvist Textiles 27
+Your PO,SPO-11057
+Invoice Date,2025-07-02
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,2377,0.0477,113.38
+Invoice Total: 113.38

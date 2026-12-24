@@ -1,0 +1,12 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Purchase Order
+PO Number,NEW-015-0211
+Buyer,Winmere Outfitters 15
+Order Date,2026-12-10
+Delivery Date,2027-02-18
+Currency,USD
+
+Line,SKU,Color,Size,Quantity,Unit Price,Amount
+1,ST-0011-RED-L,Red,L,"1,700",5.62,"9,554.00"
+2,ST-0011-SKY-S,Sky,S,"2,200",5.62,"12,364.00"
+"Order Total: 21,918.00"

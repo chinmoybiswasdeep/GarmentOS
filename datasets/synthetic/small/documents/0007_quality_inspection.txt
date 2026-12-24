@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+QUALITY INSPECTION REPORT
+
+Batch: B260607-00034
+Supplier: Lindqvist Trims 11
+Inspection Date: 2026-06-07
+
+Material | Received | Accepted | Rejected
+MAT-013 | 10590323 | 10493595 | 96728
+
+Result refers to the inspected batch only.

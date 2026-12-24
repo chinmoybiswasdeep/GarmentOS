@@ -1,0 +1,12 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Purchase Order
+PO Number,NEW-022-0178
+Buyer,Mirefield Apparel 22
+Order Date,2026-12-09
+Delivery Date,2027-02-14
+Currency,USD
+
+Line,SKU,Color,Size,Quantity,Unit Price,Amount
+1,ST-0047-OLI-S,Olive,S,700,5.91,"4,137.00"
+2,ST-0047-WHI-S,White,S,900,5.91,"5,319.00"
+"Order Total: 9,456.00"

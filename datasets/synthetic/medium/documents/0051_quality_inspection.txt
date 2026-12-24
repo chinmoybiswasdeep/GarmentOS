@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+QUALITY INSPECTION REPORT
+
+Batch: B250908-01256
+Supplier: Mirefield Trims 38
+Inspection Date: 2025-09-08
+
+Material | Received | Accepted | Rejected
+MAT-012 | 4180 | 4157 | 23
+
+Result refers to the inspected batch only.

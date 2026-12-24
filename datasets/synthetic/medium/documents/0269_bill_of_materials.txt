@@ -1,0 +1,15 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+BILL OF MATERIALS
+
+Style: ST-0021
+Description: T-Shirt 0021
+
+Material | Description | Unit | Consumption | Wastage
+MAT-025 | Cotton single jersey 025 | KG | 0.2004 | 5.00%
+MAT-052 | Sewing thread 052 | M | 130.0000 | 3.00%
+MAT-049 | Woven label 049 | PCS | 1.0000 | 2.00%
+MAT-036 | Polybag 036 | PCS | 1.0000 | 1.00%
+MAT-037 | Export carton 037 | CTN | 0.0250 | 1.00%
+
+Consumption is per finished piece.

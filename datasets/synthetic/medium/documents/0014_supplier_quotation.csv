@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Soltane Packaging 45
+Valid Until,2027-02-13
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-004,CVC jersey 004,KG,3.7026,200,7
+Prices exclude local taxes.

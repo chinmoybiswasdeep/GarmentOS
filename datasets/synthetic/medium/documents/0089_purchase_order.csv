@@ -1,0 +1,13 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+PURCHASE ORDER
+P.O. No.,NEW-026-0089
+Ordered By,Ashbury Outfitters 26
+Issue Date,14 Dec 2026
+Ship By,16 Mar 2027
+Currency,GBP
+
+#,Item Code,Colour,Size,Qty,Price,Total
+1,ST-0010-GRE-M,Grey,M,750,4.05,"3,037.50"
+2,ST-0010-SKY-S,Sky,S,"1,000",4.05,"4,050.00"
+3,ST-0010-OLI-XL,Olive,XL,"2,450",4.05,"9,922.50"
+"Order Total: 17,010.00"

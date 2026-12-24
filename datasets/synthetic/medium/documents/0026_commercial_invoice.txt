@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-12430
+Supplier: Calder Fabrics 37
+Your PO: SPO-12430
+Invoice Date: 2026-09-12
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 1875 | 5.0750 | 9515.63
+
+Invoice Total: 9515.63

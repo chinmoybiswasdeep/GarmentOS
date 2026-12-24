@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+SUPPLIER QUOTATION
+
+Supplier: Winmere Fabrics 15
+Valid Until: 2027-01-13
+Currency: USD
+
+Material | Description | Unit | Unit Price | MOQ | Lead Time (days)
+MAT-042 | Woven label 042 | PCS | 0.0222 | 100 | 13
+
+Prices exclude local taxes.

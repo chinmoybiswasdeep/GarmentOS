@@ -1,0 +1,1706 @@
+id,order_id,from_status,to_status,user_id,reason,at
+1,1,,DRAFT,,Order entered (synthetic history),2026-04-12 09:00:00+00:00
+2,1,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-12 09:00:00+00:00
+3,1,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-12 09:00:00+00:00
+4,1,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-13 09:00:00+00:00
+5,1,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-13 09:00:00+00:00
+6,1,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-06-04 09:00:00+00:00
+7,1,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-06-06 09:00:00+00:00
+8,1,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-10 09:00:00+00:00
+9,1,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-11 09:00:00+00:00
+10,1,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-13 09:00:00+00:00
+11,1,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-15 09:00:00+00:00
+12,1,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-13 09:00:00+00:00
+13,2,,DRAFT,,Order entered (synthetic history),2026-04-18 09:00:00+00:00
+14,2,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-18 09:00:00+00:00
+15,2,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-18 09:00:00+00:00
+16,2,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-21 09:00:00+00:00
+17,2,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-21 09:00:00+00:00
+18,2,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-05-21 09:00:00+00:00
+19,2,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-05-23 09:00:00+00:00
+20,2,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-05-31 09:00:00+00:00
+21,2,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-01 09:00:00+00:00
+22,2,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-02 09:00:00+00:00
+23,2,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-06 09:00:00+00:00
+24,2,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-06-27 09:00:00+00:00
+25,3,,DRAFT,,Order entered (synthetic history),2026-04-18 09:00:00+00:00
+26,3,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-18 09:00:00+00:00
+27,3,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-18 09:00:00+00:00
+28,3,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-20 09:00:00+00:00
+29,3,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-20 09:00:00+00:00
+30,3,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-05-21 09:00:00+00:00
+31,3,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-05-23 09:00:00+00:00
+32,3,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-01 09:00:00+00:00
+33,3,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-02 09:00:00+00:00
+34,3,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-03 09:00:00+00:00
+35,3,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-06 09:00:00+00:00
+36,3,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-10 09:00:00+00:00
+37,4,,DRAFT,,Order entered (synthetic history),2026-04-19 09:00:00+00:00
+38,4,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-19 09:00:00+00:00
+39,4,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-19 09:00:00+00:00
+40,4,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-20 09:00:00+00:00
+41,4,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-20 09:00:00+00:00
+42,4,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-05-21 09:00:00+00:00
+43,4,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-05-23 09:00:00+00:00
+44,4,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-05-30 09:00:00+00:00
+45,4,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-05-31 09:00:00+00:00
+46,4,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-01 09:00:00+00:00
+47,4,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-04 09:00:00+00:00
+48,4,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-07 09:00:00+00:00
+49,5,,DRAFT,,Order entered (synthetic history),2026-04-19 09:00:00+00:00
+50,5,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-19 09:00:00+00:00
+51,5,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-19 09:00:00+00:00
+52,5,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-21 09:00:00+00:00
+53,5,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-21 09:00:00+00:00
+54,5,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-05-21 09:00:00+00:00
+55,5,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-05-23 09:00:00+00:00
+56,5,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-05-30 09:00:00+00:00
+57,5,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-05-31 09:00:00+00:00
+58,5,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-01 09:00:00+00:00
+59,5,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-04 09:00:00+00:00
+60,5,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-06-30 09:00:00+00:00
+61,6,,DRAFT,,Order entered (synthetic history),2026-04-24 09:00:00+00:00
+62,6,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-24 09:00:00+00:00
+63,6,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-24 09:00:00+00:00
+64,6,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-26 09:00:00+00:00
+65,6,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-26 09:00:00+00:00
+66,6,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-05-21 09:00:00+00:00
+67,6,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-05-28 09:00:00+00:00
+68,6,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-01 09:00:00+00:00
+69,6,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-02 09:00:00+00:00
+70,6,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-03 09:00:00+00:00
+71,6,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-06 09:00:00+00:00
+72,6,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-09 09:00:00+00:00
+73,7,,DRAFT,,Order entered (synthetic history),2026-04-24 09:00:00+00:00
+74,7,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-24 09:00:00+00:00
+75,7,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-24 09:00:00+00:00
+76,7,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-25 09:00:00+00:00
+77,7,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-25 09:00:00+00:00
+78,7,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-05-21 09:00:00+00:00
+79,7,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-05-28 09:00:00+00:00
+80,7,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-08 09:00:00+00:00
+81,7,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-09 09:00:00+00:00
+82,7,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-10 09:00:00+00:00
+83,7,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-13 09:00:00+00:00
+84,7,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-26 09:00:00+00:00
+85,8,,DRAFT,,Order entered (synthetic history),2026-04-25 09:00:00+00:00
+86,8,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-25 09:00:00+00:00
+87,8,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-25 09:00:00+00:00
+88,8,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-28 09:00:00+00:00
+89,8,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-28 09:00:00+00:00
+90,8,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-06-04 09:00:00+00:00
+91,8,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-06-06 09:00:00+00:00
+92,8,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-11 09:00:00+00:00
+93,8,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-13 09:00:00+00:00
+94,8,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-14 09:00:00+00:00
+95,8,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-15 09:00:00+00:00
+96,8,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-28 09:00:00+00:00
+97,9,,DRAFT,,Order entered (synthetic history),2026-04-26 09:00:00+00:00
+98,9,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-26 09:00:00+00:00
+99,9,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-26 09:00:00+00:00
+100,9,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-28 09:00:00+00:00
+101,9,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-28 09:00:00+00:00
+102,9,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-06-04 09:00:00+00:00
+103,9,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-06-06 09:00:00+00:00
+104,9,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-10 09:00:00+00:00
+105,9,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-11 09:00:00+00:00
+106,9,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-13 09:00:00+00:00
+107,9,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-15 09:00:00+00:00
+108,9,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-17 09:00:00+00:00
+109,10,,DRAFT,,Order entered (synthetic history),2026-04-29 09:00:00+00:00
+110,10,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-04-29 09:00:00+00:00
+111,10,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-04-29 09:00:00+00:00
+112,10,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-04-30 09:00:00+00:00
+113,10,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-04-30 09:00:00+00:00
+114,10,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-06-04 09:00:00+00:00
+115,10,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-06-07 09:00:00+00:00
+116,10,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-11 09:00:00+00:00
+117,10,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-13 09:00:00+00:00
+118,10,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-14 09:00:00+00:00
+119,10,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-18 09:00:00+00:00
+120,10,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-07 09:00:00+00:00
+121,11,,DRAFT,,Order entered (synthetic history),2026-05-01 09:00:00+00:00
+122,11,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-01 09:00:00+00:00
+123,11,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-01 09:00:00+00:00
+124,11,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-02 09:00:00+00:00
+125,11,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-02 09:00:00+00:00
+126,11,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-06-04 09:00:00+00:00
+127,11,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-06-09 09:00:00+00:00
+128,11,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-21 09:00:00+00:00
+129,11,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-22 09:00:00+00:00
+130,11,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-23 09:00:00+00:00
+131,11,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-25 09:00:00+00:00
+132,11,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-15 09:00:00+00:00
+133,12,,DRAFT,,Order entered (synthetic history),2026-05-01 09:00:00+00:00
+134,12,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-01 09:00:00+00:00
+135,12,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-01 09:00:00+00:00
+136,12,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-02 09:00:00+00:00
+137,12,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-02 09:00:00+00:00
+138,12,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-06-04 09:00:00+00:00
+139,12,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-06-09 09:00:00+00:00
+140,12,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-13 09:00:00+00:00
+141,12,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-14 09:00:00+00:00
+142,12,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-15 09:00:00+00:00
+143,12,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-20 09:00:00+00:00
+144,12,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-04 09:00:00+00:00
+145,13,,DRAFT,,Order entered (synthetic history),2026-05-03 09:00:00+00:00
+146,13,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-03 09:00:00+00:00
+147,13,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-03 09:00:00+00:00
+148,13,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-04 09:00:00+00:00
+149,13,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-04 09:00:00+00:00
+150,13,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-06-04 09:00:00+00:00
+151,13,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-06-10 09:00:00+00:00
+152,13,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-16 09:00:00+00:00
+153,13,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-17 09:00:00+00:00
+154,13,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-18 09:00:00+00:00
+155,13,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-22 09:00:00+00:00
+156,13,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-31 09:00:00+00:00
+157,14,,DRAFT,,Order entered (synthetic history),2026-05-09 09:00:00+00:00
+158,14,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-09 09:00:00+00:00
+159,14,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-09 09:00:00+00:00
+160,14,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-12 09:00:00+00:00
+161,14,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-12 09:00:00+00:00
+162,14,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-06-04 09:00:00+00:00
+163,14,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-06-10 09:00:00+00:00
+164,14,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-06-14 09:00:00+00:00
+165,14,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-06-15 09:00:00+00:00
+166,14,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-06-16 09:00:00+00:00
+167,14,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-06-18 09:00:00+00:00
+168,14,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-07-16 09:00:00+00:00
+169,15,,DRAFT,,Order entered (synthetic history),2026-05-10 09:00:00+00:00
+170,15,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-10 09:00:00+00:00
+171,15,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-10 09:00:00+00:00
+172,15,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-12 09:00:00+00:00
+173,15,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-12 09:00:00+00:00
+174,15,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+175,15,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-05 09:00:00+00:00
+176,15,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-16 09:00:00+00:00
+177,15,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-18 09:00:00+00:00
+178,15,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-19 09:00:00+00:00
+179,15,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-22 09:00:00+00:00
+180,15,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-30 09:00:00+00:00
+181,16,,DRAFT,,Order entered (synthetic history),2026-05-12 09:00:00+00:00
+182,16,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-12 09:00:00+00:00
+183,16,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-12 09:00:00+00:00
+184,16,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-15 09:00:00+00:00
+185,16,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-15 09:00:00+00:00
+186,16,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+187,16,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-05 09:00:00+00:00
+188,16,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-14 09:00:00+00:00
+189,16,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-15 09:00:00+00:00
+190,16,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-16 09:00:00+00:00
+191,16,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-18 09:00:00+00:00
+192,16,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-22 09:00:00+00:00
+193,17,,DRAFT,,Order entered (synthetic history),2026-05-16 09:00:00+00:00
+194,17,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-16 09:00:00+00:00
+195,17,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-16 09:00:00+00:00
+196,17,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-17 09:00:00+00:00
+197,17,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-17 09:00:00+00:00
+198,17,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+199,17,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-05 09:00:00+00:00
+200,17,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-16 09:00:00+00:00
+201,17,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-18 09:00:00+00:00
+202,17,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-19 09:00:00+00:00
+203,17,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-21 09:00:00+00:00
+204,17,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-24 09:00:00+00:00
+205,18,,DRAFT,,Order entered (synthetic history),2026-05-19 09:00:00+00:00
+206,18,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-19 09:00:00+00:00
+207,18,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-19 09:00:00+00:00
+208,18,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-22 09:00:00+00:00
+209,18,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-22 09:00:00+00:00
+210,18,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+211,18,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-05 09:00:00+00:00
+212,18,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-12 09:00:00+00:00
+213,18,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-13 09:00:00+00:00
+214,18,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-14 09:00:00+00:00
+215,18,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-18 09:00:00+00:00
+216,18,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-16 09:00:00+00:00
+217,19,,DRAFT,,Order entered (synthetic history),2026-05-19 09:00:00+00:00
+218,19,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-19 09:00:00+00:00
+219,19,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-19 09:00:00+00:00
+220,19,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-21 09:00:00+00:00
+221,19,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-21 09:00:00+00:00
+222,19,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+223,19,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-11 09:00:00+00:00
+224,19,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-19 09:00:00+00:00
+225,19,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-20 09:00:00+00:00
+226,19,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-21 09:00:00+00:00
+227,19,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-23 09:00:00+00:00
+228,19,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-18 09:00:00+00:00
+229,20,,DRAFT,,Order entered (synthetic history),2026-05-19 09:00:00+00:00
+230,20,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-19 09:00:00+00:00
+231,20,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-19 09:00:00+00:00
+232,20,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-20 09:00:00+00:00
+233,20,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-20 09:00:00+00:00
+234,20,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+235,20,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-13 09:00:00+00:00
+236,20,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-20 09:00:00+00:00
+237,20,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-21 09:00:00+00:00
+238,20,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-22 09:00:00+00:00
+239,20,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-26 09:00:00+00:00
+240,20,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-12 09:00:00+00:00
+241,21,,DRAFT,,Order entered (synthetic history),2026-05-21 09:00:00+00:00
+242,21,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-21 09:00:00+00:00
+243,21,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-21 09:00:00+00:00
+244,21,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-23 09:00:00+00:00
+245,21,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-23 09:00:00+00:00
+246,21,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+247,21,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-15 09:00:00+00:00
+248,21,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-21 09:00:00+00:00
+249,21,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-22 09:00:00+00:00
+250,21,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-23 09:00:00+00:00
+251,21,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-26 09:00:00+00:00
+252,21,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-10 09:00:00+00:00
+253,22,,DRAFT,,Order entered (synthetic history),2026-05-21 09:00:00+00:00
+254,22,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-21 09:00:00+00:00
+255,22,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-21 09:00:00+00:00
+256,22,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-23 09:00:00+00:00
+257,22,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-23 09:00:00+00:00
+258,22,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+259,22,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-15 09:00:00+00:00
+260,22,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-21 09:00:00+00:00
+261,22,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-22 09:00:00+00:00
+262,22,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-23 09:00:00+00:00
+263,22,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-26 09:00:00+00:00
+264,22,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-04 09:00:00+00:00
+265,23,,DRAFT,,Order entered (synthetic history),2026-05-22 09:00:00+00:00
+266,23,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-22 09:00:00+00:00
+267,23,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-22 09:00:00+00:00
+268,23,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-24 09:00:00+00:00
+269,23,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-24 09:00:00+00:00
+270,23,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+271,23,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-18 09:00:00+00:00
+272,23,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-22 09:00:00+00:00
+273,23,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-23 09:00:00+00:00
+274,23,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-25 09:00:00+00:00
+275,23,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-27 09:00:00+00:00
+276,23,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-27 09:00:00+00:00
+277,24,,DRAFT,,Order entered (synthetic history),2026-05-23 09:00:00+00:00
+278,24,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-23 09:00:00+00:00
+279,24,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-23 09:00:00+00:00
+280,24,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-26 09:00:00+00:00
+281,24,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-26 09:00:00+00:00
+282,24,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+283,24,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-19 09:00:00+00:00
+284,24,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-03 09:00:00+00:00
+285,24,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-04 09:00:00+00:00
+286,24,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-05 09:00:00+00:00
+287,24,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-08 09:00:00+00:00
+288,24,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-24 09:00:00+00:00
+289,25,,DRAFT,,Order entered (synthetic history),2026-05-24 09:00:00+00:00
+290,25,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-24 09:00:00+00:00
+291,25,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-24 09:00:00+00:00
+292,25,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-27 09:00:00+00:00
+293,25,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-27 09:00:00+00:00
+294,25,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+295,25,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-20 09:00:00+00:00
+296,25,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-25 09:00:00+00:00
+297,25,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-26 09:00:00+00:00
+298,25,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-27 09:00:00+00:00
+299,25,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-01 09:00:00+00:00
+300,25,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-02 09:00:00+00:00
+301,26,,DRAFT,,Order entered (synthetic history),2026-05-29 09:00:00+00:00
+302,26,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-29 09:00:00+00:00
+303,26,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-29 09:00:00+00:00
+304,26,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-30 09:00:00+00:00
+305,26,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-30 09:00:00+00:00
+306,26,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+307,26,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-20 09:00:00+00:00
+308,26,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-28 09:00:00+00:00
+309,26,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-29 09:00:00+00:00
+310,26,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-30 09:00:00+00:00
+311,26,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-03 09:00:00+00:00
+312,26,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-27 09:00:00+00:00
+313,27,,DRAFT,,Order entered (synthetic history),2026-05-29 09:00:00+00:00
+314,27,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-05-29 09:00:00+00:00
+315,27,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-05-29 09:00:00+00:00
+316,27,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-05-30 09:00:00+00:00
+317,27,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-05-30 09:00:00+00:00
+318,27,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+319,27,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-22 09:00:00+00:00
+320,27,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-25 09:00:00+00:00
+321,27,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-26 09:00:00+00:00
+322,27,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-07-27 09:00:00+00:00
+323,27,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-07-28 09:00:00+00:00
+324,27,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-08 09:00:00+00:00
+325,28,,DRAFT,,Order entered (synthetic history),2026-06-02 09:00:00+00:00
+326,28,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-02 09:00:00+00:00
+327,28,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-02 09:00:00+00:00
+328,28,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-04 09:00:00+00:00
+329,28,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-04 09:00:00+00:00
+330,28,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+331,28,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-23 09:00:00+00:00
+332,28,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-29 09:00:00+00:00
+333,28,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-30 09:00:00+00:00
+334,28,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-01 09:00:00+00:00
+335,28,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-05 09:00:00+00:00
+336,28,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-15 09:00:00+00:00
+337,29,,DRAFT,,Order entered (synthetic history),2026-06-02 09:00:00+00:00
+338,29,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-02 09:00:00+00:00
+339,29,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-02 09:00:00+00:00
+340,29,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-05 09:00:00+00:00
+341,29,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-05 09:00:00+00:00
+342,29,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+343,29,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-23 09:00:00+00:00
+344,29,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-07-29 09:00:00+00:00
+345,29,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-07-30 09:00:00+00:00
+346,29,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-01 09:00:00+00:00
+347,29,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-02 09:00:00+00:00
+348,29,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-22 09:00:00+00:00
+349,30,,DRAFT,,Order entered (synthetic history),2026-06-02 09:00:00+00:00
+350,30,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-02 09:00:00+00:00
+351,30,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-02 09:00:00+00:00
+352,30,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-03 09:00:00+00:00
+353,30,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-03 09:00:00+00:00
+354,30,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+355,30,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-28 09:00:00+00:00
+356,30,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-02 09:00:00+00:00
+357,30,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-03 09:00:00+00:00
+358,30,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-04 09:00:00+00:00
+359,30,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-06 09:00:00+00:00
+360,30,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-27 09:00:00+00:00
+361,31,,DRAFT,,Order entered (synthetic history),2026-06-03 09:00:00+00:00
+362,31,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-03 09:00:00+00:00
+363,31,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-03 09:00:00+00:00
+364,31,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-04 09:00:00+00:00
+365,31,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-04 09:00:00+00:00
+366,31,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+367,31,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-28 09:00:00+00:00
+368,31,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-03 09:00:00+00:00
+369,31,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-04 09:00:00+00:00
+370,31,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-05 09:00:00+00:00
+371,31,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-06 09:00:00+00:00
+372,31,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-08-27 09:00:00+00:00
+373,32,,DRAFT,,Order entered (synthetic history),2026-06-03 09:00:00+00:00
+374,32,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-03 09:00:00+00:00
+375,32,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-03 09:00:00+00:00
+376,32,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-04 09:00:00+00:00
+377,32,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-04 09:00:00+00:00
+378,32,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-04 09:00:00+00:00
+379,32,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-07-28 09:00:00+00:00
+380,32,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-02 09:00:00+00:00
+381,32,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-03 09:00:00+00:00
+382,32,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-04 09:00:00+00:00
+383,32,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-08 09:00:00+00:00
+384,32,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-07 09:00:00+00:00
+385,33,,DRAFT,,Order entered (synthetic history),2026-06-07 09:00:00+00:00
+386,33,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-07 09:00:00+00:00
+387,33,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-07 09:00:00+00:00
+388,33,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-08 09:00:00+00:00
+389,33,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-08 09:00:00+00:00
+390,33,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-14 09:00:00+00:00
+391,33,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-01 09:00:00+00:00
+392,33,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-04 09:00:00+00:00
+393,33,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-05 09:00:00+00:00
+394,33,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-06 09:00:00+00:00
+395,33,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-10 09:00:00+00:00
+396,33,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-11 09:00:00+00:00
+397,34,,DRAFT,,Order entered (synthetic history),2026-06-09 09:00:00+00:00
+398,34,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-09 09:00:00+00:00
+399,34,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-09 09:00:00+00:00
+400,34,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-11 09:00:00+00:00
+401,34,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-11 09:00:00+00:00
+402,34,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-14 09:00:00+00:00
+403,34,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-01 09:00:00+00:00
+404,34,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-05 09:00:00+00:00
+405,34,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-06 09:00:00+00:00
+406,34,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-08 09:00:00+00:00
+407,34,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-09 09:00:00+00:00
+408,34,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-18 09:00:00+00:00
+409,35,,DRAFT,,Order entered (synthetic history),2026-06-10 09:00:00+00:00
+410,35,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-10 09:00:00+00:00
+411,35,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-10 09:00:00+00:00
+412,35,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-13 09:00:00+00:00
+413,35,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-13 09:00:00+00:00
+414,35,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-15 09:00:00+00:00
+415,35,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-05 09:00:00+00:00
+416,35,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-12 09:00:00+00:00
+417,35,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-13 09:00:00+00:00
+418,35,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-15 09:00:00+00:00
+419,35,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-16 09:00:00+00:00
+420,35,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-22 09:00:00+00:00
+421,36,,DRAFT,,Order entered (synthetic history),2026-06-13 09:00:00+00:00
+422,36,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-13 09:00:00+00:00
+423,36,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-13 09:00:00+00:00
+424,36,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-14 09:00:00+00:00
+425,36,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-14 09:00:00+00:00
+426,36,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-14 09:00:00+00:00
+427,36,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-02 09:00:00+00:00
+428,36,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-08 09:00:00+00:00
+429,36,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-09 09:00:00+00:00
+430,36,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-10 09:00:00+00:00
+431,36,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-15 09:00:00+00:00
+432,36,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-30 09:00:00+00:00
+433,37,,DRAFT,,Order entered (synthetic history),2026-06-15 09:00:00+00:00
+434,37,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-15 09:00:00+00:00
+435,37,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-15 09:00:00+00:00
+436,37,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-16 09:00:00+00:00
+437,37,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-16 09:00:00+00:00
+438,37,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-14 09:00:00+00:00
+439,37,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-02 09:00:00+00:00
+440,37,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-09 09:00:00+00:00
+441,37,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-10 09:00:00+00:00
+442,37,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-11 09:00:00+00:00
+443,37,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-12 09:00:00+00:00
+444,37,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-26 09:00:00+00:00
+445,38,,DRAFT,,Order entered (synthetic history),2026-06-15 09:00:00+00:00
+446,38,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-15 09:00:00+00:00
+447,38,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-15 09:00:00+00:00
+448,38,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-17 09:00:00+00:00
+449,38,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-17 09:00:00+00:00
+450,38,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-14 09:00:00+00:00
+451,38,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-03 09:00:00+00:00
+452,38,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-06 09:00:00+00:00
+453,38,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-08 09:00:00+00:00
+454,38,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-09 09:00:00+00:00
+455,38,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-13 09:00:00+00:00
+456,38,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-24 09:00:00+00:00
+457,39,,DRAFT,,Order entered (synthetic history),2026-06-17 09:00:00+00:00
+458,39,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-17 09:00:00+00:00
+459,39,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-17 09:00:00+00:00
+460,39,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-20 09:00:00+00:00
+461,39,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-20 09:00:00+00:00
+462,39,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-15 09:00:00+00:00
+463,39,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-08 09:00:00+00:00
+464,39,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-11 09:00:00+00:00
+465,39,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-12 09:00:00+00:00
+466,39,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-13 09:00:00+00:00
+467,39,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-15 09:00:00+00:00
+468,39,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-04 09:00:00+00:00
+469,40,,DRAFT,,Order entered (synthetic history),2026-06-18 09:00:00+00:00
+470,40,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-18 09:00:00+00:00
+471,40,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-18 09:00:00+00:00
+472,40,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-19 09:00:00+00:00
+473,40,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-19 09:00:00+00:00
+474,40,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-15 09:00:00+00:00
+475,40,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-08 09:00:00+00:00
+476,40,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-12 09:00:00+00:00
+477,40,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-13 09:00:00+00:00
+478,40,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-15 09:00:00+00:00
+479,40,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-18 09:00:00+00:00
+480,40,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-17 09:00:00+00:00
+481,41,,DRAFT,,Order entered (synthetic history),2026-06-20 09:00:00+00:00
+482,41,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-20 09:00:00+00:00
+483,41,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-20 09:00:00+00:00
+484,41,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-22 09:00:00+00:00
+485,41,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-22 09:00:00+00:00
+486,41,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-14 09:00:00+00:00
+487,41,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-04 09:00:00+00:00
+488,41,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-11 09:00:00+00:00
+489,41,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-12 09:00:00+00:00
+490,41,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-13 09:00:00+00:00
+491,41,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-15 09:00:00+00:00
+492,41,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-28 09:00:00+00:00
+493,42,,DRAFT,,Order entered (synthetic history),2026-06-21 09:00:00+00:00
+494,42,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-21 09:00:00+00:00
+495,42,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-21 09:00:00+00:00
+496,42,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-22 09:00:00+00:00
+497,42,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-22 09:00:00+00:00
+498,42,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-28 09:00:00+00:00
+499,42,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-12 09:00:00+00:00
+500,42,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-18 09:00:00+00:00
+501,42,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-19 09:00:00+00:00
+502,42,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-20 09:00:00+00:00
+503,42,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-22 09:00:00+00:00
+504,42,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-18 09:00:00+00:00
+505,43,,DRAFT,,Order entered (synthetic history),2026-06-22 09:00:00+00:00
+506,43,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-22 09:00:00+00:00
+507,43,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-22 09:00:00+00:00
+508,43,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-25 09:00:00+00:00
+509,43,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-25 09:00:00+00:00
+510,43,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-25 09:00:00+00:00
+511,43,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-10 09:00:00+00:00
+512,43,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-13 09:00:00+00:00
+513,43,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-15 09:00:00+00:00
+514,43,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-16 09:00:00+00:00
+515,43,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-20 09:00:00+00:00
+516,43,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-11 09:00:00+00:00
+517,44,,DRAFT,,Order entered (synthetic history),2026-06-24 09:00:00+00:00
+518,44,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-24 09:00:00+00:00
+519,44,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-24 09:00:00+00:00
+520,44,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-06-25 09:00:00+00:00
+521,44,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-06-25 09:00:00+00:00
+522,44,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-28 09:00:00+00:00
+523,44,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-12 09:00:00+00:00
+524,44,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-16 09:00:00+00:00
+525,44,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-17 09:00:00+00:00
+526,44,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-18 09:00:00+00:00
+527,44,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-22 09:00:00+00:00
+528,44,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-30 09:00:00+00:00
+529,45,,DRAFT,,Order entered (synthetic history),2026-06-28 09:00:00+00:00
+530,45,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-28 09:00:00+00:00
+531,45,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-28 09:00:00+00:00
+532,45,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-01 09:00:00+00:00
+533,45,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-01 09:00:00+00:00
+534,45,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-06 09:00:00+00:00
+535,45,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-20 09:00:00+00:00
+536,45,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-27 09:00:00+00:00
+537,45,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-29 09:00:00+00:00
+538,45,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-30 09:00:00+00:00
+539,45,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-31 09:00:00+00:00
+540,45,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-29 09:00:00+00:00
+541,46,,DRAFT,,Order entered (synthetic history),2026-06-30 09:00:00+00:00
+542,46,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-06-30 09:00:00+00:00
+543,46,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-06-30 09:00:00+00:00
+544,46,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-03 09:00:00+00:00
+545,46,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-03 09:00:00+00:00
+546,46,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-06 09:00:00+00:00
+547,46,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-22 09:00:00+00:00
+548,46,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-29 09:00:00+00:00
+549,46,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-30 09:00:00+00:00
+550,46,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-31 09:00:00+00:00
+551,46,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-02 09:00:00+00:00
+552,46,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-20 09:00:00+00:00
+553,47,,DRAFT,,Order entered (synthetic history),2026-07-02 09:00:00+00:00
+554,47,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-02 09:00:00+00:00
+555,47,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-02 09:00:00+00:00
+556,47,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-04 09:00:00+00:00
+557,47,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-04 09:00:00+00:00
+558,47,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-28 09:00:00+00:00
+559,47,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-15 09:00:00+00:00
+560,47,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-23 09:00:00+00:00
+561,47,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-24 09:00:00+00:00
+562,47,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-25 09:00:00+00:00
+563,47,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-27 09:00:00+00:00
+564,47,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-02 09:00:00+00:00
+565,48,,DRAFT,,Order entered (synthetic history),2026-07-02 09:00:00+00:00
+566,48,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-02 09:00:00+00:00
+567,48,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-02 09:00:00+00:00
+568,48,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-03 09:00:00+00:00
+569,48,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-03 09:00:00+00:00
+570,48,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-25 09:00:00+00:00
+571,48,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-10 09:00:00+00:00
+572,48,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-23 09:00:00+00:00
+573,48,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-24 09:00:00+00:00
+574,48,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-25 09:00:00+00:00
+575,48,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-27 09:00:00+00:00
+576,48,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-05 09:00:00+00:00
+577,49,,DRAFT,,Order entered (synthetic history),2026-07-02 09:00:00+00:00
+578,49,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-02 09:00:00+00:00
+579,49,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-02 09:00:00+00:00
+580,49,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-05 09:00:00+00:00
+581,49,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-05 09:00:00+00:00
+582,49,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-26 09:00:00+00:00
+583,49,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-11 09:00:00+00:00
+584,49,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-20 09:00:00+00:00
+585,49,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-22 09:00:00+00:00
+586,49,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-23 09:00:00+00:00
+587,49,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-25 09:00:00+00:00
+588,49,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-09 09:00:00+00:00
+589,50,,DRAFT,,Order entered (synthetic history),2026-07-04 09:00:00+00:00
+590,50,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-04 09:00:00+00:00
+591,50,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-04 09:00:00+00:00
+592,50,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-06 09:00:00+00:00
+593,50,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-06 09:00:00+00:00
+594,50,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-07-28 09:00:00+00:00
+595,50,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-17 09:00:00+00:00
+596,50,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-25 09:00:00+00:00
+597,50,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-26 09:00:00+00:00
+598,50,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-27 09:00:00+00:00
+599,50,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-08-30 09:00:00+00:00
+600,50,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-23 09:00:00+00:00
+601,51,,DRAFT,,Order entered (synthetic history),2026-07-07 09:00:00+00:00
+602,51,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-07 09:00:00+00:00
+603,51,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-07 09:00:00+00:00
+604,51,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-10 09:00:00+00:00
+605,51,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-10 09:00:00+00:00
+606,51,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-27 09:00:00+00:00
+607,51,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-03 09:00:00+00:00
+608,51,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-07 09:00:00+00:00
+609,51,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-08 09:00:00+00:00
+610,51,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-09 09:00:00+00:00
+611,51,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-13 09:00:00+00:00
+612,51,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-23 09:00:00+00:00
+613,52,,DRAFT,,Order entered (synthetic history),2026-07-08 09:00:00+00:00
+614,52,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-08 09:00:00+00:00
+615,52,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-08 09:00:00+00:00
+616,52,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-09 09:00:00+00:00
+617,52,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-09 09:00:00+00:00
+618,52,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-17 09:00:00+00:00
+619,52,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-27 09:00:00+00:00
+620,52,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-02 09:00:00+00:00
+621,52,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-03 09:00:00+00:00
+622,52,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-05 09:00:00+00:00
+623,52,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-06 09:00:00+00:00
+624,52,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-30 09:00:00+00:00
+625,53,,DRAFT,,Order entered (synthetic history),2026-07-09 09:00:00+00:00
+626,53,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-09 09:00:00+00:00
+627,53,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-09 09:00:00+00:00
+628,53,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-11 09:00:00+00:00
+629,53,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-11 09:00:00+00:00
+630,53,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-10 09:00:00+00:00
+631,53,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-22 09:00:00+00:00
+632,53,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-27 09:00:00+00:00
+633,53,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-08-29 09:00:00+00:00
+634,53,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-08-30 09:00:00+00:00
+635,53,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-02 09:00:00+00:00
+636,53,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-09-24 09:00:00+00:00
+637,54,,DRAFT,,Order entered (synthetic history),2026-07-11 09:00:00+00:00
+638,54,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-11 09:00:00+00:00
+639,54,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-11 09:00:00+00:00
+640,54,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-12 09:00:00+00:00
+641,54,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-12 09:00:00+00:00
+642,54,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-10 09:00:00+00:00
+643,54,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-24 09:00:00+00:00
+644,54,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-05 09:00:00+00:00
+645,54,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-06 09:00:00+00:00
+646,54,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-07 09:00:00+00:00
+647,54,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-09 09:00:00+00:00
+648,54,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-21 09:00:00+00:00
+649,55,,DRAFT,,Order entered (synthetic history),2026-07-11 09:00:00+00:00
+650,55,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-11 09:00:00+00:00
+651,55,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-11 09:00:00+00:00
+652,55,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-14 09:00:00+00:00
+653,55,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-14 09:00:00+00:00
+654,55,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-10 09:00:00+00:00
+655,55,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-26 09:00:00+00:00
+656,55,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-08-31 09:00:00+00:00
+657,55,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-01 09:00:00+00:00
+658,55,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-02 09:00:00+00:00
+659,55,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-05 09:00:00+00:00
+660,55,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-25 09:00:00+00:00
+661,56,,DRAFT,,Order entered (synthetic history),2026-07-12 09:00:00+00:00
+662,56,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-12 09:00:00+00:00
+663,56,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-12 09:00:00+00:00
+664,56,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-14 09:00:00+00:00
+665,56,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-14 09:00:00+00:00
+666,56,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-10 09:00:00+00:00
+667,56,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-27 09:00:00+00:00
+668,56,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-07 09:00:00+00:00
+669,56,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-08 09:00:00+00:00
+670,56,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-09 09:00:00+00:00
+671,56,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-10 09:00:00+00:00
+672,56,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-01 09:00:00+00:00
+673,57,,DRAFT,,Order entered (synthetic history),2026-07-18 09:00:00+00:00
+674,57,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-18 09:00:00+00:00
+675,57,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-18 09:00:00+00:00
+676,57,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-19 09:00:00+00:00
+677,57,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-19 09:00:00+00:00
+678,57,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-17 09:00:00+00:00
+679,57,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-08-30 09:00:00+00:00
+680,57,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-02 09:00:00+00:00
+681,57,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-03 09:00:00+00:00
+682,57,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-05 09:00:00+00:00
+683,57,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-06 09:00:00+00:00
+684,57,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-08 09:00:00+00:00
+685,58,,DRAFT,,Order entered (synthetic history),2026-07-20 09:00:00+00:00
+686,58,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-20 09:00:00+00:00
+687,58,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-20 09:00:00+00:00
+688,58,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-22 09:00:00+00:00
+689,58,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-22 09:00:00+00:00
+690,58,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-23 09:00:00+00:00
+691,58,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-01 09:00:00+00:00
+692,58,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-05 09:00:00+00:00
+693,58,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-06 09:00:00+00:00
+694,58,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-07 09:00:00+00:00
+695,58,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-12 09:00:00+00:00
+696,58,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-16 09:00:00+00:00
+697,59,,DRAFT,,Order entered (synthetic history),2026-07-21 09:00:00+00:00
+698,59,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-21 09:00:00+00:00
+699,59,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-21 09:00:00+00:00
+700,59,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-24 09:00:00+00:00
+701,59,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-24 09:00:00+00:00
+702,59,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-07 09:00:00+00:00
+703,59,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-09 09:00:00+00:00
+704,59,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-16 09:00:00+00:00
+705,59,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-17 09:00:00+00:00
+706,59,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-19 09:00:00+00:00
+707,59,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-20 09:00:00+00:00
+708,59,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-27 09:00:00+00:00
+709,60,,DRAFT,,Order entered (synthetic history),2026-07-22 09:00:00+00:00
+710,60,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-22 09:00:00+00:00
+711,60,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-22 09:00:00+00:00
+712,60,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-25 09:00:00+00:00
+713,60,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-25 09:00:00+00:00
+714,60,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-31 09:00:00+00:00
+715,60,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-05 09:00:00+00:00
+716,60,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-08 09:00:00+00:00
+717,60,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-09 09:00:00+00:00
+718,60,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-10 09:00:00+00:00
+719,60,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-14 09:00:00+00:00
+720,60,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-22 09:00:00+00:00
+721,61,,DRAFT,,Order entered (synthetic history),2026-07-28 09:00:00+00:00
+722,61,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-28 09:00:00+00:00
+723,61,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-28 09:00:00+00:00
+724,61,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-29 09:00:00+00:00
+725,61,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-29 09:00:00+00:00
+726,61,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-31 09:00:00+00:00
+727,61,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-06 09:00:00+00:00
+728,61,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-19 09:00:00+00:00
+729,61,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-20 09:00:00+00:00
+730,61,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-21 09:00:00+00:00
+731,61,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-26 09:00:00+00:00
+732,61,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-19 09:00:00+00:00
+733,62,,DRAFT,,Order entered (synthetic history),2026-07-28 09:00:00+00:00
+734,62,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-28 09:00:00+00:00
+735,62,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-28 09:00:00+00:00
+736,62,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-29 09:00:00+00:00
+737,62,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-29 09:00:00+00:00
+738,62,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-23 09:00:00+00:00
+739,62,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-03 09:00:00+00:00
+740,62,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-10 09:00:00+00:00
+741,62,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-12 09:00:00+00:00
+742,62,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-13 09:00:00+00:00
+743,62,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-15 09:00:00+00:00
+744,62,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-23 09:00:00+00:00
+745,63,,DRAFT,,Order entered (synthetic history),2026-07-29 09:00:00+00:00
+746,63,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-29 09:00:00+00:00
+747,63,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-29 09:00:00+00:00
+748,63,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-30 09:00:00+00:00
+749,63,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-30 09:00:00+00:00
+750,63,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-03 09:00:00+00:00
+751,63,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-08 09:00:00+00:00
+752,63,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-12 09:00:00+00:00
+753,63,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-13 09:00:00+00:00
+754,63,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-14 09:00:00+00:00
+755,63,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-19 09:00:00+00:00
+756,63,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-30 09:00:00+00:00
+757,64,,DRAFT,,Order entered (synthetic history),2026-07-30 09:00:00+00:00
+758,64,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-07-30 09:00:00+00:00
+759,64,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-07-30 09:00:00+00:00
+760,64,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-07-31 09:00:00+00:00
+761,64,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-07-31 09:00:00+00:00
+762,64,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-31 09:00:00+00:00
+763,64,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-06 09:00:00+00:00
+764,64,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-13 09:00:00+00:00
+765,64,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-14 09:00:00+00:00
+766,64,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-15 09:00:00+00:00
+767,64,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-19 09:00:00+00:00
+768,64,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-09 09:00:00+00:00
+769,65,,DRAFT,,Order entered (synthetic history),2026-08-01 09:00:00+00:00
+770,65,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-01 09:00:00+00:00
+771,65,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-01 09:00:00+00:00
+772,65,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-04 09:00:00+00:00
+773,65,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-04 09:00:00+00:00
+774,65,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-08-19 09:00:00+00:00
+775,65,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-01 09:00:00+00:00
+776,65,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-06 09:00:00+00:00
+777,65,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-07 09:00:00+00:00
+778,65,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-08 09:00:00+00:00
+779,65,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-09 09:00:00+00:00
+780,65,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-02 09:00:00+00:00
+781,66,,DRAFT,,Order entered (synthetic history),2026-08-02 09:00:00+00:00
+782,66,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-02 09:00:00+00:00
+783,66,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-02 09:00:00+00:00
+784,66,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-04 09:00:00+00:00
+785,66,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-04 09:00:00+00:00
+786,66,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-08 09:00:00+00:00
+787,66,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-12 09:00:00+00:00
+788,66,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-14 09:00:00+00:00
+789,66,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-15 09:00:00+00:00
+790,66,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-16 09:00:00+00:00
+791,66,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-19 09:00:00+00:00
+792,66,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-17 09:00:00+00:00
+793,67,,DRAFT,,Order entered (synthetic history),2026-08-04 09:00:00+00:00
+794,67,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-04 09:00:00+00:00
+795,67,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-04 09:00:00+00:00
+796,67,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-07 09:00:00+00:00
+797,67,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-07 09:00:00+00:00
+798,67,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-27 09:00:00+00:00
+799,67,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-01 09:00:00+00:00
+800,67,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-05 09:00:00+00:00
+801,67,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-06 09:00:00+00:00
+802,67,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-07 09:00:00+00:00
+803,67,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-10 09:00:00+00:00
+804,67,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-15 09:00:00+00:00
+805,68,,DRAFT,,Order entered (synthetic history),2026-08-05 09:00:00+00:00
+806,68,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-05 09:00:00+00:00
+807,68,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-05 09:00:00+00:00
+808,68,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-07 09:00:00+00:00
+809,68,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-07 09:00:00+00:00
+810,68,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-27 09:00:00+00:00
+811,68,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-03 09:00:00+00:00
+812,68,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-07 09:00:00+00:00
+813,68,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-08 09:00:00+00:00
+814,68,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-10 09:00:00+00:00
+815,68,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-11 09:00:00+00:00
+816,68,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-15 09:00:00+00:00
+817,69,,DRAFT,,Order entered (synthetic history),2026-08-05 09:00:00+00:00
+818,69,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-05 09:00:00+00:00
+819,69,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-05 09:00:00+00:00
+820,69,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-06 09:00:00+00:00
+821,69,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-06 09:00:00+00:00
+822,69,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-09 09:00:00+00:00
+823,69,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-19 09:00:00+00:00
+824,69,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-21 09:00:00+00:00
+825,69,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-22 09:00:00+00:00
+826,69,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-23 09:00:00+00:00
+827,69,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-26 09:00:00+00:00
+828,69,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-06 09:00:00+00:00
+829,70,,DRAFT,,Order entered (synthetic history),2026-08-06 09:00:00+00:00
+830,70,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-06 09:00:00+00:00
+831,70,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-06 09:00:00+00:00
+832,70,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-08 09:00:00+00:00
+833,70,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-08 09:00:00+00:00
+834,70,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-27 09:00:00+00:00
+835,70,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-04 09:00:00+00:00
+836,70,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-11 09:00:00+00:00
+837,70,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-12 09:00:00+00:00
+838,70,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-13 09:00:00+00:00
+839,70,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-15 09:00:00+00:00
+840,70,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-30 09:00:00+00:00
+841,71,,DRAFT,,Order entered (synthetic history),2026-08-07 09:00:00+00:00
+842,71,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-07 09:00:00+00:00
+843,71,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-07 09:00:00+00:00
+844,71,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-08 09:00:00+00:00
+845,71,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-08 09:00:00+00:00
+846,71,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-09 09:00:00+00:00
+847,71,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-20 09:00:00+00:00
+848,71,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-23 09:00:00+00:00
+849,71,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-24 09:00:00+00:00
+850,71,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-26 09:00:00+00:00
+851,71,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-29 09:00:00+00:00
+852,71,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-08 09:00:00+00:00
+853,72,,DRAFT,,Order entered (synthetic history),2026-08-09 09:00:00+00:00
+854,72,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-09 09:00:00+00:00
+855,72,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-09 09:00:00+00:00
+856,72,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-12 09:00:00+00:00
+857,72,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-12 09:00:00+00:00
+858,72,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-27 09:00:00+00:00
+859,72,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-07 09:00:00+00:00
+860,72,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-11 09:00:00+00:00
+861,72,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-12 09:00:00+00:00
+862,72,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-13 09:00:00+00:00
+863,72,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-15 09:00:00+00:00
+864,72,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-16 09:00:00+00:00
+865,73,,DRAFT,,Order entered (synthetic history),2026-08-10 09:00:00+00:00
+866,73,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-10 09:00:00+00:00
+867,73,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-10 09:00:00+00:00
+868,73,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-11 09:00:00+00:00
+869,73,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-11 09:00:00+00:00
+870,73,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-09 09:00:00+00:00
+871,73,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-20 09:00:00+00:00
+872,73,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-30 09:00:00+00:00
+873,73,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-01 09:00:00+00:00
+874,73,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-03 09:00:00+00:00
+875,73,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-04 09:00:00+00:00
+876,73,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-18 09:00:00+00:00
+877,74,,DRAFT,,Order entered (synthetic history),2026-08-13 09:00:00+00:00
+878,74,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-13 09:00:00+00:00
+879,74,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-13 09:00:00+00:00
+880,74,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-16 09:00:00+00:00
+881,74,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-16 09:00:00+00:00
+882,74,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-08 09:00:00+00:00
+883,74,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-12 09:00:00+00:00
+884,74,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-17 09:00:00+00:00
+885,74,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-19 09:00:00+00:00
+886,74,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-20 09:00:00+00:00
+887,74,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-24 09:00:00+00:00
+888,74,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-12 09:00:00+00:00
+889,75,,DRAFT,,Order entered (synthetic history),2026-08-14 09:00:00+00:00
+890,75,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-14 09:00:00+00:00
+891,75,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-14 09:00:00+00:00
+892,75,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-16 09:00:00+00:00
+893,75,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-16 09:00:00+00:00
+894,75,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-08 09:00:00+00:00
+895,75,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-14 09:00:00+00:00
+896,75,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-20 09:00:00+00:00
+897,75,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-21 09:00:00+00:00
+898,75,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-22 09:00:00+00:00
+899,75,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-23 09:00:00+00:00
+900,75,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-29 09:00:00+00:00
+901,76,,DRAFT,,Order entered (synthetic history),2026-08-14 09:00:00+00:00
+902,76,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-14 09:00:00+00:00
+903,76,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-14 09:00:00+00:00
+904,76,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-15 09:00:00+00:00
+905,76,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-15 09:00:00+00:00
+906,76,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-08 09:00:00+00:00
+907,76,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-15 09:00:00+00:00
+908,76,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-21 09:00:00+00:00
+909,76,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-22 09:00:00+00:00
+910,76,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-23 09:00:00+00:00
+911,76,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-24 09:00:00+00:00
+912,76,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-23 09:00:00+00:00
+913,77,,DRAFT,,Order entered (synthetic history),2026-08-15 09:00:00+00:00
+914,77,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-15 09:00:00+00:00
+915,77,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-15 09:00:00+00:00
+916,77,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-16 09:00:00+00:00
+917,77,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-16 09:00:00+00:00
+918,77,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-08 09:00:00+00:00
+919,77,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-16 09:00:00+00:00
+920,77,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-21 09:00:00+00:00
+921,77,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-22 09:00:00+00:00
+922,77,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-23 09:00:00+00:00
+923,77,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-09-27 09:00:00+00:00
+924,77,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-28 09:00:00+00:00
+925,78,,DRAFT,,Order entered (synthetic history),2026-08-15 09:00:00+00:00
+926,78,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-15 09:00:00+00:00
+927,78,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-15 09:00:00+00:00
+928,78,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-16 09:00:00+00:00
+929,78,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-16 09:00:00+00:00
+930,78,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-08 09:00:00+00:00
+931,78,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-17 09:00:00+00:00
+932,78,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-27 09:00:00+00:00
+933,78,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-28 09:00:00+00:00
+934,78,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-29 09:00:00+00:00
+935,78,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-03 09:00:00+00:00
+936,78,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-06 09:00:00+00:00
+937,79,,DRAFT,,Order entered (synthetic history),2026-08-16 09:00:00+00:00
+938,79,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-16 09:00:00+00:00
+939,79,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-16 09:00:00+00:00
+940,79,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-18 09:00:00+00:00
+941,79,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-18 09:00:00+00:00
+942,79,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-24 09:00:00+00:00
+943,79,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-26 09:00:00+00:00
+944,79,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-29 09:00:00+00:00
+945,79,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-30 09:00:00+00:00
+946,79,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-01 09:00:00+00:00
+947,79,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-03 09:00:00+00:00
+948,79,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-14 09:00:00+00:00
+949,80,,DRAFT,,Order entered (synthetic history),2026-08-18 09:00:00+00:00
+950,80,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-18 09:00:00+00:00
+951,80,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-18 09:00:00+00:00
+952,80,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-21 09:00:00+00:00
+953,80,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-21 09:00:00+00:00
+954,80,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-24 09:00:00+00:00
+955,80,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-26 09:00:00+00:00
+956,80,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-09-28 09:00:00+00:00
+957,80,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-09-29 09:00:00+00:00
+958,80,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-09-30 09:00:00+00:00
+959,80,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-03 09:00:00+00:00
+960,80,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-09 09:00:00+00:00
+961,81,,DRAFT,,Order entered (synthetic history),2026-08-19 09:00:00+00:00
+962,81,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-19 09:00:00+00:00
+963,81,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-19 09:00:00+00:00
+964,81,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-20 09:00:00+00:00
+965,81,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-20 09:00:00+00:00
+966,81,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-27 09:00:00+00:00
+967,81,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-07 09:00:00+00:00
+968,81,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-14 09:00:00+00:00
+969,81,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-15 09:00:00+00:00
+970,81,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-17 09:00:00+00:00
+971,81,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-21 09:00:00+00:00
+972,81,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-06 09:00:00+00:00
+973,82,,DRAFT,,Order entered (synthetic history),2026-08-21 09:00:00+00:00
+974,82,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-21 09:00:00+00:00
+975,82,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-21 09:00:00+00:00
+976,82,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-23 09:00:00+00:00
+977,82,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-23 09:00:00+00:00
+978,82,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-24 09:00:00+00:00
+979,82,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-26 09:00:00+00:00
+980,82,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-04 09:00:00+00:00
+981,82,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-05 09:00:00+00:00
+982,82,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-06 09:00:00+00:00
+983,82,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-07 09:00:00+00:00
+984,82,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-30 09:00:00+00:00
+985,83,,DRAFT,,Order entered (synthetic history),2026-08-22 09:00:00+00:00
+986,83,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-22 09:00:00+00:00
+987,83,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-22 09:00:00+00:00
+988,83,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-24 09:00:00+00:00
+989,83,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-24 09:00:00+00:00
+990,83,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-24 09:00:00+00:00
+991,83,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-27 09:00:00+00:00
+992,83,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-03 09:00:00+00:00
+993,83,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-04 09:00:00+00:00
+994,83,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-05 09:00:00+00:00
+995,83,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-06 09:00:00+00:00
+996,83,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-10-30 09:00:00+00:00
+997,84,,DRAFT,,Order entered (synthetic history),2026-08-25 09:00:00+00:00
+998,84,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-25 09:00:00+00:00
+999,84,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-25 09:00:00+00:00
+1000,84,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-28 09:00:00+00:00
+1001,84,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-28 09:00:00+00:00
+1002,84,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-27 09:00:00+00:00
+1003,84,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-08 09:00:00+00:00
+1004,84,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-14 09:00:00+00:00
+1005,84,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-15 09:00:00+00:00
+1006,84,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-17 09:00:00+00:00
+1007,84,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-20 09:00:00+00:00
+1008,84,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-11 09:00:00+00:00
+1009,85,,DRAFT,,Order entered (synthetic history),2026-08-25 09:00:00+00:00
+1010,85,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-25 09:00:00+00:00
+1011,85,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-25 09:00:00+00:00
+1012,85,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-26 09:00:00+00:00
+1013,85,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-26 09:00:00+00:00
+1014,85,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-24 09:00:00+00:00
+1015,85,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-28 09:00:00+00:00
+1016,85,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-03 09:00:00+00:00
+1017,85,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-04 09:00:00+00:00
+1018,85,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-05 09:00:00+00:00
+1019,85,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-10 09:00:00+00:00
+1020,85,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-17 09:00:00+00:00
+1021,86,,DRAFT,,Order entered (synthetic history),2026-08-27 09:00:00+00:00
+1022,86,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-27 09:00:00+00:00
+1023,86,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-27 09:00:00+00:00
+1024,86,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-30 09:00:00+00:00
+1025,86,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-30 09:00:00+00:00
+1026,86,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-26 09:00:00+00:00
+1027,86,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-01 09:00:00+00:00
+1028,86,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-08 09:00:00+00:00
+1029,86,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-10 09:00:00+00:00
+1030,86,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-11 09:00:00+00:00
+1031,86,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-12 09:00:00+00:00
+1032,86,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-10 09:00:00+00:00
+1033,87,,DRAFT,,Order entered (synthetic history),2026-08-27 09:00:00+00:00
+1034,87,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-27 09:00:00+00:00
+1035,87,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-27 09:00:00+00:00
+1036,87,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-29 09:00:00+00:00
+1037,87,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-29 09:00:00+00:00
+1038,87,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-27 09:00:00+00:00
+1039,87,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-10 09:00:00+00:00
+1040,87,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-14 09:00:00+00:00
+1041,87,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-15 09:00:00+00:00
+1042,87,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-17 09:00:00+00:00
+1043,87,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-18 09:00:00+00:00
+1044,87,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-29 09:00:00+00:00
+1045,88,,DRAFT,,Order entered (synthetic history),2026-08-28 09:00:00+00:00
+1046,88,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-28 09:00:00+00:00
+1047,88,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-28 09:00:00+00:00
+1048,88,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-29 09:00:00+00:00
+1049,88,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-29 09:00:00+00:00
+1050,88,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-27 09:00:00+00:00
+1051,88,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-10 09:00:00+00:00
+1052,88,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-12 09:00:00+00:00
+1053,88,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-13 09:00:00+00:00
+1054,88,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-14 09:00:00+00:00
+1055,88,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-15 09:00:00+00:00
+1056,88,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-04 09:00:00+00:00
+1057,89,,DRAFT,,Order entered (synthetic history),2026-08-29 09:00:00+00:00
+1058,89,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-29 09:00:00+00:00
+1059,89,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-29 09:00:00+00:00
+1060,89,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-08-31 09:00:00+00:00
+1061,89,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-08-31 09:00:00+00:00
+1062,89,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-09-24 09:00:00+00:00
+1063,89,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-09-29 09:00:00+00:00
+1064,89,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-10 09:00:00+00:00
+1065,89,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-11 09:00:00+00:00
+1066,89,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-12 09:00:00+00:00
+1067,89,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-15 09:00:00+00:00
+1068,89,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-09 09:00:00+00:00
+1069,90,,DRAFT,,Order entered (synthetic history),2026-08-31 09:00:00+00:00
+1070,90,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-31 09:00:00+00:00
+1071,90,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-31 09:00:00+00:00
+1072,90,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-03 09:00:00+00:00
+1073,90,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-03 09:00:00+00:00
+1074,90,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1075,90,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-11 09:00:00+00:00
+1076,90,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-18 09:00:00+00:00
+1077,90,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-19 09:00:00+00:00
+1078,90,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-20 09:00:00+00:00
+1079,90,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-24 09:00:00+00:00
+1080,90,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-17 09:00:00+00:00
+1081,91,,DRAFT,,Order entered (synthetic history),2026-08-31 09:00:00+00:00
+1082,91,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-08-31 09:00:00+00:00
+1083,91,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-08-31 09:00:00+00:00
+1084,91,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-03 09:00:00+00:00
+1085,91,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-03 09:00:00+00:00
+1086,91,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1087,91,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-13 09:00:00+00:00
+1088,91,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-27 09:00:00+00:00
+1089,91,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-28 09:00:00+00:00
+1090,91,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-29 09:00:00+00:00
+1091,91,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-31 09:00:00+00:00
+1092,91,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-05 09:00:00+00:00
+1093,92,,DRAFT,,Order entered (synthetic history),2026-09-02 09:00:00+00:00
+1094,92,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-02 09:00:00+00:00
+1095,92,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-02 09:00:00+00:00
+1096,92,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-03 09:00:00+00:00
+1097,92,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-03 09:00:00+00:00
+1098,92,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1099,92,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-13 09:00:00+00:00
+1100,92,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-24 09:00:00+00:00
+1101,92,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-25 09:00:00+00:00
+1102,92,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-26 09:00:00+00:00
+1103,92,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-31 09:00:00+00:00
+1104,93,,DRAFT,,Order entered (synthetic history),2026-09-04 09:00:00+00:00
+1105,93,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-04 09:00:00+00:00
+1106,93,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-04 09:00:00+00:00
+1107,93,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-06 09:00:00+00:00
+1108,93,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-06 09:00:00+00:00
+1109,93,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1110,93,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-13 09:00:00+00:00
+1111,93,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-19 09:00:00+00:00
+1112,93,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-20 09:00:00+00:00
+1113,93,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-21 09:00:00+00:00
+1114,93,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-25 09:00:00+00:00
+1115,93,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-10 09:00:00+00:00
+1116,94,,DRAFT,,Order entered (synthetic history),2026-09-04 09:00:00+00:00
+1117,94,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-04 09:00:00+00:00
+1118,94,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-04 09:00:00+00:00
+1119,94,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-07 09:00:00+00:00
+1120,94,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-07 09:00:00+00:00
+1121,94,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1122,94,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-17 09:00:00+00:00
+1123,94,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-21 09:00:00+00:00
+1124,94,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-22 09:00:00+00:00
+1125,94,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-24 09:00:00+00:00
+1126,94,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-27 09:00:00+00:00
+1127,94,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-27 09:00:00+00:00
+1128,95,,DRAFT,,Order entered (synthetic history),2026-09-05 09:00:00+00:00
+1129,95,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-05 09:00:00+00:00
+1130,95,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-05 09:00:00+00:00
+1131,95,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-06 09:00:00+00:00
+1132,95,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-06 09:00:00+00:00
+1133,95,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1134,95,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-18 09:00:00+00:00
+1135,95,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-05 09:00:00+00:00
+1136,95,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-07 09:00:00+00:00
+1137,95,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-08 09:00:00+00:00
+1138,95,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-10 09:00:00+00:00
+1139,95,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-10 09:00:00+00:00
+1140,96,,DRAFT,,Order entered (synthetic history),2026-09-05 09:00:00+00:00
+1141,96,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-05 09:00:00+00:00
+1142,96,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-05 09:00:00+00:00
+1143,96,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-06 09:00:00+00:00
+1144,96,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-06 09:00:00+00:00
+1145,96,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1146,96,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-20 09:00:00+00:00
+1147,96,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-24 09:00:00+00:00
+1148,96,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-25 09:00:00+00:00
+1149,96,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-26 09:00:00+00:00
+1150,96,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-28 09:00:00+00:00
+1151,96,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-18 09:00:00+00:00
+1152,97,,DRAFT,,Order entered (synthetic history),2026-09-05 09:00:00+00:00
+1153,97,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-05 09:00:00+00:00
+1154,97,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-05 09:00:00+00:00
+1155,97,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-08 09:00:00+00:00
+1156,97,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-08 09:00:00+00:00
+1157,97,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1158,97,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-22 09:00:00+00:00
+1159,97,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-28 09:00:00+00:00
+1160,97,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-29 09:00:00+00:00
+1161,97,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-31 09:00:00+00:00
+1162,97,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-03 09:00:00+00:00
+1163,97,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-08 09:00:00+00:00
+1164,98,,DRAFT,,Order entered (synthetic history),2026-09-06 09:00:00+00:00
+1165,98,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-06 09:00:00+00:00
+1166,98,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-06 09:00:00+00:00
+1167,98,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-09 09:00:00+00:00
+1168,98,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-09 09:00:00+00:00
+1169,98,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1170,98,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-22 09:00:00+00:00
+1171,98,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-27 09:00:00+00:00
+1172,98,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-10-28 09:00:00+00:00
+1173,98,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-10-29 09:00:00+00:00
+1174,98,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-10-31 09:00:00+00:00
+1175,98,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-30 09:00:00+00:00
+1176,99,,DRAFT,,Order entered (synthetic history),2026-09-06 09:00:00+00:00
+1177,99,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-06 09:00:00+00:00
+1178,99,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-06 09:00:00+00:00
+1179,99,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-07 09:00:00+00:00
+1180,99,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-07 09:00:00+00:00
+1181,99,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1182,99,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-26 09:00:00+00:00
+1183,99,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-10-31 09:00:00+00:00
+1184,99,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-01 09:00:00+00:00
+1185,99,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-02 09:00:00+00:00
+1186,99,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-04 09:00:00+00:00
+1187,99,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-08 09:00:00+00:00
+1188,100,,DRAFT,,Order entered (synthetic history),2026-09-07 09:00:00+00:00
+1189,100,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-07 09:00:00+00:00
+1190,100,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-07 09:00:00+00:00
+1191,100,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-09 09:00:00+00:00
+1192,100,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-09 09:00:00+00:00
+1193,100,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-12 09:00:00+00:00
+1194,100,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-04 09:00:00+00:00
+1195,100,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-09 09:00:00+00:00
+1196,100,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-10 09:00:00+00:00
+1197,100,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-11 09:00:00+00:00
+1198,100,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-14 09:00:00+00:00
+1199,100,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-08 09:00:00+00:00
+1200,101,,DRAFT,,Order entered (synthetic history),2026-09-07 09:00:00+00:00
+1201,101,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-07 09:00:00+00:00
+1202,101,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-07 09:00:00+00:00
+1203,101,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-09 09:00:00+00:00
+1204,101,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-09 09:00:00+00:00
+1205,101,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1206,101,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-26 09:00:00+00:00
+1207,101,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-07 09:00:00+00:00
+1208,101,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-08 09:00:00+00:00
+1209,101,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-09 09:00:00+00:00
+1210,101,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-12 09:00:00+00:00
+1211,101,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-13 09:00:00+00:00
+1212,102,,DRAFT,,Order entered (synthetic history),2026-09-08 09:00:00+00:00
+1213,102,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-08 09:00:00+00:00
+1214,102,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-08 09:00:00+00:00
+1215,102,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-11 09:00:00+00:00
+1216,102,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-11 09:00:00+00:00
+1217,102,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1218,102,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-27 09:00:00+00:00
+1219,102,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-01 09:00:00+00:00
+1220,102,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-02 09:00:00+00:00
+1221,102,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-03 09:00:00+00:00
+1222,102,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-05 09:00:00+00:00
+1223,102,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-11-25 09:00:00+00:00
+1224,103,,DRAFT,,Order entered (synthetic history),2026-09-08 09:00:00+00:00
+1225,103,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-08 09:00:00+00:00
+1226,103,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-08 09:00:00+00:00
+1227,103,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-09 09:00:00+00:00
+1228,103,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-09 09:00:00+00:00
+1229,103,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1230,103,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-29 09:00:00+00:00
+1231,103,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-03 09:00:00+00:00
+1232,103,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-04 09:00:00+00:00
+1233,103,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-05 09:00:00+00:00
+1234,103,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-07 09:00:00+00:00
+1235,103,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-08 09:00:00+00:00
+1236,104,,DRAFT,,Order entered (synthetic history),2026-09-09 09:00:00+00:00
+1237,104,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-09 09:00:00+00:00
+1238,104,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-09 09:00:00+00:00
+1239,104,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-10 09:00:00+00:00
+1240,104,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-10 09:00:00+00:00
+1241,104,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-12 09:00:00+00:00
+1242,104,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-07 09:00:00+00:00
+1243,104,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-14 09:00:00+00:00
+1244,104,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-15 09:00:00+00:00
+1245,104,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-16 09:00:00+00:00
+1246,104,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-17 09:00:00+00:00
+1247,105,,DRAFT,,Order entered (synthetic history),2026-09-10 09:00:00+00:00
+1248,105,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-10 09:00:00+00:00
+1249,105,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-10 09:00:00+00:00
+1250,105,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-12 09:00:00+00:00
+1251,105,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-12 09:00:00+00:00
+1252,105,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1253,105,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-10-31 09:00:00+00:00
+1254,105,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-04 09:00:00+00:00
+1255,105,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-05 09:00:00+00:00
+1256,105,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-07 09:00:00+00:00
+1257,105,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-10 09:00:00+00:00
+1258,105,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-11 09:00:00+00:00
+1259,106,,DRAFT,,Order entered (synthetic history),2026-09-10 09:00:00+00:00
+1260,106,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-10 09:00:00+00:00
+1261,106,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-10 09:00:00+00:00
+1262,106,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-13 09:00:00+00:00
+1263,106,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-13 09:00:00+00:00
+1264,106,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1265,106,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-02 09:00:00+00:00
+1266,106,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-08 09:00:00+00:00
+1267,106,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-09 09:00:00+00:00
+1268,106,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-10 09:00:00+00:00
+1269,106,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-14 09:00:00+00:00
+1270,107,,DRAFT,,Order entered (synthetic history),2026-09-10 09:00:00+00:00
+1271,107,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-10 09:00:00+00:00
+1272,107,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-10 09:00:00+00:00
+1273,107,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-12 09:00:00+00:00
+1274,107,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-12 09:00:00+00:00
+1275,107,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-07 09:00:00+00:00
+1276,107,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-03 09:00:00+00:00
+1277,107,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-08 09:00:00+00:00
+1278,107,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-09 09:00:00+00:00
+1279,107,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-10 09:00:00+00:00
+1280,107,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-12 09:00:00+00:00
+1281,107,SHIPPED,COMPLETED,,Order closed (synthetic history),2026-12-15 09:00:00+00:00
+1282,108,,DRAFT,,Order entered (synthetic history),2026-09-13 09:00:00+00:00
+1283,108,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-13 09:00:00+00:00
+1284,108,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-13 09:00:00+00:00
+1285,108,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-16 09:00:00+00:00
+1286,108,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-16 09:00:00+00:00
+1287,108,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-21 09:00:00+00:00
+1288,108,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-07 09:00:00+00:00
+1289,108,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-11 09:00:00+00:00
+1290,108,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-12 09:00:00+00:00
+1291,108,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-14 09:00:00+00:00
+1292,108,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-17 09:00:00+00:00
+1293,109,,DRAFT,,Order entered (synthetic history),2026-09-16 09:00:00+00:00
+1294,109,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-16 09:00:00+00:00
+1295,109,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-16 09:00:00+00:00
+1296,109,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-19 09:00:00+00:00
+1297,109,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-19 09:00:00+00:00
+1298,109,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-22 09:00:00+00:00
+1299,109,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-10 09:00:00+00:00
+1300,109,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-14 09:00:00+00:00
+1301,109,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-15 09:00:00+00:00
+1302,109,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-16 09:00:00+00:00
+1303,109,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-17 09:00:00+00:00
+1304,110,,DRAFT,,Order entered (synthetic history),2026-09-24 09:00:00+00:00
+1305,110,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-24 09:00:00+00:00
+1306,110,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-24 09:00:00+00:00
+1307,110,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-27 09:00:00+00:00
+1308,110,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-27 09:00:00+00:00
+1309,110,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-21 09:00:00+00:00
+1310,110,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-08 09:00:00+00:00
+1311,110,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-11 09:00:00+00:00
+1312,110,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-12 09:00:00+00:00
+1313,110,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-14 09:00:00+00:00
+1314,110,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-18 09:00:00+00:00
+1315,111,,DRAFT,,Order entered (synthetic history),2026-09-25 09:00:00+00:00
+1316,111,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-25 09:00:00+00:00
+1317,111,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-25 09:00:00+00:00
+1318,111,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-28 09:00:00+00:00
+1319,111,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-28 09:00:00+00:00
+1320,111,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-10-21 09:00:00+00:00
+1321,111,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-08 09:00:00+00:00
+1322,111,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-10 09:00:00+00:00
+1323,111,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-11 09:00:00+00:00
+1324,111,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-12 09:00:00+00:00
+1325,111,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-14 09:00:00+00:00
+1326,112,,DRAFT,,Order entered (synthetic history),2026-09-27 09:00:00+00:00
+1327,112,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-27 09:00:00+00:00
+1328,112,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-27 09:00:00+00:00
+1329,112,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-29 09:00:00+00:00
+1330,112,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-29 09:00:00+00:00
+1331,112,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-15 09:00:00+00:00
+1332,112,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-16 09:00:00+00:00
+1333,112,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-22 09:00:00+00:00
+1334,112,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-23 09:00:00+00:00
+1335,112,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-24 09:00:00+00:00
+1336,112,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-28 09:00:00+00:00
+1337,113,,DRAFT,,Order entered (synthetic history),2026-09-28 09:00:00+00:00
+1338,113,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-28 09:00:00+00:00
+1339,113,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-28 09:00:00+00:00
+1340,113,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-01 09:00:00+00:00
+1341,113,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-01 09:00:00+00:00
+1342,113,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-15 09:00:00+00:00
+1343,113,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-16 09:00:00+00:00
+1344,113,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-21 09:00:00+00:00
+1345,113,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-22 09:00:00+00:00
+1346,113,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-23 09:00:00+00:00
+1347,113,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-28 09:00:00+00:00
+1348,114,,DRAFT,,Order entered (synthetic history),2026-09-28 09:00:00+00:00
+1349,114,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-28 09:00:00+00:00
+1350,114,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-28 09:00:00+00:00
+1351,114,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-30 09:00:00+00:00
+1352,114,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-30 09:00:00+00:00
+1353,114,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-15 09:00:00+00:00
+1354,114,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-16 09:00:00+00:00
+1355,114,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-22 09:00:00+00:00
+1356,114,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-23 09:00:00+00:00
+1357,114,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-24 09:00:00+00:00
+1358,114,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-25 09:00:00+00:00
+1359,115,,DRAFT,,Order entered (synthetic history),2026-09-28 09:00:00+00:00
+1360,115,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-28 09:00:00+00:00
+1361,115,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-28 09:00:00+00:00
+1362,115,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-30 09:00:00+00:00
+1363,115,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-30 09:00:00+00:00
+1364,115,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-15 09:00:00+00:00
+1365,115,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-16 09:00:00+00:00
+1366,115,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-24 09:00:00+00:00
+1367,115,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-25 09:00:00+00:00
+1368,115,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-26 09:00:00+00:00
+1369,115,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-28 09:00:00+00:00
+1370,116,,DRAFT,,Order entered (synthetic history),2026-09-29 09:00:00+00:00
+1371,116,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-29 09:00:00+00:00
+1372,116,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-29 09:00:00+00:00
+1373,116,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-09-30 09:00:00+00:00
+1374,116,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-09-30 09:00:00+00:00
+1375,116,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-15 09:00:00+00:00
+1376,116,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-19 09:00:00+00:00
+1377,116,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-24 09:00:00+00:00
+1378,116,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-25 09:00:00+00:00
+1379,116,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-26 09:00:00+00:00
+1380,116,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-11-30 09:00:00+00:00
+1381,117,,DRAFT,,Order entered (synthetic history),2026-09-29 09:00:00+00:00
+1382,117,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-09-29 09:00:00+00:00
+1383,117,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-09-29 09:00:00+00:00
+1384,117,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-01 09:00:00+00:00
+1385,117,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-01 09:00:00+00:00
+1386,117,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-15 09:00:00+00:00
+1387,117,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-21 09:00:00+00:00
+1388,117,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-26 09:00:00+00:00
+1389,117,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-28 09:00:00+00:00
+1390,117,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-29 09:00:00+00:00
+1391,117,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-02 09:00:00+00:00
+1392,118,,DRAFT,,Order entered (synthetic history),2026-10-02 09:00:00+00:00
+1393,118,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-02 09:00:00+00:00
+1394,118,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-02 09:00:00+00:00
+1395,118,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-05 09:00:00+00:00
+1396,118,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-05 09:00:00+00:00
+1397,118,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-15 09:00:00+00:00
+1398,118,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-21 09:00:00+00:00
+1399,118,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-26 09:00:00+00:00
+1400,118,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-28 09:00:00+00:00
+1401,118,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-11-29 09:00:00+00:00
+1402,118,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-02 09:00:00+00:00
+1403,119,,DRAFT,,Order entered (synthetic history),2026-10-02 09:00:00+00:00
+1404,119,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-02 09:00:00+00:00
+1405,119,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-02 09:00:00+00:00
+1406,119,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-05 09:00:00+00:00
+1407,119,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-05 09:00:00+00:00
+1408,119,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-24 09:00:00+00:00
+1409,119,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-01 09:00:00+00:00
+1410,119,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-06 09:00:00+00:00
+1411,119,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-07 09:00:00+00:00
+1412,119,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-08 09:00:00+00:00
+1413,119,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-12 09:00:00+00:00
+1414,120,,DRAFT,,Order entered (synthetic history),2026-10-04 09:00:00+00:00
+1415,120,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-04 09:00:00+00:00
+1416,120,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-04 09:00:00+00:00
+1417,120,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-06 09:00:00+00:00
+1418,120,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-06 09:00:00+00:00
+1419,120,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-15 09:00:00+00:00
+1420,120,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-23 09:00:00+00:00
+1421,120,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-29 09:00:00+00:00
+1422,120,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-30 09:00:00+00:00
+1423,120,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-01 09:00:00+00:00
+1424,120,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-05 09:00:00+00:00
+1425,121,,DRAFT,,Order entered (synthetic history),2026-10-09 09:00:00+00:00
+1426,121,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-09 09:00:00+00:00
+1427,121,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-09 09:00:00+00:00
+1428,121,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-12 09:00:00+00:00
+1429,121,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-12 09:00:00+00:00
+1430,121,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-24 09:00:00+00:00
+1431,121,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-01 09:00:00+00:00
+1432,121,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-07 09:00:00+00:00
+1433,121,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-08 09:00:00+00:00
+1434,121,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-09 09:00:00+00:00
+1435,121,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-12 09:00:00+00:00
+1436,122,,DRAFT,,Order entered (synthetic history),2026-10-11 09:00:00+00:00
+1437,122,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-11 09:00:00+00:00
+1438,122,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-11 09:00:00+00:00
+1439,122,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-14 09:00:00+00:00
+1440,122,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-14 09:00:00+00:00
+1441,122,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-24 09:00:00+00:00
+1442,122,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-03 09:00:00+00:00
+1443,122,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-15 09:00:00+00:00
+1444,123,,DRAFT,,Order entered (synthetic history),2026-10-11 09:00:00+00:00
+1445,123,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-11 09:00:00+00:00
+1446,123,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-11 09:00:00+00:00
+1447,123,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-12 09:00:00+00:00
+1448,123,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-12 09:00:00+00:00
+1449,123,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-24 09:00:00+00:00
+1450,123,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-03 09:00:00+00:00
+1451,123,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-08 09:00:00+00:00
+1452,123,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-09 09:00:00+00:00
+1453,123,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-10 09:00:00+00:00
+1454,123,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-13 09:00:00+00:00
+1455,124,,DRAFT,,Order entered (synthetic history),2026-10-14 09:00:00+00:00
+1456,124,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-14 09:00:00+00:00
+1457,124,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-14 09:00:00+00:00
+1458,124,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-15 09:00:00+00:00
+1459,124,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-15 09:00:00+00:00
+1460,124,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-19 09:00:00+00:00
+1461,124,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-24 09:00:00+00:00
+1462,124,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-29 09:00:00+00:00
+1463,124,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-30 09:00:00+00:00
+1464,124,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-01 09:00:00+00:00
+1465,124,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-05 09:00:00+00:00
+1466,125,,DRAFT,,Order entered (synthetic history),2026-10-17 09:00:00+00:00
+1467,125,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-17 09:00:00+00:00
+1468,125,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-17 09:00:00+00:00
+1469,125,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-20 09:00:00+00:00
+1470,125,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-20 09:00:00+00:00
+1471,125,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-23 09:00:00+00:00
+1472,125,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-29 09:00:00+00:00
+1473,125,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-05 09:00:00+00:00
+1474,125,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-06 09:00:00+00:00
+1475,125,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-07 09:00:00+00:00
+1476,125,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-08 09:00:00+00:00
+1477,126,,DRAFT,,Order entered (synthetic history),2026-10-17 09:00:00+00:00
+1478,126,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-17 09:00:00+00:00
+1479,126,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-17 09:00:00+00:00
+1480,126,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-20 09:00:00+00:00
+1481,126,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-20 09:00:00+00:00
+1482,126,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-19 09:00:00+00:00
+1483,126,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-25 09:00:00+00:00
+1484,126,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-11-29 09:00:00+00:00
+1485,126,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-11-30 09:00:00+00:00
+1486,126,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-01 09:00:00+00:00
+1487,126,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-02 09:00:00+00:00
+1488,127,,DRAFT,,Order entered (synthetic history),2026-10-18 09:00:00+00:00
+1489,127,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-18 09:00:00+00:00
+1490,127,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-18 09:00:00+00:00
+1491,127,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-20 09:00:00+00:00
+1492,127,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-20 09:00:00+00:00
+1493,127,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-19 09:00:00+00:00
+1494,127,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-25 09:00:00+00:00
+1495,127,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-01 09:00:00+00:00
+1496,127,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-02 09:00:00+00:00
+1497,127,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-03 09:00:00+00:00
+1498,127,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-05 09:00:00+00:00
+1499,128,,DRAFT,,Order entered (synthetic history),2026-10-20 09:00:00+00:00
+1500,128,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-20 09:00:00+00:00
+1501,128,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-20 09:00:00+00:00
+1502,128,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-21 09:00:00+00:00
+1503,128,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-21 09:00:00+00:00
+1504,128,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-24 09:00:00+00:00
+1505,128,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-05 09:00:00+00:00
+1506,128,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-12 09:00:00+00:00
+1507,128,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-13 09:00:00+00:00
+1508,128,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-14 09:00:00+00:00
+1509,128,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-15 09:00:00+00:00
+1510,129,,DRAFT,,Order entered (synthetic history),2026-10-21 09:00:00+00:00
+1511,129,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-21 09:00:00+00:00
+1512,129,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-21 09:00:00+00:00
+1513,129,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-23 09:00:00+00:00
+1514,129,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-23 09:00:00+00:00
+1515,129,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-23 09:00:00+00:00
+1516,129,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-30 09:00:00+00:00
+1517,129,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-05 09:00:00+00:00
+1518,129,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-06 09:00:00+00:00
+1519,129,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-07 09:00:00+00:00
+1520,129,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-09 09:00:00+00:00
+1521,130,,DRAFT,,Order entered (synthetic history),2026-10-23 09:00:00+00:00
+1522,130,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-23 09:00:00+00:00
+1523,130,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-23 09:00:00+00:00
+1524,130,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-26 09:00:00+00:00
+1525,130,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-26 09:00:00+00:00
+1526,130,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-19 09:00:00+00:00
+1527,130,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-28 09:00:00+00:00
+1528,130,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-02 09:00:00+00:00
+1529,130,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-03 09:00:00+00:00
+1530,130,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-05 09:00:00+00:00
+1531,130,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-08 09:00:00+00:00
+1532,131,,DRAFT,,Order entered (synthetic history),2026-10-24 09:00:00+00:00
+1533,131,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-24 09:00:00+00:00
+1534,131,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-24 09:00:00+00:00
+1535,131,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-26 09:00:00+00:00
+1536,131,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-26 09:00:00+00:00
+1537,131,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-11-19 09:00:00+00:00
+1538,131,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-11-28 09:00:00+00:00
+1539,131,IN_PRODUCTION,QUALITY_CONTROL,,Production finished (synthetic history),2026-12-02 09:00:00+00:00
+1540,131,QUALITY_CONTROL,PACKAGING,,Final inspection passed (synthetic history),2026-12-03 09:00:00+00:00
+1541,131,PACKAGING,READY_TO_SHIP,,Packed (synthetic history),2026-12-05 09:00:00+00:00
+1542,131,READY_TO_SHIP,SHIPPED,,Dispatched (synthetic history),2026-12-08 09:00:00+00:00
+1543,132,,DRAFT,,Order entered (synthetic history),2026-10-25 09:00:00+00:00
+1544,132,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-25 09:00:00+00:00
+1545,132,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-25 09:00:00+00:00
+1546,132,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-27 09:00:00+00:00
+1547,132,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-27 09:00:00+00:00
+1548,132,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1549,132,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-13 09:00:00+00:00
+1550,133,,DRAFT,,Order entered (synthetic history),2026-10-28 09:00:00+00:00
+1551,133,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-28 09:00:00+00:00
+1552,133,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-28 09:00:00+00:00
+1553,133,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-10-31 09:00:00+00:00
+1554,133,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-10-31 09:00:00+00:00
+1555,133,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1556,133,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-13 09:00:00+00:00
+1557,134,,DRAFT,,Order entered (synthetic history),2026-10-30 09:00:00+00:00
+1558,134,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-30 09:00:00+00:00
+1559,134,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-30 09:00:00+00:00
+1560,134,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-02 09:00:00+00:00
+1561,134,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-02 09:00:00+00:00
+1562,134,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1563,134,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-13 09:00:00+00:00
+1564,135,,DRAFT,,Order entered (synthetic history),2026-10-30 09:00:00+00:00
+1565,135,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-10-30 09:00:00+00:00
+1566,135,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-10-30 09:00:00+00:00
+1567,135,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-01 09:00:00+00:00
+1568,135,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-01 09:00:00+00:00
+1569,135,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1570,135,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-15 09:00:00+00:00
+1571,136,,DRAFT,,Order entered (synthetic history),2026-11-02 09:00:00+00:00
+1572,136,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-02 09:00:00+00:00
+1573,136,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-02 09:00:00+00:00
+1574,136,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-05 09:00:00+00:00
+1575,136,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-05 09:00:00+00:00
+1576,136,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1577,136,PRODUCTION_READY,IN_PRODUCTION,,Released to line (synthetic history),2026-12-15 09:00:00+00:00
+1578,137,,DRAFT,,Order entered (synthetic history),2026-11-03 09:00:00+00:00
+1579,137,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-03 09:00:00+00:00
+1580,137,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-03 09:00:00+00:00
+1581,137,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-04 09:00:00+00:00
+1582,137,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-04 09:00:00+00:00
+1583,137,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1584,138,,DRAFT,,Order entered (synthetic history),2026-11-03 09:00:00+00:00
+1585,138,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-03 09:00:00+00:00
+1586,138,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-03 09:00:00+00:00
+1587,138,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-04 09:00:00+00:00
+1588,138,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-04 09:00:00+00:00
+1589,138,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1590,139,,DRAFT,,Order entered (synthetic history),2026-11-04 09:00:00+00:00
+1591,139,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-04 09:00:00+00:00
+1592,139,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-04 09:00:00+00:00
+1593,139,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-07 09:00:00+00:00
+1594,139,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-07 09:00:00+00:00
+1595,139,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1596,140,,DRAFT,,Order entered (synthetic history),2026-11-07 09:00:00+00:00
+1597,140,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-07 09:00:00+00:00
+1598,140,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-07 09:00:00+00:00
+1599,140,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-09 09:00:00+00:00
+1600,140,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-09 09:00:00+00:00
+1601,140,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1602,141,,DRAFT,,Order entered (synthetic history),2026-11-07 09:00:00+00:00
+1603,141,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-07 09:00:00+00:00
+1604,141,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-07 09:00:00+00:00
+1605,141,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-09 09:00:00+00:00
+1606,141,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-09 09:00:00+00:00
+1607,141,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-12 09:00:00+00:00
+1608,142,,DRAFT,,Order entered (synthetic history),2026-11-10 09:00:00+00:00
+1609,142,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-10 09:00:00+00:00
+1610,142,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-10 09:00:00+00:00
+1611,142,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-12 09:00:00+00:00
+1612,142,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-12 09:00:00+00:00
+1613,142,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-15 09:00:00+00:00
+1614,143,,DRAFT,,Order entered (synthetic history),2026-11-11 09:00:00+00:00
+1615,143,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-11 09:00:00+00:00
+1616,143,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-11 09:00:00+00:00
+1617,143,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-13 09:00:00+00:00
+1618,143,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-13 09:00:00+00:00
+1619,143,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-15 09:00:00+00:00
+1620,144,,DRAFT,,Order entered (synthetic history),2026-11-12 09:00:00+00:00
+1621,144,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-12 09:00:00+00:00
+1622,144,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-12 09:00:00+00:00
+1623,144,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-14 09:00:00+00:00
+1624,144,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-14 09:00:00+00:00
+1625,145,,DRAFT,,Order entered (synthetic history),2026-11-16 09:00:00+00:00
+1626,145,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-16 09:00:00+00:00
+1627,145,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-16 09:00:00+00:00
+1628,145,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-17 09:00:00+00:00
+1629,145,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-17 09:00:00+00:00
+1630,145,MATERIAL_PENDING,PRODUCTION_READY,,All materials received (synthetic history),2026-12-15 09:00:00+00:00
+1631,146,,DRAFT,,Order entered (synthetic history),2026-11-24 09:00:00+00:00
+1632,146,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-24 09:00:00+00:00
+1633,146,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-24 09:00:00+00:00
+1634,146,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-27 09:00:00+00:00
+1635,146,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-27 09:00:00+00:00
+1636,147,,DRAFT,,Order entered (synthetic history),2026-11-24 09:00:00+00:00
+1637,147,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-24 09:00:00+00:00
+1638,147,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-24 09:00:00+00:00
+1639,147,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-26 09:00:00+00:00
+1640,147,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-26 09:00:00+00:00
+1641,148,,DRAFT,,Order entered (synthetic history),2026-11-25 09:00:00+00:00
+1642,148,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-25 09:00:00+00:00
+1643,148,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-25 09:00:00+00:00
+1644,148,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-28 09:00:00+00:00
+1645,148,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-28 09:00:00+00:00
+1646,149,,DRAFT,,Order entered (synthetic history),2026-11-28 09:00:00+00:00
+1647,149,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-28 09:00:00+00:00
+1648,149,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-28 09:00:00+00:00
+1649,149,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-30 09:00:00+00:00
+1650,149,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-30 09:00:00+00:00
+1651,150,,DRAFT,,Order entered (synthetic history),2026-11-29 09:00:00+00:00
+1652,150,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-29 09:00:00+00:00
+1653,150,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-29 09:00:00+00:00
+1654,150,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-11-30 09:00:00+00:00
+1655,150,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-11-30 09:00:00+00:00
+1656,151,,DRAFT,,Order entered (synthetic history),2026-11-29 09:00:00+00:00
+1657,151,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-29 09:00:00+00:00
+1658,151,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-29 09:00:00+00:00
+1659,151,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-01 09:00:00+00:00
+1660,151,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-01 09:00:00+00:00
+1661,152,,DRAFT,,Order entered (synthetic history),2026-11-30 09:00:00+00:00
+1662,152,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-11-30 09:00:00+00:00
+1663,152,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-11-30 09:00:00+00:00
+1664,152,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-01 09:00:00+00:00
+1665,152,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-01 09:00:00+00:00
+1666,153,,DRAFT,,Order entered (synthetic history),2026-12-01 09:00:00+00:00
+1667,153,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-12-01 09:00:00+00:00
+1668,153,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-12-01 09:00:00+00:00
+1669,153,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-02 09:00:00+00:00
+1670,153,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-02 09:00:00+00:00
+1671,154,,DRAFT,,Order entered (synthetic history),2026-12-02 09:00:00+00:00
+1672,154,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-12-02 09:00:00+00:00
+1673,154,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-12-02 09:00:00+00:00
+1674,154,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-03 09:00:00+00:00
+1675,154,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-03 09:00:00+00:00
+1676,155,,DRAFT,,Order entered (synthetic history),2026-12-04 09:00:00+00:00
+1677,155,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-12-04 09:00:00+00:00
+1678,155,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-12-04 09:00:00+00:00
+1679,155,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-06 09:00:00+00:00
+1680,155,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-06 09:00:00+00:00
+1681,156,,DRAFT,,Order entered (synthetic history),2026-12-09 09:00:00+00:00
+1682,156,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-12-09 09:00:00+00:00
+1683,156,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-12-09 09:00:00+00:00
+1684,156,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-11 09:00:00+00:00
+1685,156,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-11 09:00:00+00:00
+1686,157,,DRAFT,,Order entered (synthetic history),2026-12-10 09:00:00+00:00
+1687,157,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-12-10 09:00:00+00:00
+1688,157,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-12-10 09:00:00+00:00
+1689,157,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-13 09:00:00+00:00
+1690,157,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-13 09:00:00+00:00
+1691,158,,DRAFT,,Order entered (synthetic history),2026-12-10 09:00:00+00:00
+1692,158,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-12-10 09:00:00+00:00
+1693,158,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-12-10 09:00:00+00:00
+1694,158,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-11 09:00:00+00:00
+1695,158,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-11 09:00:00+00:00
+1696,159,,DRAFT,,Order entered (synthetic history),2026-12-12 09:00:00+00:00
+1697,159,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-12-12 09:00:00+00:00
+1698,159,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-12-12 09:00:00+00:00
+1699,159,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-15 09:00:00+00:00
+1700,159,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-15 09:00:00+00:00
+1701,160,,DRAFT,,Order entered (synthetic history),2026-12-12 09:00:00+00:00
+1702,160,DRAFT,VALIDATION_REQUIRED,,Submitted for validation (synthetic history),2026-12-12 09:00:00+00:00
+1703,160,VALIDATION_REQUIRED,APPROVAL_PENDING,,Validated against catalogue (synthetic history),2026-12-12 09:00:00+00:00
+1704,160,APPROVAL_PENDING,APPROVED,,Approved (synthetic history),2026-12-14 09:00:00+00:00
+1705,160,APPROVED,MATERIAL_PENDING,,Material requirement created (synthetic history),2026-12-14 09:00:00+00:00

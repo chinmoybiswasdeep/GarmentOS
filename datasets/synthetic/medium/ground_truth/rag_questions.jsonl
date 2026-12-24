@@ -1,0 +1,39 @@
+{"q": "How much above the PO price can a supplier invoice be before we dispute it?", "sections": ["fin-2"], "facts": ["0.5"], "answerable": true}
+{"q": "Do we pay for the quantity shipped or the quantity accepted?", "sections": ["fin-3"], "facts": ["accepted"], "answerable": true}
+{"q": "What happens when the same invoice number arrives twice from a supplier?", "sections": ["fin-4"], "facts": ["never paid"], "answerable": true}
+{"q": "How quickly must finance tell a supplier about a duplicate invoice?", "sections": ["fin-4"], "facts": ["5 working days"], "answerable": true}
+{"q": "Can we pay a freight charge that was not on the purchase order?", "sections": ["fin-5"], "facts": ["procurement"], "answerable": true}
+{"q": "When is an unresolved invoice dispute escalated, and to whom?", "sections": ["fin-6"], "facts": ["30 days", "owner"], "answerable": true}
+{"q": "What are the standard payment terms for fabric suppliers?", "sections": ["fin-7"], "facts": ["60 days"], "answerable": true}
+{"q": "On which days of the month are supplier payments released?", "sections": ["fin-7"], "facts": ["10th", "25th"], "answerable": true}
+{"q": "What do we do with an invoice in a different currency from the PO?", "sections": ["fin-8"], "facts": ["returned"], "answerable": true}
+{"q": "Which exchange rate is used to convert taka amounts for payment?", "sections": ["fin-8"], "facts": ["payment date"], "answerable": true}
+{"q": "What must agree before an invoice can be paid?", "sections": ["fin-1"], "facts": ["quantity", "price"], "answerable": true}
+{"q": "How many quotations do we need for a USD 8,000 purchase?", "sections": ["pro-1"], "facts": ["two"], "answerable": true}
+{"q": "How long is a supplier quotation valid?", "sections": ["pro-1"], "facts": ["30 days"], "answerable": true}
+{"q": "Who approves a purchase of USD 40,000?", "sections": ["pro-2"], "facts": ["owner"], "answerable": true}
+{"q": "Can a purchase order be sent before approval?", "sections": ["pro-2"], "facts": ["No"], "answerable": true}
+{"q": "How are suppliers scored each quarter?", "sections": ["pro-3"], "facts": ["40", "35", "25"], "answerable": true}
+{"q": "Below what score is a supplier put under review?", "sections": ["pro-3"], "facts": ["60"], "answerable": true}
+{"q": "How many late deliveries put a supplier under review?", "sections": ["pro-4"], "facts": ["three"], "answerable": true}
+{"q": "Is a phone agreement on a new price valid for invoice matching?", "sections": ["pro-5", "fin-2"], "facts": ["written"], "answerable": true}
+{"q": "How many points per 100 square yards makes a fabric roll fail?", "sections": ["qua-1"], "facts": ["28"], "answerable": true}
+{"q": "What share of fabric rolls in a lot is inspected?", "sections": ["qua-1"], "facts": ["10 percent"], "answerable": true}
+{"q": "Under which light is fabric shade checked?", "sections": ["qua-2"], "facts": ["D65"], "answerable": true}
+{"q": "What AQL is used for major defects at final inspection?", "sections": ["qua-3"], "facts": ["2.5"], "answerable": true}
+{"q": "Can quarantined fabric be reserved for an order?", "sections": ["qua-4"], "facts": ["cannot"], "answerable": true}
+{"q": "Who must approve releasing material from quarantine?", "sections": ["qua-4"], "facts": ["second approver"], "answerable": true}
+{"q": "What happens if a broken needle fragment cannot be found?", "sections": ["qua-5"], "facts": ["metal detector"], "answerable": true}
+{"q": "How long must spandex blend fabric relax before cutting?", "sections": ["prd-1"], "facts": ["48 hours"], "answerable": true}
+{"q": "What is the target time for a line changeover?", "sections": ["prd-2"], "facts": ["90 minutes"], "answerable": true}
+{"q": "What is the overtime limit per worker per day?", "sections": ["prd-4"], "facts": ["2 hours"], "answerable": true}
+{"q": "Who records the accepted and rejected quantity on a goods received note?", "sections": ["inv-1"], "facts": ["quality"], "answerable": true}
+{"q": "How often are raw materials counted?", "sections": ["inv-3"], "facts": ["once a month"], "answerable": true}
+{"q": "How high can fabric rolls be stacked?", "sections": ["inv-4"], "facts": ["5"], "answerable": true}
+{"q": "Can the person who asked for a stock adjustment approve it?", "sections": ["inv-2"], "facts": ["other"], "answerable": true}
+{"q": "What is the maternity leave entitlement for sewing operators?", "sections": [], "facts": [], "answerable": false}
+{"q": "Which bank account do we pay suppliers from?", "sections": [], "facts": [], "answerable": false}
+{"q": "What is the fire evacuation assembly point?", "sections": [], "facts": [], "answerable": false}
+{"q": "What discount do we get for paying a supplier early?", "sections": [], "facts": [], "answerable": false}
+{"q": "What is the minimum wage for a junior operator?", "sections": [], "facts": [], "answerable": false}
+{"q": "Which courier do we use for buyer samples?", "sections": [], "facts": [], "answerable": false}

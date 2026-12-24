@@ -1,0 +1,11 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+MATERIAL SPECIFICATION
+
+Material: MAT-018
+Description: Polybag 018
+Unit: PCS
+Category: PACKAGING
+
+Colour fastness to washing must be grade 4 or better.
+Shrinkage must not exceed 5 percent.

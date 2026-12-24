@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PACKING LIST
+
+Supplier: Peregrin Mills 12
+PO Reference: SPO-11821
+Batch: B260221-01821
+
+Material | Description | Unit | Quantity
+MAT-043 | Polybag 043 | PCS | 42429
+
+Goods packed for sea or road transport.

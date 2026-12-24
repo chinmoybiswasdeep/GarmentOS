@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+BUYER ORDER SHEET - PURCHASE ORDER
+
+Order Ref: NEW-014-0045
+Customer: Drayton Retail 14
+Date: 10-12-2026
+Required Delivery: 12-02-2027
+Payment Currency: EUR
+
+No | Style/SKU | Colour | Size | Order Qty | FOB Price | Line Total
+1 | ST-9142-BLK-M | Grey | M | 250 | 4.86 | 1,215.00
+
+Order Total: 1,215.00

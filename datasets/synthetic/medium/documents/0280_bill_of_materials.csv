@@ -1,0 +1,13 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Bill of Materials
+Style,ST-0004
+Description,Hoodie 0004
+
+Material,Description,Unit,Consumption,Wastage
+MAT-011,Cotton single jersey 011,KG,0.5733,5.00%
+MAT-038,Sewing thread 038,M,160.0000,3.00%
+MAT-049,Woven label 049,PCS,1.0000,2.00%
+MAT-050,Polybag 050,PCS,1.0000,1.00%
+MAT-037,Export carton 037,CTN,0.0250,1.00%
+MAT-048,Drawcord 048,PCS,1.0000,2.00%
+Consumption is per finished piece.

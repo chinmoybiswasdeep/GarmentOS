@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Halden Trims 18
+Valid Until,2027-03-24
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-023,CVC jersey 023,KG,3.6583,200,24
+Prices exclude local taxes.

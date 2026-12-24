@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Soltane Mills 29
+Valid Until,2027-03-21
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-001,Cotton French terry 001,KG,5.3512,100,23
+Prices exclude local taxes.

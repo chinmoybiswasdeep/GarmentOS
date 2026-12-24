@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+QUALITY INSPECTION REPORT
+
+Batch: B241026-00265
+Supplier: Tarnlow Textiles 39
+Inspection Date: 2024-10-26
+
+Material | Received | Accepted | Rejected
+MAT-048 | 5198 | 5181 | 17
+
+Result refers to the inspected batch only.

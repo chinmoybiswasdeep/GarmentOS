@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Quality Inspection Report
+Batch,B250705-01034
+Supplier,Norvane Textiles 49
+Inspection Date,2025-07-05
+
+Material,Received,Accepted,Rejected
+MAT-011,3449,3424,25
+Result refers to the inspected batch only.

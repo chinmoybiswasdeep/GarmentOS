@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-10742
+Supplier,Kestrel Packaging 32
+Your PO,SPO-10742
+Invoice Date,2025-04-10
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,2543,0.6555,1666.94
+Invoice Total: 1666.94

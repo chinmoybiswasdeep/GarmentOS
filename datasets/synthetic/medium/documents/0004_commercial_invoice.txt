@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-11941
+Supplier: Halden Trims 50
+Your PO: SPO-11941
+Invoice Date: 2026-04-09
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 3599 | 3.7256 | 13408.43
+
+Invoice Total: 13408.43

@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-10092
+Supplier,Lindqvist Trims 11
+Your PO,SPO-10092
+Invoice Date,2026-07-27
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,26971,0.0352,949.38
+Invoice Total: 949.38

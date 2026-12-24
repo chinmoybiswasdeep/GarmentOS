@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Mirefield Fabrics 06
+Valid Until,2027-03-15
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-003,Cotton French terry 003,KG,5.0572,500,16
+Prices exclude local taxes.

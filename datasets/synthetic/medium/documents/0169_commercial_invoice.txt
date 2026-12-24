@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-12189
+Supplier: Kestrel Packaging 16
+Your PO: SPO-12189
+Invoice Date: 2026-06-15
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 15685 | 0.0428 | 671.32
+
+Invoice Total: 671.32

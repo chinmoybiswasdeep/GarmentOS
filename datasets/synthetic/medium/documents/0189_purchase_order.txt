@@ -1,0 +1,17 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+BUYER ORDER SHEET - PURCHASE ORDER
+
+Order Ref: NEW-017-0189
+Customer: Norvane Outfitters 17
+Date: 11-12-2026
+Required Delivery: 25-02-2027
+Payment Currency: USD
+
+No | Style/SKU | Colour | Size | Order Qty | FOB Price | Line Total
+1 | ST-0030-RED-XL | Red | XL | 1,350 | 4.52 | 6,102.00
+2 | ST-0030-RED-S | Red | S | 750 | 4.52 | 3,390.00
+3 | ST-0030-SKY-M | Sky | M | 1,650 | 4.52 | 7,458.00
+4 | ST-0030-SAN-M | Sand | M | 2,050 | 4.52 | 9,266.00
+
+Order Total: 26,216.00

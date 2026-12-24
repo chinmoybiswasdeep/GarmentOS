@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Norvane Textiles 49
+Valid Until,2027-03-19
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-011,Cotton single jersey 011,KG,5.1119,100,18
+Prices exclude local taxes.

@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Purchase Order
+PO Number,NEW-009-0166
+Buyer,Quillon Fashion House 09
+Order Date,2026-12-11
+Delivery Date,2027-02-25
+Currency,EUR
+
+Line,SKU,Color,Size,Quantity,Unit Price,Amount
+1,ST-0004-GRE-M,Grey,M,"1,200",7.37,"8,844.00"
+"Order Total: 8,844.00"

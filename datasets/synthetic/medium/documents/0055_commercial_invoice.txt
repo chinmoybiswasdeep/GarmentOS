@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-11493
+Supplier: Ashbury Trims 42
+Your PO: SPO-11493
+Invoice Date: 2025-12-13
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 3636 | 3.8244 | 13905.52
+
+Invoice Total: 13905.52

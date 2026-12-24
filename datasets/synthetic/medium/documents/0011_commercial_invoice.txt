@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-11190
+Supplier: Tarnlow Textiles 39
+Your PO: SPO-11190
+Invoice Date: 2025-08-23
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 4416650 | 0.0010 | 4416.65
+
+Invoice Total: 4416.65

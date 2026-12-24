@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Winmere Fabrics 47
+Valid Until,2027-03-21
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-034,Drawcord 034,PCS,0.0446,100,13
+Prices exclude local taxes.

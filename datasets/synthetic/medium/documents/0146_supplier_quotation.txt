@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+SUPPLIER QUOTATION
+
+Supplier: Lindqvist Mills 11
+Valid Until: 2027-01-10
+Currency: USD
+
+Material | Description | Unit | Unit Price | MOQ | Lead Time (days)
+MAT-031 | Sewing thread 031 | M | 0.0013 | 100 | 8
+
+Prices exclude local taxes.

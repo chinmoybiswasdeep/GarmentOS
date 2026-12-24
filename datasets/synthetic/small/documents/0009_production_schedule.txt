@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PRODUCTION SCHEDULE
+
+Line: LINE-03
+
+Order | Start | Finish
+PO-1026 | 2026-07-20 | 2026-07-27
+PO-1030 | 2026-07-28 | 2026-08-01
+PO-1034 | 2026-08-01 | 2026-08-04
+PO-1041 | 2026-08-04 | 2026-08-10
+PO-1043 | 2026-08-10 | 2026-08-12
+
+Dates are working days.

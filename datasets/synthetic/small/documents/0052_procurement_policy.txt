@@ -1,0 +1,8 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+SUPPLIER SELECTION POLICY
+
+Document: Procurement Policy
+Version: 1.0
+
+At least two valid quotations are required for any purchase above USD 5,000. The procurement officer records the reason when the lowest price is not selected.

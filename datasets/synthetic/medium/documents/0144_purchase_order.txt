@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+BUYER ORDER SHEET - PURCHASE ORDER
+
+Order Ref: NEW-005-0144
+Customer: Calder Retail 05
+Date: 14-12-2026
+Required Delivery: 21-02-2027
+Payment Currency: EUR
+
+No | Style/SKU | Colour | Size | Order Qty | FOB Price | Line Total
+1 | ST-0022-OLI-S | Olive | S | 2,350 | 4.16 | 9,776.00
+
+Order Total: 9,776.00

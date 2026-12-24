@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-10242
+Supplier: Winmere Trims 15
+Your PO: SPO-10242
+Invoice Date: 2026-11-24
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 3300 | 0.0676 | 223.08
+
+Invoice Total: 223.08

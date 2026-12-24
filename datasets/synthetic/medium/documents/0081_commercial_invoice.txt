@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-10366
+Supplier: Norvane Textiles 17
+Your PO: SPO-10366
+Invoice Date: 2024-12-01
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 3567 | 5.0351 | 17960.20
+
+Invoice Total: 17960.20

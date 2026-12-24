@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+PURCHASE ORDER
+P.O. No.,NEW-030-0266
+Ordered By,Drayton Fashion House 30
+Issue Date,15 Dec 2026
+Ship By,26 Feb 2027
+Currency,EUR
+
+#,Item Code,Colour,Size,Qty,Price,Total
+1,ST-0024-BLA-L,Black,L,400,7.40,"2,960.00"
+"Order Total: 2,960.00"

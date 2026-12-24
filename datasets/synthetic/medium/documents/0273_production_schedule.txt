@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PRODUCTION SCHEDULE
+
+Line: LINE-02
+
+Order | Start | Finish
+PO-1542 | 2025-04-15 | 2025-04-22
+PO-1583 | 2025-04-22 | 2025-04-23
+PO-1575 | 2025-04-23 | 2025-04-27
+PO-1592 | 2025-04-27 | 2025-04-30
+PO-1617 | 2025-04-30 | 2025-05-05
+
+Dates are working days.

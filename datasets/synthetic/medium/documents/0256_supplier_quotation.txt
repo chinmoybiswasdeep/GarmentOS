@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+SUPPLIER QUOTATION
+
+Supplier: Lindqvist Textiles 27
+Valid Until: 2026-11-26
+Currency: USD
+
+Material | Description | Unit | Unit Price | MOQ | Lead Time (days)
+MAT-054 | Waistband elastic 054 | M | 0.0767 | 500 | 12
+
+Prices exclude local taxes.

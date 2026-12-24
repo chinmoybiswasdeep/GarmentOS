@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Brixel Mills 03
+Valid Until,2027-01-23
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-053,Button 053,PCS,0.0169,500,12
+Prices exclude local taxes.

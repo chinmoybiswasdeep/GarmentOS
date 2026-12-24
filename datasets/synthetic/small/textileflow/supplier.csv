@@ -1,0 +1,16 @@
+id,factory_id,code,name,country,category
+1,1,SUP-001,Norvane Packaging 01,India,FABRIC
+2,1,SUP-002,Halden Mills 02,Bangladesh,FABRIC
+3,1,SUP-003,Brixel Fabrics 03,Bangladesh,TRIM
+4,1,SUP-004,Ostrava Trims 04,China,PACKAGING
+5,1,SUP-005,Calder Packaging 05,Vietnam,FABRIC
+6,1,SUP-006,Mirefield Fabrics 06,India,FABRIC
+7,1,SUP-007,Tarnlow Packaging 07,Vietnam,TRIM
+8,1,SUP-008,Velmora Packaging 08,India,PACKAGING
+9,1,SUP-009,Quillon Mills 09,India,FABRIC
+10,1,SUP-010,Ashbury Trims 10,Bangladesh,FABRIC
+11,1,SUP-011,Lindqvist Trims 11,Vietnam,TRIM
+12,1,SUP-012,Peregrin Textiles 12,India,PACKAGING
+13,1,SUP-013,Soltane Textiles 13,Bangladesh,FABRIC
+14,1,SUP-014,Drayton Fabrics 14,Bangladesh,FABRIC
+15,1,SUP-015,Winmere Trims 15,Bangladesh,TRIM

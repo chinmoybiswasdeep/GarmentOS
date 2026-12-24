@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+QUALITY INSPECTION REPORT
+
+Batch: B260517-00013
+Supplier: Tarnlow Packaging 07
+Inspection Date: 2026-05-17
+
+Material | Received | Accepted | Rejected
+MAT-023 | 9325 | 9229 | 96
+
+Result refers to the inspected batch only.

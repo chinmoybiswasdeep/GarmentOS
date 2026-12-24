@@ -1,0 +1,31 @@
+id,factory_id,code,name,country,currency,payment_terms_days,contact_email
+1,1,BUY-001,Norvane Retail 01,Germany,EUR,60,orders@buyer001.example
+2,1,BUY-002,Halden Retail 02,Netherlands,EUR,60,orders@buyer002.example
+3,1,BUY-003,Brixel Outfitters 03,Canada,USD,60,orders@buyer003.example
+4,1,BUY-004,Ostrava Fashion House 04,Netherlands,EUR,60,orders@buyer004.example
+5,1,BUY-005,Calder Retail 05,Sweden,EUR,45,orders@buyer005.example
+6,1,BUY-006,Mirefield Fashion House 06,Sweden,EUR,30,orders@buyer006.example
+7,1,BUY-007,Tarnlow Retail 07,Sweden,EUR,60,orders@buyer007.example
+8,1,BUY-008,Velmora Retail 08,Canada,USD,30,orders@buyer008.example
+9,1,BUY-009,Quillon Fashion House 09,Sweden,EUR,45,orders@buyer009.example
+10,1,BUY-010,Ashbury Fashion House 10,Spain,EUR,90,orders@buyer010.example
+11,1,BUY-011,Lindqvist Clothing 11,Spain,EUR,45,orders@buyer011.example
+12,1,BUY-012,Peregrin Retail 12,Sweden,EUR,60,orders@buyer012.example
+13,1,BUY-013,Soltane Fashion House 13,Canada,USD,30,orders@buyer013.example
+14,1,BUY-014,Drayton Retail 14,Germany,EUR,30,orders@buyer014.example
+15,1,BUY-015,Winmere Outfitters 15,United States,USD,45,orders@buyer015.example
+16,1,BUY-016,Kestrel Outfitters 16,Sweden,EUR,90,orders@buyer016.example
+17,1,BUY-017,Norvane Outfitters 17,Canada,USD,45,orders@buyer017.example
+18,1,BUY-018,Halden Apparel 18,Netherlands,EUR,90,orders@buyer018.example
+19,1,BUY-019,Brixel Fashion House 19,United States,USD,60,orders@buyer019.example
+20,1,BUY-020,Ostrava Clothing 20,United States,USD,45,orders@buyer020.example
+21,1,BUY-021,Calder Clothing 21,United States,USD,45,orders@buyer021.example
+22,1,BUY-022,Mirefield Apparel 22,Canada,USD,90,orders@buyer022.example
+23,1,BUY-023,Tarnlow Fashion House 23,Netherlands,EUR,60,orders@buyer023.example
+24,1,BUY-024,Velmora Clothing 24,Canada,USD,30,orders@buyer024.example
+25,1,BUY-025,Quillon Apparel 25,United Kingdom,GBP,90,orders@buyer025.example
+26,1,BUY-026,Ashbury Outfitters 26,United Kingdom,GBP,90,orders@buyer026.example
+27,1,BUY-027,Lindqvist Outfitters 27,Sweden,EUR,60,orders@buyer027.example
+28,1,BUY-028,Peregrin Fashion House 28,Spain,EUR,90,orders@buyer028.example
+29,1,BUY-029,Soltane Outfitters 29,Spain,EUR,90,orders@buyer029.example
+30,1,BUY-030,Drayton Fashion House 30,Germany,EUR,60,orders@buyer030.example

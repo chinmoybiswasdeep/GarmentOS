@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-11518
+Supplier,Tarnlow Textiles 39
+Your PO,SPO-11518
+Invoice Date,2025-11-17
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,11050,0.0334,369.07
+Invoice Total: 369.07

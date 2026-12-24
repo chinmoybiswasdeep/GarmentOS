@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PURCHASE ORDER
+
+P.O. No.: NEW-009-0200
+Ordered By: Quillon Fashion House 09
+Issue Date: 14 Dec 2026
+Ship By: 27 Feb 2027
+Currency: EUR
+
+# | Item Code | Colour | Size | Qty | Price | Total
+1 | ST-0047-OLI-S | Olive | S | 1,450 | 5.47 | 7,931.50
+
+Order Total: 7,931.50

@@ -1,0 +1,16 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+BILL OF MATERIALS
+
+Style: ST-0024
+Description: Hoodie 0024
+
+Material | Description | Unit | Consumption | Wastage
+MAT-011 | Cotton single jersey 011 | KG | 0.5468 | 5.00%
+MAT-031 | Sewing thread 031 | M | 180.0000 | 3.00%
+MAT-042 | Woven label 042 | PCS | 1.0000 | 2.00%
+MAT-036 | Polybag 036 | PCS | 1.0000 | 1.00%
+MAT-058 | Export carton 058 | CTN | 0.0250 | 1.00%
+MAT-034 | Drawcord 034 | PCS | 1.0000 | 2.00%
+
+Consumption is per finished piece.

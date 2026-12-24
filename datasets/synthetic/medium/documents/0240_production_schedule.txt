@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PRODUCTION SCHEDULE
+
+Line: LINE-08
+
+Order | Start | Finish
+PO-1223 | 2024-11-18 | 2024-11-27
+PO-1261 | 2024-11-27 | 2024-12-02
+PO-1266 | 2024-12-14 | 2024-12-19
+PO-1289 | 2024-12-19 | 2024-12-25
+PO-1293 | 2024-12-26 | 2024-12-30
+
+Dates are working days.

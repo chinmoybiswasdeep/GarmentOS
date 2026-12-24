@@ -1,0 +1,12 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Purchase Order
+PO Number,NEW-004-0112
+Buyer,Ostrava Fashion House 04
+Order Date,2026-12-14
+Delivery Date,2027-02-25
+Currency,EUR
+
+Line,SKU,Color,Size,Quantity,Unit Price,Amount
+1,ST-0035-BLA-M,Black,M,"1,050",4.86,"5,103.00"
+2,ST-0035-RED-S,Red,S,800,4.86,"3,888.00"
+"Order Total: 8,991.00"

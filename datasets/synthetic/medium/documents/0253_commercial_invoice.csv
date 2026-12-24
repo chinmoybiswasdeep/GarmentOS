@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-10981
+Supplier,Peregrin Mills 44
+Your PO,SPO-10981
+Invoice Date,2025-05-30
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,834,0.9953,830.08
+Invoice Total: 830.08

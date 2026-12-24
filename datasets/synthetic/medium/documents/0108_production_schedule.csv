@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Production Schedule
+Line,LINE-08
+
+Order,Start,Finish
+PO-1920,2025-09-15,2025-09-16
+PO-1873,2025-09-20,2025-09-22
+PO-1915,2025-09-23,2025-09-24
+PO-1896,2025-09-25,2025-09-27
+PO-1874,2025-09-27,2025-09-29
+Dates are working days.

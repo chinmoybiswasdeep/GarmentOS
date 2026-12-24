@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+SUPPLIER QUOTATION
+
+Supplier: Norvane Textiles 49
+Valid Until: 2026-12-12
+Currency: USD
+
+Material | Description | Unit | Unit Price | MOQ | Lead Time (days)
+MAT-019 | CVC jersey 019 | KG | 5.3184 | 100 | 18
+
+Prices exclude local taxes.

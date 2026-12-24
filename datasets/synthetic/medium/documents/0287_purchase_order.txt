@@ -1,0 +1,17 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+PURCHASE ORDER
+
+P.O. No.: NEW-006-0287
+Ordered By: Mirefield Fashion House 06
+Issue Date: 12 Dec 2026
+Ship By: 18 Mar 2027
+Currency: EUR
+
+# | Item Code | Colour | Size | Qty | Price | Total
+1 | ST-0017-WHI-M | White | M | 1,650 | 2.62 | 4,323.00
+2 | ST-0017-NAV-S | Navy | S | 1,600 | 2.62 | 4,192.00
+3 | ST-0017-SAN-L | Sand | L | 850 | 2.62 | 2,227.00
+4 | ST-0017-WHI-XL | White | XL | 1,700 | 2.62 | 4,454.00
+
+Order Total: 15,196.00

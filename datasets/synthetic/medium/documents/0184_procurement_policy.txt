@@ -1,0 +1,8 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+LATE DELIVERY POLICY
+
+Document: Procurement Policy
+Version: 2.0
+
+A supplier that delivers more than 7 days late three times in a quarter is placed under review.

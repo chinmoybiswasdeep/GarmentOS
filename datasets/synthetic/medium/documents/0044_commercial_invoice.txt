@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-12456
+Supplier: Winmere Fabrics 47
+Your PO: SPO-12456
+Invoice Date: 2026-09-17
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 72249 | 0.0358 | 2586.51
+
+Invoice Total: 2586.51

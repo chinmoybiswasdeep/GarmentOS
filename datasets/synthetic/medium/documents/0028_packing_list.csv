@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Packing List
+Supplier,Peregrin Mills 44
+PO Reference,SPO-10711
+Batch,B250305-00711
+
+Material,Description,Unit,Quantity
+MAT-058,Export carton 058,CTN,1389
+Goods packed for sea or road transport.

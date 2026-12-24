@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-10470
+Supplier: Peregrin Mills 28
+Your PO: SPO-10470
+Invoice Date: 2025-01-04
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 775 | 0.6220 | 482.05
+
+Invoice Total: 482.05

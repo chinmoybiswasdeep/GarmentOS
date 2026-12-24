@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Quality Inspection Report
+Batch,B260803-00093
+Supplier,Norvane Packaging 01
+Inspection Date,2026-08-03
+
+Material,Received,Accepted,Rejected
+MAT-001,8492,8442,50
+Result refers to the inspected batch only.

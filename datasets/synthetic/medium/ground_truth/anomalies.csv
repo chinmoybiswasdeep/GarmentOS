@@ -1,0 +1,2476 @@
+id,anomaly,entity_type,entity_id,detail
+1,supplier_delay,supplier_po,14,14 days late (planned)
+2,supplier_delay,supplier_po,16,14 days late (planned)
+3,supplier_delay,supplier_po,20,23 days late (planned)
+4,supplier_delay,supplier_po,25,9 days late (planned)
+5,supplier_delay,supplier_po,35,24 days late (planned)
+6,fabric_defect,goods_receipt,54,24.2% rejected on receipt
+7,fabric_defect,goods_receipt,60,23.5% rejected on receipt
+8,supplier_delay,supplier_po,63,15 days late (planned)
+9,supplier_delay,supplier_po,66,13 days late (planned)
+10,supplier_delay,supplier_po,101,15 days late (planned)
+11,fabric_defect,goods_receipt,101,13.8% rejected on receipt
+12,supplier_delay,supplier_po,107,14 days late (planned)
+13,fabric_defect,goods_receipt,107,11.7% rejected on receipt
+14,supplier_delay,supplier_po,108,16 days late (replacement)
+15,supplier_delay,supplier_po,118,22 days late (planned)
+16,supplier_delay,supplier_po,122,23 days late (planned)
+17,supplier_delay,supplier_po,132,10 days late (planned)
+18,supplier_delay,supplier_po,149,16 days late (planned)
+19,fabric_defect,goods_receipt,149,25.4% rejected on receipt
+20,fabric_defect,goods_receipt,153,22.9% rejected on receipt
+21,fabric_defect,goods_receipt,158,16.9% rejected on receipt
+22,fabric_defect,goods_receipt,159,9.4% rejected on receipt
+23,supplier_delay,supplier_po,171,15 days late (planned)
+24,supplier_delay,supplier_po,175,19 days late (planned)
+25,supplier_delay,supplier_po,179,13 days late (planned)
+26,supplier_delay,supplier_po,189,17 days late (planned)
+27,fabric_defect,goods_receipt,192,8.4% rejected on receipt
+28,supplier_delay,supplier_po,205,24 days late (planned)
+29,supplier_delay,supplier_po,212,10 days late (planned)
+30,supplier_delay,supplier_po,216,19 days late (planned)
+31,supplier_delay,supplier_po,223,16 days late (planned)
+32,supplier_delay,supplier_po,239,15 days late (planned)
+33,supplier_delay,supplier_po,240,8 days late (planned)
+34,fabric_defect,goods_receipt,247,24.4% rejected on receipt
+35,supplier_delay,supplier_po,256,11 days late (planned)
+36,supplier_delay,supplier_po,277,16 days late (planned)
+37,fabric_defect,goods_receipt,281,15.4% rejected on receipt
+38,fabric_defect,goods_receipt,284,21.9% rejected on receipt
+39,supplier_delay,supplier_po,305,21 days late (planned)
+40,supplier_delay,supplier_po,317,19 days late (planned)
+41,supplier_delay,supplier_po,334,14 days late (planned)
+42,supplier_delay,supplier_po,335,24 days late (planned)
+43,supplier_delay,supplier_po,340,24 days late (planned)
+44,supplier_delay,supplier_po,361,12 days late (planned)
+45,supplier_delay,supplier_po,362,21 days late (planned)
+46,supplier_delay,supplier_po,375,24 days late (planned)
+47,supplier_delay,supplier_po,377,21 days late (planned)
+48,fabric_defect,goods_receipt,411,12.6% rejected on receipt
+49,supplier_delay,supplier_po,439,15 days late (planned)
+50,supplier_delay,supplier_po,455,20 days late (planned)
+51,supplier_delay,supplier_po,459,14 days late (planned)
+52,supplier_delay,supplier_po,461,20 days late (planned)
+53,supplier_delay,supplier_po,472,17 days late (planned)
+54,supplier_delay,supplier_po,481,18 days late (planned)
+55,supplier_delay,supplier_po,482,13 days late (planned)
+56,supplier_delay,supplier_po,489,17 days late (planned)
+57,supplier_delay,supplier_po,494,15 days late (planned)
+58,fabric_defect,goods_receipt,497,19.6% rejected on receipt
+59,supplier_delay,supplier_po,500,16 days late (planned)
+60,supplier_delay,supplier_po,505,14 days late (planned)
+61,supplier_delay,supplier_po,515,15 days late (planned)
+62,supplier_delay,supplier_po,521,13 days late (planned)
+63,supplier_delay,supplier_po,528,19 days late (planned)
+64,supplier_delay,supplier_po,545,18 days late (planned)
+65,fabric_defect,goods_receipt,549,12.9% rejected on receipt
+66,supplier_delay,supplier_po,554,21 days late (planned)
+67,supplier_delay,supplier_po,565,9 days late (planned)
+68,supplier_delay,supplier_po,567,13 days late (planned)
+69,supplier_delay,supplier_po,577,7 days late (planned)
+70,supplier_delay,supplier_po,582,12 days late (planned)
+71,supplier_delay,supplier_po,601,16 days late (planned)
+72,supplier_delay,supplier_po,610,19 days late (planned)
+73,fabric_defect,goods_receipt,621,13.2% rejected on receipt
+74,supplier_delay,supplier_po,647,7 days late (planned)
+75,supplier_delay,supplier_po,671,21 days late (planned)
+76,fabric_defect,goods_receipt,673,21.3% rejected on receipt
+77,supplier_delay,supplier_po,685,18 days late (planned)
+78,supplier_delay,supplier_po,690,17 days late (planned)
+79,supplier_delay,supplier_po,691,24 days late (planned)
+80,supplier_delay,supplier_po,693,11 days late (planned)
+81,supplier_delay,supplier_po,701,14 days late (planned)
+82,supplier_delay,supplier_po,702,23 days late (planned)
+83,supplier_delay,supplier_po,709,14 days late (planned)
+84,supplier_delay,supplier_po,713,15 days late (planned)
+85,supplier_delay,supplier_po,720,18 days late (planned)
+86,supplier_delay,supplier_po,727,14 days late (planned)
+87,supplier_delay,supplier_po,734,14 days late (planned)
+88,supplier_delay,supplier_po,741,7 days late (planned)
+89,supplier_delay,supplier_po,743,20 days late (planned)
+90,supplier_delay,supplier_po,747,11 days late (planned)
+91,supplier_delay,supplier_po,754,24 days late (planned)
+92,supplier_delay,supplier_po,764,11 days late (planned)
+93,fabric_defect,goods_receipt,773,25.7% rejected on receipt
+94,supplier_delay,supplier_po,786,22 days late (planned)
+95,supplier_delay,supplier_po,802,24 days late (planned)
+96,supplier_delay,supplier_po,803,21 days late (planned)
+97,supplier_delay,supplier_po,812,9 days late (planned)
+98,fabric_defect,goods_receipt,820,18.9% rejected on receipt
+99,fabric_defect,goods_receipt,827,22.7% rejected on receipt
+100,supplier_delay,supplier_po,836,7 days late (planned)
+101,supplier_delay,supplier_po,869,12 days late (planned)
+102,supplier_delay,supplier_po,872,11 days late (planned)
+103,supplier_delay,supplier_po,878,19 days late (planned)
+104,supplier_delay,supplier_po,881,21 days late (planned)
+105,supplier_delay,supplier_po,897,21 days late (planned)
+106,supplier_delay,supplier_po,904,18 days late (planned)
+107,fabric_defect,goods_receipt,912,11.3% rejected on receipt
+108,supplier_delay,supplier_po,915,7 days late (planned)
+109,supplier_delay,supplier_po,922,20 days late (planned)
+110,supplier_delay,supplier_po,924,10 days late (planned)
+111,supplier_delay,supplier_po,929,12 days late (planned)
+112,supplier_delay,supplier_po,940,23 days late (planned)
+113,fabric_defect,goods_receipt,946,15.4% rejected on receipt
+114,supplier_delay,supplier_po,962,22 days late (planned)
+115,supplier_delay,supplier_po,964,12 days late (planned)
+116,supplier_delay,supplier_po,966,17 days late (planned)
+117,supplier_delay,supplier_po,983,15 days late (planned)
+118,fabric_defect,goods_receipt,985,11.1% rejected on receipt
+119,supplier_delay,supplier_po,1012,24 days late (planned)
+120,supplier_delay,supplier_po,1017,10 days late (planned)
+121,supplier_delay,supplier_po,1022,7 days late (planned)
+122,supplier_delay,supplier_po,1030,13 days late (planned)
+123,fabric_defect,goods_receipt,1031,20.7% rejected on receipt
+124,fabric_defect,goods_receipt,1037,17.1% rejected on receipt
+125,supplier_delay,supplier_po,1042,13 days late (planned)
+126,supplier_delay,supplier_po,1068,22 days late (planned)
+127,supplier_delay,supplier_po,1076,24 days late (planned)
+128,fabric_defect,goods_receipt,1077,29.1% rejected on receipt
+129,fabric_defect,goods_receipt,1082,24.8% rejected on receipt
+130,supplier_delay,supplier_po,1087,24 days late (planned)
+131,supplier_delay,supplier_po,1120,24 days late (planned)
+132,supplier_delay,supplier_po,1123,8 days late (planned)
+133,supplier_delay,supplier_po,1130,15 days late (planned)
+134,supplier_delay,supplier_po,1131,9 days late (planned)
+135,supplier_delay,supplier_po,1165,23 days late (planned)
+136,supplier_delay,supplier_po,1167,21 days late (planned)
+137,fabric_defect,goods_receipt,1168,15.3% rejected on receipt
+138,fabric_defect,goods_receipt,1172,22.8% rejected on receipt
+139,fabric_defect,goods_receipt,1178,17.5% rejected on receipt
+140,fabric_defect,goods_receipt,1181,15.3% rejected on receipt
+141,supplier_delay,supplier_po,1189,18 days late (planned)
+142,supplier_delay,supplier_po,1195,18 days late (planned)
+143,supplier_delay,supplier_po,1198,8 days late (planned)
+144,supplier_delay,supplier_po,1200,18 days late (planned)
+145,supplier_delay,supplier_po,1207,22 days late (planned)
+146,supplier_delay,supplier_po,1220,17 days late (planned)
+147,supplier_delay,supplier_po,1221,19 days late (planned)
+148,fabric_defect,goods_receipt,1222,21.2% rejected on receipt
+149,supplier_delay,supplier_po,1224,7 days late (planned)
+150,supplier_delay,supplier_po,1225,23 days late (planned)
+151,supplier_delay,supplier_po,1226,9 days late (planned)
+152,supplier_delay,supplier_po,1229,11 days late (planned)
+153,supplier_delay,supplier_po,1235,11 days late (planned)
+154,supplier_delay,supplier_po,1243,22 days late (planned)
+155,supplier_delay,supplier_po,1251,21 days late (planned)
+156,supplier_delay,supplier_po,1253,21 days late (planned)
+157,supplier_delay,supplier_po,1283,16 days late (planned)
+158,supplier_delay,supplier_po,1291,20 days late (planned)
+159,supplier_delay,supplier_po,1308,12 days late (planned)
+160,fabric_defect,goods_receipt,1309,20.8% rejected on receipt
+161,supplier_delay,supplier_po,1323,20 days late (planned)
+162,supplier_delay,supplier_po,1326,10 days late (planned)
+163,supplier_delay,supplier_po,1329,19 days late (planned)
+164,supplier_delay,supplier_po,1337,15 days late (planned)
+165,supplier_delay,supplier_po,1339,15 days late (planned)
+166,supplier_delay,supplier_po,1349,16 days late (planned)
+167,supplier_delay,supplier_po,1358,9 days late (planned)
+168,supplier_delay,supplier_po,1360,9 days late (planned)
+169,supplier_delay,supplier_po,1362,20 days late (planned)
+170,supplier_delay,supplier_po,1375,24 days late (planned)
+171,supplier_delay,supplier_po,1392,17 days late (planned)
+172,supplier_delay,supplier_po,1397,24 days late (planned)
+173,fabric_defect,goods_receipt,1406,10.7% rejected on receipt
+174,supplier_delay,supplier_po,1407,22 days late (replacement)
+175,supplier_delay,supplier_po,1432,22 days late (planned)
+176,fabric_defect,goods_receipt,1436,23.3% rejected on receipt
+177,supplier_delay,supplier_po,1439,17 days late (planned)
+178,supplier_delay,supplier_po,1440,11 days late (planned)
+179,supplier_delay,supplier_po,1459,20 days late (planned)
+180,supplier_delay,supplier_po,1468,23 days late (planned)
+181,supplier_delay,supplier_po,1482,21 days late (planned)
+182,supplier_delay,supplier_po,1493,22 days late (planned)
+183,supplier_delay,supplier_po,1508,10 days late (planned)
+184,supplier_delay,supplier_po,1521,22 days late (planned)
+185,supplier_delay,supplier_po,1527,9 days late (planned)
+186,fabric_defect,goods_receipt,1529,18.9% rejected on receipt
+187,fabric_defect,goods_receipt,1530,26.6% rejected on receipt
+188,supplier_delay,supplier_po,1535,22 days late (planned)
+189,supplier_delay,supplier_po,1578,9 days late (planned)
+190,supplier_delay,supplier_po,1579,19 days late (planned)
+191,supplier_delay,supplier_po,1590,10 days late (planned)
+192,fabric_defect,goods_receipt,1615,9.8% rejected on receipt
+193,supplier_delay,supplier_po,1634,17 days late (planned)
+194,supplier_delay,supplier_po,1639,7 days late (planned)
+195,supplier_delay,supplier_po,1652,21 days late (planned)
+196,fabric_defect,goods_receipt,1656,23.6% rejected on receipt
+197,supplier_delay,supplier_po,1661,13 days late (planned)
+198,supplier_delay,supplier_po,1687,21 days late (planned)
+199,supplier_delay,supplier_po,1689,9 days late (planned)
+200,fabric_defect,goods_receipt,1694,11.9% rejected on receipt
+201,supplier_delay,supplier_po,1706,11 days late (planned)
+202,supplier_delay,supplier_po,1725,15 days late (planned)
+203,supplier_delay,supplier_po,1732,12 days late (planned)
+204,supplier_delay,supplier_po,1740,23 days late (planned)
+205,supplier_delay,supplier_po,1743,11 days late (planned)
+206,supplier_delay,supplier_po,1752,24 days late (planned)
+207,supplier_delay,supplier_po,1773,18 days late (planned)
+208,supplier_delay,supplier_po,1777,24 days late (planned)
+209,supplier_delay,supplier_po,1782,19 days late (planned)
+210,supplier_delay,supplier_po,1786,12 days late (planned)
+211,supplier_delay,supplier_po,1787,11 days late (planned)
+212,fabric_defect,goods_receipt,1790,21.3% rejected on receipt
+213,fabric_defect,goods_receipt,1792,21.1% rejected on receipt
+214,supplier_delay,supplier_po,1793,10 days late (replacement)
+215,supplier_delay,supplier_po,1801,17 days late (planned)
+216,supplier_delay,supplier_po,1806,7 days late (planned)
+217,supplier_delay,supplier_po,1827,21 days late (planned)
+218,supplier_delay,supplier_po,1837,17 days late (planned)
+219,supplier_delay,supplier_po,1841,12 days late (planned)
+220,supplier_delay,supplier_po,1856,18 days late (planned)
+221,supplier_delay,supplier_po,1864,24 days late (planned)
+222,supplier_delay,supplier_po,1889,8 days late (planned)
+223,fabric_defect,goods_receipt,1889,18.5% rejected on receipt
+224,supplier_delay,supplier_po,1894,23 days late (planned)
+225,supplier_delay,supplier_po,1899,21 days late (planned)
+226,supplier_delay,supplier_po,1900,14 days late (planned)
+227,supplier_delay,supplier_po,1903,22 days late (planned)
+228,supplier_delay,supplier_po,1906,12 days late (planned)
+229,supplier_delay,supplier_po,1910,24 days late (planned)
+230,supplier_delay,supplier_po,1933,18 days late (planned)
+231,supplier_delay,supplier_po,1944,21 days late (planned)
+232,supplier_delay,supplier_po,1953,8 days late (planned)
+233,supplier_delay,supplier_po,1969,19 days late (planned)
+234,supplier_delay,supplier_po,1974,15 days late (planned)
+235,supplier_delay,supplier_po,1978,7 days late (planned)
+236,fabric_defect,goods_receipt,1986,14.1% rejected on receipt
+237,fabric_defect,goods_receipt,1987,23.9% rejected on receipt
+238,supplier_delay,supplier_po,1990,21 days late (planned)
+239,supplier_delay,supplier_po,1991,16 days late (planned)
+240,supplier_delay,supplier_po,2001,17 days late (planned)
+241,supplier_delay,supplier_po,2006,24 days late (planned)
+242,supplier_delay,supplier_po,2027,8 days late (planned)
+243,supplier_delay,supplier_po,2028,17 days late (planned)
+244,supplier_delay,supplier_po,2030,20 days late (planned)
+245,supplier_delay,supplier_po,2044,15 days late (planned)
+246,supplier_delay,supplier_po,2056,14 days late (planned)
+247,supplier_delay,supplier_po,2058,8 days late (planned)
+248,supplier_delay,supplier_po,2059,7 days late (planned)
+249,supplier_delay,supplier_po,2073,23 days late (planned)
+250,supplier_delay,supplier_po,2084,8 days late (planned)
+251,supplier_delay,supplier_po,2087,21 days late (planned)
+252,fabric_defect,goods_receipt,2107,8.8% rejected on receipt
+253,fabric_defect,goods_receipt,2115,8.8% rejected on receipt
+254,supplier_delay,supplier_po,2150,19 days late (planned)
+255,fabric_defect,goods_receipt,2150,26.6% rejected on receipt
+256,supplier_delay,supplier_po,2163,11 days late (planned)
+257,fabric_defect,goods_receipt,2163,9.8% rejected on receipt
+258,supplier_delay,supplier_po,2164,11 days late (replacement)
+259,supplier_delay,supplier_po,2172,17 days late (planned)
+260,supplier_delay,supplier_po,2174,13 days late (planned)
+261,supplier_delay,supplier_po,2184,23 days late (planned)
+262,supplier_delay,supplier_po,2192,16 days late (planned)
+263,fabric_defect,goods_receipt,2193,27.4% rejected on receipt
+264,fabric_defect,goods_receipt,2197,17.6% rejected on receipt
+265,fabric_defect,goods_receipt,2203,22.1% rejected on receipt
+266,fabric_defect,goods_receipt,2205,14.2% rejected on receipt
+267,fabric_defect,goods_receipt,2210,13.5% rejected on receipt
+268,fabric_defect,goods_receipt,2212,20.5% rejected on receipt
+269,supplier_delay,supplier_po,2221,24 days late (planned)
+270,supplier_delay,supplier_po,2222,20 days late (planned)
+271,supplier_delay,supplier_po,2228,18 days late (planned)
+272,supplier_delay,supplier_po,2229,10 days late (planned)
+273,supplier_delay,supplier_po,2234,7 days late (planned)
+274,fabric_defect,goods_receipt,2241,29.5% rejected on receipt
+275,supplier_delay,supplier_po,2247,11 days late (planned)
+276,supplier_delay,supplier_po,2251,23 days late (planned)
+277,supplier_delay,supplier_po,2256,21 days late (planned)
+278,supplier_delay,supplier_po,2261,14 days late (planned)
+279,supplier_delay,supplier_po,2274,20 days late (planned)
+280,supplier_delay,supplier_po,2277,14 days late (planned)
+281,supplier_delay,supplier_po,2278,15 days late (planned)
+282,fabric_defect,goods_receipt,2286,20.4% rejected on receipt
+283,supplier_delay,supplier_po,2299,23 days late (planned)
+284,supplier_delay,supplier_po,2309,17 days late (planned)
+285,supplier_delay,supplier_po,2316,20 days late (planned)
+286,supplier_delay,supplier_po,2323,13 days late (planned)
+287,supplier_delay,supplier_po,2326,19 days late (planned)
+288,supplier_delay,supplier_po,2335,9 days late (planned)
+289,supplier_delay,supplier_po,2341,15 days late (planned)
+290,supplier_delay,supplier_po,2347,8 days late (planned)
+291,supplier_delay,supplier_po,2355,13 days late (planned)
+292,supplier_delay,supplier_po,2357,10 days late (planned)
+293,supplier_delay,supplier_po,2358,21 days late (planned)
+294,supplier_delay,supplier_po,2359,20 days late (planned)
+295,supplier_delay,supplier_po,2371,16 days late (planned)
+296,fabric_defect,goods_receipt,2375,17.9% rejected on receipt
+297,supplier_delay,supplier_po,2393,7 days late (planned)
+298,supplier_delay,supplier_po,2397,8 days late (planned)
+299,fabric_defect,goods_receipt,2423,8.1% rejected on receipt
+300,supplier_delay,supplier_po,2428,18 days late (planned)
+301,fabric_defect,goods_receipt,2432,15.8% rejected on receipt
+302,fabric_defect,goods_receipt,2436,23.2% rejected on receipt
+303,supplier_delay,supplier_po,2456,12 days late (planned)
+304,supplier_delay,supplier_po,2478,23 days late (planned)
+305,fabric_defect,goods_receipt,2478,29.4% rejected on receipt
+306,supplier_delay,supplier_po,2494,24 days late (planned)
+307,supplier_delay,supplier_po,2500,8 days late (planned)
+308,supplier_delay,supplier_po,2508,20 days late (planned)
+309,fabric_defect,goods_receipt,2518,15.1% rejected on receipt
+310,supplier_delay,supplier_po,2519,21 days late (replacement)
+311,fabric_defect,goods_receipt,2521,13.8% rejected on receipt
+312,supplier_delay,supplier_po,2539,12 days late (planned)
+313,supplier_delay,supplier_po,2555,24 days late (planned)
+314,supplier_delay,supplier_po,2558,13 days late (planned)
+315,supplier_delay,supplier_po,2564,21 days late (planned)
+316,supplier_delay,supplier_po,2568,18 days late (planned)
+317,supplier_delay,supplier_po,2579,11 days late (planned)
+318,supplier_delay,supplier_po,2593,13 days late (planned)
+319,fabric_defect,goods_receipt,2599,13.0% rejected on receipt
+320,supplier_delay,supplier_po,2609,10 days late (planned)
+321,supplier_delay,supplier_po,2623,23 days late (planned)
+322,supplier_delay,supplier_po,2645,17 days late (planned)
+323,supplier_delay,supplier_po,2653,16 days late (planned)
+324,supplier_delay,supplier_po,2655,18 days late (planned)
+325,supplier_delay,supplier_po,2657,17 days late (planned)
+326,supplier_delay,supplier_po,2662,8 days late (planned)
+327,supplier_delay,supplier_po,2669,9 days late (planned)
+328,supplier_delay,supplier_po,2670,20 days late (planned)
+329,supplier_delay,supplier_po,2679,7 days late (planned)
+330,supplier_delay,supplier_po,2682,14 days late (planned)
+331,supplier_delay,supplier_po,2693,13 days late (planned)
+332,fabric_defect,goods_receipt,2715,25.4% rejected on receipt
+333,supplier_delay,supplier_po,2719,14 days late (planned)
+334,supplier_delay,supplier_po,2722,15 days late (planned)
+335,supplier_delay,supplier_po,2731,16 days late (planned)
+336,supplier_delay,supplier_po,2738,19 days late (planned)
+337,supplier_delay,supplier_po,2759,14 days late (planned)
+338,supplier_delay,supplier_po,2764,22 days late (planned)
+339,supplier_delay,supplier_po,2781,23 days late (planned)
+340,production_loss,production_record,51,18.2% defective
+341,machine_downtime,production_record,57,17 minutes lost
+342,production_loss,production_record,93,19.2% defective
+343,machine_downtime,production_record,150,20 minutes lost
+344,machine_downtime,production_record,179,15 minutes lost
+345,production_loss,production_record,193,22.8% defective
+346,production_loss,production_record,216,19.7% defective
+347,machine_downtime,production_record,221,24 minutes lost
+348,production_loss,production_record,227,13.1% defective
+349,production_loss,production_record,267,20.3% defective
+350,machine_downtime,production_record,308,19 minutes lost
+351,production_loss,production_record,347,22.5% defective
+352,production_loss,production_record,397,27.3% defective
+353,machine_downtime,production_record,413,34 minutes lost
+354,machine_downtime,production_record,444,41 minutes lost
+355,production_loss,production_record,465,18.8% defective
+356,machine_downtime,production_record,492,53 minutes lost
+357,machine_downtime,production_record,521,26 minutes lost
+358,production_loss,production_record,529,19.4% defective
+359,production_loss,production_record,530,23.1% defective
+360,production_loss,production_record,534,18.5% defective
+361,production_loss,production_record,535,25.8% defective
+362,production_loss,production_record,554,16.8% defective
+363,machine_downtime,production_record,567,40 minutes lost
+364,machine_downtime,production_record,591,17 minutes lost
+365,production_loss,production_record,656,14.1% defective
+366,machine_downtime,production_record,743,31 minutes lost
+367,production_loss,production_record,769,25.5% defective
+368,machine_downtime,production_record,799,36 minutes lost
+369,production_loss,production_record,807,23.4% defective
+370,machine_downtime,production_record,850,23 minutes lost
+371,machine_downtime,production_record,895,28 minutes lost
+372,machine_downtime,production_record,955,20 minutes lost
+373,machine_downtime,production_record,984,24 minutes lost
+374,machine_downtime,production_record,987,26 minutes lost
+375,machine_downtime,production_record,1002,35 minutes lost
+376,machine_downtime,production_record,1020,41 minutes lost
+377,machine_downtime,production_record,1027,24 minutes lost
+378,machine_downtime,production_record,1077,24 minutes lost
+379,machine_downtime,production_record,1104,46 minutes lost
+380,machine_downtime,production_record,1115,45 minutes lost
+381,production_loss,production_record,1122,29.0% defective
+382,machine_downtime,production_record,1129,36 minutes lost
+383,machine_downtime,production_record,1161,16 minutes lost
+384,production_loss,production_record,1174,14.7% defective
+385,machine_downtime,production_record,1190,32 minutes lost
+386,machine_downtime,production_record,1278,32 minutes lost
+387,machine_downtime,production_record,1355,35 minutes lost
+388,production_loss,production_record,1367,19.0% defective
+389,machine_downtime,production_record,1369,19 minutes lost
+390,machine_downtime,production_record,1373,49 minutes lost
+391,machine_downtime,production_record,1413,27 minutes lost
+392,machine_downtime,production_record,1456,27 minutes lost
+393,machine_downtime,production_record,1504,34 minutes lost
+394,machine_downtime,production_record,1515,52 minutes lost
+395,machine_downtime,production_record,1575,21 minutes lost
+396,machine_downtime,production_record,1586,21 minutes lost
+397,machine_downtime,production_record,1602,51 minutes lost
+398,production_loss,production_record,1613,17.3% defective
+399,production_loss,production_record,1628,16.5% defective
+400,machine_downtime,production_record,1642,27 minutes lost
+401,machine_downtime,production_record,1650,37 minutes lost
+402,machine_downtime,production_record,1672,17 minutes lost
+403,machine_downtime,production_record,1676,16 minutes lost
+404,machine_downtime,production_record,1756,28 minutes lost
+405,production_loss,production_record,1796,27.9% defective
+406,machine_downtime,production_record,1803,16 minutes lost
+407,machine_downtime,production_record,1809,21 minutes lost
+408,production_loss,production_record,1905,17.6% defective
+409,production_loss,production_record,1935,29.8% defective
+410,machine_downtime,production_record,1958,52 minutes lost
+411,production_loss,production_record,1993,27.7% defective
+412,machine_downtime,production_record,2018,37 minutes lost
+413,machine_downtime,production_record,2037,24 minutes lost
+414,machine_downtime,production_record,2044,40 minutes lost
+415,production_loss,production_record,2103,24.3% defective
+416,production_loss,production_record,2119,22.1% defective
+417,machine_downtime,production_record,2122,50 minutes lost
+418,machine_downtime,production_record,2149,22 minutes lost
+419,machine_downtime,production_record,2172,45 minutes lost
+420,production_loss,production_record,2204,29.3% defective
+421,production_loss,production_record,2219,26.3% defective
+422,production_loss,production_record,2318,23.6% defective
+423,machine_downtime,production_record,2329,45 minutes lost
+424,production_loss,production_record,2392,14.2% defective
+425,machine_downtime,production_record,2399,22 minutes lost
+426,machine_downtime,production_record,2461,38 minutes lost
+427,production_loss,production_record,2480,13.8% defective
+428,machine_downtime,production_record,2484,37 minutes lost
+429,machine_downtime,production_record,2486,20 minutes lost
+430,production_loss,production_record,2520,19.2% defective
+431,machine_downtime,production_record,2630,16 minutes lost
+432,machine_downtime,production_record,2669,20 minutes lost
+433,machine_downtime,production_record,2681,25 minutes lost
+434,machine_downtime,production_record,2771,19 minutes lost
+435,machine_downtime,production_record,2826,38 minutes lost
+436,machine_downtime,production_record,2851,44 minutes lost
+437,machine_downtime,production_record,2854,15 minutes lost
+438,machine_downtime,production_record,2865,49 minutes lost
+439,machine_downtime,production_record,2908,31 minutes lost
+440,machine_downtime,production_record,2913,37 minutes lost
+441,production_loss,production_record,2933,28.7% defective
+442,machine_downtime,production_record,2934,24 minutes lost
+443,machine_downtime,production_record,2940,16 minutes lost
+444,machine_downtime,production_record,2958,43 minutes lost
+445,machine_downtime,production_record,2977,43 minutes lost
+446,machine_downtime,production_record,2992,43 minutes lost
+447,machine_downtime,production_record,3034,49 minutes lost
+448,production_loss,production_record,3041,13.7% defective
+449,production_loss,production_record,3146,21.1% defective
+450,machine_downtime,production_record,3169,41 minutes lost
+451,production_loss,production_record,3193,22.3% defective
+452,machine_downtime,production_record,3242,39 minutes lost
+453,production_loss,production_record,3247,22.7% defective
+454,production_loss,production_record,3287,20.3% defective
+455,machine_downtime,production_record,3339,55 minutes lost
+456,machine_downtime,production_record,3350,44 minutes lost
+457,machine_downtime,production_record,3424,48 minutes lost
+458,machine_downtime,production_record,3478,33 minutes lost
+459,machine_downtime,production_record,3547,51 minutes lost
+460,machine_downtime,production_record,3657,46 minutes lost
+461,machine_downtime,production_record,3710,23 minutes lost
+462,production_loss,production_record,3715,24.4% defective
+463,machine_downtime,production_record,3739,50 minutes lost
+464,machine_downtime,production_record,3767,18 minutes lost
+465,machine_downtime,production_record,3781,25 minutes lost
+466,production_loss,production_record,3860,12.6% defective
+467,machine_downtime,production_record,3893,49 minutes lost
+468,production_loss,production_record,3917,28.0% defective
+469,production_loss,production_record,4041,21.0% defective
+470,machine_downtime,production_record,4061,49 minutes lost
+471,machine_downtime,production_record,4145,34 minutes lost
+472,machine_downtime,production_record,4156,28 minutes lost
+473,production_loss,production_record,4168,27.8% defective
+474,machine_downtime,production_record,4180,45 minutes lost
+475,machine_downtime,production_record,4201,32 minutes lost
+476,production_loss,production_record,4267,27.1% defective
+477,machine_downtime,production_record,4399,53 minutes lost
+478,machine_downtime,production_record,4478,37 minutes lost
+479,machine_downtime,production_record,4508,15 minutes lost
+480,machine_downtime,production_record,4553,21 minutes lost
+481,production_loss,production_record,4583,19.5% defective
+482,production_loss,production_record,4584,16.0% defective
+483,machine_downtime,production_record,4588,48 minutes lost
+484,production_loss,production_record,4607,22.1% defective
+485,machine_downtime,production_record,4704,51 minutes lost
+486,machine_downtime,production_record,4727,25 minutes lost
+487,production_loss,production_record,4730,22.9% defective
+488,production_loss,production_record,4774,20.7% defective
+489,machine_downtime,production_record,4800,46 minutes lost
+490,production_loss,production_record,4807,14.4% defective
+491,production_loss,production_record,4811,28.8% defective
+492,machine_downtime,production_record,4889,41 minutes lost
+493,production_loss,production_record,5033,24.2% defective
+494,machine_downtime,production_record,5059,49 minutes lost
+495,machine_downtime,production_record,5066,39 minutes lost
+496,machine_downtime,production_record,5084,54 minutes lost
+497,production_loss,production_record,5100,13.3% defective
+498,machine_downtime,production_record,5121,21 minutes lost
+499,machine_downtime,production_record,5161,32 minutes lost
+500,machine_downtime,production_record,5178,24 minutes lost
+501,production_loss,production_record,5182,23.5% defective
+502,production_loss,production_record,5211,13.3% defective
+503,machine_downtime,production_record,5233,40 minutes lost
+504,machine_downtime,production_record,5291,30 minutes lost
+505,production_loss,production_record,5338,25.7% defective
+506,machine_downtime,production_record,5353,19 minutes lost
+507,production_loss,production_record,5390,13.6% defective
+508,machine_downtime,production_record,5396,47 minutes lost
+509,production_loss,production_record,5411,20.7% defective
+510,machine_downtime,production_record,5443,20 minutes lost
+511,machine_downtime,production_record,5501,26 minutes lost
+512,production_loss,production_record,5531,13.8% defective
+513,production_loss,production_record,5640,21.6% defective
+514,machine_downtime,production_record,5753,42 minutes lost
+515,machine_downtime,production_record,5761,22 minutes lost
+516,machine_downtime,production_record,6014,32 minutes lost
+517,machine_downtime,production_record,6029,45 minutes lost
+518,machine_downtime,production_record,6032,41 minutes lost
+519,machine_downtime,production_record,6119,53 minutes lost
+520,production_loss,production_record,6192,22.8% defective
+521,machine_downtime,production_record,6229,35 minutes lost
+522,machine_downtime,production_record,6280,29 minutes lost
+523,machine_downtime,production_record,6309,17 minutes lost
+524,machine_downtime,production_record,6412,48 minutes lost
+525,machine_downtime,production_record,6490,40 minutes lost
+526,machine_downtime,production_record,6509,17 minutes lost
+527,machine_downtime,production_record,6583,25 minutes lost
+528,production_loss,production_record,6639,20.9% defective
+529,production_loss,production_record,6657,20.9% defective
+530,machine_downtime,production_record,6669,54 minutes lost
+531,production_loss,production_record,6684,13.5% defective
+532,production_loss,production_record,6691,19.2% defective
+533,machine_downtime,production_record,6721,55 minutes lost
+534,production_loss,production_record,6778,27.5% defective
+535,production_loss,production_record,6851,28.4% defective
+536,production_loss,production_record,6866,17.1% defective
+537,production_loss,production_record,6931,20.4% defective
+538,machine_downtime,production_record,7044,44 minutes lost
+539,production_loss,production_record,7165,17.9% defective
+540,machine_downtime,production_record,7181,37 minutes lost
+541,production_loss,production_record,7218,17.2% defective
+542,machine_downtime,production_record,7239,21 minutes lost
+543,machine_downtime,production_record,7245,46 minutes lost
+544,machine_downtime,production_record,7322,20 minutes lost
+545,machine_downtime,production_record,7356,33 minutes lost
+546,production_loss,production_record,7362,26.7% defective
+547,machine_downtime,production_record,7413,32 minutes lost
+548,machine_downtime,production_record,7440,40 minutes lost
+549,machine_downtime,production_record,7456,22 minutes lost
+550,production_loss,production_record,7503,19.5% defective
+551,machine_downtime,production_record,7515,36 minutes lost
+552,production_loss,production_record,7640,22.6% defective
+553,production_loss,production_record,7641,24.7% defective
+554,machine_downtime,production_record,7670,46 minutes lost
+555,machine_downtime,production_record,7681,44 minutes lost
+556,production_loss,production_record,7732,25.0% defective
+557,machine_downtime,production_record,7735,33 minutes lost
+558,machine_downtime,production_record,7742,29 minutes lost
+559,machine_downtime,production_record,7757,47 minutes lost
+560,production_loss,production_record,7820,24.9% defective
+561,machine_downtime,production_record,7862,34 minutes lost
+562,machine_downtime,production_record,7871,31 minutes lost
+563,machine_downtime,production_record,7885,49 minutes lost
+564,machine_downtime,production_record,7996,29 minutes lost
+565,production_loss,production_record,8036,13.2% defective
+566,machine_downtime,production_record,8055,33 minutes lost
+567,production_loss,production_record,8090,17.0% defective
+568,production_loss,production_record,8106,26.8% defective
+569,machine_downtime,production_record,8133,54 minutes lost
+570,machine_downtime,production_record,8162,35 minutes lost
+571,machine_downtime,production_record,8199,30 minutes lost
+572,machine_downtime,production_record,8216,20 minutes lost
+573,machine_downtime,production_record,8226,41 minutes lost
+574,machine_downtime,production_record,8227,47 minutes lost
+575,machine_downtime,production_record,8244,15 minutes lost
+576,machine_downtime,production_record,8247,34 minutes lost
+577,machine_downtime,production_record,8298,37 minutes lost
+578,machine_downtime,production_record,8343,35 minutes lost
+579,production_loss,production_record,8369,29.5% defective
+580,production_loss,production_record,8377,23.2% defective
+581,production_loss,production_record,8385,27.9% defective
+582,machine_downtime,production_record,8386,25 minutes lost
+583,machine_downtime,production_record,8422,26 minutes lost
+584,production_loss,production_record,8463,30.0% defective
+585,machine_downtime,production_record,8468,52 minutes lost
+586,production_loss,production_record,8512,26.1% defective
+587,machine_downtime,production_record,8522,53 minutes lost
+588,production_loss,production_record,8524,23.4% defective
+589,machine_downtime,production_record,8566,23 minutes lost
+590,production_loss,production_record,8693,17.6% defective
+591,machine_downtime,production_record,8791,15 minutes lost
+592,machine_downtime,production_record,8890,39 minutes lost
+593,production_loss,production_record,8967,22.0% defective
+594,production_loss,production_record,8974,29.6% defective
+595,production_loss,production_record,8983,17.4% defective
+596,machine_downtime,production_record,8997,36 minutes lost
+597,machine_downtime,production_record,9025,34 minutes lost
+598,production_loss,production_record,9043,22.7% defective
+599,machine_downtime,production_record,9051,27 minutes lost
+600,machine_downtime,production_record,9079,38 minutes lost
+601,production_loss,production_record,9126,19.2% defective
+602,production_loss,production_record,9181,13.9% defective
+603,machine_downtime,production_record,9182,42 minutes lost
+604,production_loss,production_record,9183,13.4% defective
+605,machine_downtime,production_record,9242,46 minutes lost
+606,machine_downtime,production_record,9259,31 minutes lost
+607,machine_downtime,production_record,9278,27 minutes lost
+608,production_loss,production_record,9284,23.9% defective
+609,machine_downtime,production_record,9353,27 minutes lost
+610,machine_downtime,production_record,9379,32 minutes lost
+611,machine_downtime,production_record,9392,22 minutes lost
+612,machine_downtime,production_record,9508,36 minutes lost
+613,production_loss,production_record,9546,21.0% defective
+614,production_loss,production_record,9554,17.3% defective
+615,machine_downtime,production_record,9561,53 minutes lost
+616,machine_downtime,production_record,9600,46 minutes lost
+617,machine_downtime,production_record,9608,28 minutes lost
+618,machine_downtime,production_record,9623,30 minutes lost
+619,machine_downtime,production_record,9643,18 minutes lost
+620,machine_downtime,production_record,9688,34 minutes lost
+621,machine_downtime,production_record,9812,36 minutes lost
+622,machine_downtime,production_record,9820,15 minutes lost
+623,production_loss,production_record,9835,20.5% defective
+624,machine_downtime,production_record,9883,27 minutes lost
+625,production_loss,production_record,9904,26.7% defective
+626,machine_downtime,production_record,9927,49 minutes lost
+627,machine_downtime,production_record,9954,15 minutes lost
+628,machine_downtime,production_record,9975,21 minutes lost
+629,production_loss,production_record,9983,12.3% defective
+630,machine_downtime,production_record,10153,27 minutes lost
+631,production_loss,production_record,10191,17.7% defective
+632,machine_downtime,production_record,10208,36 minutes lost
+633,production_loss,production_record,10222,21.2% defective
+634,production_loss,production_record,10240,25.1% defective
+635,production_loss,production_record,10251,25.1% defective
+636,production_loss,production_record,10256,14.2% defective
+637,production_loss,production_record,10269,17.1% defective
+638,machine_downtime,production_record,10322,15 minutes lost
+639,machine_downtime,production_record,10400,32 minutes lost
+640,machine_downtime,production_record,10441,26 minutes lost
+641,production_loss,production_record,10498,19.4% defective
+642,machine_downtime,production_record,10521,43 minutes lost
+643,machine_downtime,production_record,10597,37 minutes lost
+644,machine_downtime,production_record,10622,21 minutes lost
+645,machine_downtime,production_record,10645,51 minutes lost
+646,machine_downtime,production_record,10676,44 minutes lost
+647,machine_downtime,production_record,10692,20 minutes lost
+648,machine_downtime,production_record,10708,47 minutes lost
+649,production_loss,production_record,10728,19.8% defective
+650,machine_downtime,production_record,10812,50 minutes lost
+651,machine_downtime,production_record,10829,20 minutes lost
+652,production_loss,production_record,10852,12.6% defective
+653,machine_downtime,production_record,10876,17 minutes lost
+654,production_loss,production_record,10933,19.9% defective
+655,machine_downtime,production_record,10941,22 minutes lost
+656,production_loss,production_record,11008,14.1% defective
+657,machine_downtime,production_record,11009,53 minutes lost
+658,machine_downtime,production_record,11041,20 minutes lost
+659,machine_downtime,production_record,11058,17 minutes lost
+660,machine_downtime,production_record,11106,42 minutes lost
+661,machine_downtime,production_record,11134,26 minutes lost
+662,machine_downtime,production_record,11241,43 minutes lost
+663,production_loss,production_record,11254,25.2% defective
+664,machine_downtime,production_record,11260,50 minutes lost
+665,machine_downtime,production_record,11325,24 minutes lost
+666,machine_downtime,production_record,11368,55 minutes lost
+667,production_loss,production_record,11385,15.3% defective
+668,machine_downtime,production_record,11386,45 minutes lost
+669,machine_downtime,production_record,11423,47 minutes lost
+670,machine_downtime,production_record,11432,27 minutes lost
+671,machine_downtime,production_record,11448,39 minutes lost
+672,machine_downtime,production_record,11458,27 minutes lost
+673,production_loss,production_record,11493,20.5% defective
+674,machine_downtime,production_record,11505,29 minutes lost
+675,machine_downtime,production_record,11510,54 minutes lost
+676,machine_downtime,production_record,11528,38 minutes lost
+677,production_loss,production_record,11543,27.7% defective
+678,production_loss,production_record,11621,19.3% defective
+679,production_loss,production_record,11636,21.2% defective
+680,machine_downtime,production_record,11670,19 minutes lost
+681,machine_downtime,production_record,11678,38 minutes lost
+682,machine_downtime,production_record,11689,45 minutes lost
+683,production_loss,production_record,11703,19.0% defective
+684,machine_downtime,production_record,11799,48 minutes lost
+685,machine_downtime,production_record,11848,52 minutes lost
+686,machine_downtime,production_record,11900,41 minutes lost
+687,machine_downtime,production_record,11914,27 minutes lost
+688,production_loss,production_record,11943,12.9% defective
+689,machine_downtime,production_record,11977,40 minutes lost
+690,machine_downtime,production_record,11984,28 minutes lost
+691,production_loss,production_record,12047,18.6% defective
+692,machine_downtime,production_record,12074,30 minutes lost
+693,machine_downtime,production_record,12094,20 minutes lost
+694,machine_downtime,production_record,12142,15 minutes lost
+695,machine_downtime,production_record,12157,50 minutes lost
+696,machine_downtime,production_record,12166,25 minutes lost
+697,machine_downtime,production_record,12179,23 minutes lost
+698,machine_downtime,production_record,12191,52 minutes lost
+699,production_loss,production_record,12192,26.6% defective
+700,machine_downtime,production_record,12199,23 minutes lost
+701,production_loss,production_record,12203,19.6% defective
+702,production_loss,production_record,12290,29.6% defective
+703,machine_downtime,production_record,12293,35 minutes lost
+704,machine_downtime,production_record,12315,21 minutes lost
+705,machine_downtime,production_record,12338,44 minutes lost
+706,machine_downtime,production_record,12379,38 minutes lost
+707,machine_downtime,production_record,12428,19 minutes lost
+708,machine_downtime,production_record,12476,41 minutes lost
+709,machine_downtime,production_record,12673,44 minutes lost
+710,production_loss,production_record,12761,14.5% defective
+711,machine_downtime,production_record,12793,54 minutes lost
+712,production_loss,production_record,12795,12.4% defective
+713,machine_downtime,production_record,12814,44 minutes lost
+714,production_loss,production_record,12958,28.1% defective
+715,production_loss,production_record,12977,27.4% defective
+716,machine_downtime,production_record,13029,25 minutes lost
+717,production_loss,production_record,13143,20.6% defective
+718,machine_downtime,production_record,13238,47 minutes lost
+719,machine_downtime,production_record,13277,33 minutes lost
+720,machine_downtime,production_record,13278,52 minutes lost
+721,machine_downtime,production_record,13290,24 minutes lost
+722,machine_downtime,production_record,13313,48 minutes lost
+723,machine_downtime,production_record,13357,44 minutes lost
+724,machine_downtime,production_record,13413,19 minutes lost
+725,machine_downtime,production_record,13442,43 minutes lost
+726,production_loss,production_record,13453,19.0% defective
+727,machine_downtime,production_record,13485,27 minutes lost
+728,machine_downtime,production_record,13486,22 minutes lost
+729,machine_downtime,production_record,13605,53 minutes lost
+730,production_loss,production_record,13618,19.7% defective
+731,machine_downtime,production_record,13674,15 minutes lost
+732,machine_downtime,production_record,13731,16 minutes lost
+733,production_loss,production_record,13754,27.3% defective
+734,production_loss,production_record,13778,14.3% defective
+735,machine_downtime,production_record,13839,33 minutes lost
+736,production_loss,production_record,13852,26.3% defective
+737,machine_downtime,production_record,13865,20 minutes lost
+738,production_loss,production_record,13871,16.2% defective
+739,machine_downtime,production_record,13940,17 minutes lost
+740,machine_downtime,production_record,13999,44 minutes lost
+741,production_loss,production_record,14019,20.4% defective
+742,production_loss,production_record,14111,20.1% defective
+743,production_loss,production_record,14121,20.4% defective
+744,machine_downtime,production_record,14123,37 minutes lost
+745,production_loss,production_record,14168,29.0% defective
+746,production_loss,production_record,14185,12.5% defective
+747,machine_downtime,production_record,14192,28 minutes lost
+748,machine_downtime,production_record,14193,50 minutes lost
+749,production_loss,production_record,14212,25.2% defective
+750,machine_downtime,production_record,14236,46 minutes lost
+751,machine_downtime,production_record,14249,46 minutes lost
+752,machine_downtime,production_record,14269,31 minutes lost
+753,production_loss,production_record,14289,22.6% defective
+754,production_loss,production_record,14355,23.9% defective
+755,machine_downtime,production_record,14387,24 minutes lost
+756,machine_downtime,production_record,14410,30 minutes lost
+757,machine_downtime,production_record,14411,42 minutes lost
+758,machine_downtime,production_record,14426,51 minutes lost
+759,machine_downtime,production_record,14491,37 minutes lost
+760,production_loss,production_record,14493,21.3% defective
+761,production_loss,production_record,14508,13.8% defective
+762,machine_downtime,production_record,14538,39 minutes lost
+763,machine_downtime,production_record,14558,19 minutes lost
+764,machine_downtime,production_record,14698,21 minutes lost
+765,machine_downtime,production_record,14732,30 minutes lost
+766,machine_downtime,production_record,14794,46 minutes lost
+767,machine_downtime,production_record,14838,54 minutes lost
+768,machine_downtime,production_record,14941,19 minutes lost
+769,machine_downtime,production_record,15026,43 minutes lost
+770,machine_downtime,production_record,15034,22 minutes lost
+771,machine_downtime,production_record,15059,24 minutes lost
+772,machine_downtime,production_record,15108,45 minutes lost
+773,production_loss,production_record,15110,16.1% defective
+774,production_loss,production_record,15121,22.9% defective
+775,machine_downtime,production_record,15241,40 minutes lost
+776,machine_downtime,production_record,15244,48 minutes lost
+777,machine_downtime,production_record,15353,30 minutes lost
+778,machine_downtime,production_record,15416,28 minutes lost
+779,machine_downtime,production_record,15493,16 minutes lost
+780,machine_downtime,production_record,15500,22 minutes lost
+781,machine_downtime,production_record,15615,16 minutes lost
+782,machine_downtime,production_record,15625,50 minutes lost
+783,production_loss,production_record,15674,14.7% defective
+784,production_loss,production_record,15730,14.0% defective
+785,machine_downtime,production_record,15774,21 minutes lost
+786,production_loss,production_record,15804,28.0% defective
+787,machine_downtime,production_record,15811,29 minutes lost
+788,machine_downtime,production_record,15853,20 minutes lost
+789,machine_downtime,production_record,15862,15 minutes lost
+790,machine_downtime,production_record,15865,46 minutes lost
+791,machine_downtime,production_record,15937,46 minutes lost
+792,machine_downtime,production_record,15986,49 minutes lost
+793,production_loss,production_record,16009,14.3% defective
+794,production_loss,production_record,16011,18.3% defective
+795,machine_downtime,production_record,16047,26 minutes lost
+796,machine_downtime,production_record,16096,46 minutes lost
+797,machine_downtime,production_record,16152,36 minutes lost
+798,machine_downtime,production_record,16154,20 minutes lost
+799,machine_downtime,production_record,16155,32 minutes lost
+800,machine_downtime,production_record,16180,43 minutes lost
+801,production_loss,production_record,16184,19.7% defective
+802,production_loss,production_record,16196,14.2% defective
+803,machine_downtime,production_record,16208,32 minutes lost
+804,machine_downtime,production_record,16224,23 minutes lost
+805,production_loss,production_record,16282,16.7% defective
+806,machine_downtime,production_record,16294,55 minutes lost
+807,production_loss,production_record,16340,14.6% defective
+808,production_loss,production_record,16414,26.7% defective
+809,production_loss,production_record,16424,15.5% defective
+810,production_loss,production_record,16458,25.0% defective
+811,machine_downtime,production_record,16488,35 minutes lost
+812,machine_downtime,production_record,16512,24 minutes lost
+813,production_loss,production_record,16559,16.1% defective
+814,machine_downtime,production_record,16694,42 minutes lost
+815,production_loss,production_record,16735,18.3% defective
+816,machine_downtime,production_record,16739,46 minutes lost
+817,production_loss,production_record,16757,16.2% defective
+818,production_loss,production_record,16788,28.3% defective
+819,machine_downtime,production_record,16819,35 minutes lost
+820,machine_downtime,production_record,16821,35 minutes lost
+821,production_loss,production_record,16889,13.6% defective
+822,machine_downtime,production_record,16898,23 minutes lost
+823,machine_downtime,production_record,16953,36 minutes lost
+824,machine_downtime,production_record,16980,44 minutes lost
+825,machine_downtime,production_record,16988,25 minutes lost
+826,production_loss,production_record,17023,24.9% defective
+827,machine_downtime,production_record,17028,30 minutes lost
+828,production_loss,production_record,17100,23.5% defective
+829,production_loss,production_record,17103,19.0% defective
+830,machine_downtime,production_record,17116,45 minutes lost
+831,machine_downtime,production_record,17136,50 minutes lost
+832,machine_downtime,production_record,17179,21 minutes lost
+833,machine_downtime,production_record,17195,52 minutes lost
+834,machine_downtime,production_record,17279,41 minutes lost
+835,production_loss,production_record,17280,25.2% defective
+836,production_loss,production_record,17332,16.0% defective
+837,machine_downtime,production_record,17385,55 minutes lost
+838,machine_downtime,production_record,17449,33 minutes lost
+839,production_loss,production_record,17456,29.5% defective
+840,machine_downtime,production_record,17470,33 minutes lost
+841,machine_downtime,production_record,17478,18 minutes lost
+842,machine_downtime,production_record,17508,51 minutes lost
+843,machine_downtime,production_record,17533,34 minutes lost
+844,production_loss,production_record,17557,21.9% defective
+845,machine_downtime,production_record,17559,45 minutes lost
+846,machine_downtime,production_record,17573,45 minutes lost
+847,production_loss,production_record,17611,15.9% defective
+848,production_loss,production_record,17701,18.5% defective
+849,production_loss,production_record,17707,24.4% defective
+850,machine_downtime,production_record,17815,54 minutes lost
+851,production_loss,production_record,17818,21.4% defective
+852,machine_downtime,production_record,17880,27 minutes lost
+853,machine_downtime,production_record,17898,23 minutes lost
+854,machine_downtime,production_record,17980,39 minutes lost
+855,machine_downtime,production_record,17996,29 minutes lost
+856,production_loss,production_record,18013,28.3% defective
+857,machine_downtime,production_record,18028,54 minutes lost
+858,machine_downtime,production_record,18034,37 minutes lost
+859,machine_downtime,production_record,18038,17 minutes lost
+860,machine_downtime,production_record,18067,52 minutes lost
+861,production_loss,production_record,18099,18.8% defective
+862,machine_downtime,production_record,18158,48 minutes lost
+863,production_loss,production_record,18214,19.2% defective
+864,machine_downtime,production_record,18249,50 minutes lost
+865,machine_downtime,production_record,18267,35 minutes lost
+866,machine_downtime,production_record,18275,30 minutes lost
+867,machine_downtime,production_record,18299,37 minutes lost
+868,production_loss,production_record,18404,13.6% defective
+869,machine_downtime,production_record,18423,15 minutes lost
+870,production_loss,production_record,18472,24.0% defective
+871,production_loss,production_record,18481,26.8% defective
+872,machine_downtime,production_record,18482,40 minutes lost
+873,production_loss,production_record,18581,28.8% defective
+874,production_loss,production_record,18621,17.6% defective
+875,production_loss,production_record,18626,27.5% defective
+876,production_loss,production_record,18649,14.9% defective
+877,machine_downtime,production_record,18719,23 minutes lost
+878,production_loss,production_record,18744,13.8% defective
+879,machine_downtime,production_record,18772,33 minutes lost
+880,production_loss,production_record,18782,22.4% defective
+881,production_loss,production_record,18783,17.5% defective
+882,production_loss,production_record,18814,27.1% defective
+883,machine_downtime,production_record,18820,16 minutes lost
+884,machine_downtime,production_record,18836,32 minutes lost
+885,machine_downtime,production_record,18904,44 minutes lost
+886,machine_downtime,production_record,18931,33 minutes lost
+887,machine_downtime,production_record,18975,33 minutes lost
+888,machine_downtime,production_record,18992,39 minutes lost
+889,machine_downtime,production_record,19001,55 minutes lost
+890,machine_downtime,production_record,19002,53 minutes lost
+891,machine_downtime,production_record,19065,51 minutes lost
+892,production_loss,production_record,19166,19.7% defective
+893,machine_downtime,production_record,19180,48 minutes lost
+894,machine_downtime,production_record,19228,37 minutes lost
+895,machine_downtime,production_record,19293,27 minutes lost
+896,machine_downtime,production_record,19300,50 minutes lost
+897,production_loss,production_record,19314,17.7% defective
+898,machine_downtime,production_record,19335,28 minutes lost
+899,machine_downtime,production_record,19355,22 minutes lost
+900,machine_downtime,production_record,19426,44 minutes lost
+901,machine_downtime,production_record,19437,43 minutes lost
+902,machine_downtime,production_record,19458,48 minutes lost
+903,machine_downtime,production_record,19510,53 minutes lost
+904,machine_downtime,production_record,19571,17 minutes lost
+905,machine_downtime,production_record,19585,46 minutes lost
+906,machine_downtime,production_record,19588,33 minutes lost
+907,production_loss,production_record,19650,18.1% defective
+908,production_loss,production_record,19717,22.6% defective
+909,machine_downtime,production_record,19796,32 minutes lost
+910,machine_downtime,production_record,19797,39 minutes lost
+911,machine_downtime,production_record,19805,23 minutes lost
+912,machine_downtime,production_record,19822,31 minutes lost
+913,machine_downtime,production_record,19882,17 minutes lost
+914,production_loss,production_record,19925,13.3% defective
+915,machine_downtime,production_record,19953,41 minutes lost
+916,machine_downtime,production_record,19981,34 minutes lost
+917,machine_downtime,production_record,20046,33 minutes lost
+918,machine_downtime,production_record,20047,35 minutes lost
+919,machine_downtime,production_record,20061,42 minutes lost
+920,machine_downtime,production_record,20112,25 minutes lost
+921,machine_downtime,production_record,20119,53 minutes lost
+922,machine_downtime,production_record,20142,22 minutes lost
+923,machine_downtime,production_record,20143,26 minutes lost
+924,machine_downtime,production_record,20162,19 minutes lost
+925,machine_downtime,production_record,20214,23 minutes lost
+926,machine_downtime,production_record,20254,35 minutes lost
+927,production_loss,production_record,20262,14.6% defective
+928,machine_downtime,production_record,20266,46 minutes lost
+929,production_loss,production_record,20274,28.1% defective
+930,machine_downtime,production_record,20297,46 minutes lost
+931,production_loss,production_record,20297,19.6% defective
+932,production_loss,production_record,20309,25.9% defective
+933,machine_downtime,production_record,20310,47 minutes lost
+934,production_loss,production_record,20327,21.8% defective
+935,machine_downtime,production_record,20371,43 minutes lost
+936,machine_downtime,production_record,20435,37 minutes lost
+937,production_loss,production_record,20440,18.3% defective
+938,machine_downtime,production_record,20529,29 minutes lost
+939,machine_downtime,production_record,20595,52 minutes lost
+940,machine_downtime,production_record,20613,43 minutes lost
+941,machine_downtime,production_record,20679,15 minutes lost
+942,machine_downtime,production_record,20731,54 minutes lost
+943,machine_downtime,production_record,20732,49 minutes lost
+944,production_loss,production_record,20738,29.1% defective
+945,production_loss,production_record,20752,12.5% defective
+946,machine_downtime,production_record,20788,37 minutes lost
+947,production_loss,production_record,20794,12.8% defective
+948,production_loss,production_record,20810,17.6% defective
+949,machine_downtime,production_record,20849,55 minutes lost
+950,machine_downtime,production_record,20865,20 minutes lost
+951,production_loss,production_record,20895,24.8% defective
+952,machine_downtime,production_record,20918,19 minutes lost
+953,production_loss,production_record,20921,24.5% defective
+954,machine_downtime,production_record,20987,34 minutes lost
+955,machine_downtime,production_record,21009,15 minutes lost
+956,machine_downtime,production_record,21081,50 minutes lost
+957,machine_downtime,production_record,21084,27 minutes lost
+958,machine_downtime,production_record,21154,47 minutes lost
+959,machine_downtime,production_record,21156,23 minutes lost
+960,machine_downtime,production_record,21170,29 minutes lost
+961,production_loss,production_record,21227,12.4% defective
+962,machine_downtime,production_record,21241,31 minutes lost
+963,machine_downtime,production_record,21264,38 minutes lost
+964,machine_downtime,production_record,21286,50 minutes lost
+965,production_loss,production_record,21362,16.7% defective
+966,machine_downtime,production_record,21381,38 minutes lost
+967,machine_downtime,production_record,21409,50 minutes lost
+968,production_loss,production_record,21413,25.1% defective
+969,production_loss,production_record,21444,20.2% defective
+970,machine_downtime,production_record,21482,54 minutes lost
+971,machine_downtime,production_record,21492,30 minutes lost
+972,production_loss,production_record,21566,17.8% defective
+973,production_loss,production_record,21596,27.4% defective
+974,machine_downtime,production_record,21714,52 minutes lost
+975,machine_downtime,production_record,21731,48 minutes lost
+976,machine_downtime,production_record,21762,40 minutes lost
+977,production_loss,production_record,21778,17.0% defective
+978,machine_downtime,production_record,21780,35 minutes lost
+979,machine_downtime,production_record,21829,55 minutes lost
+980,production_loss,production_record,21864,23.0% defective
+981,machine_downtime,production_record,21952,28 minutes lost
+982,production_loss,production_record,22031,27.6% defective
+983,machine_downtime,production_record,22042,35 minutes lost
+984,machine_downtime,production_record,22091,46 minutes lost
+985,production_loss,production_record,22118,25.4% defective
+986,production_loss,production_record,22124,15.4% defective
+987,machine_downtime,production_record,22140,22 minutes lost
+988,machine_downtime,production_record,22182,49 minutes lost
+989,machine_downtime,production_record,22192,35 minutes lost
+990,production_loss,production_record,22195,13.2% defective
+991,production_loss,production_record,22204,20.0% defective
+992,machine_downtime,production_record,22209,29 minutes lost
+993,machine_downtime,production_record,22211,25 minutes lost
+994,production_loss,production_record,22260,13.3% defective
+995,production_loss,production_record,22298,19.3% defective
+996,machine_downtime,production_record,22301,29 minutes lost
+997,production_loss,production_record,22323,25.1% defective
+998,machine_downtime,production_record,22362,52 minutes lost
+999,production_loss,production_record,22366,12.7% defective
+1000,machine_downtime,production_record,22368,33 minutes lost
+1001,production_loss,production_record,22370,17.3% defective
+1002,machine_downtime,production_record,22409,34 minutes lost
+1003,machine_downtime,production_record,22421,49 minutes lost
+1004,machine_downtime,production_record,22507,21 minutes lost
+1005,machine_downtime,production_record,22528,35 minutes lost
+1006,production_loss,production_record,22542,19.6% defective
+1007,machine_downtime,production_record,22551,29 minutes lost
+1008,machine_downtime,production_record,22573,26 minutes lost
+1009,machine_downtime,production_record,22582,21 minutes lost
+1010,machine_downtime,production_record,22584,55 minutes lost
+1011,machine_downtime,production_record,22587,41 minutes lost
+1012,production_loss,production_record,22651,27.6% defective
+1013,machine_downtime,production_record,22707,51 minutes lost
+1014,machine_downtime,production_record,22727,30 minutes lost
+1015,production_loss,production_record,22751,14.3% defective
+1016,machine_downtime,production_record,22759,15 minutes lost
+1017,machine_downtime,production_record,22769,24 minutes lost
+1018,machine_downtime,production_record,22878,35 minutes lost
+1019,machine_downtime,production_record,22926,46 minutes lost
+1020,production_loss,production_record,23006,12.4% defective
+1021,machine_downtime,production_record,23030,50 minutes lost
+1022,machine_downtime,production_record,23046,34 minutes lost
+1023,production_loss,production_record,23068,22.3% defective
+1024,machine_downtime,production_record,23088,28 minutes lost
+1025,production_loss,production_record,23096,27.3% defective
+1026,machine_downtime,production_record,23104,22 minutes lost
+1027,machine_downtime,production_record,23139,30 minutes lost
+1028,machine_downtime,production_record,23184,27 minutes lost
+1029,machine_downtime,production_record,23192,47 minutes lost
+1030,machine_downtime,production_record,23221,39 minutes lost
+1031,machine_downtime,production_record,23229,50 minutes lost
+1032,machine_downtime,production_record,23242,47 minutes lost
+1033,production_loss,production_record,23298,21.0% defective
+1034,machine_downtime,production_record,23328,22 minutes lost
+1035,machine_downtime,production_record,23333,25 minutes lost
+1036,machine_downtime,production_record,23368,32 minutes lost
+1037,machine_downtime,production_record,23406,16 minutes lost
+1038,production_loss,production_record,23435,12.9% defective
+1039,production_loss,production_record,23549,27.4% defective
+1040,machine_downtime,production_record,23574,15 minutes lost
+1041,production_loss,production_record,23594,14.3% defective
+1042,machine_downtime,production_record,23632,37 minutes lost
+1043,machine_downtime,production_record,23645,46 minutes lost
+1044,machine_downtime,production_record,23701,24 minutes lost
+1045,machine_downtime,production_record,23751,29 minutes lost
+1046,machine_downtime,production_record,23759,30 minutes lost
+1047,machine_downtime,production_record,23873,55 minutes lost
+1048,machine_downtime,production_record,23880,38 minutes lost
+1049,machine_downtime,production_record,23894,31 minutes lost
+1050,machine_downtime,production_record,23899,15 minutes lost
+1051,production_loss,production_record,23918,17.4% defective
+1052,machine_downtime,production_record,23952,36 minutes lost
+1053,production_loss,production_record,23973,13.6% defective
+1054,machine_downtime,production_record,24040,26 minutes lost
+1055,machine_downtime,production_record,24051,25 minutes lost
+1056,machine_downtime,production_record,24065,53 minutes lost
+1057,machine_downtime,production_record,24072,18 minutes lost
+1058,production_loss,production_record,24130,23.6% defective
+1059,production_loss,production_record,24136,16.7% defective
+1060,production_loss,production_record,24139,13.4% defective
+1061,machine_downtime,production_record,24145,33 minutes lost
+1062,machine_downtime,production_record,24147,25 minutes lost
+1063,machine_downtime,production_record,24208,25 minutes lost
+1064,machine_downtime,production_record,24241,40 minutes lost
+1065,production_loss,production_record,24241,29.6% defective
+1066,machine_downtime,production_record,24265,35 minutes lost
+1067,machine_downtime,production_record,24333,45 minutes lost
+1068,machine_downtime,production_record,24354,26 minutes lost
+1069,machine_downtime,production_record,24392,18 minutes lost
+1070,machine_downtime,production_record,24413,35 minutes lost
+1071,production_loss,production_record,24413,26.0% defective
+1072,machine_downtime,production_record,24433,41 minutes lost
+1073,machine_downtime,production_record,24460,39 minutes lost
+1074,production_loss,production_record,24474,12.4% defective
+1075,production_loss,production_record,24490,23.7% defective
+1076,production_loss,production_record,24527,19.7% defective
+1077,machine_downtime,production_record,24534,44 minutes lost
+1078,machine_downtime,production_record,24558,51 minutes lost
+1079,machine_downtime,production_record,24566,19 minutes lost
+1080,machine_downtime,production_record,24601,24 minutes lost
+1081,production_loss,production_record,24617,20.5% defective
+1082,production_loss,production_record,24631,21.4% defective
+1083,production_loss,production_record,24676,19.8% defective
+1084,machine_downtime,production_record,24697,46 minutes lost
+1085,production_loss,production_record,24741,14.4% defective
+1086,machine_downtime,production_record,24742,22 minutes lost
+1087,production_loss,production_record,24744,17.2% defective
+1088,machine_downtime,production_record,24888,37 minutes lost
+1089,machine_downtime,production_record,24908,47 minutes lost
+1090,production_loss,production_record,24928,26.7% defective
+1091,machine_downtime,production_record,24971,31 minutes lost
+1092,machine_downtime,production_record,24972,45 minutes lost
+1093,machine_downtime,production_record,24975,21 minutes lost
+1094,production_loss,production_record,24984,18.2% defective
+1095,machine_downtime,production_record,24988,49 minutes lost
+1096,production_loss,production_record,25001,18.7% defective
+1097,machine_downtime,production_record,25076,49 minutes lost
+1098,machine_downtime,production_record,25079,30 minutes lost
+1099,production_loss,production_record,25196,12.8% defective
+1100,machine_downtime,production_record,25255,47 minutes lost
+1101,machine_downtime,production_record,25306,39 minutes lost
+1102,production_loss,production_record,25326,20.6% defective
+1103,machine_downtime,production_record,25375,44 minutes lost
+1104,machine_downtime,production_record,25379,34 minutes lost
+1105,production_loss,production_record,25464,20.2% defective
+1106,machine_downtime,production_record,25492,25 minutes lost
+1107,production_loss,production_record,25506,16.4% defective
+1108,production_loss,production_record,25558,14.5% defective
+1109,machine_downtime,production_record,25569,52 minutes lost
+1110,machine_downtime,production_record,25627,15 minutes lost
+1111,machine_downtime,production_record,25703,25 minutes lost
+1112,machine_downtime,production_record,25705,51 minutes lost
+1113,machine_downtime,production_record,25754,39 minutes lost
+1114,machine_downtime,production_record,25766,35 minutes lost
+1115,machine_downtime,production_record,25832,18 minutes lost
+1116,production_loss,production_record,25847,17.0% defective
+1117,machine_downtime,production_record,25855,28 minutes lost
+1118,machine_downtime,production_record,25934,51 minutes lost
+1119,machine_downtime,production_record,26006,25 minutes lost
+1120,machine_downtime,production_record,26046,39 minutes lost
+1121,machine_downtime,production_record,26049,33 minutes lost
+1122,machine_downtime,production_record,26059,47 minutes lost
+1123,machine_downtime,production_record,26127,22 minutes lost
+1124,production_loss,production_record,26143,20.4% defective
+1125,machine_downtime,production_record,26146,27 minutes lost
+1126,machine_downtime,production_record,26150,51 minutes lost
+1127,machine_downtime,production_record,26199,38 minutes lost
+1128,production_loss,production_record,26277,13.2% defective
+1129,production_loss,production_record,26383,18.0% defective
+1130,machine_downtime,production_record,26387,38 minutes lost
+1131,machine_downtime,production_record,26405,40 minutes lost
+1132,machine_downtime,production_record,26419,15 minutes lost
+1133,machine_downtime,production_record,26431,32 minutes lost
+1134,machine_downtime,production_record,26438,17 minutes lost
+1135,machine_downtime,production_record,26462,27 minutes lost
+1136,machine_downtime,production_record,26546,46 minutes lost
+1137,machine_downtime,production_record,26560,49 minutes lost
+1138,machine_downtime,production_record,26584,22 minutes lost
+1139,machine_downtime,production_record,26648,36 minutes lost
+1140,machine_downtime,production_record,26699,52 minutes lost
+1141,machine_downtime,production_record,26700,35 minutes lost
+1142,machine_downtime,production_record,26741,33 minutes lost
+1143,production_loss,production_record,26793,19.4% defective
+1144,production_loss,production_record,26864,19.3% defective
+1145,machine_downtime,production_record,26872,50 minutes lost
+1146,machine_downtime,production_record,26886,36 minutes lost
+1147,machine_downtime,production_record,26945,20 minutes lost
+1148,machine_downtime,production_record,27015,45 minutes lost
+1149,machine_downtime,production_record,27053,44 minutes lost
+1150,machine_downtime,production_record,27067,52 minutes lost
+1151,machine_downtime,production_record,27080,18 minutes lost
+1152,machine_downtime,production_record,27120,28 minutes lost
+1153,production_loss,production_record,27159,14.8% defective
+1154,machine_downtime,production_record,27176,36 minutes lost
+1155,production_loss,production_record,27251,22.2% defective
+1156,machine_downtime,production_record,27254,48 minutes lost
+1157,production_loss,production_record,27294,26.4% defective
+1158,production_loss,production_record,27333,24.4% defective
+1159,machine_downtime,production_record,27352,35 minutes lost
+1160,production_loss,production_record,27469,21.9% defective
+1161,machine_downtime,production_record,27482,40 minutes lost
+1162,machine_downtime,production_record,27519,34 minutes lost
+1163,machine_downtime,production_record,27541,26 minutes lost
+1164,production_loss,production_record,27542,21.5% defective
+1165,machine_downtime,production_record,27551,30 minutes lost
+1166,machine_downtime,production_record,27648,34 minutes lost
+1167,machine_downtime,production_record,27669,31 minutes lost
+1168,machine_downtime,production_record,27697,16 minutes lost
+1169,machine_downtime,production_record,27716,28 minutes lost
+1170,machine_downtime,production_record,27778,30 minutes lost
+1171,production_loss,production_record,27808,25.8% defective
+1172,production_loss,production_record,27853,22.9% defective
+1173,machine_downtime,production_record,27856,44 minutes lost
+1174,production_loss,production_record,27876,19.9% defective
+1175,machine_downtime,production_record,27890,23 minutes lost
+1176,production_loss,production_record,27914,25.0% defective
+1177,machine_downtime,production_record,27921,53 minutes lost
+1178,machine_downtime,production_record,27922,22 minutes lost
+1179,machine_downtime,production_record,27960,35 minutes lost
+1180,machine_downtime,production_record,27976,50 minutes lost
+1181,machine_downtime,production_record,28069,19 minutes lost
+1182,machine_downtime,production_record,28151,43 minutes lost
+1183,machine_downtime,production_record,28196,49 minutes lost
+1184,production_loss,production_record,28203,19.1% defective
+1185,production_loss,production_record,28228,17.7% defective
+1186,machine_downtime,production_record,28231,51 minutes lost
+1187,machine_downtime,production_record,28312,38 minutes lost
+1188,production_loss,production_record,28345,16.0% defective
+1189,machine_downtime,production_record,28375,19 minutes lost
+1190,machine_downtime,production_record,28392,17 minutes lost
+1191,machine_downtime,production_record,28394,21 minutes lost
+1192,machine_downtime,production_record,28408,46 minutes lost
+1193,machine_downtime,production_record,28410,41 minutes lost
+1194,machine_downtime,production_record,28490,50 minutes lost
+1195,production_loss,production_record,28519,21.3% defective
+1196,machine_downtime,production_record,28527,28 minutes lost
+1197,machine_downtime,production_record,28543,25 minutes lost
+1198,machine_downtime,production_record,28575,48 minutes lost
+1199,machine_downtime,production_record,28592,42 minutes lost
+1200,production_loss,production_record,28592,12.6% defective
+1201,machine_downtime,production_record,28685,17 minutes lost
+1202,machine_downtime,production_record,28696,41 minutes lost
+1203,production_loss,production_record,28722,25.8% defective
+1204,machine_downtime,production_record,28753,55 minutes lost
+1205,production_loss,production_record,28793,20.0% defective
+1206,production_loss,production_record,28858,12.4% defective
+1207,machine_downtime,production_record,28872,43 minutes lost
+1208,machine_downtime,production_record,28876,21 minutes lost
+1209,production_loss,production_record,28934,27.0% defective
+1210,machine_downtime,production_record,28937,40 minutes lost
+1211,machine_downtime,production_record,28947,52 minutes lost
+1212,machine_downtime,production_record,28954,42 minutes lost
+1213,machine_downtime,production_record,29011,37 minutes lost
+1214,production_loss,production_record,29015,19.7% defective
+1215,machine_downtime,production_record,29065,43 minutes lost
+1216,machine_downtime,production_record,29075,31 minutes lost
+1217,machine_downtime,production_record,29087,52 minutes lost
+1218,machine_downtime,production_record,29128,52 minutes lost
+1219,machine_downtime,production_record,29139,33 minutes lost
+1220,production_loss,production_record,29162,24.0% defective
+1221,machine_downtime,production_record,29178,29 minutes lost
+1222,machine_downtime,production_record,29181,34 minutes lost
+1223,machine_downtime,production_record,29188,37 minutes lost
+1224,machine_downtime,production_record,29198,55 minutes lost
+1225,machine_downtime,production_record,29240,31 minutes lost
+1226,production_loss,production_record,29398,29.2% defective
+1227,machine_downtime,production_record,29486,33 minutes lost
+1228,machine_downtime,production_record,29623,41 minutes lost
+1229,machine_downtime,production_record,29629,29 minutes lost
+1230,production_loss,production_record,29646,19.3% defective
+1231,machine_downtime,production_record,29687,21 minutes lost
+1232,machine_downtime,production_record,29694,27 minutes lost
+1233,production_loss,production_record,29780,24.7% defective
+1234,production_loss,production_record,29878,20.8% defective
+1235,machine_downtime,production_record,29901,51 minutes lost
+1236,production_loss,production_record,29941,27.7% defective
+1237,production_loss,production_record,29995,20.2% defective
+1238,production_loss,production_record,30006,28.9% defective
+1239,production_loss,production_record,30029,14.8% defective
+1240,machine_downtime,production_record,30056,42 minutes lost
+1241,machine_downtime,production_record,30088,17 minutes lost
+1242,machine_downtime,production_record,30095,31 minutes lost
+1243,machine_downtime,production_record,30102,54 minutes lost
+1244,production_loss,production_record,30112,24.1% defective
+1245,production_loss,production_record,30144,28.3% defective
+1246,production_loss,production_record,30151,23.1% defective
+1247,machine_downtime,production_record,30163,28 minutes lost
+1248,machine_downtime,production_record,30201,31 minutes lost
+1249,machine_downtime,production_record,30232,55 minutes lost
+1250,production_loss,production_record,30269,14.1% defective
+1251,machine_downtime,production_record,30324,38 minutes lost
+1252,production_loss,production_record,30349,23.0% defective
+1253,machine_downtime,production_record,30452,55 minutes lost
+1254,machine_downtime,production_record,30591,33 minutes lost
+1255,machine_downtime,production_record,30622,52 minutes lost
+1256,machine_downtime,production_record,30648,18 minutes lost
+1257,machine_downtime,production_record,30656,32 minutes lost
+1258,machine_downtime,production_record,30710,26 minutes lost
+1259,machine_downtime,production_record,30789,26 minutes lost
+1260,machine_downtime,production_record,30805,23 minutes lost
+1261,machine_downtime,production_record,30811,44 minutes lost
+1262,machine_downtime,production_record,30859,49 minutes lost
+1263,machine_downtime,production_record,30861,24 minutes lost
+1264,production_loss,production_record,30899,23.4% defective
+1265,production_loss,production_record,30919,19.1% defective
+1266,machine_downtime,production_record,30921,31 minutes lost
+1267,machine_downtime,production_record,30990,39 minutes lost
+1268,production_loss,production_record,30992,16.9% defective
+1269,machine_downtime,production_record,31129,43 minutes lost
+1270,machine_downtime,production_record,31208,19 minutes lost
+1271,machine_downtime,production_record,31269,36 minutes lost
+1272,production_loss,production_record,31362,26.4% defective
+1273,machine_downtime,production_record,31397,27 minutes lost
+1274,machine_downtime,production_record,31405,45 minutes lost
+1275,machine_downtime,production_record,31411,49 minutes lost
+1276,machine_downtime,production_record,31498,43 minutes lost
+1277,machine_downtime,production_record,31611,42 minutes lost
+1278,machine_downtime,production_record,31676,46 minutes lost
+1279,machine_downtime,production_record,31788,33 minutes lost
+1280,machine_downtime,production_record,31835,24 minutes lost
+1281,machine_downtime,production_record,31852,46 minutes lost
+1282,machine_downtime,production_record,31898,28 minutes lost
+1283,machine_downtime,production_record,31921,19 minutes lost
+1284,machine_downtime,production_record,31925,36 minutes lost
+1285,machine_downtime,production_record,31960,43 minutes lost
+1286,machine_downtime,production_record,31963,18 minutes lost
+1287,machine_downtime,production_record,31966,19 minutes lost
+1288,machine_downtime,production_record,31992,47 minutes lost
+1289,machine_downtime,production_record,32018,20 minutes lost
+1290,machine_downtime,production_record,32112,43 minutes lost
+1291,machine_downtime,production_record,32141,42 minutes lost
+1292,machine_downtime,production_record,32205,43 minutes lost
+1293,machine_downtime,production_record,32269,36 minutes lost
+1294,machine_downtime,production_record,32332,50 minutes lost
+1295,machine_downtime,production_record,32367,43 minutes lost
+1296,machine_downtime,production_record,32384,37 minutes lost
+1297,machine_downtime,production_record,32396,36 minutes lost
+1298,production_loss,production_record,32407,17.5% defective
+1299,production_loss,production_record,32427,24.7% defective
+1300,machine_downtime,production_record,32488,34 minutes lost
+1301,machine_downtime,production_record,32508,23 minutes lost
+1302,machine_downtime,production_record,32515,29 minutes lost
+1303,machine_downtime,production_record,32542,52 minutes lost
+1304,machine_downtime,production_record,32571,55 minutes lost
+1305,production_loss,production_record,32707,29.2% defective
+1306,production_loss,production_record,32745,16.6% defective
+1307,machine_downtime,production_record,32852,47 minutes lost
+1308,production_loss,production_record,32897,18.3% defective
+1309,production_loss,production_record,32922,22.0% defective
+1310,production_loss,production_record,32936,14.8% defective
+1311,machine_downtime,production_record,32939,32 minutes lost
+1312,machine_downtime,production_record,32965,50 minutes lost
+1313,machine_downtime,production_record,32973,19 minutes lost
+1314,machine_downtime,production_record,32977,51 minutes lost
+1315,machine_downtime,production_record,33089,47 minutes lost
+1316,machine_downtime,production_record,33173,46 minutes lost
+1317,production_loss,production_record,33189,16.6% defective
+1318,production_loss,production_record,33207,14.5% defective
+1319,production_loss,production_record,33212,28.1% defective
+1320,production_loss,production_record,33220,16.4% defective
+1321,production_loss,production_record,33226,12.7% defective
+1322,machine_downtime,production_record,33227,50 minutes lost
+1323,machine_downtime,production_record,33297,28 minutes lost
+1324,machine_downtime,production_record,33304,54 minutes lost
+1325,machine_downtime,production_record,33355,42 minutes lost
+1326,machine_downtime,production_record,33358,48 minutes lost
+1327,machine_downtime,production_record,33422,40 minutes lost
+1328,machine_downtime,production_record,33435,52 minutes lost
+1329,machine_downtime,production_record,33447,31 minutes lost
+1330,production_loss,production_record,33458,27.2% defective
+1331,production_loss,production_record,33523,18.0% defective
+1332,production_loss,production_record,33568,17.4% defective
+1333,production_loss,production_record,33679,21.3% defective
+1334,machine_downtime,production_record,33708,44 minutes lost
+1335,machine_downtime,production_record,33742,39 minutes lost
+1336,production_loss,production_record,33743,16.1% defective
+1337,machine_downtime,production_record,33750,19 minutes lost
+1338,machine_downtime,production_record,33762,39 minutes lost
+1339,machine_downtime,production_record,33805,15 minutes lost
+1340,machine_downtime,production_record,33838,46 minutes lost
+1341,machine_downtime,production_record,33839,34 minutes lost
+1342,machine_downtime,production_record,33841,23 minutes lost
+1343,machine_downtime,production_record,33903,54 minutes lost
+1344,machine_downtime,production_record,33937,46 minutes lost
+1345,machine_downtime,production_record,33951,36 minutes lost
+1346,machine_downtime,production_record,33991,21 minutes lost
+1347,production_loss,production_record,34116,15.1% defective
+1348,production_loss,production_record,34126,17.0% defective
+1349,machine_downtime,production_record,34155,32 minutes lost
+1350,production_loss,production_record,34224,20.4% defective
+1351,production_loss,production_record,34255,12.7% defective
+1352,machine_downtime,production_record,34262,52 minutes lost
+1353,machine_downtime,production_record,34270,40 minutes lost
+1354,machine_downtime,production_record,34274,28 minutes lost
+1355,machine_downtime,production_record,34300,28 minutes lost
+1356,production_loss,production_record,34355,16.8% defective
+1357,machine_downtime,production_record,34372,45 minutes lost
+1358,machine_downtime,production_record,34412,30 minutes lost
+1359,machine_downtime,production_record,34429,46 minutes lost
+1360,machine_downtime,production_record,34469,36 minutes lost
+1361,machine_downtime,production_record,34504,34 minutes lost
+1362,machine_downtime,production_record,34546,51 minutes lost
+1363,machine_downtime,production_record,34576,43 minutes lost
+1364,production_loss,production_record,34635,20.5% defective
+1365,machine_downtime,production_record,34642,41 minutes lost
+1366,machine_downtime,production_record,34676,17 minutes lost
+1367,machine_downtime,production_record,34754,50 minutes lost
+1368,production_loss,production_record,34810,20.6% defective
+1369,production_loss,production_record,34824,21.6% defective
+1370,machine_downtime,production_record,34864,22 minutes lost
+1371,machine_downtime,production_record,34890,48 minutes lost
+1372,production_loss,production_record,34915,19.7% defective
+1373,machine_downtime,production_record,34983,50 minutes lost
+1374,machine_downtime,production_record,34999,21 minutes lost
+1375,machine_downtime,production_record,35006,51 minutes lost
+1376,machine_downtime,production_record,35018,24 minutes lost
+1377,machine_downtime,production_record,35025,46 minutes lost
+1378,production_loss,production_record,35076,14.3% defective
+1379,machine_downtime,production_record,35092,29 minutes lost
+1380,production_loss,production_record,35116,22.8% defective
+1381,machine_downtime,production_record,35242,50 minutes lost
+1382,machine_downtime,production_record,35270,52 minutes lost
+1383,machine_downtime,production_record,35293,44 minutes lost
+1384,machine_downtime,production_record,35346,19 minutes lost
+1385,machine_downtime,production_record,35426,21 minutes lost
+1386,machine_downtime,production_record,35487,37 minutes lost
+1387,production_loss,production_record,35497,27.1% defective
+1388,production_loss,production_record,35499,29.4% defective
+1389,production_loss,production_record,35506,13.1% defective
+1390,machine_downtime,production_record,35584,33 minutes lost
+1391,machine_downtime,production_record,35599,32 minutes lost
+1392,machine_downtime,production_record,35684,24 minutes lost
+1393,machine_downtime,production_record,35696,45 minutes lost
+1394,production_loss,production_record,35781,19.6% defective
+1395,machine_downtime,production_record,35789,35 minutes lost
+1396,machine_downtime,production_record,35850,30 minutes lost
+1397,production_loss,production_record,35868,21.6% defective
+1398,machine_downtime,production_record,35883,48 minutes lost
+1399,machine_downtime,production_record,35892,49 minutes lost
+1400,production_loss,production_record,35924,21.9% defective
+1401,machine_downtime,production_record,35942,52 minutes lost
+1402,production_loss,production_record,35963,21.3% defective
+1403,production_loss,production_record,35974,24.6% defective
+1404,machine_downtime,production_record,36008,47 minutes lost
+1405,machine_downtime,production_record,36068,22 minutes lost
+1406,machine_downtime,production_record,36190,34 minutes lost
+1407,production_loss,production_record,36219,29.2% defective
+1408,machine_downtime,production_record,36248,48 minutes lost
+1409,machine_downtime,production_record,36262,15 minutes lost
+1410,machine_downtime,production_record,36273,35 minutes lost
+1411,machine_downtime,production_record,36321,47 minutes lost
+1412,machine_downtime,production_record,36331,30 minutes lost
+1413,machine_downtime,production_record,36398,18 minutes lost
+1414,machine_downtime,production_record,36431,24 minutes lost
+1415,production_loss,production_record,36460,21.7% defective
+1416,production_loss,production_record,36637,13.6% defective
+1417,machine_downtime,production_record,36717,27 minutes lost
+1418,machine_downtime,production_record,36779,52 minutes lost
+1419,machine_downtime,production_record,36871,31 minutes lost
+1420,machine_downtime,production_record,36991,34 minutes lost
+1421,machine_downtime,production_record,36996,29 minutes lost
+1422,machine_downtime,production_record,37006,43 minutes lost
+1423,machine_downtime,production_record,37039,53 minutes lost
+1424,machine_downtime,production_record,37056,32 minutes lost
+1425,production_loss,production_record,37072,21.1% defective
+1426,machine_downtime,production_record,37076,31 minutes lost
+1427,machine_downtime,production_record,37078,16 minutes lost
+1428,production_loss,production_record,37097,29.4% defective
+1429,machine_downtime,production_record,37108,26 minutes lost
+1430,production_loss,production_record,37165,21.5% defective
+1431,machine_downtime,production_record,37192,42 minutes lost
+1432,machine_downtime,production_record,37223,43 minutes lost
+1433,machine_downtime,production_record,37227,46 minutes lost
+1434,machine_downtime,production_record,37232,26 minutes lost
+1435,machine_downtime,production_record,37236,19 minutes lost
+1436,machine_downtime,production_record,37287,19 minutes lost
+1437,machine_downtime,production_record,37355,36 minutes lost
+1438,machine_downtime,production_record,37386,47 minutes lost
+1439,production_loss,production_record,37404,21.3% defective
+1440,production_loss,production_record,37406,13.9% defective
+1441,machine_downtime,production_record,37429,30 minutes lost
+1442,machine_downtime,production_record,37441,51 minutes lost
+1443,machine_downtime,production_record,37445,33 minutes lost
+1444,machine_downtime,production_record,37464,48 minutes lost
+1445,production_loss,production_record,37466,14.7% defective
+1446,machine_downtime,production_record,37509,17 minutes lost
+1447,machine_downtime,production_record,37562,26 minutes lost
+1448,production_loss,production_record,37569,19.8% defective
+1449,machine_downtime,production_record,37587,28 minutes lost
+1450,machine_downtime,production_record,37654,23 minutes lost
+1451,machine_downtime,production_record,37702,30 minutes lost
+1452,production_loss,production_record,37814,14.9% defective
+1453,machine_downtime,production_record,37860,36 minutes lost
+1454,production_loss,production_record,37936,24.4% defective
+1455,machine_downtime,production_record,37951,54 minutes lost
+1456,machine_downtime,production_record,37987,35 minutes lost
+1457,machine_downtime,production_record,38063,49 minutes lost
+1458,production_loss,production_record,38082,22.5% defective
+1459,production_loss,production_record,38122,24.2% defective
+1460,production_loss,production_record,38139,22.0% defective
+1461,production_loss,production_record,38188,16.3% defective
+1462,machine_downtime,production_record,38229,35 minutes lost
+1463,machine_downtime,production_record,38341,17 minutes lost
+1464,machine_downtime,production_record,38347,24 minutes lost
+1465,production_loss,production_record,38384,23.5% defective
+1466,machine_downtime,production_record,38411,25 minutes lost
+1467,machine_downtime,production_record,38433,25 minutes lost
+1468,machine_downtime,production_record,38512,49 minutes lost
+1469,machine_downtime,production_record,38592,24 minutes lost
+1470,machine_downtime,production_record,38658,51 minutes lost
+1471,production_loss,production_record,38709,28.9% defective
+1472,machine_downtime,production_record,38733,36 minutes lost
+1473,production_loss,production_record,38736,29.6% defective
+1474,machine_downtime,production_record,38750,26 minutes lost
+1475,machine_downtime,production_record,38832,38 minutes lost
+1476,machine_downtime,production_record,38869,26 minutes lost
+1477,production_loss,production_record,38888,20.2% defective
+1478,machine_downtime,production_record,38914,51 minutes lost
+1479,machine_downtime,production_record,38933,34 minutes lost
+1480,machine_downtime,production_record,38985,53 minutes lost
+1481,machine_downtime,production_record,38987,48 minutes lost
+1482,machine_downtime,production_record,38996,26 minutes lost
+1483,machine_downtime,production_record,39004,43 minutes lost
+1484,production_loss,production_record,39020,18.3% defective
+1485,production_loss,production_record,39034,19.6% defective
+1486,machine_downtime,production_record,39040,40 minutes lost
+1487,production_loss,production_record,39040,22.3% defective
+1488,production_loss,production_record,39065,28.6% defective
+1489,production_loss,production_record,39122,22.1% defective
+1490,machine_downtime,production_record,39135,55 minutes lost
+1491,production_loss,production_record,39148,28.4% defective
+1492,production_loss,production_record,39160,26.3% defective
+1493,production_loss,production_record,39251,12.4% defective
+1494,production_loss,production_record,39256,14.5% defective
+1495,machine_downtime,production_record,39265,29 minutes lost
+1496,production_loss,production_record,39266,19.8% defective
+1497,machine_downtime,production_record,39310,40 minutes lost
+1498,production_loss,production_record,39374,22.0% defective
+1499,production_loss,production_record,39412,23.0% defective
+1500,machine_downtime,production_record,39490,37 minutes lost
+1501,machine_downtime,production_record,39507,51 minutes lost
+1502,production_loss,production_record,39542,28.1% defective
+1503,machine_downtime,production_record,39546,27 minutes lost
+1504,production_loss,production_record,39549,21.0% defective
+1505,production_loss,production_record,39558,25.1% defective
+1506,machine_downtime,production_record,39561,30 minutes lost
+1507,machine_downtime,production_record,39603,19 minutes lost
+1508,production_loss,production_record,39603,16.2% defective
+1509,production_loss,production_record,39642,12.9% defective
+1510,machine_downtime,production_record,39663,48 minutes lost
+1511,production_loss,production_record,39666,30.0% defective
+1512,machine_downtime,production_record,39673,36 minutes lost
+1513,production_loss,production_record,39702,18.1% defective
+1514,machine_downtime,production_record,39706,31 minutes lost
+1515,machine_downtime,production_record,39743,44 minutes lost
+1516,machine_downtime,production_record,39776,53 minutes lost
+1517,machine_downtime,production_record,39780,47 minutes lost
+1518,machine_downtime,production_record,39837,34 minutes lost
+1519,machine_downtime,production_record,39861,40 minutes lost
+1520,production_loss,production_record,39874,29.8% defective
+1521,production_loss,production_record,39893,29.2% defective
+1522,machine_downtime,production_record,39943,31 minutes lost
+1523,machine_downtime,production_record,40039,19 minutes lost
+1524,machine_downtime,production_record,40065,50 minutes lost
+1525,machine_downtime,production_record,40069,32 minutes lost
+1526,machine_downtime,production_record,40088,22 minutes lost
+1527,machine_downtime,production_record,40093,22 minutes lost
+1528,production_loss,production_record,40181,27.2% defective
+1529,machine_downtime,production_record,40190,17 minutes lost
+1530,machine_downtime,production_record,40212,19 minutes lost
+1531,production_loss,production_record,40381,28.6% defective
+1532,machine_downtime,production_record,40467,26 minutes lost
+1533,production_loss,production_record,40535,12.9% defective
+1534,machine_downtime,production_record,40617,49 minutes lost
+1535,machine_downtime,production_record,40652,39 minutes lost
+1536,production_loss,production_record,40711,16.9% defective
+1537,machine_downtime,production_record,40741,39 minutes lost
+1538,machine_downtime,production_record,40761,21 minutes lost
+1539,production_loss,production_record,40789,29.7% defective
+1540,machine_downtime,production_record,40792,42 minutes lost
+1541,machine_downtime,production_record,40804,16 minutes lost
+1542,machine_downtime,production_record,40822,29 minutes lost
+1543,machine_downtime,production_record,40853,50 minutes lost
+1544,machine_downtime,production_record,40866,54 minutes lost
+1545,machine_downtime,production_record,40936,43 minutes lost
+1546,machine_downtime,production_record,40942,34 minutes lost
+1547,machine_downtime,production_record,40948,40 minutes lost
+1548,production_loss,production_record,41001,13.5% defective
+1549,machine_downtime,production_record,41032,37 minutes lost
+1550,machine_downtime,production_record,41036,35 minutes lost
+1551,machine_downtime,production_record,41038,39 minutes lost
+1552,machine_downtime,production_record,41051,53 minutes lost
+1553,machine_downtime,production_record,41071,36 minutes lost
+1554,machine_downtime,production_record,41115,53 minutes lost
+1555,machine_downtime,production_record,41117,38 minutes lost
+1556,production_loss,production_record,41139,29.6% defective
+1557,production_loss,production_record,41165,19.2% defective
+1558,machine_downtime,production_record,41176,15 minutes lost
+1559,machine_downtime,production_record,41194,51 minutes lost
+1560,machine_downtime,production_record,41211,53 minutes lost
+1561,machine_downtime,production_record,41275,37 minutes lost
+1562,machine_downtime,production_record,41299,22 minutes lost
+1563,machine_downtime,production_record,41313,41 minutes lost
+1564,machine_downtime,production_record,41341,46 minutes lost
+1565,machine_downtime,production_record,41389,45 minutes lost
+1566,machine_downtime,production_record,41414,32 minutes lost
+1567,production_loss,production_record,41462,14.2% defective
+1568,machine_downtime,production_record,41467,36 minutes lost
+1569,production_loss,production_record,41505,28.3% defective
+1570,machine_downtime,production_record,41563,53 minutes lost
+1571,machine_downtime,production_record,41579,29 minutes lost
+1572,production_loss,production_record,41606,22.9% defective
+1573,machine_downtime,production_record,41612,42 minutes lost
+1574,machine_downtime,production_record,41631,30 minutes lost
+1575,machine_downtime,production_record,41675,23 minutes lost
+1576,production_loss,production_record,41723,13.0% defective
+1577,production_loss,production_record,41784,29.2% defective
+1578,machine_downtime,production_record,41816,48 minutes lost
+1579,machine_downtime,production_record,41835,29 minutes lost
+1580,machine_downtime,production_record,41890,52 minutes lost
+1581,machine_downtime,production_record,41910,17 minutes lost
+1582,machine_downtime,production_record,41974,45 minutes lost
+1583,machine_downtime,production_record,42046,46 minutes lost
+1584,machine_downtime,production_record,42111,22 minutes lost
+1585,production_loss,production_record,42165,14.7% defective
+1586,machine_downtime,production_record,42173,32 minutes lost
+1587,production_loss,production_record,42180,20.1% defective
+1588,production_loss,production_record,42184,22.0% defective
+1589,production_loss,production_record,42193,19.9% defective
+1590,machine_downtime,production_record,42203,53 minutes lost
+1591,machine_downtime,production_record,42236,40 minutes lost
+1592,machine_downtime,production_record,42239,25 minutes lost
+1593,machine_downtime,production_record,42254,24 minutes lost
+1594,machine_downtime,production_record,42264,29 minutes lost
+1595,machine_downtime,production_record,42401,41 minutes lost
+1596,production_loss,production_record,42415,25.1% defective
+1597,machine_downtime,production_record,42431,40 minutes lost
+1598,production_loss,production_record,42437,24.0% defective
+1599,machine_downtime,production_record,42454,30 minutes lost
+1600,machine_downtime,production_record,42459,20 minutes lost
+1601,production_loss,production_record,42584,29.4% defective
+1602,machine_downtime,production_record,42691,54 minutes lost
+1603,production_loss,production_record,42697,28.7% defective
+1604,machine_downtime,production_record,42772,54 minutes lost
+1605,production_loss,production_record,42773,28.7% defective
+1606,machine_downtime,production_record,42801,53 minutes lost
+1607,machine_downtime,production_record,42814,23 minutes lost
+1608,production_loss,production_record,42824,25.8% defective
+1609,machine_downtime,production_record,42890,45 minutes lost
+1610,machine_downtime,production_record,42926,26 minutes lost
+1611,machine_downtime,production_record,42935,48 minutes lost
+1612,production_loss,production_record,42968,26.6% defective
+1613,machine_downtime,production_record,43066,23 minutes lost
+1614,production_loss,production_record,43069,17.4% defective
+1615,machine_downtime,production_record,43083,39 minutes lost
+1616,machine_downtime,production_record,43124,40 minutes lost
+1617,machine_downtime,production_record,43130,40 minutes lost
+1618,machine_downtime,production_record,43140,15 minutes lost
+1619,machine_downtime,production_record,43165,33 minutes lost
+1620,production_loss,production_record,43174,21.2% defective
+1621,production_loss,production_record,43197,26.7% defective
+1622,machine_downtime,production_record,43220,28 minutes lost
+1623,machine_downtime,production_record,43223,31 minutes lost
+1624,machine_downtime,production_record,43224,30 minutes lost
+1625,machine_downtime,production_record,43234,23 minutes lost
+1626,machine_downtime,production_record,43256,28 minutes lost
+1627,production_loss,production_record,43264,25.1% defective
+1628,production_loss,production_record,43311,18.8% defective
+1629,machine_downtime,production_record,43323,35 minutes lost
+1630,production_loss,production_record,43390,12.4% defective
+1631,machine_downtime,production_record,43391,36 minutes lost
+1632,production_loss,production_record,43397,17.2% defective
+1633,machine_downtime,production_record,43460,50 minutes lost
+1634,machine_downtime,production_record,43490,42 minutes lost
+1635,machine_downtime,production_record,43498,45 minutes lost
+1636,machine_downtime,production_record,43581,45 minutes lost
+1637,machine_downtime,production_record,43584,55 minutes lost
+1638,machine_downtime,production_record,43585,38 minutes lost
+1639,machine_downtime,production_record,43599,23 minutes lost
+1640,machine_downtime,production_record,43666,28 minutes lost
+1641,production_loss,production_record,43669,27.0% defective
+1642,machine_downtime,production_record,43802,20 minutes lost
+1643,production_loss,production_record,43865,24.0% defective
+1644,machine_downtime,production_record,43914,41 minutes lost
+1645,production_loss,production_record,43934,14.1% defective
+1646,production_loss,production_record,44050,15.3% defective
+1647,machine_downtime,production_record,44055,24 minutes lost
+1648,machine_downtime,production_record,44076,37 minutes lost
+1649,production_loss,production_record,44097,12.0% defective
+1650,machine_downtime,production_record,44111,23 minutes lost
+1651,machine_downtime,production_record,44116,51 minutes lost
+1652,machine_downtime,production_record,44119,36 minutes lost
+1653,production_loss,production_record,44179,20.6% defective
+1654,production_loss,production_record,44243,13.6% defective
+1655,machine_downtime,production_record,44296,35 minutes lost
+1656,production_loss,production_record,44326,13.4% defective
+1657,machine_downtime,production_record,44355,29 minutes lost
+1658,machine_downtime,production_record,44382,36 minutes lost
+1659,machine_downtime,production_record,44572,27 minutes lost
+1660,machine_downtime,production_record,44749,25 minutes lost
+1661,machine_downtime,production_record,44834,42 minutes lost
+1662,machine_downtime,production_record,44898,15 minutes lost
+1663,machine_downtime,production_record,44932,26 minutes lost
+1664,machine_downtime,production_record,44959,48 minutes lost
+1665,production_loss,production_record,44969,24.3% defective
+1666,machine_downtime,production_record,45065,29 minutes lost
+1667,machine_downtime,production_record,45079,52 minutes lost
+1668,production_loss,production_record,45097,23.1% defective
+1669,machine_downtime,production_record,45109,27 minutes lost
+1670,production_loss,production_record,45142,27.0% defective
+1671,machine_downtime,production_record,45168,17 minutes lost
+1672,machine_downtime,production_record,45193,31 minutes lost
+1673,machine_downtime,production_record,45219,38 minutes lost
+1674,machine_downtime,production_record,45236,21 minutes lost
+1675,machine_downtime,production_record,45241,33 minutes lost
+1676,machine_downtime,production_record,45275,22 minutes lost
+1677,production_loss,production_record,45337,24.0% defective
+1678,production_loss,production_record,45472,25.6% defective
+1679,production_loss,production_record,45476,18.5% defective
+1680,machine_downtime,production_record,45572,54 minutes lost
+1681,machine_downtime,production_record,45573,33 minutes lost
+1682,machine_downtime,production_record,45671,22 minutes lost
+1683,machine_downtime,production_record,45785,53 minutes lost
+1684,machine_downtime,production_record,45793,17 minutes lost
+1685,machine_downtime,production_record,45806,34 minutes lost
+1686,machine_downtime,production_record,45860,28 minutes lost
+1687,machine_downtime,production_record,45869,42 minutes lost
+1688,machine_downtime,production_record,45889,36 minutes lost
+1689,production_loss,production_record,45890,25.6% defective
+1690,production_loss,production_record,45892,13.4% defective
+1691,machine_downtime,production_record,45896,20 minutes lost
+1692,production_loss,production_record,45910,14.3% defective
+1693,production_loss,production_record,45930,20.4% defective
+1694,production_loss,production_record,45963,20.8% defective
+1695,production_loss,production_record,46001,23.5% defective
+1696,machine_downtime,production_record,46016,27 minutes lost
+1697,machine_downtime,production_record,46047,25 minutes lost
+1698,machine_downtime,production_record,46050,43 minutes lost
+1699,machine_downtime,production_record,46095,19 minutes lost
+1700,machine_downtime,production_record,46204,33 minutes lost
+1701,production_loss,production_record,46216,17.0% defective
+1702,machine_downtime,production_record,46219,16 minutes lost
+1703,machine_downtime,production_record,46239,43 minutes lost
+1704,machine_downtime,production_record,46261,42 minutes lost
+1705,machine_downtime,production_record,46278,32 minutes lost
+1706,production_loss,production_record,46339,20.4% defective
+1707,production_loss,production_record,46365,29.2% defective
+1708,machine_downtime,production_record,46387,20 minutes lost
+1709,machine_downtime,production_record,46423,22 minutes lost
+1710,machine_downtime,production_record,46489,25 minutes lost
+1711,production_loss,production_record,46598,20.6% defective
+1712,machine_downtime,production_record,46650,29 minutes lost
+1713,production_loss,production_record,46817,20.5% defective
+1714,production_loss,production_record,46885,15.2% defective
+1715,production_loss,production_record,46936,13.3% defective
+1716,machine_downtime,production_record,46941,31 minutes lost
+1717,machine_downtime,production_record,47001,36 minutes lost
+1718,machine_downtime,production_record,47054,34 minutes lost
+1719,machine_downtime,production_record,47092,31 minutes lost
+1720,machine_downtime,production_record,47131,42 minutes lost
+1721,machine_downtime,production_record,47214,38 minutes lost
+1722,machine_downtime,production_record,47231,50 minutes lost
+1723,machine_downtime,production_record,47348,55 minutes lost
+1724,machine_downtime,production_record,47420,22 minutes lost
+1725,machine_downtime,production_record,47436,39 minutes lost
+1726,machine_downtime,production_record,47483,33 minutes lost
+1727,machine_downtime,production_record,47485,29 minutes lost
+1728,machine_downtime,production_record,47520,32 minutes lost
+1729,machine_downtime,production_record,47573,46 minutes lost
+1730,machine_downtime,production_record,47596,39 minutes lost
+1731,machine_downtime,production_record,47615,22 minutes lost
+1732,production_loss,production_record,47618,13.3% defective
+1733,machine_downtime,production_record,47645,15 minutes lost
+1734,machine_downtime,production_record,47700,17 minutes lost
+1735,production_loss,production_record,47724,25.1% defective
+1736,machine_downtime,production_record,47737,28 minutes lost
+1737,production_loss,production_record,47750,24.1% defective
+1738,machine_downtime,production_record,47848,31 minutes lost
+1739,machine_downtime,production_record,47854,38 minutes lost
+1740,machine_downtime,production_record,47869,42 minutes lost
+1741,machine_downtime,production_record,47921,30 minutes lost
+1742,machine_downtime,production_record,47980,51 minutes lost
+1743,machine_downtime,production_record,47998,55 minutes lost
+1744,machine_downtime,production_record,48023,47 minutes lost
+1745,production_loss,production_record,48050,24.8% defective
+1746,machine_downtime,production_record,48086,37 minutes lost
+1747,production_loss,production_record,48086,28.2% defective
+1748,production_loss,production_record,48097,26.6% defective
+1749,production_loss,production_record,48103,27.5% defective
+1750,production_loss,production_record,48119,18.5% defective
+1751,machine_downtime,production_record,48149,46 minutes lost
+1752,machine_downtime,production_record,48212,16 minutes lost
+1753,production_loss,production_record,48275,14.1% defective
+1754,production_loss,production_record,48367,18.4% defective
+1755,machine_downtime,production_record,48385,25 minutes lost
+1756,machine_downtime,production_record,48453,37 minutes lost
+1757,machine_downtime,production_record,48512,31 minutes lost
+1758,machine_downtime,production_record,48527,51 minutes lost
+1759,machine_downtime,production_record,48539,20 minutes lost
+1760,machine_downtime,production_record,48572,26 minutes lost
+1761,machine_downtime,production_record,48662,47 minutes lost
+1762,production_loss,production_record,48677,14.7% defective
+1763,machine_downtime,production_record,48699,20 minutes lost
+1764,production_loss,production_record,48717,19.2% defective
+1765,production_loss,production_record,48727,21.1% defective
+1766,machine_downtime,production_record,48734,34 minutes lost
+1767,machine_downtime,production_record,48746,55 minutes lost
+1768,machine_downtime,production_record,48748,26 minutes lost
+1769,production_loss,production_record,48783,15.3% defective
+1770,machine_downtime,production_record,48802,36 minutes lost
+1771,machine_downtime,production_record,48820,39 minutes lost
+1772,machine_downtime,production_record,48838,51 minutes lost
+1773,machine_downtime,production_record,48846,55 minutes lost
+1774,machine_downtime,production_record,48865,52 minutes lost
+1775,machine_downtime,production_record,48875,34 minutes lost
+1776,machine_downtime,production_record,48878,36 minutes lost
+1777,production_loss,production_record,48900,29.7% defective
+1778,machine_downtime,production_record,48928,28 minutes lost
+1779,machine_downtime,production_record,48969,20 minutes lost
+1780,production_loss,production_record,48981,24.8% defective
+1781,machine_downtime,production_record,48997,19 minutes lost
+1782,machine_downtime,production_record,49030,21 minutes lost
+1783,machine_downtime,production_record,49050,15 minutes lost
+1784,machine_downtime,production_record,49078,18 minutes lost
+1785,production_loss,production_record,49085,21.3% defective
+1786,machine_downtime,production_record,49100,35 minutes lost
+1787,machine_downtime,production_record,49145,33 minutes lost
+1788,machine_downtime,production_record,49192,22 minutes lost
+1789,machine_downtime,production_record,49206,43 minutes lost
+1790,machine_downtime,production_record,49295,17 minutes lost
+1791,machine_downtime,production_record,49350,20 minutes lost
+1792,machine_downtime,production_record,49372,26 minutes lost
+1793,machine_downtime,production_record,49387,20 minutes lost
+1794,machine_downtime,production_record,49418,53 minutes lost
+1795,production_loss,production_record,49493,20.0% defective
+1796,machine_downtime,production_record,49623,24 minutes lost
+1797,machine_downtime,production_record,49672,44 minutes lost
+1798,machine_downtime,production_record,49677,33 minutes lost
+1799,production_loss,production_record,49770,13.8% defective
+1800,production_loss,production_record,49788,26.2% defective
+1801,production_loss,production_record,49795,29.5% defective
+1802,machine_downtime,production_record,49801,32 minutes lost
+1803,machine_downtime,production_record,49841,24 minutes lost
+1804,machine_downtime,production_record,49939,49 minutes lost
+1805,machine_downtime,production_record,50029,23 minutes lost
+1806,machine_downtime,production_record,50040,37 minutes lost
+1807,machine_downtime,production_record,50054,35 minutes lost
+1808,production_loss,production_record,50061,26.1% defective
+1809,machine_downtime,production_record,50067,37 minutes lost
+1810,machine_downtime,production_record,50094,44 minutes lost
+1811,production_loss,production_record,50110,17.9% defective
+1812,machine_downtime,production_record,50123,47 minutes lost
+1813,machine_downtime,production_record,50156,26 minutes lost
+1814,production_loss,production_record,50161,23.8% defective
+1815,production_loss,production_record,50241,24.2% defective
+1816,machine_downtime,production_record,50332,35 minutes lost
+1817,machine_downtime,production_record,50394,54 minutes lost
+1818,machine_downtime,production_record,50429,47 minutes lost
+1819,machine_downtime,production_record,50475,26 minutes lost
+1820,machine_downtime,production_record,50502,26 minutes lost
+1821,machine_downtime,production_record,50550,48 minutes lost
+1822,delayed_order,sales_order,5,shipped 5 days late
+1823,delayed_order,sales_order,8,shipped 1 days late
+1824,delayed_order,sales_order,14,shipped 1 days late
+1825,delayed_order,sales_order,82,shipped 4 days late
+1826,delayed_order,sales_order,84,shipped 4 days late
+1827,delayed_order,sales_order,85,shipped 7 days late
+1828,delayed_order,sales_order,91,shipped 10 days late
+1829,delayed_order,sales_order,102,shipped 3 days late
+1830,delayed_order,sales_order,106,shipped 4 days late
+1831,delayed_order,sales_order,109,shipped 1 days late
+1832,delayed_order,sales_order,145,shipped 6 days late
+1833,delayed_order,sales_order,147,shipped 7 days late
+1834,delayed_order,sales_order,164,shipped 3 days late
+1835,delayed_order,sales_order,168,shipped 3 days late
+1836,delayed_order,sales_order,176,shipped 4 days late
+1837,delayed_order,sales_order,195,shipped 5 days late
+1838,delayed_order,sales_order,210,shipped 2 days late
+1839,delayed_order,sales_order,214,shipped 4 days late
+1840,delayed_order,sales_order,215,shipped 1 days late
+1841,delayed_order,sales_order,257,shipped 4 days late
+1842,delayed_order,sales_order,267,shipped 3 days late
+1843,delayed_order,sales_order,272,shipped 5 days late
+1844,delayed_order,sales_order,296,shipped 1 days late
+1845,delayed_order,sales_order,329,shipped 14 days late
+1846,delayed_order,sales_order,334,shipped 3 days late
+1847,delayed_order,sales_order,362,shipped 3 days late
+1848,delayed_order,sales_order,405,shipped 3 days late
+1849,delayed_order,sales_order,452,shipped 7 days late
+1850,delayed_order,sales_order,473,shipped 1 days late
+1851,delayed_order,sales_order,475,shipped 10 days late
+1852,delayed_order,sales_order,477,shipped 9 days late
+1853,delayed_order,sales_order,478,shipped 3 days late
+1854,delayed_order,sales_order,513,shipped 17 days late
+1855,delayed_order,sales_order,527,shipped 8 days late
+1856,delayed_order,sales_order,530,shipped 15 days late
+1857,delayed_order,sales_order,554,shipped 9 days late
+1858,delayed_order,sales_order,557,shipped 5 days late
+1859,delayed_order,sales_order,562,shipped 9 days late
+1860,delayed_order,sales_order,565,shipped 10 days late
+1861,delayed_order,sales_order,571,shipped 8 days late
+1862,delayed_order,sales_order,572,shipped 7 days late
+1863,delayed_order,sales_order,591,shipped 7 days late
+1864,delayed_order,sales_order,628,shipped 5 days late
+1865,delayed_order,sales_order,637,shipped 5 days late
+1866,delayed_order,sales_order,639,shipped 2 days late
+1867,delayed_order,sales_order,655,shipped 5 days late
+1868,delayed_order,sales_order,659,shipped 7 days late
+1869,delayed_order,sales_order,676,shipped 3 days late
+1870,delayed_order,sales_order,677,shipped 10 days late
+1871,delayed_order,sales_order,678,shipped 4 days late
+1872,delayed_order,sales_order,680,shipped 8 days late
+1873,delayed_order,sales_order,734,shipped 3 days late
+1874,delayed_order,sales_order,743,shipped 1 days late
+1875,delayed_order,sales_order,824,shipped 4 days late
+1876,delayed_order,sales_order,830,shipped 4 days late
+1877,delayed_order,sales_order,839,shipped 1 days late
+1878,delayed_order,sales_order,840,shipped 18 days late
+1879,delayed_order,sales_order,843,shipped 3 days late
+1880,delayed_order,sales_order,847,shipped 1 days late
+1881,delayed_order,sales_order,859,shipped 3 days late
+1882,delayed_order,sales_order,863,shipped 1 days late
+1883,delayed_order,sales_order,865,shipped 6 days late
+1884,delayed_order,sales_order,869,shipped 13 days late
+1885,delayed_order,sales_order,874,shipped 3 days late
+1886,delayed_order,sales_order,878,shipped 7 days late
+1887,delayed_order,sales_order,894,shipped 3 days late
+1888,delayed_order,sales_order,926,shipped 4 days late
+1889,delayed_order,sales_order,937,shipped 7 days late
+1890,delayed_order,sales_order,965,shipped 21 days late
+1891,delayed_order,sales_order,985,shipped 6 days late
+1892,delayed_order,sales_order,1014,shipped 7 days late
+1893,delayed_order,sales_order,1041,shipped 2 days late
+1894,delayed_order,sales_order,1043,shipped 6 days late
+1895,delayed_order,sales_order,1045,shipped 16 days late
+1896,delayed_order,sales_order,1048,shipped 8 days late
+1897,delayed_order,sales_order,1060,shipped 3 days late
+1898,delayed_order,sales_order,1066,shipped 4 days late
+1899,delayed_order,sales_order,1069,shipped 2 days late
+1900,delayed_order,sales_order,1071,shipped 2 days late
+1901,delayed_order,sales_order,1072,shipped 5 days late
+1902,delayed_order,sales_order,1074,shipped 2 days late
+1903,delayed_order,sales_order,1145,shipped 6 days late
+1904,delayed_order,sales_order,1159,shipped 5 days late
+1905,delayed_order,sales_order,1164,shipped 4 days late
+1906,delayed_order,sales_order,1193,shipped 14 days late
+1907,delayed_order,sales_order,1197,shipped 6 days late
+1908,delayed_order,sales_order,1206,shipped 5 days late
+1909,delayed_order,sales_order,1209,shipped 2 days late
+1910,delayed_order,sales_order,1210,shipped 3 days late
+1911,delayed_order,sales_order,1220,shipped 3 days late
+1912,delayed_order,sales_order,1242,shipped 6 days late
+1913,delayed_order,sales_order,1245,shipped 2 days late
+1914,delayed_order,sales_order,1254,shipped 12 days late
+1915,delayed_order,sales_order,1258,shipped 12 days late
+1916,delayed_order,sales_order,1279,shipped 20 days late
+1917,delayed_order,sales_order,1281,shipped 15 days late
+1918,delayed_order,sales_order,1282,shipped 25 days late
+1919,delayed_order,sales_order,1283,shipped 21 days late
+1920,delayed_order,sales_order,1287,shipped 16 days late
+1921,delayed_order,sales_order,1295,shipped 3 days late
+1922,delayed_order,sales_order,1297,shipped 3 days late
+1923,delayed_order,sales_order,1301,shipped 2 days late
+1924,delayed_order,sales_order,1314,shipped 5 days late
+1925,delayed_order,sales_order,1317,shipped 8 days late
+1926,delayed_order,sales_order,1320,shipped 3 days late
+1927,delayed_order,sales_order,1323,shipped 3 days late
+1928,delayed_order,sales_order,1326,shipped 17 days late
+1929,delayed_order,sales_order,1350,shipped 1 days late
+1930,delayed_order,sales_order,1361,shipped 4 days late
+1931,delayed_order,sales_order,1365,shipped 5 days late
+1932,delayed_order,sales_order,1374,shipped 6 days late
+1933,delayed_order,sales_order,1377,shipped 16 days late
+1934,delayed_order,sales_order,1380,shipped 3 days late
+1935,delayed_order,sales_order,1401,shipped 3 days late
+1936,delayed_order,sales_order,1405,shipped 2 days late
+1937,delayed_order,sales_order,1406,shipped 16 days late
+1938,delayed_order,sales_order,1429,shipped 8 days late
+1939,delayed_order,sales_order,1430,shipped 20 days late
+1940,delayed_order,sales_order,1432,shipped 4 days late
+1941,delayed_order,sales_order,1444,shipped 2 days late
+1942,delayed_order,sales_order,1448,shipped 10 days late
+1943,delayed_order,sales_order,1454,shipped 11 days late
+1944,delayed_order,sales_order,1471,shipped 4 days late
+1945,delayed_order,sales_order,1496,shipped 1 days late
+1946,delayed_order,sales_order,1504,shipped 2 days late
+1947,delayed_order,sales_order,1515,shipped 8 days late
+1948,delayed_order,sales_order,1530,shipped 2 days late
+1949,delayed_order,sales_order,1545,shipped 10 days late
+1950,delayed_order,sales_order,1551,shipped 13 days late
+1951,delayed_order,sales_order,1562,shipped 13 days late
+1952,delayed_order,sales_order,1563,shipped 8 days late
+1953,delayed_order,sales_order,1575,shipped 17 days late
+1954,delayed_order,sales_order,1585,shipped 6 days late
+1955,delayed_order,sales_order,1594,shipped 3 days late
+1956,delayed_order,sales_order,1617,shipped 7 days late
+1957,delayed_order,sales_order,1665,shipped 11 days late
+1958,delayed_order,sales_order,1666,shipped 2 days late
+1959,delayed_order,sales_order,1697,shipped 3 days late
+1960,delayed_order,sales_order,1748,shipped 8 days late
+1961,delayed_order,sales_order,1751,shipped 7 days late
+1962,delayed_order,sales_order,1763,shipped 1 days late
+1963,delayed_order,sales_order,1782,shipped 5 days late
+1964,delayed_order,sales_order,1790,shipped 12 days late
+1965,delayed_order,sales_order,1791,shipped 2 days late
+1966,delayed_order,sales_order,1795,shipped 2 days late
+1967,delayed_order,sales_order,1798,shipped 1 days late
+1968,delayed_order,sales_order,1800,shipped 3 days late
+1969,delayed_order,sales_order,1806,shipped 3 days late
+1970,delayed_order,sales_order,1811,shipped 1 days late
+1971,delayed_order,sales_order,1828,shipped 4 days late
+1972,delayed_order,sales_order,1830,shipped 15 days late
+1973,delayed_order,sales_order,1835,shipped 2 days late
+1974,delayed_order,sales_order,1844,shipped 1 days late
+1975,delayed_order,sales_order,1855,shipped 5 days late
+1976,delayed_order,sales_order,1877,shipped 5 days late
+1977,delayed_order,sales_order,1886,shipped 7 days late
+1978,delayed_order,sales_order,1923,shipped 5 days late
+1979,unsupported_charge,invoice,1968,charge of 172.32 not on the order
+1980,invoice_quantity,invoice,1974,"billed 25539, accepted 24671"
+1981,invoice_price,invoice,1981,"billed at 0.0678, ordered at 0.0640"
+1982,duplicate_invoice,invoice,2002,repeats SI-10064
+1983,unsupported_charge,invoice,2005,charge of 184.72 not on the order
+1984,duplicate_invoice,invoice,2019,repeats SI-10080
+1985,unsupported_charge,invoice,2055,charge of 216.51 not on the order
+1986,duplicate_invoice,invoice,2080,repeats SI-10140
+1987,invoice_quantity,invoice,2140,"billed 3777, accepted 3201"
+1988,duplicate_invoice,invoice,2159,repeats SI-10218
+1989,invoice_quantity,invoice,2202,"billed 22079, accepted 19088"
+1990,duplicate_invoice,invoice,2216,repeats SI-10274
+1991,invoice_quantity,invoice,2218,"billed 2633833, accepted 2253336"
+1992,unsupported_charge,invoice,2219,charge of 111.87 not on the order
+1993,invoice_quantity,invoice,2222,"billed 2383, accepted 2104"
+1994,invoice_price,invoice,2226,"billed at 3.8816, ordered at 3.4221"
+1995,unsupported_charge,invoice,2257,charge of 250.93 not on the order
+1996,unsupported_charge,invoice,2302,charge of 325.45 not on the order
+1997,duplicate_invoice,invoice,2356,repeats SI-10413
+1998,invoice_quantity,invoice,2358,"billed 3686, accepted 3249"
+1999,invoice_price,invoice,2370,"billed at 0.0296, ordered at 0.0271"
+2000,invoice_quantity,invoice,2430,"billed 993, accepted 957"
+2001,invoice_quantity,invoice,2442,"billed 1383, accepted 1201"
+2002,invoice_quantity,invoice,2456,"billed 10982956, accepted 9460727"
+2003,invoice_price,invoice,2478,"billed at 6.2894, ordered at 5.7610"
+2004,invoice_quantity,invoice,2483,"billed 1814, accepted 1679"
+2005,invoice_price,invoice,2525,"billed at 5.6221, ordered at 5.0351"
+2006,unsupported_charge,invoice,2548,charge of 214.27 not on the order
+2007,invoice_quantity,invoice,2549,"billed 10798, accepted 9235"
+2008,invoice_quantity,invoice,2670,"billed 701, accepted 603"
+2009,duplicate_invoice,invoice,2686,repeats SI-10742
+2010,unsupported_charge,invoice,2709,charge of 81.15 not on the order
+2011,invoice_quantity,invoice,2716,"billed 4384, accepted 3734"
+2012,duplicate_invoice,invoice,2719,repeats SI-10774
+2013,invoice_quantity,invoice,2725,"billed 9032, accepted 8516"
+2014,unsupported_charge,invoice,2727,charge of 149.00 not on the order
+2015,invoice_quantity,invoice,2790,"billed 5521375, accepted 4854766"
+2016,unsupported_charge,invoice,2818,charge of 286.63 not on the order
+2017,invoice_price,invoice,2863,"billed at 0.0015, ordered at 0.0013"
+2018,invoice_quantity,invoice,2878,"billed 9883, accepted 9429"
+2019,invoice_quantity,invoice,2976,"billed 2418, accepted 2071"
+2020,invoice_price,invoice,3001,"billed at 0.0281, ordered at 0.0262"
+2021,invoice_quantity,invoice,3004,"billed 33856, accepted 31820"
+2022,invoice_quantity,invoice,3043,"billed 13781, accepted 12620"
+2023,invoice_quantity,invoice,3061,"billed 2604, accepted 2393"
+2024,duplicate_invoice,invoice,3067,repeats SI-11121
+2025,duplicate_invoice,invoice,3076,repeats SI-11129
+2026,duplicate_invoice,invoice,3096,repeats SI-11148
+2027,invoice_price,invoice,3098,"billed at 0.7273, ordered at 0.6509"
+2028,invoice_quantity,invoice,3114,"billed 2092, accepted 2029"
+2029,duplicate_invoice,invoice,3128,repeats SI-11179
+2030,invoice_quantity,invoice,3167,"billed 10768, accepted 9436"
+2031,invoice_quantity,invoice,3178,"billed 24931, accepted 20792"
+2032,duplicate_invoice,invoice,3194,repeats SI-11244
+2033,unsupported_charge,invoice,3198,charge of 337.17 not on the order
+2034,invoice_quantity,invoice,3212,"billed 6380, accepted 5997"
+2035,invoice_price,invoice,3234,"billed at 0.0374, ordered at 0.0332"
+2036,duplicate_invoice,invoice,3241,repeats SI-11290
+2037,invoice_quantity,invoice,3273,"billed 8422017, accepted 7988803"
+2038,invoice_quantity,invoice,3311,"billed 2454628, accepted 2357704"
+2039,invoice_quantity,invoice,3315,"billed 73810, accepted 61977"
+2040,unsupported_charge,invoice,3328,charge of 104.71 not on the order
+2041,invoice_quantity,invoice,3407,"billed 53101, accepted 45916"
+2042,invoice_price,invoice,3432,"billed at 4.8364, ordered at 4.3829"
+2043,duplicate_invoice,invoice,3450,repeats SI-11498
+2044,duplicate_invoice,invoice,3460,repeats SI-11507
+2045,unsupported_charge,invoice,3534,charge of 375.64 not on the order
+2046,duplicate_invoice,invoice,3536,repeats SI-11582
+2047,unsupported_charge,invoice,3572,charge of 253.01 not on the order
+2048,duplicate_invoice,invoice,3590,repeats SI-11635
+2049,invoice_quantity,invoice,3591,"billed 38404, accepted 32112"
+2050,duplicate_invoice,invoice,3646,repeats SI-11690
+2051,invoice_quantity,invoice,3657,"billed 1812, accepted 1528"
+2052,invoice_quantity,invoice,3697,"billed 1005, accepted 895"
+2053,invoice_price,invoice,3702,"billed at 5.6061, ordered at 5.1730"
+2054,invoice_quantity,invoice,3766,"billed 4406247, accepted 3697913"
+2055,invoice_quantity,invoice,3791,"billed 2083, accepted 1773"
+2056,duplicate_invoice,invoice,3793,repeats SI-11836
+2057,invoice_quantity,invoice,3802,"billed 1333, accepted 1240"
+2058,unsupported_charge,invoice,3812,charge of 361.18 not on the order
+2059,invoice_quantity,invoice,3882,"billed 3223, accepted 2702"
+2060,duplicate_invoice,invoice,3884,repeats SI-11926
+2061,invoice_price,invoice,3933,"billed at 6.0229, ordered at 5.2527"
+2062,invoice_quantity,invoice,3937,"billed 1091, accepted 923"
+2063,invoice_price,invoice,3939,"billed at 3.9591, ordered at 3.7572"
+2064,unsupported_charge,invoice,3940,charge of 233.70 not on the order
+2065,invoice_quantity,invoice,3956,"billed 7579, accepted 6920"
+2066,invoice_quantity,invoice,3960,"billed 1995399, accepted 1797844"
+2067,unsupported_charge,invoice,3995,charge of 54.23 not on the order
+2068,invoice_quantity,invoice,3997,"billed 5261251, accepted 5072529"
+2069,invoice_price,invoice,4001,"billed at 0.0289, ordered at 0.0275"
+2070,invoice_price,invoice,4014,"billed at 0.0478, ordered at 0.0428"
+2071,unsupported_charge,invoice,4015,charge of 123.06 not on the order
+2072,duplicate_invoice,invoice,4086,repeats SI-12127
+2073,unsupported_charge,invoice,4132,charge of 279.31 not on the order
+2074,duplicate_invoice,invoice,4139,repeats SI-12179
+2075,invoice_price,invoice,4144,"billed at 0.0017, ordered at 0.0014"
+2076,unsupported_charge,invoice,4158,charge of 346.55 not on the order
+2077,invoice_quantity,invoice,4172,"billed 3161, accepted 2767"
+2078,unsupported_charge,invoice,4212,charge of 95.19 not on the order
+2079,invoice_quantity,invoice,4226,"billed 4494464, accepted 3823372"
+2080,invoice_quantity,invoice,4228,"billed 9960, accepted 8608"
+2081,invoice_price,invoice,4263,"billed at 0.0317, ordered at 0.0275"
+2082,unsupported_charge,invoice,4304,charge of 314.04 not on the order
+2083,invoice_price,invoice,4312,"billed at 0.0280, ordered at 0.0266"
+2084,invoice_price,invoice,4328,"billed at 0.0490, ordered at 0.0436"
+2085,invoice_quantity,invoice,4338,"billed 783, accepted 687"
+2086,invoice_quantity,invoice,4340,"billed 747, accepted 644"
+2087,invoice_price,invoice,4366,"billed at 0.0636, ordered at 0.0581"
+2088,invoice_quantity,invoice,4370,"billed 1378, accepted 1309"
+2089,duplicate_invoice,invoice,4374,repeats SI-12413
+2090,invoice_quantity,invoice,4382,"billed 6846, accepted 6083"
+2091,invoice_quantity,invoice,4405,"billed 14712, accepted 13059"
+2092,invoice_quantity,invoice,4406,"billed 14712, accepted 13059"
+2093,duplicate_invoice,invoice,4406,repeats SI-12444
+2094,invoice_quantity,invoice,4409,"billed 8625875, accepted 7816644"
+2095,invoice_price,invoice,4411,"billed at 0.0509, ordered at 0.0480"
+2096,invoice_price,invoice,4424,"billed at 0.0834, ordered at 0.0736"
+2097,duplicate_invoice,invoice,4469,repeats SI-12506
+2098,duplicate_invoice,invoice,4484,repeats SI-12520
+2099,invoice_quantity,invoice,4511,"billed 27735, accepted 24364"
+2100,invoice_price,invoice,4523,"billed at 5.6767, ordered at 5.2147"
+2101,invoice_quantity,invoice,4547,"billed 1782, accepted 1687"
+2102,invoice_price,invoice,4564,"billed at 4.8206, ordered at 4.4220"
+2103,invoice_price,invoice,4582,"billed at 0.0431, ordered at 0.0375"
+2104,invoice_quantity,invoice,4601,"billed 5034302, accepted 4617665"
+2105,invoice_price,invoice,4612,"billed at 4.3179, ordered at 3.7661"
+2106,duplicate_invoice,invoice,4644,repeats SI-12679
+2107,duplicate_invoice,invoice,4652,repeats SI-12686
+2108,invoice_quantity,invoice,4657,"billed 8939, accepted 8531"
+2109,inventory_discrepancy,stock_count,3,"counted 3348.18, ledger 3741.36"
+2110,inventory_discrepancy,stock_count,58,"counted 1012.35, ledger 1191.65"
+2111,inventory_discrepancy,stock_count,63,"counted 6579.08, ledger 7681.57"
+2112,inventory_discrepancy,stock_count,89,"counted 2276.60, ledger 2162.59"
+2113,inventory_discrepancy,stock_count,103,"counted 44966.18, ledger 52012.10"
+2114,inventory_discrepancy,stock_count,124,"counted 4765.93, ledger 5175.14"
+2115,inventory_discrepancy,stock_count,138,"counted 675.88, ledger 589.11"
+2116,inventory_discrepancy,stock_count,165,"counted 4066464.64, ledger 3795493.64"
+2117,inventory_discrepancy,stock_count,199,"counted 1382.25, ledger 1515.60"
+2118,inventory_discrepancy,stock_count,206,"counted 723.69, ledger 828.65"
+2119,inventory_discrepancy,stock_count,215,"counted 15837.32, ledger 16966.93"
+2120,inventory_discrepancy,stock_count,221,"counted 5705.28, ledger 5894.43"
+2121,inventory_discrepancy,stock_count,239,"counted 3763770.72, ledger 4441196.81"
+2122,inventory_discrepancy,stock_count,254,"counted 826.06, ledger 953.66"
+2123,inventory_discrepancy,stock_count,261,"counted 283.24, ledger 334.57"
+2124,inventory_discrepancy,stock_count,296,"counted 53184.59, ledger 51498.99"
+2125,inventory_discrepancy,stock_count,306,"counted 478.46, ledger 555.18"
+2126,inventory_discrepancy,stock_count,322,"counted 4651.96, ledger 4404.78"
+2127,inventory_discrepancy,stock_count,323,"counted 1892.79, ledger 1642.52"
+2128,inventory_discrepancy,stock_count,342,"counted 60355.29, ledger 65906.25"
+2129,inventory_discrepancy,stock_count,356,"counted 61283.35, ledger 63689.82"
+2130,inventory_discrepancy,stock_count,358,"counted 2653.91, ledger 2437.27"
+2131,inventory_discrepancy,stock_count,361,"counted 492.93, ledger 469.26"
+2132,inventory_discrepancy,stock_count,370,"counted 368.43, ledger 399.91"
+2133,inventory_discrepancy,stock_count,378,"counted 486.84, ledger 444.05"
+2134,inventory_discrepancy,stock_count,383,"counted 222.23, ledger 239.12"
+2135,inventory_discrepancy,stock_count,388,"counted 1040.99, ledger 1114.79"
+2136,inventory_discrepancy,stock_count,393,"counted 12439.54, ledger 10964.90"
+2137,inventory_discrepancy,stock_count,401,"counted 8581.23, ledger 10460.71"
+2138,inventory_discrepancy,stock_count,406,"counted 1800.94, ledger 2174.13"
+2139,inventory_discrepancy,stock_count,423,"counted 7853.25, ledger 8111.09"
+2140,inventory_discrepancy,stock_count,426,"counted 4528.02, ledger 4068.07"
+2141,inventory_discrepancy,stock_count,478,"counted 1613.71, ledger 1886.50"
+2142,inventory_discrepancy,stock_count,497,"counted 894.41, ledger 987.62"
+2143,inventory_discrepancy,stock_count,500,"counted 10580.21, ledger 9397.47"
+2144,inventory_discrepancy,stock_count,513,"counted 2868.79, ledger 3139.56"
+2145,inventory_discrepancy,stock_count,514,"counted 9713.71, ledger 10564.71"
+2146,inventory_discrepancy,stock_count,556,"counted 708.83, ledger 735.40"
+2147,inventory_discrepancy,stock_count,575,"counted 12052.85, ledger 12445.16"
+2148,inventory_discrepancy,stock_count,577,"counted 1234.43, ledger 1414.86"
+2149,inventory_discrepancy,stock_count,579,"counted 95858.40, ledger 103198.07"
+2150,inventory_discrepancy,stock_count,621,"counted 1863.71, ledger 2236.26"
+2151,inventory_discrepancy,stock_count,634,"counted 1754.58, ledger 1838.98"
+2152,inventory_discrepancy,stock_count,636,"counted 33192.76, ledger 40278.75"
+2153,inventory_discrepancy,stock_count,637,"counted 2004.78, ledger 2305.68"
+2154,inventory_discrepancy,stock_count,648,"counted 8017.67, ledger 7002.86"
+2155,inventory_discrepancy,stock_count,652,"counted 10120361.29, ledger 11265608.07"
+2156,inventory_discrepancy,stock_count,655,"counted 9705.00, ledger 9350.59"
+2157,inventory_discrepancy,stock_count,664,"counted 561.01, ledger 603.89"
+2158,inventory_discrepancy,stock_count,679,"counted 4966.09, ledger 5414.84"
+2159,inventory_discrepancy,stock_count,691,"counted 2224411.40, ledger 2107567.42"
+2160,inventory_discrepancy,stock_count,701,"counted 16015.37, ledger 16721.67"
+2161,inventory_discrepancy,stock_count,705,"counted 11028607.82, ledger 10214474.75"
+2162,inventory_discrepancy,stock_count,716,"counted 38570.82, ledger 41053.51"
+2163,inventory_discrepancy,stock_count,746,"counted 2018.27, ledger 1790.55"
+2164,inventory_discrepancy,stock_count,751,"counted 6239777.04, ledger 5507734.96"
+2165,inventory_discrepancy,stock_count,756,"counted 103828.18, ledger 88981.12"
+2166,inventory_discrepancy,stock_count,773,"counted 66569.59, ledger 57790.19"
+2167,inventory_discrepancy,stock_count,786,"counted 491.84, ledger 574.56"
+2168,inventory_discrepancy,stock_count,788,"counted 1364.89, ledger 1232.76"
+2169,inventory_discrepancy,stock_count,798,"counted 4784.08, ledger 4642.35"
+2170,inventory_discrepancy,stock_count,817,"counted 3300.94, ledger 2903.15"
+2171,inventory_discrepancy,stock_count,826,"counted 1749.41, ledger 2102.83"
+2172,inventory_discrepancy,stock_count,838,"counted 1785.01, ledger 1649.12"
+2173,inventory_discrepancy,stock_count,851,"counted 606.49, ledger 726.58"
+2174,inventory_discrepancy,stock_count,854,"counted 2494.51, ledger 2394.84"
+2175,inventory_discrepancy,stock_count,868,"counted 1423.78, ledger 1493.76"
+2176,inventory_discrepancy,stock_count,882,"counted 18027.48, ledger 16782.11"
+2177,inventory_discrepancy,stock_count,887,"counted 14924.50, ledger 14250.77"
+2178,inventory_discrepancy,stock_count,926,"counted 749.06, ledger 781.70"
+2179,inventory_discrepancy,stock_count,936,"counted 72857.49, ledger 76975.62"
+2180,inventory_discrepancy,stock_count,960,"counted 3969.64, ledger 4562.62"
+2181,inventory_discrepancy,stock_count,974,"counted 4676.15, ledger 5450.53"
+2182,inventory_discrepancy,stock_count,1033,"counted 1385.30, ledger 1295.32"
+2183,inventory_discrepancy,stock_count,1056,"counted 80369.46, ledger 88051.73"
+2184,inventory_discrepancy,stock_count,1062,"counted 55888.76, ledger 59212.33"
+2185,inventory_discrepancy,stock_count,1069,"counted 81729.27, ledger 89192.65"
+2186,inventory_discrepancy,stock_count,1097,"counted 643.36, ledger 740.73"
+2187,inventory_discrepancy,stock_count,1109,"counted 4405.51, ledger 5111.88"
+2188,inventory_discrepancy,stock_count,1115,"counted 91868.40, ledger 81554.83"
+2189,inventory_discrepancy,stock_count,1130,"counted 32684.28, ledger 28704.12"
+2190,inventory_discrepancy,stock_count,1131,"counted 2428.85, ledger 2824.11"
+2191,inventory_discrepancy,stock_count,1150,"counted 2955.71, ledger 3576.64"
+2192,inventory_discrepancy,stock_count,1153,"counted 7980.49, ledger 8800.42"
+2193,inventory_discrepancy,stock_count,1177,"counted 3162.18, ledger 2779.81"
+2194,inventory_discrepancy,stock_count,1182,"counted 53351.31, ledger 61577.82"
+2195,inventory_discrepancy,stock_count,1199,"counted 12582414.18, ledger 11975307.64"
+2196,inventory_discrepancy,stock_count,1201,"counted 428.42, ledger 500.77"
+2197,inventory_discrepancy,stock_count,1206,"counted 1262.51, ledger 1432.85"
+2198,inventory_discrepancy,stock_count,1238,"counted 7540576.26, ledger 8404399.36"
+2199,inventory_discrepancy,stock_count,1261,"counted 2172.43, ledger 2508.64"
+2200,inventory_discrepancy,stock_count,1263,"counted 3874.99, ledger 4707.06"
+2201,inventory_discrepancy,stock_count,1268,"counted 757.94, ledger 794.04"
+2202,inventory_discrepancy,stock_count,1318,"counted 2073.73, ledger 2190.46"
+2203,inventory_discrepancy,stock_count,1326,"counted 1878.13, ledger 2282.10"
+2204,inventory_discrepancy,stock_count,1355,"counted 26070.58, ledger 25192.00"
+2205,inventory_discrepancy,stock_count,1361,"counted 12054.57, ledger 14648.55"
+2206,inventory_discrepancy,stock_count,1362,"counted 69930.69, ledger 77150.49"
+2207,inventory_discrepancy,stock_count,1401,"counted 6256.93, ledger 5395.36"
+2208,inventory_discrepancy,stock_count,1412,"counted 121337.09, ledger 115235.87"
+2209,inventory_discrepancy,stock_count,1417,"counted 2219.09, ledger 2292.71"
+2210,inventory_discrepancy,stock_count,1426,"counted 1537.75, ledger 1642.93"
+2211,inventory_discrepancy,stock_count,1462,"counted 7976.40, ledger 8971.69"
+2212,inventory_discrepancy,stock_count,1516,"counted 439.36, ledger 485.03"
+2213,inventory_discrepancy,stock_count,1519,"counted 4796.79, ledger 5480.28"
+2214,inventory_discrepancy,stock_count,1582,"counted 20627.81, ledger 23520.09"
+2215,inventory_discrepancy,stock_count,1587,"counted 1685.00, ledger 1559.34"
+2216,inventory_discrepancy,stock_count,1591,"counted 5120407.79, ledger 5479861.86"
+2217,inventory_discrepancy,stock_count,1616,"counted 77823.64, ledger 81613.27"
+2218,inventory_discrepancy,stock_count,1637,"counted 3532.81, ledger 3292.50"
+2219,missing_material_scan,inventory_movement,119,movement has no matching scan
+2220,missing_material_scan,inventory_movement,362,movement has no matching scan
+2221,missing_material_scan,inventory_movement,947,movement has no matching scan
+2222,missing_material_scan,inventory_movement,1245,movement has no matching scan
+2223,missing_material_scan,inventory_movement,2105,movement has no matching scan
+2224,missing_material_scan,inventory_movement,2897,movement has no matching scan
+2225,missing_material_scan,inventory_movement,3178,movement has no matching scan
+2226,missing_material_scan,inventory_movement,3789,movement has no matching scan
+2227,missing_material_scan,inventory_movement,5226,movement has no matching scan
+2228,missing_material_scan,inventory_movement,6000,movement has no matching scan
+2229,missing_material_scan,inventory_movement,6040,movement has no matching scan
+2230,missing_material_scan,inventory_movement,6173,movement has no matching scan
+2231,missing_material_scan,inventory_movement,6483,movement has no matching scan
+2232,missing_material_scan,inventory_movement,6819,movement has no matching scan
+2233,missing_material_scan,inventory_movement,6824,movement has no matching scan
+2234,missing_material_scan,inventory_movement,8320,movement has no matching scan
+2235,missing_material_scan,inventory_movement,8330,movement has no matching scan
+2236,missing_material_scan,inventory_movement,8606,movement has no matching scan
+2237,missing_material_scan,inventory_movement,8707,movement has no matching scan
+2238,missing_material_scan,inventory_movement,10063,movement has no matching scan
+2239,missing_material_scan,inventory_movement,10799,movement has no matching scan
+2240,missing_material_scan,inventory_movement,10938,movement has no matching scan
+2241,missing_material_scan,inventory_movement,11044,movement has no matching scan
+2242,missing_material_scan,inventory_movement,11410,movement has no matching scan
+2243,missing_material_scan,inventory_movement,11434,movement has no matching scan
+2244,missing_material_scan,inventory_movement,11470,movement has no matching scan
+2245,missing_material_scan,inventory_movement,12379,movement has no matching scan
+2246,missing_material_scan,inventory_movement,13028,movement has no matching scan
+2247,missing_material_scan,inventory_movement,13182,movement has no matching scan
+2248,missing_material_scan,inventory_movement,13435,movement has no matching scan
+2249,missing_material_scan,inventory_movement,13715,movement has no matching scan
+2250,missing_material_scan,inventory_movement,13853,movement has no matching scan
+2251,missing_material_scan,inventory_movement,13997,movement has no matching scan
+2252,missing_material_scan,inventory_movement,14779,movement has no matching scan
+2253,missing_material_scan,inventory_movement,14942,movement has no matching scan
+2254,missing_material_scan,inventory_movement,15074,movement has no matching scan
+2255,missing_material_scan,inventory_movement,15098,movement has no matching scan
+2256,missing_material_scan,inventory_movement,15635,movement has no matching scan
+2257,missing_material_scan,inventory_movement,16007,movement has no matching scan
+2258,missing_material_scan,inventory_movement,16366,movement has no matching scan
+2259,missing_material_scan,inventory_movement,16565,movement has no matching scan
+2260,missing_material_scan,inventory_movement,16896,movement has no matching scan
+2261,missing_material_scan,inventory_movement,16917,movement has no matching scan
+2262,missing_material_scan,inventory_movement,18444,movement has no matching scan
+2263,missing_material_scan,inventory_movement,18452,movement has no matching scan
+2264,missing_material_scan,inventory_movement,18590,movement has no matching scan
+2265,missing_material_scan,inventory_movement,18606,movement has no matching scan
+2266,missing_material_scan,inventory_movement,18763,movement has no matching scan
+2267,missing_material_scan,inventory_movement,19209,movement has no matching scan
+2268,missing_material_scan,inventory_movement,19235,movement has no matching scan
+2269,missing_material_scan,inventory_movement,19382,movement has no matching scan
+2270,missing_material_scan,inventory_movement,19621,movement has no matching scan
+2271,missing_material_scan,inventory_movement,19748,movement has no matching scan
+2272,missing_material_scan,inventory_movement,19886,movement has no matching scan
+2273,missing_material_scan,inventory_movement,20516,movement has no matching scan
+2274,missing_material_scan,inventory_movement,21000,movement has no matching scan
+2275,missing_material_scan,inventory_movement,21141,movement has no matching scan
+2276,missing_material_scan,inventory_movement,21782,movement has no matching scan
+2277,missing_material_scan,inventory_movement,22351,movement has no matching scan
+2278,missing_material_scan,inventory_movement,22480,movement has no matching scan
+2279,missing_material_scan,inventory_movement,22556,movement has no matching scan
+2280,missing_material_scan,inventory_movement,22684,movement has no matching scan
+2281,missing_material_scan,inventory_movement,22976,movement has no matching scan
+2282,missing_material_scan,inventory_movement,23821,movement has no matching scan
+2283,missing_material_scan,inventory_movement,23976,movement has no matching scan
+2284,missing_material_scan,inventory_movement,24241,movement has no matching scan
+2285,missing_material_scan,inventory_movement,24443,movement has no matching scan
+2286,missing_material_scan,inventory_movement,24551,movement has no matching scan
+2287,missing_material_scan,inventory_movement,24557,movement has no matching scan
+2288,missing_material_scan,inventory_movement,24839,movement has no matching scan
+2289,missing_material_scan,inventory_movement,25016,movement has no matching scan
+2290,missing_material_scan,inventory_movement,25512,movement has no matching scan
+2291,missing_material_scan,inventory_movement,25520,movement has no matching scan
+2292,missing_material_scan,inventory_movement,25900,movement has no matching scan
+2293,missing_material_scan,inventory_movement,26772,movement has no matching scan
+2294,missing_material_scan,inventory_movement,26790,movement has no matching scan
+2295,missing_material_scan,inventory_movement,26824,movement has no matching scan
+2296,missing_material_scan,inventory_movement,27271,movement has no matching scan
+2297,missing_material_scan,inventory_movement,27590,movement has no matching scan
+2298,missing_material_scan,inventory_movement,28314,movement has no matching scan
+2299,missing_material_scan,inventory_movement,28597,movement has no matching scan
+2300,missing_material_scan,inventory_movement,28756,movement has no matching scan
+2301,missing_material_scan,inventory_movement,29015,movement has no matching scan
+2302,missing_material_scan,inventory_movement,30066,movement has no matching scan
+2303,missing_material_scan,inventory_movement,30206,movement has no matching scan
+2304,missing_material_scan,inventory_movement,30212,movement has no matching scan
+2305,missing_material_scan,inventory_movement,30216,movement has no matching scan
+2306,missing_material_scan,inventory_movement,30342,movement has no matching scan
+2307,missing_material_scan,inventory_movement,30346,movement has no matching scan
+2308,missing_material_scan,inventory_movement,30393,movement has no matching scan
+2309,missing_material_scan,inventory_movement,30808,movement has no matching scan
+2310,missing_material_scan,inventory_movement,31778,movement has no matching scan
+2311,missing_material_scan,inventory_movement,32074,movement has no matching scan
+2312,missing_material_scan,inventory_movement,32604,movement has no matching scan
+2313,missing_material_scan,inventory_movement,32656,movement has no matching scan
+2314,missing_material_scan,inventory_movement,33367,movement has no matching scan
+2315,missing_material_scan,inventory_movement,33674,movement has no matching scan
+2316,missing_material_scan,inventory_movement,33804,movement has no matching scan
+2317,missing_material_scan,inventory_movement,34089,movement has no matching scan
+2318,missing_material_scan,inventory_movement,34485,movement has no matching scan
+2319,missing_material_scan,inventory_movement,35333,movement has no matching scan
+2320,missing_material_scan,inventory_movement,35730,movement has no matching scan
+2321,missing_material_scan,inventory_movement,36185,movement has no matching scan
+2322,missing_material_scan,inventory_movement,36845,movement has no matching scan
+2323,missing_material_scan,inventory_movement,37707,movement has no matching scan
+2324,missing_material_scan,inventory_movement,39034,movement has no matching scan
+2325,missing_material_scan,inventory_movement,39547,movement has no matching scan
+2326,missing_material_scan,inventory_movement,39589,movement has no matching scan
+2327,missing_material_scan,inventory_movement,39629,movement has no matching scan
+2328,missing_material_scan,inventory_movement,39631,movement has no matching scan
+2329,missing_material_scan,inventory_movement,39742,movement has no matching scan
+2330,missing_material_scan,inventory_movement,40458,movement has no matching scan
+2331,missing_material_scan,inventory_movement,40643,movement has no matching scan
+2332,missing_material_scan,inventory_movement,41164,movement has no matching scan
+2333,missing_material_scan,inventory_movement,41356,movement has no matching scan
+2334,missing_material_scan,inventory_movement,42905,movement has no matching scan
+2335,missing_material_scan,inventory_movement,43071,movement has no matching scan
+2336,missing_material_scan,inventory_movement,43182,movement has no matching scan
+2337,missing_material_scan,inventory_movement,44035,movement has no matching scan
+2338,missing_material_scan,inventory_movement,44627,movement has no matching scan
+2339,missing_material_scan,inventory_movement,45494,movement has no matching scan
+2340,missing_material_scan,inventory_movement,45624,movement has no matching scan
+2341,missing_material_scan,inventory_movement,45732,movement has no matching scan
+2342,missing_material_scan,inventory_movement,46065,movement has no matching scan
+2343,missing_material_scan,inventory_movement,47031,movement has no matching scan
+2344,missing_material_scan,inventory_movement,48759,movement has no matching scan
+2345,missing_material_scan,inventory_movement,48935,movement has no matching scan
+2346,missing_material_scan,inventory_movement,49728,movement has no matching scan
+2347,missing_material_scan,inventory_movement,49780,movement has no matching scan
+2348,missing_material_scan,inventory_movement,49863,movement has no matching scan
+2349,missing_material_scan,inventory_movement,50047,movement has no matching scan
+2350,missing_material_scan,inventory_movement,50094,movement has no matching scan
+2351,missing_material_scan,inventory_movement,50484,movement has no matching scan
+2352,missing_material_scan,inventory_movement,51029,movement has no matching scan
+2353,missing_material_scan,inventory_movement,52947,movement has no matching scan
+2354,missing_material_scan,inventory_movement,54581,movement has no matching scan
+2355,missing_material_scan,inventory_movement,54609,movement has no matching scan
+2356,missing_material_scan,inventory_movement,55165,movement has no matching scan
+2357,missing_material_scan,inventory_movement,56033,movement has no matching scan
+2358,missing_material_scan,inventory_movement,56257,movement has no matching scan
+2359,missing_material_scan,inventory_movement,56325,movement has no matching scan
+2360,missing_material_scan,inventory_movement,56582,movement has no matching scan
+2361,missing_material_scan,inventory_movement,56596,movement has no matching scan
+2362,missing_material_scan,inventory_movement,57788,movement has no matching scan
+2363,missing_material_scan,inventory_movement,57961,movement has no matching scan
+2364,missing_material_scan,inventory_movement,58086,movement has no matching scan
+2365,missing_material_scan,inventory_movement,58285,movement has no matching scan
+2366,missing_material_scan,inventory_movement,58535,movement has no matching scan
+2367,missing_material_scan,inventory_movement,58788,movement has no matching scan
+2368,missing_material_scan,inventory_movement,59022,movement has no matching scan
+2369,missing_material_scan,inventory_movement,59051,movement has no matching scan
+2370,missing_material_scan,inventory_movement,59076,movement has no matching scan
+2371,missing_material_scan,inventory_movement,59515,movement has no matching scan
+2372,missing_material_scan,inventory_movement,61492,movement has no matching scan
+2373,missing_material_scan,inventory_movement,62035,movement has no matching scan
+2374,missing_material_scan,inventory_movement,62051,movement has no matching scan
+2375,missing_material_scan,inventory_movement,62482,movement has no matching scan
+2376,missing_material_scan,inventory_movement,62797,movement has no matching scan
+2377,missing_material_scan,inventory_movement,62804,movement has no matching scan
+2378,missing_material_scan,inventory_movement,62821,movement has no matching scan
+2379,missing_material_scan,inventory_movement,63131,movement has no matching scan
+2380,missing_material_scan,inventory_movement,63167,movement has no matching scan
+2381,missing_material_scan,inventory_movement,63617,movement has no matching scan
+2382,missing_material_scan,inventory_movement,63926,movement has no matching scan
+2383,missing_material_scan,inventory_movement,64231,movement has no matching scan
+2384,missing_material_scan,inventory_movement,64239,movement has no matching scan
+2385,missing_material_scan,inventory_movement,64933,movement has no matching scan
+2386,missing_material_scan,inventory_movement,65076,movement has no matching scan
+2387,missing_material_scan,inventory_movement,65284,movement has no matching scan
+2388,missing_material_scan,inventory_movement,65789,movement has no matching scan
+2389,missing_material_scan,inventory_movement,66213,movement has no matching scan
+2390,missing_material_scan,inventory_movement,66239,movement has no matching scan
+2391,missing_material_scan,inventory_movement,66507,movement has no matching scan
+2392,missing_material_scan,inventory_movement,66653,movement has no matching scan
+2393,missing_material_scan,inventory_movement,66693,movement has no matching scan
+2394,missing_material_scan,inventory_movement,66834,movement has no matching scan
+2395,missing_material_scan,inventory_movement,67840,movement has no matching scan
+2396,missing_material_scan,inventory_movement,68207,movement has no matching scan
+2397,missing_material_scan,inventory_movement,68247,movement has no matching scan
+2398,missing_material_scan,inventory_movement,68848,movement has no matching scan
+2399,missing_material_scan,inventory_movement,69490,movement has no matching scan
+2400,missing_material_scan,inventory_movement,69647,movement has no matching scan
+2401,missing_material_scan,inventory_movement,69946,movement has no matching scan
+2402,missing_material_scan,inventory_movement,70097,movement has no matching scan
+2403,missing_material_scan,inventory_movement,70406,movement has no matching scan
+2404,missing_material_scan,inventory_movement,70669,movement has no matching scan
+2405,missing_material_scan,inventory_movement,70797,movement has no matching scan
+2406,missing_material_scan,inventory_movement,71687,movement has no matching scan
+2407,missing_material_scan,inventory_movement,71717,movement has no matching scan
+2408,missing_material_scan,inventory_movement,71930,movement has no matching scan
+2409,missing_material_scan,inventory_movement,72125,movement has no matching scan
+2410,missing_material_scan,inventory_movement,72401,movement has no matching scan
+2411,missing_material_scan,inventory_movement,72532,movement has no matching scan
+2412,missing_material_scan,inventory_movement,73255,movement has no matching scan
+2413,missing_material_scan,inventory_movement,73520,movement has no matching scan
+2414,missing_material_scan,inventory_movement,73534,movement has no matching scan
+2415,missing_material_scan,inventory_movement,73727,movement has no matching scan
+2416,missing_material_scan,inventory_movement,74289,movement has no matching scan
+2417,missing_material_scan,inventory_movement,75093,movement has no matching scan
+2418,missing_material_scan,inventory_movement,75235,movement has no matching scan
+2419,missing_material_scan,inventory_movement,75243,movement has no matching scan
+2420,missing_material_scan,inventory_movement,75678,movement has no matching scan
+2421,missing_material_scan,inventory_movement,75940,movement has no matching scan
+2422,missing_material_scan,inventory_movement,75994,movement has no matching scan
+2423,missing_material_scan,inventory_movement,76463,movement has no matching scan
+2424,missing_material_scan,inventory_movement,76863,movement has no matching scan
+2425,missing_material_scan,inventory_movement,76895,movement has no matching scan
+2426,missing_material_scan,inventory_movement,77751,movement has no matching scan
+2427,missing_material_scan,inventory_movement,77773,movement has no matching scan
+2428,missing_material_scan,inventory_movement,77779,movement has no matching scan
+2429,missing_material_scan,inventory_movement,78971,movement has no matching scan
+2430,missing_material_scan,inventory_movement,81465,movement has no matching scan
+2431,missing_material_scan,inventory_movement,83115,movement has no matching scan
+2432,missing_material_scan,inventory_movement,83407,movement has no matching scan
+2433,missing_material_scan,inventory_movement,83517,movement has no matching scan
+2434,missing_material_scan,inventory_movement,83726,movement has no matching scan
+2435,missing_material_scan,inventory_movement,83772,movement has no matching scan
+2436,missing_material_scan,inventory_movement,84161,movement has no matching scan
+2437,missing_material_scan,inventory_movement,84637,movement has no matching scan
+2438,missing_material_scan,inventory_movement,85454,movement has no matching scan
+2439,missing_material_scan,inventory_movement,85616,movement has no matching scan
+2440,missing_material_scan,inventory_movement,86060,movement has no matching scan
+2441,missing_material_scan,inventory_movement,87276,movement has no matching scan
+2442,missing_material_scan,inventory_movement,87296,movement has no matching scan
+2443,missing_material_scan,inventory_movement,88651,movement has no matching scan
+2444,missing_material_scan,inventory_movement,90186,movement has no matching scan
+2445,missing_material_scan,inventory_movement,90584,movement has no matching scan
+2446,missing_material_scan,inventory_movement,90791,movement has no matching scan
+2447,missing_material_scan,inventory_movement,91103,movement has no matching scan
+2448,missing_material_scan,inventory_movement,92080,movement has no matching scan
+2449,missing_material_scan,inventory_movement,92232,movement has no matching scan
+2450,device_failure,device_day,29,offline 243 minutes
+2451,transport_congestion,transport_day,5,mean 20.3 minutes
+2452,device_failure,device_day,48,offline 232 minutes
+2453,device_failure,device_day,114,offline 179 minutes
+2454,device_failure,device_day,120,offline 54 minutes
+2455,device_failure,device_day,147,offline 141 minutes
+2456,device_failure,device_day,202,offline 261 minutes
+2457,device_failure,device_day,239,offline 226 minutes
+2458,device_failure,device_day,305,offline 295 minutes
+2459,device_failure,device_day,307,offline 43 minutes
+2460,device_failure,device_day,406,offline 110 minutes
+2461,transport_congestion,transport_day,44,mean 26.3 minutes
+2462,device_failure,device_day,490,offline 247 minutes
+2463,device_failure,device_day,527,offline 109 minutes
+2464,device_failure,device_day,558,offline 104 minutes
+2465,device_failure,device_day,571,offline 162 minutes
+2466,device_failure,device_day,578,offline 281 minutes
+2467,device_failure,device_day,592,offline 45 minutes
+2468,transport_congestion,transport_day,65,mean 16.3 minutes
+2469,device_failure,device_day,859,offline 161 minutes
+2470,device_failure,device_day,911,offline 104 minutes
+2471,device_failure,device_day,923,offline 79 minutes
+2472,device_failure,device_day,936,offline 58 minutes
+2473,device_failure,device_day,946,offline 147 minutes
+2474,device_failure,device_day,976,offline 60 minutes
+2475,device_failure,device_day,1030,offline 168 minutes

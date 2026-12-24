@@ -1,0 +1,13 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Bill of Materials
+Style,ST-0030
+Description,Polo Shirt 0030
+
+Material,Description,Unit,Consumption,Wastage
+MAT-020,Cotton-poly fleece 020,KG,0.2565,5.00%
+MAT-059,Sewing thread 059,M,210.0000,3.00%
+MAT-035,Woven label 035,PCS,1.0000,2.00%
+MAT-050,Polybag 050,PCS,1.0000,1.00%
+MAT-058,Export carton 058,CTN,0.0250,1.00%
+MAT-046,Button 046,PCS,3.0000,2.00%
+Consumption is per finished piece.

@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-11086
+Supplier,Norvane Textiles 49
+Your PO,SPO-11086
+Invoice Date,2025-07-23
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,2480,4.4671,11078.41
+Invoice Total: 11078.41

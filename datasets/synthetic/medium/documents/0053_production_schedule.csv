@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Production Schedule
+Line,LINE-05
+
+Order,Start,Finish
+PO-1452,2025-04-08,2025-04-09
+PO-1523,2025-04-09,2025-04-14
+PO-1541,2025-04-14,2025-04-16
+PO-1515,2025-04-16,2025-04-22
+PO-1555,2025-04-22,2025-04-24
+Dates are working days.

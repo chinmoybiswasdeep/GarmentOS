@@ -1,0 +1,11 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Commercial Invoice
+Invoice Number,SI-10054
+Supplier,Norvane Packaging 33
+Your PO,SPO-10054
+Invoice Date,2024-08-30
+Currency,USD
+
+Description,Quantity,Unit Price,Amount
+Material supply,1912,5.1768,9898.04
+Invoice Total: 9898.04

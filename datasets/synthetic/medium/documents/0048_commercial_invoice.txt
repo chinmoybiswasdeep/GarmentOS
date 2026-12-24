@@ -1,0 +1,14 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+COMMERCIAL INVOICE
+
+Invoice Number: SI-10505
+Supplier: Norvane Mills 01
+Your PO: SPO-10505
+Invoice Date: 2025-02-01
+Currency: USD
+
+Description | Quantity | Unit Price | Amount
+Material supply | 2282 | 4.3415 | 9907.30
+
+Invoice Total: 9907.30

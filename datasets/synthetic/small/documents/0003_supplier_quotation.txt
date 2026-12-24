@@ -1,0 +1,12 @@
+SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction
+
+SUPPLIER QUOTATION
+
+Supplier: Winmere Trims 15
+Valid Until: 2027-04-08
+Currency: USD
+
+Material | Description | Unit | Unit Price | MOQ | Lead Time (days)
+MAT-020 | Sewing thread 020 | M | 0.0011 | 500 | 9
+
+Prices exclude local taxes.

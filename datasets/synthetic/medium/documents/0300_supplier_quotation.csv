@@ -1,0 +1,9 @@
+"SYNTHETIC DEMONSTRATION DATA - no real company, person or transaction"
+Supplier Quotation
+Supplier,Velmora Trims 40
+Valid Until,2027-01-25
+Currency,USD
+
+Material,Description,Unit,Unit Price,MOQ,Lead Time (days)
+MAT-058,Export carton 058,CTN,1.0355,100,17
+Prices exclude local taxes.
