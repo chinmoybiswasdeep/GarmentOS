@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from garmentos_shared.events import InventoryUpdated
+from garmentos_contracts.events import InventoryUpdated
 from sqlalchemy import func, select, text
 
 from ..context import Context
@@ -108,7 +108,7 @@ def post(
         ref_type=ref_type,
         ref_id=ref_id,
         reason=reason,
-        source_system="textileflow",
+        source_system=ctx.source,
         idempotency_key=key,
         created_by=ctx.user.id,
         occurred_at=datetime.now(UTC),
@@ -181,6 +181,14 @@ def propose_adjustment(
 ) -> StockAdjustment:
     if quantity == 0:
         raise DomainError("bad_quantity", "The adjustment cannot be zero")
+    if location == Location.QUARANTINE:
+        # Stock leaves quarantine only by a disposition that someone with quality rights approves; an
+        # adjustment there, paired with one in RAW, would get round that (audit F6).
+        raise DomainError(
+            "use_disposition",
+            "Quarantined stock is changed by a disposition (release, return or write-off) under Inventory, "
+            "Quarantine, not by an adjustment",
+        )
     row = StockAdjustment(
         factory_id=ctx.factory_id,
         material_id=material.id,

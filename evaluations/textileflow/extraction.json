@@ -1,0 +1,44 @@
+{
+  "evaluated_at_utc": "2026-12-23T00:37:34+00:00",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106
+  ],
+  "documents": 990,
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "document_type_identified": {
+    "right": 990,
+    "of": 990
+  },
+  "purchase_orders": {
+    "All purchase orders": {
+      "documents": 180,
+      "fields": 3525,
+      "exact_fields": 3504,
+      "normalised_fields": 3524,
+      "documents_all_fields_right": 159,
+      "median_ms": 13
+    },
+    "Digital (PDF, XLSX, CSV, TXT)": {
+      "documents": 154,
+      "fields": 3019,
+      "exact_fields": 3019,
+      "normalised_fields": 3019,
+      "documents_all_fields_right": 154,
+      "median_ms": 10
+    },
+    "PNG scan (OCR)": {
+      "documents": 26,
+      "fields": 506,
+      "exact_fields": 485,
+      "normalised_fields": 505,
+      "documents_all_fields_right": 5,
+      "median_ms": 3429
+    }
+  },
+  "documents_with_errors": 21
+}

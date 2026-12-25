@@ -1,0 +1,465 @@
+{
+ "evaluated_at_utc": "2026-12-23T03:09:44+00:00",
+ "workflow": "invoice_dispute_draft v1",
+ "provider": "127.0.0.1:8090",
+ "model_weights": "mlx-community/Qwen3-4B-Instruct-2507-4bit@50d42775 (if served by `make llm`)",
+ "platform": "macOS-26.6-arm64-arm-64bit",
+ "summary": {
+  "runs": 20,
+  "reached_approval": 19,
+  "first_draft_passed": 19,
+  "needed_retry_and_passed": 0,
+  "failed": 1,
+  "by_issue": {
+   "PRICE_ABOVE_ORDER": "5 of 5",
+   "QUANTITY_OVER_RECEIPT": "5 of 5",
+   "DUPLICATE_INVOICE": "5 of 5",
+   "UNSUPPORTED_CHARGE": "4 of 5"
+  },
+  "check_problem_kinds": {
+   "These numbers are not in the records or the policy": 2
+  },
+  "latency_ms_p50": 8791.5,
+  "latency_ms_p95": 12738,
+  "tokens_mean": 1192
+ },
+ "runs": [
+  {
+   "issue": "PRICE_ABOVE_ORDER",
+   "all_issues": [
+    "PRICE_ABOVE_ORDER"
+   ],
+   "match_id": 11,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 8467,
+   "tokens": 1152,
+   "reviewer_note": "The invoiced unit price of 0.0678 is 5.9% above the ordered price of 0.0640, exceeding the 0.5% tolerance allowed for rounding. According to policy fin-2, any price difference above 0.5% is a discrepancy and must be resolved with a written price amendment signed by procurement. The amount at risk is $91.17, and the invoice does not meet the matching criteria for payment as stated in policy fin-1.",
+   "supplier_letter": "Dear Brixel Trims 35,\n\nRegarding your invoice SI-10044 dated 2024-08-12 for purchase order SPO-10044, we note a discrepancy in the unit price. The ordered unit price for material MAT-055 was 0.0640 USD, but the invoiced unit price is 0.0678 USD, resulting in a 5.9% increase and a price difference of $91.17. As per our policy, any price variance above 0.5% is considered a discrepancy and requires a written price amendment signed by procurement. Please issue a credit note or a corrected invoice to reflect the ordered unit price of 0.0640 USD for the received quantity of 23,994 units. We request this correction to proceed with the matching and approval process.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-2",
+    "fin-6",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "PRICE_ABOVE_ORDER",
+   "all_issues": [
+    "PRICE_ABOVE_ORDER"
+   ],
+   "match_id": 263,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 7361,
+   "tokens": 1125,
+   "reviewer_note": "The invoiced unit price of 3.8816 is 13.4% above the ordered unit price of 3.4221, exceeding the 0.5% tolerance allowed under policy. This constitutes a price discrepancy and is not acceptable unless a written price amendment is provided by procurement. The amount at risk is $360.24, which must be addressed before payment.",
+   "supplier_letter": "Dear Calder Fabrics 37,\n\nRegarding your invoice SI-10284 dated 2024-10-29 for purchase order SPO-10284, we note a discrepancy in the unit price for material MAT-012. The ordered unit price was 3.4221 USD, but the invoiced unit price is 3.8816 USD, resulting in a 13.4% increase and a price difference of $360.25. As per our policy, any price variance above 0.5% is considered a discrepancy and requires a written price amendment signed by procurement. We request that you issue a credit note for the difference of $360.25 or provide a corrected invoice reflecting the agreed purchase order price. Please send this by 30 days from the date of this letter.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-2",
+    "fin-6",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "PRICE_ABOVE_ORDER",
+   "all_issues": [
+    "PRICE_ABOVE_ORDER"
+   ],
+   "match_id": 451,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 7499,
+   "tokens": 1131,
+   "reviewer_note": "The invoiced unit price of 0.0296 is 9.2% above the ordered price of 0.0271, exceeding the 0.5% tolerance for price variance. According to policy fin-2, any price difference above 0.5% is a discrepancy and must be resolved with a written price amendment signed by procurement. The amount at risk is $91.79, and the invoice does not meet the matching criteria for payment as stated in policy fin-1.",
+   "supplier_letter": "Dear Tarnlow Trims 23,\n\nWe are writing to inform you of a discrepancy regarding Invoice SI-10427, linked to Purchase Order SPO-10427. The invoiced unit price of $0.0296 for material MAT-035 is 9.2% above the ordered price of $0.0271, which exceeds the 0.5% tolerance allowed under our policy. This results in a price difference of $91.79, which is not acceptable without a written price amendment signed by procurement.\n\nPlease issue a credit note for the difference of $91.79 or provide a corrected invoice reflecting the ordered unit price of $0.0271. We will require this documentation before processing payment.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-2",
+    "fin-6",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "PRICE_ABOVE_ORDER",
+   "all_issues": [
+    "PRICE_ABOVE_ORDER"
+   ],
+   "match_id": 526,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 7321,
+   "tokens": 1128,
+   "reviewer_note": "The invoiced unit price of 6.2894 is 9.2% above the ordered unit price of 5.761, exceeding the 0.5% tolerance allowed under policy. This constitutes a price discrepancy and is not acceptable unless supported by a written price amendment signed by procurement. The amount at risk is $3,814.52, which must be addressed before payment.",
+   "supplier_letter": "Dear Calder Fabrics 37,\n\nRegarding your invoice SI-10535 dated 2025-01-22 for purchase order SPO-10535, we note a discrepancy in the unit price for material MAT-003. The ordered unit price was 5.761, but the invoiced unit price is 6.2894, resulting in a 9.2% increase and a price difference of $3,814.52. As per our policy, any price variance above 0.5% is considered a discrepancy and requires a written price amendment signed by procurement. Please issue a credit note or a corrected invoice reflecting the ordered unit price of 5.761 for the received quantity of 7,219 units. We look forward to your response within 30 days.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-2",
+    "fin-6",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "PRICE_ABOVE_ORDER",
+   "all_issues": [
+    "PRICE_ABOVE_ORDER"
+   ],
+   "match_id": 632,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 7311,
+   "tokens": 1134,
+   "reviewer_note": "The invoiced unit price of 5.6221 is 11.7% above the ordered unit price of 5.0351, exceeding the 0.5% tolerance allowed under policy. According to policy fin-2, any price difference above 0.5% is a discrepancy and must be resolved with a written price amendment signed by procurement. The amount at risk is $2,459.53, and the invoice is currently marked as discrepant.",
+   "supplier_letter": "Dear Norvane Textiles 17,\n\nWe are writing regarding your invoice SI-10582 dated 2025-02-24 for purchase order SPO-10582. The invoiced unit price of $5.6221 for material MAT-002 is 11.7% above the ordered unit price of $5.0351, which exceeds the 0.5% tolerance allowed under our matching policy. This results in a price difference of $2,459.53, which is not acceptable without a written price amendment signed by procurement.\n\nPlease issue a credit note for the difference or provide a corrected invoice with the correct unit price. We request this action within 30 days.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-2",
+    "fin-6",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "QUANTITY_OVER_RECEIPT",
+   "all_issues": [
+    "QUANTITY_OVER_RECEIPT",
+    "QUANTITY_OVER_ORDER"
+   ],
+   "match_id": 37,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 7365,
+   "tokens": 1214,
+   "reviewer_note": "The invoice bills 25,539 units of MAT-048, but only 24,671 units were accepted at receiving, and the order called for 24,718 units. Policy fin-3 states that payment is only for the accepted quantity and a credit note must be issued for the difference. The invoice also exceeds the ordered quantity, which is a discrepancy under policy fin-1 requiring alignment with both purchase order and receiving documentation.",
+   "supplier_letter": "Dear Tarnlow Textiles 39,\n\nThis letter concerns invoice SI-10037, dated 2024-08-22, for purchase order SPO-10037. The invoiced quantity of 25,539 units for material MAT-048 exceeds both the ordered quantity of 24,718 and the accepted quantity of 24,671 as recorded on GRN-20037. According to our policy, payment is only for the quantity accepted at receiving. We therefore request that you issue a credit note for the difference of $51.39 (25,539 \u2013 24,671) to reconcile the invoice. Please send the credit note to finance for processing.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-3",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "QUANTITY_OVER_RECEIPT",
+   "all_issues": [
+    "QUANTITY_OVER_RECEIPT",
+    "QUANTITY_OVER_ORDER"
+   ],
+   "match_id": 222,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 6870,
+   "tokens": 1182,
+   "reviewer_note": "The invoice bills 3,777 units of material MAT-016, but only 3,201 units were accepted at receiving and 3,208 were ordered. This exceeds both the received and ordered quantities. According to policy, finance pays only for the accepted quantity and requires a credit note for the difference. The invoice does not match the purchase order or goods received note in quantity.",
+   "supplier_letter": "Dear Ashbury Mills 26,\n\nThis letter concerns Invoice SI-10200, dated 2024-10-15, for Purchase Order SPO-10200. The invoice states a quantity of 3,777 units of material MAT-016, but only 3,201 units were accepted at receiving, and the order called for 3,208 units. As per our policy, invoices must match the quantity received and ordered. We have identified a discrepancy in quantity and request that you issue a credit note for the difference of $2,304.92 to reflect the accepted quantity. Please send the credit note to finance for processing.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-3",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "QUANTITY_OVER_RECEIPT",
+   "all_issues": [
+    "QUANTITY_OVER_RECEIPT",
+    "QUANTITY_OVER_ORDER"
+   ],
+   "match_id": 242,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 8130,
+   "tokens": 1227,
+   "reviewer_note": "The invoice bills 2,633,833 units of material MAT-059, but only 2,253,336 units were accepted at receiving, and only 2,292,663 units were ordered. Policy fin-3 states that payment is only for the accepted quantity and a credit note must be issued for the difference. The invoice exceeds both the received and ordered quantities, creating a discrepancy that requires a credit note for the overbilled amount of $456.60.",
+   "supplier_letter": "Dear Brixel Mills 03,\n\nThis letter concerns invoice SI-10276, dated 2024-10-21, for purchase order SPO-10276. The invoiced quantity of 2,633,833 units of material MAT-059 exceeds both the accepted quantity of 2,253,336 units and the ordered quantity of 2,292,663 units. According to our policy, payment is only for the quantity accepted at receiving. We request that you issue a credit note for the difference of $456.60 to reconcile the invoice. Please send the credit note to finance at your earliest convenience.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-3",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "QUANTITY_OVER_RECEIPT",
+   "all_issues": [
+    "QUANTITY_OVER_RECEIPT",
+    "QUANTITY_OVER_ORDER"
+   ],
+   "match_id": 269,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 8193,
+   "tokens": 1197,
+   "reviewer_note": "The invoice bills 22,079 units of MAT-043, but only 19,088 units were accepted at receiving, and only 19,204 units were ordered. According to policy, payment is only for the accepted quantity, and any excess must be credited. The invoice exceeds both the order and receipt quantities, which is a violation of the matching policy.",
+   "supplier_letter": "Dear Velmora Trims 40, \n\nThis letter concerns Invoice SI-10261, dated 2024-10-31, for Purchase Order SPO-10261. The invoice bills 22,079 units of MAT-043, but only 19,088 units were accepted at receiving, and the ordered quantity was 19,204 units. As per our policy, invoices must match the received and ordered quantities. We have identified a discrepancy in quantity and request that you issue a credit note for the difference of $85.24 (22,079 \u2013 19,088) to reflect the accepted quantity. Please send the credit note to finance for processing. \n\nBest regards, \nFinance Team",
+   "citations": [
+    "fin-3",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "QUANTITY_OVER_RECEIPT",
+   "all_issues": [
+    "QUANTITY_OVER_RECEIPT",
+    "QUANTITY_OVER_ORDER"
+   ],
+   "match_id": 279,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 8656,
+   "tokens": 1189,
+   "reviewer_note": "The invoice bills 2,383 units of MAT-004, but only 2,104 units were accepted at receiving and 2,127 were ordered. This exceeds both the received and ordered quantities. Policy fin-3 states that payment is only for the accepted quantity and a credit note must be issued for the difference.",
+   "supplier_letter": "Dear Norvane Textiles 17,\n\nThis letter concerns invoice SI-10280, dated 2024-11-02, for purchase order SPO-10280. The invoice bills 2,383 units of material MAT-004, but only 2,104 units were accepted at receiving (GRN-20280), and the ordered quantity was 2,127 units. As per our policy, payment is only for the quantity accepted, and the excess amount of $1,124.23 must be adjusted. We request that you issue a credit note for the difference of $1,124.23 to reflect the correct quantity received. Please send the credit note to finance at your earliest convenience.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-3",
+    "fin-1"
+   ]
+  },
+  {
+   "issue": "DUPLICATE_INVOICE",
+   "all_issues": [
+    "DUPLICATE_INVOICE"
+   ],
+   "match_id": 69,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 9886,
+   "tokens": 1088,
+   "reviewer_note": "The invoice is a duplicate as a second invoice with the same number SI-10080 was already received on 2024-08-25. Policy fin-4 states that a duplicate invoice is never paid. The invoiced quantity (12,549) matches the accepted quantity (12,549), so no payment is due for quantity discrepancy. However, the duplicate nature of the invoice means the invoice is not valid for payment, and the supplier must provide a credit note for the duplicate invoice.",
+   "supplier_letter": "Dear Winmere Fabrics 47,\n\nRegarding invoice SI-10080 dated 2024-08-30 for purchase order SPO-10080, we note that a duplicate invoice with the same number was previously received on 2024-08-25. The quantity invoiced (12,549) matches the accepted quantity (12,549), so no quantity discrepancy exists. However, as per policy, a duplicate invoice is not paid. We request that you issue a credit note for the duplicate invoice amount of $648.78 to resolve this discrepancy.\n\nPlease send the credit note to finance at your earliest convenience.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-4",
+    "fin-3",
+    "fin-6"
+   ]
+  },
+  {
+   "issue": "DUPLICATE_INVOICE",
+   "all_issues": [
+    "DUPLICATE_INVOICE"
+   ],
+   "match_id": 153,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 10409,
+   "tokens": 1090,
+   "reviewer_note": "The invoice SI-10064 is a duplicate as a second invoice with the same number was already received on 2024-09-11. Policy fin-4 states that a duplicate invoice is never paid. The invoiced quantity (2379) matches the accepted quantity (2379), so no payment is due for quantity discrepancies. However, the duplicate nature of the invoice means the amount at risk of $11,509.84 is not payable.",
+   "supplier_letter": "Dear Quillon Mills 41,\n\nRegarding invoice SI-10064 dated 2024-09-26 for purchase order SPO-10064, we note that a duplicate invoice with the same number was previously received on 2024-09-11. According to our records, only one invoice per number is valid for payment. The quantity invoiced (2379) matches the accepted quantity (2379), so no quantity discrepancy exists. However, due to the duplicate invoice, we cannot proceed with payment. We request that you issue a credit note for the full amount of $11,509.84 to resolve this duplicate and prevent future payment processing.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-4",
+    "fin-3",
+    "fin-6"
+   ]
+  },
+  {
+   "issue": "DUPLICATE_INVOICE",
+   "all_issues": [
+    "DUPLICATE_INVOICE"
+   ],
+   "match_id": 157,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 11369,
+   "tokens": 1114,
+   "reviewer_note": "The invoice SI-10140 is a duplicate as a second invoice with the same number was already received on 2024-09-10. Policy fin-4 states that a duplicate invoice is never paid. The invoiced quantity (2.762E+4) matches the accepted quantity (2.762E+4), so no quantity discrepancy exists. However, the duplicate nature of the invoice means the amount at risk of $922.51 will not be paid.",
+   "supplier_letter": "Dear Tarnlow Textiles 39,\n\nRegarding invoice SI-10140 dated 2024-09-27 and purchase order SPO-10140, we note that a duplicate invoice with the same number was previously received on 2024-09-10. According to our records, only one invoice per number is valid for payment. The quantity invoiced (2.762E+4) matches the accepted quantity (2.762E+4), so there is no quantity or price discrepancy. However, due to the duplicate invoice, we cannot proceed with payment. We request that you issue a credit note for the amount of $922.51 to resolve this issue.\n\nPlease send the credit note to finance at your earliest convenience.\n\nSincerely,\nFinance Team",
+   "citations": [
+    "fin-4",
+    "fin-3",
+    "fin-6"
+   ]
+  },
+  {
+   "issue": "DUPLICATE_INVOICE",
+   "all_issues": [
+    "DUPLICATE_INVOICE"
+   ],
+   "match_id": 266,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 11424,
+   "tokens": 1085,
+   "reviewer_note": "The invoice is a duplicate as a second invoice with the same number SI-10218 was already received on 2024-10-11. Policy fin-4 states that a duplicate invoice is never paid. The invoiced quantity (12,173) matches the accepted quantity (12,173), so no payment is due for quantity discrepancies. However, the duplicate nature of the invoice means the invoice must not be paid, and the supplier must provide a credit note for the duplicate.",
+   "supplier_letter": "Dear Brixel Mills 03,\n\nRegarding invoice SI-10218 dated 2024-10-31 for purchase order SPO-10218, we note that a duplicate invoice with the same number was previously received on 2024-10-11. The quantity invoiced (12,173) matches the accepted quantity (12,173), so no quantity discrepancy exists. However, as per policy, a duplicate invoice is not paid. We request that you issue a credit note for the amount of $592.83 to resolve the duplicate invoice.\n\nPlease send the credit note to finance at your earliest convenience.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-4",
+    "fin-3",
+    "fin-6"
+   ]
+  },
+  {
+   "issue": "DUPLICATE_INVOICE",
+   "all_issues": [
+    "DUPLICATE_INVOICE"
+   ],
+   "match_id": 299,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 12738,
+   "tokens": 1149,
+   "reviewer_note": "The invoice SI-10274 is a duplicate as a second invoice with the same number was already received on 2024-11-02. Policy fin-4 states that a duplicate invoice is never paid. The invoiced quantity (40,045) exceeds the accepted quantity (40,045) \u2014 though the values match, the policy fin-3 requires payment only for accepted quantity and a credit note for any difference. The match status is discrepancy, and the supplier must provide a credit note for the difference in quantity if any, though in this case, the quantities are equal and the issue is duplication.",
+   "supplier_letter": "Dear Ostrava Textiles 20,\n\nWe are writing to inform you of a discrepancy regarding Invoice SI-10274, Purchase Order SPO-10274. The invoice quantity of 40,045 units for material MAT-057 matches the accepted quantity of 40,045 units as recorded in GRN-20274. However, this invoice is a duplicate, as a previous invoice with the same number (SI-10274) was received on 2024-11-02. According to our policy, only one invoice per number is paid. We therefore request that you issue a credit note for the full amount of $1,745.96 to reflect the duplicate invoice and prevent payment. Please send this credit note to our accounts payable team at your earliest convenience.\n\nBest regards,\nFinance Department",
+   "citations": [
+    "fin-4",
+    "fin-3",
+    "fin-6"
+   ]
+  },
+  {
+   "issue": "UNSUPPORTED_CHARGE",
+   "all_issues": [
+    "UNSUPPORTED_CHARGE"
+   ],
+   "match_id": 10,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 9547,
+   "tokens": 1090,
+   "reviewer_note": "The invoice includes a 'Handling surcharge' of 172.32 USD, which is not on the purchase order SPO-10031. According to policy fin-5, handling charges not on the purchase order are unsupported unless procurement has written approval. The invoiced amount exceeds the expected value of only ordered materials, and the surcharge is not authorized under the procurement policy.",
+   "supplier_letter": "Dear Winmere Fabrics 15,\n\nRegarding invoice SI-10031 dated 2024-08-12 for purchase order SPO-10031, we note a discrepancy: the invoice includes a handling surcharge of 172.32 USD, which is not listed on the purchase order. As per our policy, any charge not on the purchase order must be supported by written procurement approval. We request that you issue a credit note for 172.32 USD to reflect only the ordered material, MAT-042, in quantity 36,468, as received. Please send this credit note or a corrected invoice without the unsupported charge.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-5",
+    "fin-6"
+   ]
+  },
+  {
+   "issue": "UNSUPPORTED_CHARGE",
+   "all_issues": [
+    "UNSUPPORTED_CHARGE"
+   ],
+   "match_id": 118,
+   "status": "FAILED",
+   "model_calls": 2,
+   "check_problems": [
+    [
+     "These numbers are not in the records or the policy: ['1810']. Copy figures exactly."
+    ],
+    [
+     "These numbers are not in the records or the policy: ['1810']. Copy figures exactly."
+    ]
+   ],
+   "error": "The draft did not pass the checks after a retry",
+   "latency_ms": 18549,
+   "tokens": 2234,
+   "reviewer_note": null,
+   "supplier_letter": null,
+   "citations": []
+  },
+  {
+   "issue": "UNSUPPORTED_CHARGE",
+   "all_issues": [
+    "UNSUPPORTED_CHARGE"
+   ],
+   "match_id": 120,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 8927,
+   "tokens": 1072,
+   "reviewer_note": "The invoice includes a 'Handling surcharge' of 216.51 USD, which is not on the purchase order SPO-10116. According to policy fin-5, handling charges not on the purchase order are unsupported unless procurement has written approval. The invoice has been marked as discrepant and should not be paid without further approval.",
+   "supplier_letter": "Dear Norvane Mills 01,\n\nRegarding invoice SI-10116 dated 2024-09-13 for purchase order SPO-10116, we note that the invoice includes a handling surcharge of 216.51 USD. This charge is not listed on the purchase order and therefore does not meet the requirement under our policy that all charges must be on the purchase order. Please issue a credit note for the amount of 216.51 USD to reflect the unsupported charge, or provide a corrected invoice with only the materials ordered (MAT-028, quantity 895). We request this correction to resolve the discrepancy.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-5",
+    "fin-6"
+   ]
+  },
+  {
+   "issue": "UNSUPPORTED_CHARGE",
+   "all_issues": [
+    "UNSUPPORTED_CHARGE"
+   ],
+   "match_id": 305,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 11462,
+   "tokens": 1140,
+   "reviewer_note": "The invoice includes a 'Handling surcharge' of 250.93 USD, which is not on the purchase order SPO-10315. According to policy fin-5, handling charges not on the purchase order are unsupported unless procurement has written approval. The invoice also shows a quantity of 1098 for material MAT-051, which is less than the ordered 1105 units, creating a discrepancy in quantity. Policy fin-6 requires that disputed invoices be formally communicated to the supplier with the issue and expected amount.",
+   "supplier_letter": "Dear Supplier,\n\nRegarding invoice SI-10315 dated 2024-11-09 for purchase order SPO-10315, we note a discrepancy. The invoice lists a 'Handling surcharge' of 250.93 USD, which is not on the purchase order. The expected charge is only for the ordered material MAT-051, with a quantity of 1105 units. The received quantity was 1098 units, as per GRN-20315. We request that you issue a credit note for the handling surcharge of 250.93 USD or provide a corrected invoice with only the material supply charge for 1098 units of MAT-051, as per the purchase order and receipt.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-5",
+    "fin-6"
+   ]
+  },
+  {
+   "issue": "UNSUPPORTED_CHARGE",
+   "all_issues": [
+    "UNSUPPORTED_CHARGE"
+   ],
+   "match_id": 330,
+   "status": "AWAITING_APPROVAL",
+   "model_calls": 1,
+   "check_problems": [
+    []
+   ],
+   "error": null,
+   "latency_ms": 9865,
+   "tokens": 1102,
+   "reviewer_note": "The invoice includes a 'Handling surcharge' of 111.87 USD, which is not on the purchase order SPO-10277. According to policy fin-5, handling or similar charges must be agreed in writing before shipment and are not supported unless explicitly approved. The invoice has a discrepancy in the charge and should only include materials ordered as per the purchase order. The amount at risk is 111.87 USD.",
+   "supplier_letter": "Dear Drayton Mills 30,\n\nWe are writing to inform you of a discrepancy regarding Invoice SI-10277, dated 2024-11-17, for Purchase Order SPO-10277. The invoice includes a handling surcharge of 111.87 USD, which is not listed on the purchase order. As per our policy, any freight, testing, or handling charges not on the purchase order are unsupported. We request that you issue a credit note for 111.87 USD to reflect only the materials ordered (962 units of MAT-001) and remove the unsupported handling charge. Please send the corrected invoice or a credit note to resolve this discrepancy.\n\nBest regards,\nFinance Team",
+   "citations": [
+    "fin-5",
+    "fin-6"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[project]
+name = "garmentos-demo-data"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["reportlab", "openpyxl", "pillow", "numpy", "opencv-python"]
+[project.scripts]
+garmentos-demo-data = "garmentos_demo_data.cli:main"
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["garmentos_demo_data"]

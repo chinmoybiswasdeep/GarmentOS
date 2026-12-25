@@ -1,0 +1,12 @@
+[project]
+name = "garmentos-integration"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["garmentos-contracts", "sqlalchemy>=2", "httpx"]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["garmentos_integration"]
+[tool.uv.sources]
+garmentos-contracts = { workspace = true }

@@ -7,9 +7,11 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Any
 
+from pgvector.sqlalchemy import VECTOR
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
+    Computed,
     DateTime,
     ForeignKey,
     Index,
@@ -20,7 +22,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 Money = Numeric(16, 4)
@@ -71,6 +73,16 @@ class MovementType(StrEnum):
     SHIP = "SHIP"
     TRANSFER = "TRANSFER"  # paired: one location out, another in
     ADJUST = "ADJUST"
+    RETURN = "RETURN"  # out of quarantine, back to the supplier
+    SCRAP = "SCRAP"  # out of quarantine, written off
+
+
+class Disposition(StrEnum):
+    """What may happen to quarantined material, each only after a second person approves."""
+
+    RELEASE = "RELEASE"  # back to the raw store, usable again
+    RETURN = "RETURN"  # sent back to the supplier
+    WRITE_OFF = "WRITE_OFF"  # destroyed or unusable
 
 
 class DocStatus(StrEnum):
@@ -128,6 +140,8 @@ class Factory(Base):
     business_date: Mapped[date | None]
     labour_cost_per_minute_usd: Mapped[Decimal] = mapped_column(Money)
     overhead_rate: Mapped[Decimal] = mapped_column(Numeric(6, 4))
+    # IANA zone used to display times. Storage is always UTC.
+    timezone: Mapped[str] = mapped_column(server_default="Asia/Dhaka")
 
 
 class Scoped:
@@ -329,6 +343,8 @@ class SupplierPO(Scoped, Base):
     currency: Mapped[str] = mapped_column(String(3))
     order_date: Mapped[date]
     expected_date: Mapped[date]
+    # Set when the order came from an approved requisition. GarmentOS never sends it; a person does.
+    requisition_id: Mapped[int | None] = mapped_column(ForeignKey("purchase_requisition.id"))
 
 
 class SupplierPOLine(Base):
@@ -341,10 +357,17 @@ class SupplierPOLine(Base):
 
 
 class GoodsReceipt(Scoped, Base):
+    """Material received against a supplier order line. It waits in quarantine until inspected."""
+
     __tablename__ = "goods_receipt"
     __table_args__ = (
         UniqueConstraint("factory_id", "grn_no"),
-        CheckConstraint("qty_received = qty_accepted + qty_rejected", name="quantities"),
+        CheckConstraint(
+            "(inspection_status = 'DONE' AND qty_received = qty_accepted + qty_rejected) OR "
+            "(inspection_status = 'PENDING' AND qty_accepted = 0 AND qty_rejected = 0)",
+            name="quantities",
+        ),
+        CheckConstraint("inspection_status IN ('PENDING', 'DONE')", name="inspection_status"),
     )
     id: Mapped[int] = mapped_column(primary_key=True)
     grn_no: Mapped[str]
@@ -354,6 +377,41 @@ class GoodsReceipt(Scoped, Base):
     qty_received: Mapped[Decimal] = mapped_column(Qty)
     qty_accepted: Mapped[Decimal] = mapped_column(Qty)
     qty_rejected: Mapped[Decimal] = mapped_column(Qty)
+    inspection_status: Mapped[str] = mapped_column(String(8), default="DONE", server_default="DONE")
+    received_by: Mapped[int | None] = mapped_column(ForeignKey("app_user.id"))
+    inspected_by: Mapped[int | None] = mapped_column(ForeignKey("app_user.id"))
+    inspected_at: Mapped[datetime | None]
+    inspection_note: Mapped[str | None] = mapped_column(Text)
+
+
+class PurchaseRequisition(Scoped, Base):
+    """A proposal to buy material from one supplier, with the ranking it was chosen from.
+
+    Approval creates an internal supplier order. Nothing is sent to the supplier by GarmentOS."""
+
+    __tablename__ = "purchase_requisition"
+    __table_args__ = (
+        UniqueConstraint("factory_id", "req_no"),
+        CheckConstraint("quantity > 0", name="quantity"),
+        CheckConstraint("status IN ('PENDING', 'APPROVED', 'REJECTED', 'CHANGES_REQUESTED')", name="status"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    req_no: Mapped[str] = mapped_column(String(20))
+    material_id: Mapped[int] = mapped_column(ForeignKey("material.id"), index=True)
+    quantity: Mapped[Decimal] = mapped_column(Qty)
+    needed_by: Mapped[date]
+    supplier_id: Mapped[int] = mapped_column(ForeignKey("supplier.id"))
+    quotation_id: Mapped[int] = mapped_column(ForeignKey("supplier_quotation.id"))
+    unit_price: Mapped[Decimal] = mapped_column(Money)
+    currency: Mapped[str] = mapped_column(String(3))
+    weights: Mapped[dict[str, Any]]
+    ranking: Mapped[list[Any]]  # the ranked options as the requester saw them
+    reason: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20), default="PENDING")
+    version: Mapped[int] = mapped_column(default=1)
+    requested_by: Mapped[int] = mapped_column(ForeignKey("app_user.id"))
+    requested_at: Mapped[datetime]
+    correlation_id: Mapped[str] = mapped_column(String(64))
 
 
 class Invoice(Scoped, Base):
@@ -376,6 +434,27 @@ class Invoice(Scoped, Base):
     issue_date: Mapped[date]
     due_date: Mapped[date]
     total: Mapped[Decimal] = mapped_column(Money)
+
+
+class InvoiceMatch(Scoped, Base):
+    """The latest three-way match of a supplier invoice, and a finance reviewer's decision on it."""
+
+    __tablename__ = "invoice_match"
+    __table_args__ = (
+        CheckConstraint("status IN ('MATCHED', 'DISCREPANCY')", name="status"),
+        CheckConstraint("review IS NULL OR review IN ('ACCEPTED', 'DISPUTED')", name="review"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    invoice_id: Mapped[int] = mapped_column(ForeignKey("invoice.id"), unique=True)
+    status: Mapped[str] = mapped_column(String(16), index=True)
+    issues: Mapped[dict[str, Any]]  # {"items": [issue, ...]}
+    amount_at_risk: Mapped[Decimal] = mapped_column(Money)
+    rules_version: Mapped[str]
+    checked_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    review: Mapped[str | None] = mapped_column(String(16))
+    review_comment: Mapped[str | None] = mapped_column(Text)
+    reviewed_by: Mapped[int | None] = mapped_column(ForeignKey("app_user.id"))
+    reviewed_at: Mapped[datetime | None]
 
 
 class InvoiceLine(Base):
@@ -407,6 +486,34 @@ class ProductionLine(Scoped, Base):
     name: Mapped[str]
     operators: Mapped[int]
     hours_per_day: Mapped[int]
+    # Product categories the line can sew; empty means every category.
+    capabilities: Mapped[list[Any] | None]
+
+
+class ProductionSchedule(Scoped, Base):
+    """A proposed production plan: the inputs it was built from, three methods' results, and its state.
+
+    Approval binds to `version`; release refuses if any order changed after the plan was made."""
+
+    __tablename__ = "production_schedule"
+    __table_args__ = (
+        UniqueConstraint("factory_id", "schedule_no"),
+        CheckConstraint("status IN ('PENDING', 'APPROVED', 'REJECTED', 'RELEASED', 'STALE')", name="status"),
+        CheckConstraint("method IN ('CP_SAT', 'FIFO', 'EDD')", name="method"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    schedule_no: Mapped[str] = mapped_column(String(20))
+    method: Mapped[str] = mapped_column(String(8))  # the plan proposed for release
+    status: Mapped[str] = mapped_column(String(10), default="PENDING")
+    starts_on: Mapped[date]
+    params: Mapped[dict[str, Any]]
+    inputs: Mapped[dict[str, Any]]  # orders with their versions, lines, downtime, release times
+    results: Mapped[dict[str, Any]]  # per method: status, metrics, violations, runtime, assignments
+    version: Mapped[int] = mapped_column(default=1)
+    created_by: Mapped[int] = mapped_column(ForeignKey("app_user.id"))
+    created_at: Mapped[datetime]
+    released_by: Mapped[int | None] = mapped_column(ForeignKey("app_user.id"))
+    released_at: Mapped[datetime | None]
 
 
 class ProductionRecord(Scoped, Base):
@@ -492,6 +599,29 @@ class StockAdjustment(Scoped, Base):
     version: Mapped[int] = mapped_column(default=1)
     posted: Mapped[bool] = mapped_column(default=False)
     requested_by: Mapped[int] = mapped_column(ForeignKey("app_user.id"))
+
+
+class QuarantineDisposition(Scoped, Base):
+    """A request to take material out of quarantine. It reaches the ledger only when approved."""
+
+    __tablename__ = "quarantine_disposition"
+    __table_args__ = (
+        CheckConstraint(_in("action", Disposition), name="action"),
+        CheckConstraint("quantity > 0", name="positive"),
+        CheckConstraint("action <> 'RETURN' OR supplier_id IS NOT NULL", name="return_has_supplier"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    material_id: Mapped[int] = mapped_column(ForeignKey("material.id"))
+    action: Mapped[str] = mapped_column(String(16))
+    quantity: Mapped[Decimal] = mapped_column(Qty)
+    supplier_id: Mapped[int | None] = mapped_column(ForeignKey("supplier.id"))
+    reason: Mapped[str] = mapped_column(Text)
+    # Which evidence led here, e.g. "inspection:46" or "batch:RB-1". Free text; shown to the reviewer.
+    evidence: Mapped[str | None] = mapped_column(String(200))
+    version: Mapped[int] = mapped_column(default=1)
+    posted: Mapped[bool] = mapped_column(default=False)
+    requested_by: Mapped[int] = mapped_column(ForeignKey("app_user.id"))
+    requested_at: Mapped[datetime]
 
 
 class Document(Scoped, Base):
@@ -599,3 +729,217 @@ class OutboxEvent(Scoped, Base):
     envelope: Mapped[dict[str, Any]]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     published_at: Mapped[datetime | None]
+    attempts: Mapped[int] = mapped_column(default=0, server_default="0")
+    last_attempt_at: Mapped[datetime | None]
+    last_error: Mapped[str | None] = mapped_column(Text)
+    dead_at: Mapped[datetime | None]  # given up after repeated failures; needs a person
+
+
+class InboxEvent(Base):
+    """Every event received from another application, by id, so a repeat is applied once at most."""
+
+    __tablename__ = "inbox_event"
+    event_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    factory_id: Mapped[int] = mapped_column(ForeignKey("factory.id"))
+    event_type: Mapped[str] = mapped_column(String(80))
+    producer: Mapped[str] = mapped_column(String(40))
+    outcome: Mapped[str] = mapped_column(String(20))
+    received_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    correlation_id: Mapped[str | None] = mapped_column(String(64), index=True)
+    repeats: Mapped[int] = mapped_column(default=0, server_default="0")
+
+
+class FloorBatch(Scoped, Base):
+    """A batch on the floor as FactoryTrack's events describe it. FactoryTrack owns it; this is a copy.
+
+    Not stock: quantities here are what FactoryTrack registered, and nothing posts them to the ledger."""
+
+    __tablename__ = "floor_batch"
+    __table_args__ = (UniqueConstraint("factory_id", "batch_code"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    batch_code: Mapped[str] = mapped_column(String(40))
+    order_ref: Mapped[str | None] = mapped_column(String(60), index=True)
+    description: Mapped[str | None] = mapped_column(String(200))
+    quantity: Mapped[Decimal | None] = mapped_column(Qty)
+    uom: Mapped[str | None] = mapped_column(String(10))
+    station: Mapped[str] = mapped_column(String(40))
+    last_moved_at: Mapped[datetime]
+    status: Mapped[str] = mapped_column(String(20), default="AVAILABLE")
+    hold_inspection_id: Mapped[int | None]
+    hold_changed_at: Mapped[
+        datetime | None
+    ]  # when FactoryTrack last held or released it; older events are stale
+    hold_reason: Mapped[str | None] = mapped_column(String(500))  # why a person released it
+    # The batch number a goods receipt carries for this material: the batch's own code, or, for a part split
+    # from a received roll, that roll's. None when merged from batches of several receipts.
+    received_as: Mapped[str | None] = mapped_column(String(40))
+    # The ledger movement of an earlier hold that already moved this material to quarantine: inherited by a
+    # part split from a held roll, or merged only from held parts, so the material is held once.
+    quarantined_by: Mapped[str | None] = mapped_column(String(80))
+    updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), onupdate=func.now())
+
+
+class QualityResult(Scoped, Base):
+    """A VisionQC inspection as its events describe it: the model's recommendation, then a person's decision."""
+
+    __tablename__ = "quality_result"
+    __table_args__ = (UniqueConstraint("factory_id", "inspection_id"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    inspection_id: Mapped[int]
+    batch_ref: Mapped[str | None] = mapped_column(String(60), index=True)
+    order_ref: Mapped[str | None] = mapped_column(String(60), index=True)
+    station_code: Mapped[str | None] = mapped_column(String(40))
+    status: Mapped[str | None] = mapped_column(String(20))
+    decision: Mapped[str | None] = mapped_column(String(20))
+    score: Mapped[float | None]
+    model_version: Mapped[str] = mapped_column(String(60))
+    inspected_at: Mapped[datetime | None]
+    disposition: Mapped[str | None] = mapped_column(String(30))
+    reviewed_at: Mapped[datetime | None]
+
+
+class FloorObservation(Scoped, Base):
+    """TextileFlow's decision on one movement that FactoryTrack observed. One row per event, never edited.
+
+    POSTED: this row wrote a ledger movement (`ledger_movement_id`). NO_EFFECT: valid, and the ledger needs
+    no new movement (`ledger_ref` names the record that books it, if any). REJECTED: not posted (`reason`)."""
+
+    __tablename__ = "floor_observation"
+    __table_args__ = (
+        UniqueConstraint("factory_id", "event_id"),
+        CheckConstraint("decision IN ('POSTED', 'NO_EFFECT', 'REJECTED')", name="decision"),
+        CheckConstraint("decision <> 'POSTED' OR ledger_movement_id IS NOT NULL", name="posted_has_movement"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    event_id: Mapped[str] = mapped_column(String(36))
+    event_type: Mapped[str] = mapped_column(String(40))
+    movement_id: Mapped[int | None] = mapped_column(BigInteger)  # FactoryTrack's id for the observation
+    lineage_id: Mapped[int | None] = mapped_column(BigInteger)  # or for its split, merge or consumption
+    batch_code: Mapped[str] = mapped_column(String(40), index=True)
+    material_ref: Mapped[str | None] = mapped_column(String(60))
+    order_ref: Mapped[str | None] = mapped_column(String(60))
+    from_station: Mapped[str | None] = mapped_column(String(40))
+    to_station: Mapped[str] = mapped_column(String(40))
+    observed_at: Mapped[datetime]
+    decision: Mapped[str] = mapped_column(String(10))
+    reason: Mapped[str] = mapped_column(Text)
+    ledger_ref: Mapped[str | None] = mapped_column(String(60))
+    ledger_movement_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("inventory_movement.id"))
+    decided_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+EMBED_DIM = 384  # bge-small-en-v1.5
+
+
+class KnowledgeDocument(Scoped, Base):
+    """One version of a handbook or policy. Only the current version of each key is searched."""
+
+    __tablename__ = "knowledge_document"
+    __table_args__ = (UniqueConstraint("factory_id", "key", "version"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str]
+    title: Mapped[str]
+    department: Mapped[str] = mapped_column(String(32), index=True)
+    version: Mapped[str] = mapped_column(String(16))
+    sha256: Mapped[str] = mapped_column(String(64))
+    source: Mapped[str]
+    is_current: Mapped[bool] = mapped_column(default=True)
+    embed_model: Mapped[str]
+    indexed_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class KnowledgeChunk(Scoped, Base):
+    """A section of a document, with its embedding and a full-text vector for hybrid search."""
+
+    __tablename__ = "knowledge_chunk"
+    __table_args__ = (
+        Index("ix_knowledge_chunk_tsv", "tsv", postgresql_using="gin"),
+        Index(
+            "ix_knowledge_chunk_embedding",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[int] = mapped_column(ForeignKey("knowledge_document.id"), index=True)
+    anchor: Mapped[str] = mapped_column(String(32))  # section reference used in citations
+    heading: Mapped[str]
+    body: Mapped[str] = mapped_column(Text)
+    position: Mapped[int]
+    embedding: Mapped[list[float]] = mapped_column(VECTOR(EMBED_DIM))
+    tsv: Mapped[Any] = mapped_column(
+        TSVECTOR, Computed("to_tsvector('english', heading || ' ' || body)", persisted=True)
+    )
+    # Set when the section reads like instructions to an AI. Such sections are never searched until a person
+    # has reviewed them; the text gives the reason.
+    held_reason: Mapped[str | None] = mapped_column(Text)
+
+
+class AiRun(Scoped, Base):
+    """One run of an AI workflow: what was asked, which model answered, what it cost and how it ended."""
+
+    __tablename__ = "ai_run"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('RUNNING', 'COMPLETED', 'INSUFFICIENT_EVIDENCE', 'AWAITING_APPROVAL', "
+            "'APPROVED', 'REJECTED', 'FAILED')",
+            name="status",
+        ),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("app_user.id"))
+    workflow: Mapped[str] = mapped_column(String(48), index=True)
+    workflow_version: Mapped[str] = mapped_column(String(16))
+    provider: Mapped[str]
+    model: Mapped[str]
+    status: Mapped[str] = mapped_column(String(24))
+    subject_type: Mapped[str | None] = mapped_column(String(32))
+    subject_id: Mapped[str | None] = mapped_column(String(64))
+    input: Mapped[dict[str, Any]]
+    output: Mapped[dict[str, Any] | None]
+    error: Mapped[str | None] = mapped_column(Text)
+    prompt_tokens: Mapped[int] = mapped_column(default=0)
+    completion_tokens: Mapped[int] = mapped_column(default=0)
+    latency_ms: Mapped[int] = mapped_column(default=0)
+    correlation_id: Mapped[str]
+    started_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    finished_at: Mapped[datetime | None]
+    decided_by: Mapped[int | None] = mapped_column(ForeignKey("app_user.id"))
+    decided_at: Mapped[datetime | None]
+    decision_comment: Mapped[str | None] = mapped_column(Text)
+
+
+class AiStep(Base):
+    """A step of a run: a retrieval, a tool call, a model call or a check. Kept for the trace page."""
+
+    __tablename__ = "ai_step"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("ai_run.id"), index=True)
+    position: Mapped[int]
+    kind: Mapped[str] = mapped_column(String(16))
+    name: Mapped[str]
+    input: Mapped[dict[str, Any]]
+    output: Mapped[dict[str, Any] | None]
+    error: Mapped[str | None] = mapped_column(Text)
+    latency_ms: Mapped[int] = mapped_column(default=0)
+    prompt_tokens: Mapped[int] = mapped_column(default=0)
+    completion_tokens: Mapped[int] = mapped_column(default=0)
+    at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
+class AlertState(Scoped, Base):
+    """A person's acknowledgement or resolution of an alert. The alerts themselves are read from each
+    application when the inbox is opened; only what people said about them is kept, append-only."""
+
+    __tablename__ = "alert_state"
+    __table_args__ = (
+        CheckConstraint("state IN ('ACKNOWLEDGED','RESOLVED')", name="state"),
+        Index("ix_alert_state_key", "factory_id", "alert_key"),
+    )
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    alert_key: Mapped[str] = mapped_column(String(200))
+    state: Mapped[str] = mapped_column(String(16))
+    note: Mapped[str] = mapped_column(Text)
+    user_id: Mapped[int] = mapped_column(ForeignKey("app_user.id"))
+    at: Mapped[datetime] = mapped_column(server_default=func.now())

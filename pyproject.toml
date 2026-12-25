@@ -2,18 +2,24 @@
 name = "garmentos"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["garmentos-shared", "garmentos-synth", "textileflow"]
+dependencies = ["garmentos-contracts", "garmentos-integration", "garmentos-demo-data", "textileflow", "visionqc", "factorytrack"]
 
 [dependency-groups]
 dev = ["pytest", "pytest-xdist", "httpx", "ruff", "mypy", "pixeltable-pgserver"]
+local-ai = [
+    "mlx-lm>=0.32.2 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+]
 
 [tool.uv.workspace]
 members = ["packages/*", "apps/*/backend"]
 
 [tool.uv.sources]
-garmentos-shared = { workspace = true }
-garmentos-synth = { workspace = true }
+garmentos-contracts = { workspace = true }
+garmentos-integration = { workspace = true }
+garmentos-demo-data = { workspace = true }
 textileflow = { workspace = true }
+visionqc = { workspace = true }
+factorytrack = { workspace = true }
 
 [tool.ruff]
 line-length = 110
@@ -29,10 +35,13 @@ ignore = ["B008", "S311", "E501"]  # FastAPI Depends defaults; seeded `random` i
 # SQL here is assembled only from constants and our own table names; values are always bound.
 "**/services/metrics.py" = ["S608"]
 "**/seed.py" = ["S608"]
-"scripts/*" = ["S603", "S607"]
+"scripts/*" = ["S603", "S606", "S607"]  # developer commands start our own tools
+# Starts the MQTT broker from the project's own .tools/mqtt, with arguments built here, never from input.
+"**/factorytrack/broker.py" = ["S603"]
+"**/factorytrack/tests/test_mqtt.py" = ["S603"]
 
 [tool.pytest.ini_options]
-testpaths = ["packages", "apps"]
+testpaths = ["packages", "apps", "scripts/tests"]
 addopts = "-q --import-mode=importlib"
 
 [tool.mypy]

@@ -32,6 +32,10 @@ from . import approvals, orders
 PRICE_TOLERANCE = Decimal("0.25")
 OPTIONAL = {"total", "color", "size", "amount"}
 
+MAX_QUANTITY = 10_000_000  # as api/orders.py Quantity
+PRICE_DECIMALS = 4  # as api/orders.py Price and the order line column
+MAX_PRICE = Decimal("99999999.9999")  # 12 digits, 4 after the point
+
 
 def stored_path(doc: Document) -> Path:
     """The stored name is the content hash, so nothing a user typed ever reaches the file system."""
@@ -210,11 +214,21 @@ def validate(ctx: Context, doc: Document) -> None:
             if sku and line[name] and line[name].lower() != getattr(sku, name).lower():  # type: ignore[union-attr]
                 mark(p + name, F.UNCERTAIN, f"The catalogue says {getattr(sku, name)} for this SKU")
         quantity, price, amount = (_number(line[k]) for k in ("quantity", "unit_price", "amount"))
-        if line["quantity"] and (quantity is None or quantity <= 0 or quantity != int(quantity)):
-            mark(p + "quantity", F.INVALID, "Enter a whole number above zero")
+        # The same limits as an order entered through the API (api/orders.py), so an approved value is
+        # stored exactly as approved: never rounded, never refused only when the order is created.
+        if line["quantity"] and (
+            quantity is None or quantity <= 0 or quantity != int(quantity) or quantity > MAX_QUANTITY
+        ):
+            mark(p + "quantity", F.INVALID, f"Enter a whole number from 1 to {MAX_QUANTITY:,}")
             quantity = None
-        if line["unit_price"] and (price is None or price < 0):
-            mark(p + "unit_price", F.INVALID, "Enter a price such as 4.25")
+        if line["unit_price"] and (
+            price is None or price < 0 or price > MAX_PRICE or -price.as_tuple().exponent > PRICE_DECIMALS  # type: ignore[operator]
+        ):
+            mark(
+                p + "unit_price",
+                F.INVALID,
+                f"Enter a price such as 4.25, with at most {PRICE_DECIMALS} decimals",
+            )
             price = None
         ties = (
             quantity is not None

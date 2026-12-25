@@ -52,10 +52,6 @@ class Found:
     note: str | None = None  # why a person should look at it
 
 
-def _key(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip().lower()
-
-
 def classify(content: Content) -> str:
     """The title decides. The body is only consulted when no title in the first lines matches."""
     for text in ("\n".join(line.text for line in content.lines[:6]).lower(), content.text.lower()):
@@ -135,8 +131,9 @@ def extract_purchase_order(content: Content) -> dict[str, Found]:
 
 
 def _header(cells: list[str]) -> dict[int, str]:
-    names = {alias: name for name, options in COLUMNS.items() for alias in options}
-    return {i: names[k] for i, c in enumerate(cells) if (k := _key(c)) in names}
+    """Match column names with every space removed, because OCR often drops them ("ItemCode")."""
+    names = {re.sub(r"\s+", "", alias): name for name, options in COLUMNS.items() for alias in options}
+    return {i: names[k] for i, c in enumerate(cells) if (k := re.sub(r"\s+", "", c).lower()) in names}
 
 
 def _split_glued(cells: list[str], width: int) -> list[str]:

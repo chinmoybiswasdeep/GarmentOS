@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from decimal import ROUND_UP, Decimal
 
-from garmentos_shared.events import (
+from garmentos_contracts.events import (
     MaterialRequirement,
     MaterialRequirementCreated,
     OrderApproved,
@@ -39,7 +39,7 @@ from ..models import (
 )
 from ..models import OrderStatus as S
 from ..security import Perm
-from . import approvals, inventory
+from . import approvals, stock
 
 ZERO = Decimal(0)
 CENT = Decimal("0.01")
@@ -52,7 +52,10 @@ TRANSITIONS: dict[S, set[S]] = {
     S.MATERIAL_PENDING: {S.PRODUCTION_READY, S.VALIDATION_REQUIRED, S.CANCELLED},
     S.PRODUCTION_READY: {S.IN_PRODUCTION, S.VALIDATION_REQUIRED, S.CANCELLED},
     S.IN_PRODUCTION: {S.QUALITY_CONTROL, S.CANCELLED},
-    S.QUALITY_CONTROL: {S.PACKAGING},
+    # Rework sends the order back to the line. Stock does not move: the pieces stay booked as finished
+    # goods and are reworked in place. After quality control an order can no longer be cancelled here,
+    # because finished goods exist; that needs a manager outside this workflow.
+    S.QUALITY_CONTROL: {S.PACKAGING, S.IN_PRODUCTION},
     S.PACKAGING: {S.READY_TO_SHIP},
     S.READY_TO_SHIP: {S.SHIPPED},
     S.SHIPPED: {S.COMPLETED},
@@ -78,6 +81,7 @@ ACTIONS: dict[str, tuple[set[S], S, Perm]] = {
     "start_production": ({S.PRODUCTION_READY}, S.IN_PRODUCTION, Perm.ORDER_PRODUCE),
     "finish_production": ({S.IN_PRODUCTION}, S.QUALITY_CONTROL, Perm.ORDER_PRODUCE),
     "pass_quality": ({S.QUALITY_CONTROL}, S.PACKAGING, Perm.ORDER_PRODUCE),
+    "send_to_rework": ({S.QUALITY_CONTROL}, S.IN_PRODUCTION, Perm.ORDER_PRODUCE),
     "finish_packing": ({S.PACKAGING}, S.READY_TO_SHIP, Perm.ORDER_PRODUCE),
     "ship": ({S.READY_TO_SHIP}, S.SHIPPED, Perm.ORDER_SHIP),
     "complete": ({S.SHIPPED}, S.COMPLETED, Perm.ORDER_WRITE),
@@ -296,9 +300,7 @@ def requirements(ctx: Context, items: list[tuple[int, int]]) -> list[Requirement
         for part in parts:
             need[part.material_id] += quantity * part.qty_per_unit * (1 + part.wastage_rate)
     materials = ctx.db.scalars(select(Material).where(Material.id.in_(need)).order_by(Material.id))
-    return [
-        Requirement(m, need[m.id].quantize(CENT, ROUND_UP), inventory.available(ctx, m)) for m in materials
-    ]
+    return [Requirement(m, need[m.id].quantize(CENT, ROUND_UP), stock.available(ctx, m)) for m in materials]
 
 
 def order_requirements(ctx: Context, order: SalesOrder) -> list[Requirement]:
@@ -318,7 +320,7 @@ def release_reservations(ctx: Context, order: SalesOrder) -> None:
 def _reserve(ctx: Context, order: SalesOrder) -> list[Requirement]:
     """Reserve everything or nothing. Returns the requirements; any shortage means nothing was reserved."""
     release_reservations(ctx, order)
-    inventory.lock_items(ctx, [r.material for r in order_requirements(ctx, order)])
+    stock.lock_items(ctx, [r.material for r in order_requirements(ctx, order)])
     rows = order_requirements(ctx, order)
     if not any(r.shortage for r in rows):
         for r in rows:
@@ -370,10 +372,10 @@ def _start_production(ctx: Context, order: SalesOrder) -> None:
         m.id: m
         for m in ctx.db.scalars(select(Material).where(Material.id.in_([h.material_id for h in held])))
     }
-    inventory.lock_items(ctx, materials.values())
+    stock.lock_items(ctx, materials.values())
     for row in held:
         m = materials[row.material_id]
-        inventory.transfer(
+        stock.transfer(
             ctx,
             m,
             Location.RAW,
@@ -409,9 +411,9 @@ def _order_wip(ctx: Context, order: SalesOrder) -> list[tuple[Material, Decimal]
 
 def _finish_production(ctx: Context, order: SalesOrder) -> None:
     """Consume what the order still holds in WIP and book the pieces not already booked."""
-    inventory.lock_items(ctx, [m for m, _ in _order_wip(ctx, order)] + [x.sku for x in order.lines])
+    stock.lock_items(ctx, [m for m, _ in _order_wip(ctx, order)] + [x.sku for x in order.lines])
     for m, quantity in _order_wip(ctx, order):
-        inventory.post(
+        stock.post(
             ctx,
             m,
             Location.WIP,
@@ -441,7 +443,7 @@ def _finish_production(ctx: Context, order: SalesOrder) -> None:
         booked = min(done.get(line.sku_id, ZERO), Decimal(line.quantity))
         done[line.sku_id] = done.get(line.sku_id, ZERO) - booked
         if line.quantity > booked:
-            inventory.post(
+            stock.post(
                 ctx,
                 line.sku,
                 Location.FINISHED,
@@ -455,9 +457,9 @@ def _finish_production(ctx: Context, order: SalesOrder) -> None:
 
 
 def _ship(ctx: Context, order: SalesOrder) -> None:
-    inventory.lock_items(ctx, [x.sku for x in order.lines])
+    stock.lock_items(ctx, [x.sku for x in order.lines])
     for line in order.lines:
-        inventory.post(
+        stock.post(
             ctx,
             line.sku,
             Location.FINISHED,
@@ -472,12 +474,28 @@ def _ship(ctx: Context, order: SalesOrder) -> None:
 
 
 def _cancel(ctx: Context, order: SalesOrder, reason: str) -> None:
+    # Pieces booked by finish_production stay in finished stock under this order. Rework returns an
+    # order to IN_PRODUCTION, from where cancel is otherwise legal, so refuse it once pieces exist:
+    # what happens to made goods is a decision for a person, not a side effect of cancelling.
+    produced = ctx.db.scalar(
+        select(func.coalesce(func.sum(InventoryMovement.quantity), 0)).where(
+            InventoryMovement.ref_type == "sales_order",
+            InventoryMovement.ref_id == order.id,
+            InventoryMovement.movement_type == MovementType.PRODUCE,
+        )
+    )
+    if produced:
+        raise Conflict(
+            "finished_goods_exist",
+            f"{produced:.0f} finished pieces are booked to this order. Finish and ship the order, "
+            "or record what happens to the pieces, before it can be cancelled",
+        )
     release_reservations(ctx, order)
     approvals.invalidate(ctx, "sales_order", order.id, "Order cancelled")
     wip = _order_wip(ctx, order)
-    inventory.lock_items(ctx, [m for m, _ in wip])
+    stock.lock_items(ctx, [m for m, _ in wip])
     for m, quantity in wip:
-        inventory.transfer(
+        stock.transfer(
             ctx,
             m,
             Location.WIP,
@@ -505,9 +523,11 @@ def act(ctx: Context, order_id: int, action: str, expected_version: int, reason:
     if action == "check_materials":
         _check_materials(ctx, order, reason)
         return order
+    if action in ("cancel", "send_to_rework") and not reason.strip():
+        raise DomainError(
+            "reason_required", f"Give a reason for the {'cancellation' if action == 'cancel' else 'rework'}"
+        )
     if action == "cancel":
-        if not reason.strip():
-            raise DomainError("reason_required", "Give a reason for the cancellation")
         _cancel(ctx, order, reason)
     elif action == "request_approval":
         order_requirements(ctx, order)  # refuses an order whose product has no BOM

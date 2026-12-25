@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from functools import cached_property
 
-from garmentos_shared.events import Payload, build_event
+from garmentos_contracts.events import EventEnvelope, Payload, build_event
 from sqlalchemy.orm import Session
 
 from .errors import Forbidden, NotFound
@@ -19,6 +19,14 @@ class Context:
     db: Session
     user: User
     correlation_id: str
+    source: str = "textileflow"  # the system that caused the change, as stock movements record it
+
+    @classmethod
+    def for_event(cls, db: Session, env: EventEnvelope) -> Context:
+        """Act on another application's event. No person is behind it, so the change is attributed to the
+        producer: ledger movements and audit entries carry no user, and every permission check refuses."""
+        actor = User(id=None, factory_id=env.factory_id, email="", full_name=env.producer, role="EVENT")
+        return cls(db=db, user=actor, correlation_id=env.correlation_id, source=env.producer)
 
     @cached_property
     def factory(self) -> Factory:

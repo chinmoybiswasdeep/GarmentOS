@@ -49,7 +49,7 @@ test("every page renders without errors, on desktop and phone", async ({ browser
   page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
   for (const width of [1360, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/", "/orders", "/orders/42", "/orders/new", "/documents", "/approvals", "/inventory", "/inventory?view=movements", "/inventory?view=counts", "/inventory?view=finished", "/suppliers", "/catalogue", "/audit"]) {
+    for (const path of ["/", "/orders", "/orders/42", "/orders/new", "/documents", "/approvals", "/inventory", "/inventory?view=movements", "/inventory?view=counts", "/inventory?view=finished", "/suppliers", "/catalogue", "/finance", "/finance?review=&issue=DUPLICATE_INVOICE", "/quality", "/quality/model", "/floor", "/floor/simulation", "/floor/batches/ROLL-24001", "/handbook", "/ai", "/audit"]) {
       await page.goto(path);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await expect(page.getByText("Loading…")).toHaveCount(0);

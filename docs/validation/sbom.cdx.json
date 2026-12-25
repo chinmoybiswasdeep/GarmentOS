@@ -1,0 +1,4651 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "component": {
+   "type": "application",
+   "name": "garmentos",
+   "version": "0.1.0"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "name": "absl-py",
+   "version": "2.5.1",
+   "purl": "pkg:pypi/absl-py@2.5.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "alembic",
+   "version": "1.20.1",
+   "purl": "pkg:pypi/alembic@1.20.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "annotated-doc",
+   "version": "0.0.7",
+   "purl": "pkg:pypi/annotated-doc@0.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "purl": "pkg:pypi/annotated-types@0.8.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anyio",
+   "version": "4.16.0",
+   "purl": "pkg:pypi/anyio@4.16.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "argon2-cffi",
+   "version": "25.1.0",
+   "purl": "pkg:pypi/argon2-cffi@25.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "argon2-cffi-bindings",
+   "version": "26.2.0",
+   "purl": "pkg:pypi/argon2-cffi-bindings@26.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ast_serialize",
+   "version": "0.13.1",
+   "purl": "pkg:pypi/ast_serialize@0.13.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "certifi",
+   "version": "2026.11.20",
+   "purl": "pkg:pypi/certifi@2026.11.20",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cffi",
+   "version": "2.1.1",
+   "purl": "pkg:pypi/cffi@2.1.1",
+   "licenses": [
+    {
+     "expression": "MIT-0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "charset-normalizer",
+   "version": "3.5.3",
+   "purl": "pkg:pypi/charset-normalizer@3.5.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "click",
+   "version": "8.5.1",
+   "purl": "pkg:pypi/click@8.5.1",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cryptography",
+   "version": "51.0.1",
+   "purl": "pkg:pypi/cryptography@51.0.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "distro",
+   "version": "1.9.0",
+   "purl": "pkg:pypi/distro@1.9.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "et_xmlfile",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/et_xmlfile@2.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "execnet",
+   "version": "2.1.2",
+   "purl": "pkg:pypi/execnet@2.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fastapi",
+   "version": "0.168.4",
+   "purl": "pkg:pypi/fastapi@0.168.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fastembed",
+   "version": "0.10.0",
+   "purl": "pkg:pypi/fastembed@0.10.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fasteners",
+   "version": "0.20",
+   "purl": "pkg:pypi/fasteners@0.20",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "filelock",
+   "version": "4.7.0",
+   "purl": "pkg:pypi/filelock@4.7.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "flatbuffers",
+   "version": "26.12.11",
+   "purl": "pkg:pypi/flatbuffers@26.12.11",
+   "licenses": [
+    {
+     "expression": "Apache 2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fsspec",
+   "version": "2026.9.0",
+   "purl": "pkg:pypi/fsspec@2026.9.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "h11",
+   "version": "0.16.0",
+   "purl": "pkg:pypi/h11@0.16.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hf-xet",
+   "version": "1.8.2",
+   "purl": "pkg:pypi/hf-xet@1.8.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httpcore",
+   "version": "1.0.9",
+   "purl": "pkg:pypi/httpcore@1.0.9",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httpcore2",
+   "version": "2.18.1",
+   "purl": "pkg:pypi/httpcore2@2.18.1",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httptools",
+   "version": "0.9.0",
+   "purl": "pkg:pypi/httptools@0.9.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httpx",
+   "version": "0.29.0",
+   "purl": "pkg:pypi/httpx@0.29.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httpx2",
+   "version": "2.18.1",
+   "purl": "pkg:pypi/httpx2@2.18.1",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "huggingface_hub",
+   "version": "2.8.0",
+   "purl": "pkg:pypi/huggingface_hub@2.8.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "idna",
+   "version": "3.22",
+   "purl": "pkg:pypi/idna@3.22",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "immutabledict",
+   "version": "4.3.1",
+   "purl": "pkg:pypi/immutabledict@4.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "iniconfig",
+   "version": "2.3.1",
+   "purl": "pkg:pypi/iniconfig@2.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "Jinja2",
+   "version": "3.1.6",
+   "purl": "pkg:pypi/jinja2@3.1.6",
+   "licenses": [
+    {
+     "expression": "BSD"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jsonpatch",
+   "version": "1.49",
+   "purl": "pkg:pypi/jsonpatch@1.49",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jsonpointer",
+   "version": "3.12",
+   "purl": "pkg:pypi/jsonpointer@3.12",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "kernels",
+   "version": "0.19.3",
+   "purl": "pkg:pypi/kernels@0.19.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "langchain-core",
+   "version": "1.9.6",
+   "purl": "pkg:pypi/langchain-core@1.9.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "langchain-protocol",
+   "version": "0.0.22",
+   "purl": "pkg:pypi/langchain-protocol@0.0.22",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "langgraph",
+   "version": "1.3.6",
+   "purl": "pkg:pypi/langgraph@1.3.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "langgraph-checkpoint",
+   "version": "4.4.2",
+   "purl": "pkg:pypi/langgraph-checkpoint@4.4.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "langgraph-prebuilt",
+   "version": "1.2.0",
+   "purl": "pkg:pypi/langgraph-prebuilt@1.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "langgraph-sdk",
+   "version": "0.4.17",
+   "purl": "pkg:pypi/langgraph-sdk@0.4.17",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "langsmith",
+   "version": "0.18.2",
+   "purl": "pkg:pypi/langsmith@0.18.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "librt",
+   "version": "0.17.0",
+   "purl": "pkg:pypi/librt@0.17.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "loguru",
+   "version": "0.8.0",
+   "purl": "pkg:pypi/loguru@0.8.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "Mako",
+   "version": "1.4.3",
+   "purl": "pkg:pypi/mako@1.4.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "markdown-it-py",
+   "version": "4.4.0",
+   "purl": "pkg:pypi/markdown-it-py@4.4.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "MarkupSafe",
+   "version": "3.0.4",
+   "purl": "pkg:pypi/markupsafe@3.0.4",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mdurl",
+   "version": "0.1.2",
+   "purl": "pkg:pypi/mdurl@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "meteorjson",
+   "version": "3.13.0",
+   "purl": "pkg:pypi/meteorjson@3.13.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ml_dtypes",
+   "version": "0.7.0",
+   "purl": "pkg:pypi/ml_dtypes@0.7.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mlx",
+   "version": "0.33.0",
+   "purl": "pkg:pypi/mlx@0.33.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mlx-lm",
+   "version": "0.32.2",
+   "purl": "pkg:pypi/mlx-lm@0.32.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mlx-metal",
+   "version": "0.33.0",
+   "purl": "pkg:pypi/mlx-metal@0.33.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mmh3",
+   "version": "5.3.2",
+   "purl": "pkg:pypi/mmh3@5.3.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mypy",
+   "version": "2.5.0",
+   "purl": "pkg:pypi/mypy@2.5.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mypy_extensions",
+   "version": "1.2.0",
+   "purl": "pkg:pypi/mypy_extensions@1.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "networkx",
+   "version": "3.7",
+   "purl": "pkg:pypi/networkx@3.7",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "numpy",
+   "version": "2.5.5",
+   "purl": "pkg:pypi/numpy@2.5.5",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "onnx",
+   "version": "1.24.0",
+   "purl": "pkg:pypi/onnx@1.24.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "onnxruntime",
+   "version": "1.32.0",
+   "purl": "pkg:pypi/onnxruntime@1.32.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "opencv-python",
+   "version": "5.1.0.95",
+   "purl": "pkg:pypi/opencv-python@5.1.0.95",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "openpyxl",
+   "version": "3.1.5",
+   "purl": "pkg:pypi/openpyxl@3.1.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "opentelemetry-api",
+   "version": "1.46.2",
+   "purl": "pkg:pypi/opentelemetry-api@1.46.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ormsgpack",
+   "version": "1.13.1",
+   "purl": "pkg:pypi/ormsgpack@1.13.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ortools",
+   "version": "9.15.6755",
+   "purl": "pkg:pypi/ortools@9.15.6755",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "packaging",
+   "version": "26.4",
+   "purl": "pkg:pypi/packaging@26.4",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR BSD-2-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "paho-mqtt",
+   "version": "2.2.0",
+   "purl": "pkg:pypi/paho-mqtt@2.2.0",
+   "licenses": [
+    {
+     "expression": "EPL-2.0 OR BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pandas",
+   "version": "3.1.2",
+   "purl": "pkg:pypi/pandas@3.1.2",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pathspec",
+   "version": "1.1.1",
+   "purl": "pkg:pypi/pathspec@1.1.1",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pdfminer.six",
+   "version": "20260107",
+   "purl": "pkg:pypi/pdfminer.six@20260107",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pdfplumber",
+   "version": "0.11.11",
+   "purl": "pkg:pypi/pdfplumber@0.11.11",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pgvector",
+   "version": "0.5.1",
+   "purl": "pkg:pypi/pgvector@0.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pillow",
+   "version": "13.0.0",
+   "purl": "pkg:pypi/pillow@13.0.0",
+   "licenses": [
+    {
+     "expression": "MIT-CMU"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pixeltable-pgserver",
+   "version": "0.7.2",
+   "purl": "pkg:pypi/pixeltable-pgserver@0.7.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "platformdirs",
+   "version": "4.16.0",
+   "purl": "pkg:pypi/platformdirs@4.16.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pluggy",
+   "version": "1.7.0",
+   "purl": "pkg:pypi/pluggy@1.7.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "protobuf",
+   "version": "6.33.6",
+   "purl": "pkg:pypi/protobuf@6.33.6",
+   "licenses": [
+    {
+     "expression": "3-Clause BSD License"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "psutil",
+   "version": "7.2.2",
+   "purl": "pkg:pypi/psutil@7.2.2",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "psycopg",
+   "version": "3.3.10",
+   "purl": "pkg:pypi/psycopg@3.3.10",
+   "licenses": [
+    {
+     "expression": "LGPL-3.0-only"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "psycopg-binary",
+   "version": "3.3.10",
+   "purl": "pkg:pypi/psycopg-binary@3.3.10",
+   "licenses": [
+    {
+     "expression": "LGPL-3.0-only"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "py_rust_stemmers",
+   "version": "0.1.8",
+   "purl": "pkg:pypi/py_rust_stemmers@0.1.8",
+   "licenses": [],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pyclipper",
+   "version": "1.4.0",
+   "purl": "pkg:pypi/pyclipper@1.4.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pycparser",
+   "version": "3.12",
+   "purl": "pkg:pypi/pycparser@3.12",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pydantic",
+   "version": "2.14.4",
+   "purl": "pkg:pypi/pydantic@2.14.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pydantic-settings",
+   "version": "2.16.4",
+   "purl": "pkg:pypi/pydantic-settings@2.16.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pydantic_core",
+   "version": "2.50.5",
+   "purl": "pkg:pypi/pydantic_core@2.50.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "Pygments",
+   "version": "2.21.0",
+   "purl": "pkg:pypi/pygments@2.21.0",
+   "licenses": [
+    {
+     "expression": "BSD-2-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "PyJWT",
+   "version": "2.15.1",
+   "purl": "pkg:pypi/pyjwt@2.15.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pypdfium2",
+   "version": "5.16.0",
+   "purl": "pkg:pypi/pypdfium2@5.16.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause, Apache-2.0, dependency licenses"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pytest",
+   "version": "9.2.0",
+   "purl": "pkg:pypi/pytest@9.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pytest-xdist",
+   "version": "3.9.0",
+   "purl": "pkg:pypi/pytest-xdist@3.9.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "python-dateutil",
+   "version": "4.0.0",
+   "purl": "pkg:pypi/python-dateutil@4.0.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "python-dotenv",
+   "version": "1.2.4",
+   "purl": "pkg:pypi/python-dotenv@1.2.4",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "python-multipart",
+   "version": "0.0.37",
+   "purl": "pkg:pypi/python-multipart@0.0.37",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "PyYAML",
+   "version": "6.0.5",
+   "purl": "pkg:pypi/pyyaml@6.0.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rapidocr-onnxruntime",
+   "version": "1.4.4",
+   "purl": "pkg:pypi/rapidocr-onnxruntime@1.4.4",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "regex",
+   "version": "2026.12.19",
+   "purl": "pkg:pypi/regex@2026.12.19",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 AND CNRI-Python"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "reportlab",
+   "version": "5.1.3",
+   "purl": "pkg:pypi/reportlab@5.1.3",
+   "licenses": [
+    {
+     "expression": "BSD"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "requests",
+   "version": "2.34.2",
+   "purl": "pkg:pypi/requests@2.34.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "requests-toolbelt",
+   "version": "1.0.0",
+   "purl": "pkg:pypi/requests-toolbelt@1.0.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rich",
+   "version": "15.0.0",
+   "purl": "pkg:pypi/rich@15.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ruff",
+   "version": "0.17.8",
+   "purl": "pkg:pypi/ruff@0.17.8",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "safetensors",
+   "version": "0.8.0",
+   "purl": "pkg:pypi/safetensors@0.8.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "sentencepiece",
+   "version": "0.2.3",
+   "purl": "pkg:pypi/sentencepiece@0.2.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "shapely",
+   "version": "2.2.0",
+   "purl": "pkg:pypi/shapely@2.2.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "shellingham",
+   "version": "1.5.4",
+   "purl": "pkg:pypi/shellingham@1.5.4",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "simpy",
+   "version": "4.1.2",
+   "purl": "pkg:pypi/simpy@4.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "six",
+   "version": "1.17.0",
+   "purl": "pkg:pypi/six@1.17.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "sniffio",
+   "version": "1.3.1",
+   "purl": "pkg:pypi/sniffio@1.3.1",
+   "licenses": [
+    {
+     "expression": "MIT OR Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "SQLAlchemy",
+   "version": "2.1.10",
+   "purl": "pkg:pypi/sqlalchemy@2.1.10",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "starlette",
+   "version": "1.11.2",
+   "purl": "pkg:pypi/starlette@1.11.2",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tenacity",
+   "version": "9.2.1",
+   "purl": "pkg:pypi/tenacity@9.2.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tokenizers",
+   "version": "0.23.3",
+   "purl": "pkg:pypi/tokenizers@0.23.3",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tomlkit",
+   "version": "0.15.3",
+   "purl": "pkg:pypi/tomlkit@0.15.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tqdm",
+   "version": "4.70.2",
+   "purl": "pkg:pypi/tqdm@4.70.2",
+   "licenses": [
+    {
+     "expression": "MPL-2.0 AND MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "transformers",
+   "version": "5.27.1",
+   "purl": "pkg:pypi/transformers@5.27.1",
+   "licenses": [
+    {
+     "expression": "Apache 2.0 License"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "truststore",
+   "version": "0.10.5",
+   "purl": "pkg:pypi/truststore@0.10.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typer",
+   "version": "0.29.5",
+   "purl": "pkg:pypi/typer@0.29.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "purl": "pkg:pypi/typing-inspection@0.4.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "purl": "pkg:pypi/typing_extensions@4.16.0",
+   "licenses": [
+    {
+     "expression": "PSF-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tzdata",
+   "version": "2026.6",
+   "purl": "pkg:pypi/tzdata@2026.6",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "urllib3",
+   "version": "2.8.1",
+   "purl": "pkg:pypi/urllib3@2.8.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "uuid_utils",
+   "version": "1.3.0",
+   "purl": "pkg:pypi/uuid_utils@1.3.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "uvicorn",
+   "version": "0.58.0",
+   "purl": "pkg:pypi/uvicorn@0.58.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "uvloop",
+   "version": "0.24.0",
+   "purl": "pkg:pypi/uvloop@0.24.0",
+   "licenses": [
+    {
+     "expression": "Apache-2.0 OR MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "watchfiles",
+   "version": "1.3.0",
+   "purl": "pkg:pypi/watchfiles@1.3.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "websockets",
+   "version": "17.4",
+   "purl": "pkg:pypi/websockets@17.4",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "xxhash",
+   "version": "4.1.0",
+   "purl": "pkg:pypi/xxhash@4.1.0",
+   "licenses": [
+    {
+     "expression": "BSD-2-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "zstandard",
+   "version": "0.26.0",
+   "purl": "pkg:pypi/zstandard@0.26.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "Python services (.venv)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "amqtt",
+   "version": "0.12.2",
+   "purl": "pkg:pypi/amqtt@0.12.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "annotated-doc",
+   "version": "0.0.7",
+   "purl": "pkg:pypi/annotated-doc@0.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "annotated-types",
+   "version": "0.8.0",
+   "purl": "pkg:pypi/annotated-types@0.8.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "argon2-cffi",
+   "version": "25.1.0",
+   "purl": "pkg:pypi/argon2-cffi@25.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "argon2-cffi-bindings",
+   "version": "26.2.0",
+   "purl": "pkg:pypi/argon2-cffi-bindings@26.2.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cffi",
+   "version": "2.1.1",
+   "purl": "pkg:pypi/cffi@2.1.1",
+   "licenses": [
+    {
+     "expression": "MIT-0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dacite",
+   "version": "1.9.3",
+   "purl": "pkg:pypi/dacite@1.9.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "markdown-it-py",
+   "version": "4.4.0",
+   "purl": "pkg:pypi/markdown-it-py@4.4.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mdurl",
+   "version": "0.1.2",
+   "purl": "pkg:pypi/mdurl@0.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "psutil",
+   "version": "7.2.2",
+   "purl": "pkg:pypi/psutil@7.2.2",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pwdlib",
+   "version": "0.4.2",
+   "purl": "pkg:pypi/pwdlib@0.4.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pycparser",
+   "version": "3.12",
+   "purl": "pkg:pypi/pycparser@3.12",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pydantic",
+   "version": "2.14.4",
+   "purl": "pkg:pypi/pydantic@2.14.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pydantic_core",
+   "version": "2.50.5",
+   "purl": "pkg:pypi/pydantic_core@2.50.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "Pygments",
+   "version": "2.21.1",
+   "purl": "pkg:pypi/pygments@2.21.1",
+   "licenses": [
+    {
+     "expression": "BSD-2-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "PyYAML",
+   "version": "6.0.5",
+   "purl": "pkg:pypi/pyyaml@6.0.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rich",
+   "version": "15.0.0",
+   "purl": "pkg:pypi/rich@15.0.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "shellingham",
+   "version": "1.5.4",
+   "purl": "pkg:pypi/shellingham@1.5.4",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "six",
+   "version": "1.17.0",
+   "purl": "pkg:pypi/six@1.17.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "transitions",
+   "version": "0.9.3",
+   "purl": "pkg:pypi/transitions@0.9.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typer",
+   "version": "0.29.5",
+   "purl": "pkg:pypi/typer@0.29.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typing-inspection",
+   "version": "0.4.5",
+   "purl": "pkg:pypi/typing-inspection@0.4.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "purl": "pkg:pypi/typing_extensions@4.16.0",
+   "licenses": [
+    {
+     "expression": "PSF-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "websockets",
+   "version": "15.0.1",
+   "purl": "pkg:pypi/websockets@15.0.1",
+   "licenses": [
+    {
+     "expression": "BSD"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "MQTT broker (.tools/mqtt)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@axe-core/playwright",
+   "version": "4.14.1",
+   "purl": "pkg:npm/%40axe-core/playwright@4.14.1",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@emnapi/core",
+   "version": "1.11.3",
+   "purl": "pkg:npm/%40emnapi/core@1.11.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@emnapi/runtime",
+   "version": "1.11.3",
+   "purl": "pkg:npm/%40emnapi/runtime@1.11.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@emnapi/wasi-threads",
+   "version": "1.2.3",
+   "purl": "pkg:npm/%40emnapi/wasi-threads@1.2.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@jridgewell/gen-mapping",
+   "version": "0.3.13",
+   "purl": "pkg:npm/%40jridgewell/gen-mapping@0.3.13",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@jridgewell/remapping",
+   "version": "2.3.5",
+   "purl": "pkg:npm/%40jridgewell/remapping@2.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@jridgewell/resolve-uri",
+   "version": "3.1.3",
+   "purl": "pkg:npm/%40jridgewell/resolve-uri@3.1.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@jridgewell/sourcemap-codec",
+   "version": "1.6.0",
+   "purl": "pkg:npm/%40jridgewell/sourcemap-codec@1.6.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@jridgewell/trace-mapping",
+   "version": "0.3.31",
+   "purl": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@napi-rs/wasm-runtime",
+   "version": "1.2.2",
+   "purl": "pkg:npm/%40napi-rs/wasm-runtime@1.2.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@oxc-project/types",
+   "version": "0.163.0",
+   "purl": "pkg:npm/%40oxc-project/types@0.163.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@playwright/test",
+   "version": "1.66.1",
+   "purl": "pkg:npm/%40playwright/test@1.66.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@remix-run/route-pattern",
+   "version": "0.22.1",
+   "purl": "pkg:npm/%40remix-run/route-pattern@0.22.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-android-arm-eabi",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-android-arm-eabi@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-android-arm64",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-android-arm64@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-darwin-arm64",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-darwin-arm64@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-darwin-x64",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-darwin-x64@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-freebsd-x64",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-freebsd-x64@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-linux-arm-gnueabihf",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-linux-arm-gnueabihf@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-linux-arm64-gnu",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-linux-arm64-gnu@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-linux-arm64-musl",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-linux-arm64-musl@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-linux-ppc64-gnu",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-linux-ppc64-gnu@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-linux-s390x-gnu",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-linux-s390x-gnu@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-linux-x64-gnu",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-linux-x64-gnu@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-linux-x64-musl",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-linux-x64-musl@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-openharmony-arm64",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-openharmony-arm64@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-wasm32-wasi",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-wasm32-wasi@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-win32-arm64-msvc",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-win32-arm64-msvc@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/binding-win32-x64-msvc",
+   "version": "1.5.1",
+   "purl": "pkg:npm/%40rolldown/binding-win32-x64-msvc@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@rolldown/pluginutils",
+   "version": "1.1.2",
+   "purl": "pkg:npm/%40rolldown/pluginutils@1.1.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/node",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/node@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-android-arm64",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-android-arm64@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-darwin-arm64",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-darwin-arm64@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-darwin-x64",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-darwin-x64@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-freebsd-x64",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-freebsd-x64@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-linux-arm-gnueabihf",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm-gnueabihf@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-linux-arm64-gnu",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm64-gnu@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-linux-arm64-musl",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-linux-arm64-musl@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-linux-x64-gnu",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-linux-x64-gnu@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-linux-x64-musl",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-linux-x64-musl@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-wasm32-wasi",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-wasm32-wasi@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-win32-arm64-msvc",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-win32-arm64-msvc@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/oxide-win32-x64-msvc",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/oxide-win32-x64-msvc@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tailwindcss/vite",
+   "version": "4.3.5",
+   "purl": "pkg:npm/%40tailwindcss/vite@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tanstack/query-core",
+   "version": "5.108.9",
+   "purl": "pkg:npm/%40tanstack/query-core@5.108.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tanstack/react-query",
+   "version": "5.108.9",
+   "purl": "pkg:npm/%40tanstack/react-query@5.108.9",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@tybys/wasm-util",
+   "version": "0.10.3",
+   "purl": "pkg:npm/%40tybys/wasm-util@0.10.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/node",
+   "version": "26.6.12",
+   "purl": "pkg:npm/%40types/node@26.6.12",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/react",
+   "version": "19.3.4",
+   "purl": "pkg:npm/%40types/react@19.3.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@types/react-dom",
+   "version": "19.3.0",
+   "purl": "pkg:npm/%40types/react-dom@19.3.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-aix-ppc64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-aix-ppc64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-android-arm64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-android-arm64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-darwin-arm64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-darwin-arm64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-darwin-x64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-darwin-x64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-freebsd-arm64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-freebsd-arm64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-freebsd-x64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-freebsd-x64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-linux-arm",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-linux-arm@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-linux-arm64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-linux-arm64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-linux-loong64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-linux-loong64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-linux-mips64el",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-linux-mips64el@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-linux-ppc64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-linux-ppc64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-linux-riscv64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-linux-riscv64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-linux-s390x",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-linux-s390x@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-linux-x64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-linux-x64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-netbsd-arm64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-netbsd-arm64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-netbsd-x64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-netbsd-x64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-openbsd-arm64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-openbsd-arm64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-openbsd-x64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-openbsd-x64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-sunos-x64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-sunos-x64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-win32-arm64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-win32-arm64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@typescript/typescript-win32-x64",
+   "version": "7.1.2",
+   "purl": "pkg:npm/%40typescript/typescript-win32-x64@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "@vitejs/plugin-react",
+   "version": "6.4.0",
+   "purl": "pkg:npm/%40vitejs/plugin-react@6.4.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "axe-core",
+   "version": "4.14.1",
+   "purl": "pkg:npm/axe-core@4.14.1",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cookie-es",
+   "version": "3.1.1",
+   "purl": "pkg:npm/cookie-es@3.1.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "csstype",
+   "version": "3.2.4",
+   "purl": "pkg:npm/csstype@3.2.4",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "detect-libc",
+   "version": "2.1.2",
+   "purl": "pkg:npm/detect-libc@2.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "enhanced-resolve",
+   "version": "5.27.3",
+   "purl": "pkg:npm/enhanced-resolve@5.27.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fdir",
+   "version": "6.5.0",
+   "purl": "pkg:npm/fdir@6.5.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fsevents",
+   "version": "2.3.3",
+   "purl": "pkg:npm/fsevents@2.3.3",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "graceful-fs",
+   "version": "4.2.12",
+   "purl": "pkg:npm/graceful-fs@4.2.12",
+   "licenses": [
+    {
+     "expression": "BlueOak-1.0.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jiti",
+   "version": "2.7.0",
+   "purl": "pkg:npm/jiti@2.7.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-android-arm64",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-android-arm64@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-darwin-arm64",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-darwin-arm64@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-darwin-x64",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-darwin-x64@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-freebsd-x64",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-freebsd-x64@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-linux-arm-gnueabihf",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-arm-gnueabihf@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-linux-arm64-gnu",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-arm64-gnu@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-linux-arm64-musl",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-arm64-musl@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-linux-x64-gnu",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-x64-gnu@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-linux-x64-musl",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-linux-x64-musl@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-win32-arm64-msvc",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-win32-arm64-msvc@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightningcss-win32-x64-msvc",
+   "version": "1.33.0",
+   "purl": "pkg:npm/lightningcss-win32-x64-msvc@1.33.0",
+   "licenses": [
+    {
+     "expression": "MPL-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "magic-string",
+   "version": "1.5.2",
+   "purl": "pkg:npm/magic-string@1.5.2",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nanoid",
+   "version": "3.3.20",
+   "purl": "pkg:npm/nanoid@3.3.20",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "napi-windows-process-start-time",
+   "version": "0.1.0",
+   "purl": "pkg:npm/napi-windows-process-start-time@0.1.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "picocolors",
+   "version": "1.1.1",
+   "purl": "pkg:npm/picocolors@1.1.1",
+   "licenses": [
+    {
+     "expression": "ISC"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "picomatch",
+   "version": "4.0.7",
+   "purl": "pkg:npm/picomatch@4.0.7",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "playwright",
+   "version": "1.66.1",
+   "purl": "pkg:npm/playwright@1.66.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "playwright-core",
+   "version": "1.66.1",
+   "purl": "pkg:npm/playwright-core@1.66.1",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "postcss",
+   "version": "8.5.35",
+   "purl": "pkg:npm/postcss@8.5.35",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react",
+   "version": "19.3.1",
+   "purl": "pkg:npm/react@19.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react-dom",
+   "version": "19.3.1",
+   "purl": "pkg:npm/react-dom@19.3.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "react-router",
+   "version": "8.5.5",
+   "purl": "pkg:npm/react-router@8.5.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rolldown",
+   "version": "1.5.1",
+   "purl": "pkg:npm/rolldown@1.5.1",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "scheduler",
+   "version": "0.28.0",
+   "purl": "pkg:npm/scheduler@0.28.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "source-map-js",
+   "version": "1.3.0",
+   "purl": "pkg:npm/source-map-js@1.3.0",
+   "licenses": [
+    {
+     "expression": "BSD-3-Clause"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tailwindcss",
+   "version": "4.3.5",
+   "purl": "pkg:npm/tailwindcss@4.3.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tapable",
+   "version": "2.3.6",
+   "purl": "pkg:npm/tapable@2.3.6",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tinyglobby",
+   "version": "0.2.17",
+   "purl": "pkg:npm/tinyglobby@0.2.17",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tslib",
+   "version": "2.8.1",
+   "purl": "pkg:npm/tslib@2.8.1",
+   "licenses": [
+    {
+     "expression": "0BSD"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typescript",
+   "version": "7.1.2",
+   "purl": "pkg:npm/typescript@7.1.2",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "undici-types",
+   "version": "8.9.0",
+   "purl": "pkg:npm/undici-types@8.9.0",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "vite",
+   "version": "8.4.5",
+   "purl": "pkg:npm/vite@8.4.5",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "web app (development)"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+   "version": "50d427756c6b",
+   "purl": "pkg:huggingface/mlx-community/Qwen3-4B-Instruct-2507-4bit@50d427756c6b",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "models (make models)"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "Qdrant/bge-small-en-v1.5-onnx-Q",
+   "version": "aa8f8b060edb",
+   "purl": "pkg:huggingface/Qdrant/bge-small-en-v1.5-onnx-Q@aa8f8b060edb",
+   "licenses": [
+    {
+     "expression": "MIT"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "models (make models)"
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "name": "onnxmodelzoo/resnet18-v1-7",
+   "version": "e7cb849a949b",
+   "purl": "pkg:huggingface/onnxmodelzoo/resnet18-v1-7@e7cb849a949b",
+   "licenses": [
+    {
+     "expression": "Apache-2.0"
+    }
+   ],
+   "properties": [
+    {
+     "name": "garmentos:installed-in",
+     "value": "models (make models)"
+    }
+   ]
+  }
+ ]
+}

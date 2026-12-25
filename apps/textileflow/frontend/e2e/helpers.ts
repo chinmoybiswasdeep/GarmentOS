@@ -2,7 +2,7 @@ import { type Browser, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const DATASET = join(process.cwd(), "../../../data/generated/small");
+export const DATASET = join(process.cwd(), "../../../datasets/synthetic/small");
 export type Truth = { filename: string; doc_type: string; injected_issue?: string; fields: Record<string, string> };
 export const truth: Truth[] = readFileSync(join(DATASET, "ground_truth/document_fields.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
 

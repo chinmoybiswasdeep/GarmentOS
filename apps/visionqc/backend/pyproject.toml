@@ -1,0 +1,18 @@
+[project]
+name = "visionqc"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "garmentos-contracts", "garmentos-integration", "fastapi", "uvicorn[standard]", "sqlalchemy>=2", "alembic", "psycopg[binary]",
+  "pydantic-settings", "python-multipart", "httpx", "numpy", "opencv-python", "onnxruntime",
+  # Only to expose two intermediate layers of the backbone once, when the model is fitted.
+  "onnx",
+]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.hatch.build.targets.wheel]
+packages = ["visionqc"]
+[tool.uv.sources]
+garmentos-contracts = { workspace = true }
+garmentos-integration = { workspace = true }

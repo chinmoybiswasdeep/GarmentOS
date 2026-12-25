@@ -3,15 +3,34 @@ name = "textileflow"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-  "garmentos-shared", "fastapi", "uvicorn[standard]", "sqlalchemy>=2", "alembic", "psycopg[binary]",
-  "pydantic-settings", "python-multipart", "argon2-cffi", "pyjwt", "openpyxl", "pdfplumber", "pillow",
+  "garmentos-contracts",
+  "garmentos-integration",
+  "fastapi",
+  "uvicorn[standard]",
+  "sqlalchemy>=2",
+  "alembic",
+  "psycopg[binary]",
+  "pydantic-settings",
+  "python-multipart",
+  "argon2-cffi",
+  "pyjwt",
+  "openpyxl",
+  "pdfplumber",
+  "pillow",
+  "ortools>=9.12",
 ]
 [project.optional-dependencies]
 ocr = ["rapidocr-onnxruntime"]
+ai = [
+    "fastembed>=0.10.0",
+    "langgraph>=1.3.6",
+    "pgvector>=0.5.1",
+]
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["textileflow"]
 [tool.uv.sources]
-garmentos-shared = { workspace = true }
+garmentos-contracts = { workspace = true }
+garmentos-integration = { workspace = true }
