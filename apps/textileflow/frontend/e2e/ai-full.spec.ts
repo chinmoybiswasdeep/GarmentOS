@@ -51,3 +51,21 @@ test("finance drafts a dispute with the model; the owner approves it and the inv
   await owner.goto(`/finance?q=${invoice}&review=DISPUTED`);
   await expect(owner.getByRole("row").filter({ hasText: invoice }).first()).toContainText("Disputed");
 });
+
+test("the copilot answers from tool results with the model, and declines what the records cannot answer", async ({ browser }, info) => {
+  const owner = await signIn(browser, "factory.owner");
+  await owner.goto("/copilot");
+  await owner.getByLabel("Question").fill("How short are we of MAT-001?");
+  await owner.getByRole("button", { name: "Ask" }).click();
+  const turn = owner.locator("section").filter({ hasText: "How short are we of MAT-001?" }).first();
+  await expect(turn.getByRole("link", { name: "Trace" }).first()).toBeVisible({ timeout: 60_000 });
+  await expect(turn.getByText("T1 Material position")).toBeVisible();
+  await expect(turn.getByText(/Written by the local model .* every number was found in them/)).toBeVisible();
+  await expect(turn).toContainText("[T1]");
+  await owner.screenshot({ path: info.outputPath("copilot-answer.png"), fullPage: true });
+
+  await owner.getByLabel("Question").fill("What will the weather be in Dhaka tomorrow?");
+  await owner.getByRole("button", { name: "Ask" }).click();
+  const none = owner.locator("section").filter({ hasText: "What will the weather be in Dhaka tomorrow?" }).first();
+  await expect(none.getByText("The tools found nothing that answers this.")).toBeVisible({ timeout: 60_000 });
+});

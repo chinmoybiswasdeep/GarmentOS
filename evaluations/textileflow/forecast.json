@@ -1,0 +1,327 @@
+{
+  "run": "2026-12-25T04:03:12+00:00",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "numpy": "2.5.5",
+  "delay": {
+    "42": {
+      "train": 1239,
+      "train_late": 90,
+      "test": 427,
+      "test_late": 35,
+      "test_censored_left_out": 0,
+      "methods": {
+        "base rate (constant)": {
+          "pr_auc": 0.082,
+          "roc_auc": 0.5,
+          "precision_top20": 0.082,
+          "recall_top20": 0.199,
+          "brier": 0.0753
+        },
+        "fewer days allowed": {
+          "pr_auc": 0.324,
+          "roc_auc": 0.849,
+          "precision_top20": 0.285,
+          "recall_top20": 0.691
+        },
+        "open sewing minutes per day allowed": {
+          "pr_auc": 0.356,
+          "roc_auc": 0.816,
+          "precision_top20": 0.235,
+          "recall_top20": 0.571
+        },
+        "logistic regression": {
+          "pr_auc": 0.346,
+          "roc_auc": 0.855,
+          "precision_top20": 0.294,
+          "recall_top20": 0.714,
+          "brier": 0.0634
+        }
+      },
+      "coefficients": {
+        "intercept": -4.426,
+        "days_allowed": -2.257,
+        "log_pieces": 0.032,
+        "log_sewing_minutes": 0.069,
+        "open_orders": -0.005,
+        "log_open_minutes": -0.179,
+        "open_minutes_per_day_allowed": 0.291,
+        "buyer_late_share": 0.147,
+        "month_sin": -0.011,
+        "month_cos": -0.142
+      },
+      "calibration": [
+        {
+          "n": 86,
+          "predicted": 0.001,
+          "observed": 0.0
+        },
+        {
+          "n": 85,
+          "predicted": 0.004,
+          "observed": 0.024
+        },
+        {
+          "n": 85,
+          "predicted": 0.018,
+          "observed": 0.035
+        },
+        {
+          "n": 85,
+          "predicted": 0.098,
+          "observed": 0.059
+        },
+        {
+          "n": 86,
+          "predicted": 0.364,
+          "observed": 0.291
+        }
+      ],
+      "against_best_baseline": {
+        "baseline": "open sewing minutes per day allowed",
+        "pr_auc_difference": -0.01,
+        "bootstrap_95": [
+          -0.123,
+          0.131
+        ],
+        "resamples": 1000
+      }
+    },
+    "7": {
+      "train": 1221,
+      "train_late": 114,
+      "test": 468,
+      "test_late": 57,
+      "test_censored_left_out": 0,
+      "methods": {
+        "base rate (constant)": {
+          "pr_auc": 0.122,
+          "roc_auc": 0.5,
+          "precision_top20": 0.122,
+          "recall_top20": 0.201,
+          "brier": 0.1078
+        },
+        "fewer days allowed": {
+          "pr_auc": 0.4,
+          "roc_auc": 0.842,
+          "precision_top20": 0.356,
+          "recall_top20": 0.588
+        },
+        "open sewing minutes per day allowed": {
+          "pr_auc": 0.558,
+          "roc_auc": 0.865,
+          "precision_top20": 0.426,
+          "recall_top20": 0.702
+        },
+        "logistic regression": {
+          "pr_auc": 0.382,
+          "roc_auc": 0.844,
+          "precision_top20": 0.351,
+          "recall_top20": 0.579,
+          "brier": 0.093
+        }
+      },
+      "coefficients": {
+        "intercept": -3.586,
+        "days_allowed": -1.809,
+        "log_pieces": 0.05,
+        "log_sewing_minutes": 0.377,
+        "open_orders": -0.496,
+        "log_open_minutes": -0.037,
+        "open_minutes_per_day_allowed": 0.225,
+        "buyer_late_share": 0.085,
+        "month_sin": -0.364,
+        "month_cos": 0.059
+      },
+      "calibration": [
+        {
+          "n": 94,
+          "predicted": 0.001,
+          "observed": 0.0
+        },
+        {
+          "n": 93,
+          "predicted": 0.005,
+          "observed": 0.022
+        },
+        {
+          "n": 94,
+          "predicted": 0.019,
+          "observed": 0.043
+        },
+        {
+          "n": 93,
+          "predicted": 0.075,
+          "observed": 0.194
+        },
+        {
+          "n": 94,
+          "predicted": 0.261,
+          "observed": 0.351
+        }
+      ],
+      "against_best_baseline": {
+        "baseline": "open sewing minutes per day allowed",
+        "pr_auc_difference": -0.176,
+        "bootstrap_95": [
+          -0.273,
+          -0.059
+        ],
+        "resamples": 1000
+      }
+    },
+    "2027": {
+      "train": 1205,
+      "train_late": 107,
+      "test": 444,
+      "test_late": 45,
+      "test_censored_left_out": 0,
+      "methods": {
+        "base rate (constant)": {
+          "pr_auc": 0.101,
+          "roc_auc": 0.5,
+          "precision_top20": 0.101,
+          "recall_top20": 0.2,
+          "brier": 0.0912
+        },
+        "fewer days allowed": {
+          "pr_auc": 0.397,
+          "roc_auc": 0.884,
+          "precision_top20": 0.348,
+          "recall_top20": 0.689
+        },
+        "open sewing minutes per day allowed": {
+          "pr_auc": 0.483,
+          "roc_auc": 0.88,
+          "precision_top20": 0.348,
+          "recall_top20": 0.689
+        },
+        "logistic regression": {
+          "pr_auc": 0.48,
+          "roc_auc": 0.888,
+          "precision_top20": 0.382,
+          "recall_top20": 0.756,
+          "brier": 0.068
+        }
+      },
+      "coefficients": {
+        "intercept": -3.904,
+        "days_allowed": -1.676,
+        "log_pieces": -0.475,
+        "log_sewing_minutes": 0.723,
+        "open_orders": -0.669,
+        "log_open_minutes": 0.086,
+        "open_minutes_per_day_allowed": 0.788,
+        "buyer_late_share": 0.066,
+        "month_sin": 0.144,
+        "month_cos": 0.112
+      },
+      "calibration": [
+        {
+          "n": 89,
+          "predicted": 0.001,
+          "observed": 0.0
+        },
+        {
+          "n": 89,
+          "predicted": 0.005,
+          "observed": 0.0
+        },
+        {
+          "n": 88,
+          "predicted": 0.023,
+          "observed": 0.045
+        },
+        {
+          "n": 89,
+          "predicted": 0.09,
+          "observed": 0.079
+        },
+        {
+          "n": 89,
+          "predicted": 0.348,
+          "observed": 0.382
+        }
+      ],
+      "against_best_baseline": {
+        "baseline": "open sewing minutes per day allowed",
+        "pr_auc_difference": -0.003,
+        "bootstrap_95": [
+          -0.105,
+          0.088
+        ],
+        "resamples": 1000
+      }
+    }
+  },
+  "demand": {
+    "42": {
+      "weeks": 126,
+      "evaluated": 26,
+      "mean_actual": 71657.3,
+      "methods": {
+        "last week": {
+          "mae": 23564.2,
+          "wape": 0.329
+        },
+        "mean of last 4 weeks": {
+          "mae": 22419.0,
+          "wape": 0.313
+        },
+        "same week a year earlier": {
+          "mae": 24191.6,
+          "wape": 0.338
+        },
+        "8-week mean x month index": {
+          "mae": 19559.4,
+          "wape": 0.273
+        }
+      }
+    },
+    "7": {
+      "weeks": 126,
+      "evaluated": 26,
+      "mean_actual": 70768.4,
+      "methods": {
+        "last week": {
+          "mae": 22916.2,
+          "wape": 0.324
+        },
+        "mean of last 4 weeks": {
+          "mae": 18560.7,
+          "wape": 0.262
+        },
+        "same week a year earlier": {
+          "mae": 27753.7,
+          "wape": 0.392
+        },
+        "8-week mean x month index": {
+          "mae": 18296.2,
+          "wape": 0.259
+        }
+      }
+    },
+    "2027": {
+      "weeks": 126,
+      "evaluated": 26,
+      "mean_actual": 75869.8,
+      "methods": {
+        "last week": {
+          "mae": 18777.9,
+          "wape": 0.248
+        },
+        "mean of last 4 weeks": {
+          "mae": 17285.5,
+          "wape": 0.228
+        },
+        "same week a year earlier": {
+          "mae": 24445.3,
+          "wape": 0.322
+        },
+        "8-week mean x month index": {
+          "mae": 16815.4,
+          "wape": 0.222
+        }
+      }
+    }
+  }
+}

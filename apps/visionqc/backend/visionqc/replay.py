@@ -6,6 +6,9 @@ Captures go into a queue file first, then are sent. A capture that cannot be sen
 error, server error) stays queued and is retried on the next run, up to MAX_ATTEMPTS; one the server
 refuses for good (a 4xx other than sign-in) goes to the dead-letter file with the reason. Each capture
 carries an idempotency key, so a capture whose reply was lost is not inspected twice when resent.
+
+The client sends a heartbeat for its station before and after each run, so the station shows it as online
+while it works and offline once it has stopped for a while.
 """
 
 from __future__ import annotations
@@ -95,6 +98,19 @@ def flush(queue: Queue, client: httpx.Client, api: str, interval: float = 0.0) -
     return {"sent": sent, "already_inspected": duplicate, "queued": kept, "dead_letter": dead}
 
 
+def heartbeat(client: httpx.Client, api: str, station: str) -> bool:
+    """Tell the server this replay client is alive. A failure is reported, never fatal: images still queue."""
+    try:
+        r = client.post(
+            f"{api}/api/v1/stations/{station}/heartbeat",
+            json={"source": "REPLAY"},
+            headers={"X-Requested-With": "visionqc"},
+        )
+        return r.status_code == 200
+    except httpx.HTTPError:
+        return False
+
+
 def sign_in(
     identity: str, email: str, password: str, transport: httpx.BaseTransport | None = None
 ) -> httpx.Client:
@@ -129,7 +145,10 @@ def main() -> None:
         print(f"Could not sign in ({e}); {len(queue.load())} captures stay queued in {queue.file}")
         return
     try:
-        print(json.dumps(flush(queue, client, a.api, a.interval)))
+        beat = heartbeat(client, a.api, a.station)
+        result = flush(queue, client, a.api, a.interval)
+        result["heartbeat"] = beat and heartbeat(client, a.api, a.station)
+        print(json.dumps(result))
     finally:
         client.close()
 

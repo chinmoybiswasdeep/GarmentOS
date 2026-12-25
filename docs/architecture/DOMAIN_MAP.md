@@ -2,16 +2,18 @@
 
 Who owns which data (section 4 of [the specification](../MASTER_SPEC.md)). Shared IDs do not give shared write access: an application changes only its own data and learns about the rest through APIs and [events](INTEGRATION_CONTRACT.md).
 
-| Domain | Owner | Entities | State |
+| Domain | Owner | Entities | State (25 Dec 2026) |
 |---|---|---|---|
 | Commercial | TextileFlow | buyer, product, SKU, bill of materials, sales order and lines, amendments, sales invoice | Built |
-| Procurement | TextileFlow | supplier, quotation, supplier purchase order, goods receipt record, supplier invoice | Partly: quotations editable; orders, receipts and invoices from the dataset only |
-| Approvals and audit | TextileFlow (Control Tower later shows all) | approval request and events, audit log | Built |
+| Procurement | TextileFlow | supplier, quotation, requisition, supplier purchase order, goods receipt with inspection, supplier invoice and matching | Built; nothing is sent to a supplier |
+| Approvals and audit | Each application; the Control Tower counts and links the others' | approval request and events, audit log | Built |
 | Documents | TextileFlow | document, extracted field, correction | Built for purchase orders |
-| Physical stock | **FactoryTrack** | movement ledger, batch, location, reservation, count, adjustment | Built inside TextileFlow as the standalone local adapter until FactoryTrack exists |
-| Planning | TextileFlow | production line, work order, schedule | Lines and hourly records from the dataset; no planning yet |
-| Inspection | VisionQC | station, device, inspection, image, model version, disposition | Not started |
-| Floor and fleet | FactoryTrack | station graph, device, telemetry, transport task, vehicle, simulation run | Data generated; not started |
+| Stock ledger | **TextileFlow** | movement ledger, reservation, count, adjustment, quarantine disposition | Built. The master specification gave it to FactoryTrack; the integration specification keeps it in TextileFlow |
+| Physical location of batches | FactoryTrack | batch, station, scan, movement, lineage | Built; TextileFlow posts or refuses each physical movement once |
+| Planning | TextileFlow | production line, schedule | Built (CP-SAT with FIFO and EDD baselines, approval and release) |
+| Inspection | VisionQC | station, device, inspection, image, review, model version | Built on synthetic images |
+| Floor and fleet | FactoryTrack | layout, device, transport task, virtual vehicle, simulation run | Built with simulated devices and vehicles |
+| Copies of other applications' records | The reader | TextileFlow's floor batch, quality result and floor observation; FactoryTrack's known order | Built from events; shown only to roles the owning application allows (floor and quality copies) |
 
 ## TextileFlow entities
 

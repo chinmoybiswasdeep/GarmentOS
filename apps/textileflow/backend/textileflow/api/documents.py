@@ -138,7 +138,13 @@ def get_file(ctx: Ctx, document_id: int) -> FileResponse:
         media_type=media_type,
         filename=doc.filename,
         content_disposition_type="inline" if inline else "attachment",
-        headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store"},
+        # The document page shows PDFs in a frame of its own origin; no other site may frame them.
+        headers={
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "private, no-store",
+            "X-Frame-Options": "SAMEORIGIN",
+            "Content-Security-Policy": "frame-ancestors 'self'",
+        },
     )
 
 

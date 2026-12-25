@@ -18,7 +18,7 @@ from ..models import (
     SalesOrderLine,
     User,
 )
-from ..security import Perm, allowed
+from ..security import FLOOR_READERS, QUALITY_READERS, Perm, allowed
 from ..services import approvals, orders
 from .deps import Ctx, Paged
 
@@ -243,7 +243,18 @@ def get_order(ctx: Ctx, order_id: int) -> dict:
 
 
 def floor_and_quality(ctx: Ctx, order_no: str) -> dict:
-    """What FactoryTrack and VisionQC reported about this order, from their events (read-only copies)."""
+    """What FactoryTrack and VisionQC reported about this order, from their events (read-only copies).
+
+    Each copy follows the read rights of the application that owns it (audit F11): None for a role that
+    application would refuse, so the page can say it is not shown rather than that there is nothing."""
+    out = _floor_and_quality(ctx, order_no)
+    return {
+        "floor": out["floor"] if ctx.user.role in FLOOR_READERS else None,
+        "quality": out["quality"] if ctx.user.role in QUALITY_READERS else None,
+    }
+
+
+def _floor_and_quality(ctx: Ctx, order_no: str) -> dict:
     batches = list(
         ctx.db.scalars(
             select(FloorBatch)

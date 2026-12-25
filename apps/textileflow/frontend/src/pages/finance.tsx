@@ -1,3 +1,4 @@
+import { ExportLink } from "@/components/figures";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Suspense, useEffect, useState } from "react";
 import { useUser } from "@/components/shell";
@@ -35,6 +36,7 @@ function Matching() {
   return (
     <>
       <Heading title="Invoice matching" note="Each supplier invoice is checked against its purchase order and the goods received. Nothing is paid or sent to a supplier from here.">
+        <ExportLink kind="invoice-matches">Download matches (CSV)</ExportLink>
         {user.permissions.includes("finance.write") && <button className="btn btn-main" disabled={running} onClick={run}>{running ? "Checking…" : "Run matching"}</button>}
       </Heading>
       {error && <div className="mb-3"><Problem error={error} /></div>}
@@ -42,7 +44,7 @@ function Matching() {
         <dl className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {[["Invoices checked", number(s.checked)], ["Matched", number(s.matched)], ["Discrepancies", number(s.discrepancies)], ["Awaiting review", number(s.awaiting_review)], ["Accepted / disputed", `${number(s.accepted)} / ${number(s.disputed)}`],
             ["Open amount at risk", Object.entries(s.open_amount_at_risk).map(([c, v]) => money(v, c)).join(", ") || "None"]].map(([k, v]) => (
-            <div key={k} className="sheet px-3 py-2"><dt className="text-xs text-dim">{k}</dt><dd className="font-semibold tabular-nums">{v}</dd></div>))}
+            <div key={k} className="sheet px-3 py-2"><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold tabular-nums">{v}</dd></div>))}
         </dl>
       ) : <Sheet><Empty>No invoice has been checked yet.{user.permissions.includes("finance.write") ? " Run matching to check them." : ""}</Empty></Sheet>}</Load>
       <div className="mb-3 flex flex-wrap gap-2">
@@ -65,7 +67,7 @@ function Matching() {
               <tr key={m.id}><td className="whitespace-nowrap"><button className="link" onClick={() => setOpen(m.id)}>{m.invoice_no}</button></td><td>{m.supplier}</td><td className="whitespace-nowrap">{m.po_no}</td><td className="whitespace-nowrap">{date(m.issue_date)}</td>
                 <td className="num">{money(m.total, m.currency)}</td><td><Tag value={m.status} tone={m.status === "MATCHED" ? "good" : "warn"} /></td>
                 <td>{m.issues.map((i: string) => words(i)).join(", ")}</td><td className="num">{Number(m.amount_at_risk) ? money(m.amount_at_risk, m.currency) : ""}</td>
-                <td>{m.review ? <Tag value={m.review} tone={REVIEW[m.review]} /> : m.status === "DISCREPANCY" && <span className="text-dim">Open</span>}</td></tr>))}</tbody>
+                <td>{m.review ? <Tag value={m.review} tone={REVIEW[m.review]} /> : m.status === "DISCREPANCY" && <span className="text-muted">Open</span>}</td></tr>))}</tbody>
           </table> : <Empty>{summary.data?.checked ? "No invoice matches these filters." : "Nothing to show yet."}</Empty>}
           <Pager {...d} go={(p) => set({ page: String(p) })} />
         </Sheet>
@@ -81,7 +83,7 @@ function Lines({ title, rows, columns }: { title: string; rows: any[]; columns: 
       {rows.length ? <div className="overflow-x-auto"><table className="grid-table text-xs">
         <thead><tr>{columns.map(([h, , num]) => <th key={h} className={num ? "num" : ""}>{h}</th>)}</tr></thead>
         <tbody>{rows.map((r, i) => <tr key={i}>{columns.map(([h, f, num]) => <td key={h} className={num ? "num whitespace-nowrap" : ""} title={h === "Material" || h === "Line" ? r.name ?? r.description : undefined}>{f(r)}</td>)}</tr>)}</tbody>
-      </table></div> : <p className="text-dim">None</p>}
+      </table></div> : <p className="text-muted">None</p>}
     </section>
   );
 }
@@ -102,7 +104,7 @@ function Detail({ id, onClose, done }: { id: number; onClose: () => void; done: 
         const cur = d.invoice.currency;
         return (
           <div className="space-y-4">
-            <p className="text-dim"><Tag value={d.status} tone={d.status === "MATCHED" ? "good" : "warn"} /> {d.purchase_order?.supplier}. Issued {date(d.invoice.issue_date)}, due {date(d.invoice.due_date)}. Total {money(d.invoice.total, cur)}.
+            <p className="text-muted"><Tag value={d.status} tone={d.status === "MATCHED" ? "good" : "warn"} /> {d.purchase_order?.supplier}. Issued {date(d.invoice.issue_date)}, due {date(d.invoice.due_date)}. Total {money(d.invoice.total, cur)}.
               {d.invoice.copies_with_this_number > 1 && <> {d.invoice.copies_with_this_number} invoices on this order carry this number.</>} Checked {dateTime(d.checked_at)} with rules version {d.rules_version}.</p>
             {d.issues.length > 0 && <section><h3 className="mb-1 font-semibold">What does not match</h3>
               <table className="grid-table text-xs"><thead><tr><th>Issue</th><th>Detail</th><th>Expected</th><th>On the invoice</th><th className="num">At risk</th></tr></thead>
@@ -138,7 +140,7 @@ function Draft({ id }: { id: number }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<any>();
   const [error, setError] = useState<ApiError>();
-  if (user.mode !== "FULL_AI") return <p className="text-dim">AI dispute drafts are off in {words(user.mode)} mode.</p>;
+  if (user.mode !== "FULL_AI") return <p className="text-muted">AI dispute drafts are off in {words(user.mode)} mode.</p>;
   async function draft() {
     setBusy(true); setError(undefined);
     try { setResult(await api(`/finance/matches/${id}/dispute-draft`, {})); } catch (e) { setError(e as ApiError); }
@@ -147,7 +149,7 @@ function Draft({ id }: { id: number }) {
   return (
     <section className="rounded border border-line p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-dim">A local model can draft a note and a supplier letter from these records and the finance handbook. Someone else with finance rights must approve it.</p>
+        <p className="text-muted">A local model can draft a note and a supplier letter from these records and the finance handbook. Someone else with finance rights must approve it.</p>
         <button className="btn" disabled={busy} onClick={draft}>{busy ? "Drafting, up to 2 minutes…" : "Draft dispute with AI"}</button>
       </div>
       {error && <div className="mt-2"><Problem error={error} /></div>}

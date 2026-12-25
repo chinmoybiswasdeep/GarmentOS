@@ -28,9 +28,9 @@ export default function Documents() {
     <>
       <Heading title="Documents" note="Upload a buyer's purchase order, check what was read, then send it for approval." />
       {user.permissions.includes("document.write") && <div className="sheet mb-4 border-dashed! p-5 text-center" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); upload(e.dataTransfer.files[0]); }}>
-        <label className={`btn btn-main focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-indigo ${busy ? "pointer-events-none opacity-50" : ""}`}>{busy ? "Reading the document…" : "Choose a file"}
+        <label className={`btn btn-main focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${busy ? "pointer-events-none opacity-50" : ""}`}>{busy ? "Reading the document…" : "Choose a file"}
           <input ref={input} type="file" className="sr-only" disabled={busy} accept=".pdf,.csv,.xlsx,.png,.jpg,.jpeg,.txt" onChange={(e) => upload(e.target.files?.[0])} /></label>
-        <p className="mt-2 text-dim">or drop it here. PDF, CSV, XLSX, PNG, JPEG or TXT, up to 10 MB.</p>
+        <p className="mt-2 text-muted">or drop it here. PDF, CSV, XLSX, PNG, JPEG or TXT, up to 10 MB.</p>
       </div>}
       {error && <div className="mb-4"><Problem error={error} />{error.detail?.document_id && <Link className="link mt-1 inline-block" to={`/documents/${error.detail.document_id}`}>Open the existing document</Link>}</div>}
       <select aria-label="Status" className="input mb-3 w-auto" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>

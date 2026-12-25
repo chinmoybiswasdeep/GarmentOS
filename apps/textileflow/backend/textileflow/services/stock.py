@@ -1,12 +1,9 @@
-"""Where TextileFlow reads and moves physical stock.
+"""Where TextileFlow reads and moves physical stock: the one authoritative ledger of GarmentOS.
 
-FactoryTrack owns physical movements and the authoritative stock ledger (docs/MASTER_SPEC.md, section 4).
-FactoryTrack is not built yet, so TextileFlow runs with the standalone local adapter: an append-only ledger
-in TextileFlow's own database (services/inventory.py). The API and the web app say so wherever stock appears.
-
-When FactoryTrack exists, a second adapter will read balances from its API or a projection and send it
-movement requests; TextileFlow will then stop writing physical movements itself. Everything that touches
-stock goes through this module, so that switch changes one import, not every caller.
+TextileFlow owns the ledger (docs/DECISIONS.md, "TextileFlow keeps the stock ledger"). Every change goes
+through this module into the append-only table of services/inventory.py. FactoryTrack observes material
+on the floor and publishes what it saw; TextileFlow validates each observation and posts it here once.
+VisionQC's rejections reach it the same way. No other application writes stock.
 """
 
 from __future__ import annotations
@@ -24,8 +21,8 @@ from .inventory import (
 )
 
 SOURCE = {
-    "adapter": "STANDALONE_LOCAL",
-    "label": "Standalone local ledger in TextileFlow. FactoryTrack is not connected.",
+    "adapter": "TEXTILEFLOW_LEDGER",
+    "label": "TextileFlow ledger, the only stock record in GarmentOS.",
 }
 
 __all__ = [

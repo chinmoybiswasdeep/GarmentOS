@@ -16,7 +16,12 @@ from decimal import Decimal
 from typing import Any
 from uuid import UUID
 
-from garmentos_contracts.events import MaterialMoved, MaterialReceived, QualityBatchReleased
+from garmentos_contracts.events import (
+    MaterialMoved,
+    MaterialReceived,
+    QualityBatchQuarantined,
+    QualityBatchReleased,
+)
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -26,11 +31,12 @@ from .config import get_settings
 from .context import Context, outbox
 from .errors import Conflict, DomainError, NotFound, Unauthenticated
 from .identity import Perm
-from .models import Batch, Device, KnownOrder, Movement, Scan, SimRun, Station, now
+from .models import Batch, Device, KnownOrder, Movement, MovementPosting, Scan, SimRun, Station, now
 from .sim import engine
 
 CODE = re.compile(r"[A-Z0-9][A-Z0-9-]{2,39}")
 HOLD_STATIONS = {"INSPECTION", "QC"}  # where a batch on hold may go
+GONE = {"CONSUMED", "SHIPPED", "SPLIT", "MERGED"}  # no longer on the floor; its label moves nothing
 UNITS = {"KG", "M", "PCS", "BUNDLE", "CTN", "ROLL"}
 
 
@@ -85,6 +91,8 @@ def record_scan(
     )
     if batch is None:
         outcome = "UNKNOWN_LABEL"
+    elif batch.status in GONE:
+        outcome = "GONE"  # an old label read after the batch was split, merged, used up or shipped
     elif scanned_at < batch.last_moved_at:
         outcome = "LATE"  # an older read arriving after a newer one: kept, but it does not move the batch
     elif batch.station_id == device.station_id:
@@ -134,9 +142,8 @@ def _move(
     user_id: int | None = None,
     note: str | None = None,
 ) -> Movement:
-    codes = dict(
-        db.execute(select(Station.id, Station.code).where(Station.factory_id == batch.factory_id)).all()
-    )
+    stations = {s.id: s for s in db.scalars(select(Station).where(Station.factory_id == batch.factory_id))}
+    codes = {k: s.code for k, s in stations.items()}
     movement = Movement(
         factory_id=batch.factory_id,
         batch_id=batch.id,
@@ -149,7 +156,7 @@ def _move(
         note=note,
     )
     db.add(movement)
-    previous = codes[batch.station_id]
+    previous, previous_kind = codes[batch.station_id], stations[batch.station_id].kind
     batch.station_id, batch.last_moved_at = to_station, at
     db.flush()
     outbox(
@@ -164,6 +171,10 @@ def _move(
             to_station=codes[to_station],
             moved_at=at,
             source="SCAN" if source == "SCAN" else "MANUAL",
+            movement_id=movement.id,
+            material_ref=batch.material_ref,
+            from_kind=previous_kind,
+            to_kind=stations[to_station].kind,
         ),
         "batch",
         batch.code,
@@ -178,6 +189,8 @@ def move_by_hand(ctx: Context, code: str, station_code: str, note: str) -> dict:
         raise DomainError("note_required", "Say why the move is recorded by hand")
     batch = _batch(ctx, code, lock=True)
     station = _station(ctx, station_code)
+    if batch.status in GONE:
+        raise Conflict("gone", f"{batch.code} no longer exists on the floor ({batch.status.lower()})")
     if station.id == batch.station_id:
         raise Conflict("same_place", f"{batch.code} is already at {station.code}")
     if batch.status == "QUARANTINED" and station.kind not in HOLD_STATIONS:
@@ -218,6 +231,48 @@ def release_batch(ctx: Context, code: str, reason: str) -> dict:
             station_code=station.code,
             reason=reason.strip(),
             released_by=ctx.user.name,
+            material_ref=batch.material_ref,
+            quantity=batch.quantity,
+            uom=batch.uom,
+            station_kind=station.kind,
+        ),
+        "batch",
+        batch.code,
+    )
+    return batch_detail(ctx, batch.code)
+
+
+def hold_batch(ctx: Context, code: str, inspection_id: int, reason: str) -> dict:
+    """A person with quality rights puts a batch on hold for a rejection the floor missed, as the reconciliation
+    report shows. It is the compensating step for a lost or misapplied review: audited and sent to TextileFlow
+    like any other hold."""
+    ctx.require(Perm.RELEASE)
+    if len(reason.strip()) < 5:
+        raise DomainError("reason_required", "Say in a few words why the batch is held")
+    batch = _batch(ctx, code, lock=True)
+    if inspection_id in batch.held_inspections:
+        raise Conflict("already_held", f"{batch.code} is already held for inspection {inspection_id}")
+    if batch.status == "QUARANTINED":  # held already for another rejection: record this one too
+        batch.held_inspections = [*batch.held_inspections, inspection_id]
+        ctx.audit("batch.held", "batch", batch.code, inspection_id=inspection_id, reason=reason.strip())
+        return batch_detail(ctx, batch.code)
+    if batch.status != "AVAILABLE":
+        raise Conflict("not_available", f"{batch.code} is {batch.status.lower()}, not available")
+    batch.status, batch.held_inspections = "QUARANTINED", [inspection_id]
+    station = ctx.db.get_one(Station, batch.station_id)
+    ctx.audit("batch.held", "batch", batch.code, inspection_id=inspection_id, reason=reason.strip())
+    ctx.emit(
+        "quality.batch.quarantined",
+        QualityBatchQuarantined(
+            batch_code=batch.code,
+            order_ref=batch.order_ref,
+            inspection_id=inspection_id,
+            disposition="REJECT",
+            station_code=station.code,
+            material_ref=batch.material_ref,
+            quantity=batch.quantity,
+            uom=batch.uom,
+            station_kind=station.kind,
         ),
         "batch",
         batch.code,
@@ -263,16 +318,29 @@ def register_batch(
     )
     ctx.db.add(batch)
     ctx.db.flush()
-    ctx.db.add(
-        Movement(
-            factory_id=ctx.factory_id,
-            batch_id=batch.id,
-            from_station_id=None,
-            to_station_id=station.id,
-            moved_at=at,
-            source="REGISTERED",
-            user_id=ctx.user.id,
-        )
+    registration = Movement(
+        factory_id=ctx.factory_id,
+        batch_id=batch.id,
+        from_station_id=None,
+        to_station_id=station.id,
+        moved_at=at,
+        source="REGISTERED",
+        user_id=ctx.user.id,
+    )
+    ctx.db.add(registration)
+    ctx.db.flush()
+    from .genealogy import Entry, record  # genealogy uses this module's helpers
+
+    record(
+        ctx.db,
+        ctx.factory_id,
+        "RECEIVE",
+        station.id,
+        ctx.user.id,
+        ctx.user.name,
+        [Entry(batch, "IN", quantity)],
+        at=at,
+        apply=False,
     )
     ctx.audit("batch.registered", "batch", code, station=station.code, quantity=str(quantity), uom=uom)
     ctx.emit(
@@ -286,6 +354,8 @@ def register_batch(
             uom=uom,
             station_code=station.code,
             received_at=at,
+            movement_id=registration.id,
+            station_kind=station.kind,
         ),
         "batch",
         code,
@@ -362,13 +432,23 @@ def _order_view(ctx: Context, order_no: str | None) -> dict | None:
     }
 
 
+def posting_view(p: MovementPosting | None) -> dict:
+    """TextileFlow's decision on a movement; PENDING until its answer arrives."""
+    if p is None:
+        return {"status": "PENDING", "reason": None, "ledger_ref": None, "decided_at": None}
+    return {"status": p.decision, "reason": p.reason, "ledger_ref": p.ledger_ref, "decided_at": p.decided_at}
+
+
 def batch_detail(ctx: Context, code: str) -> dict:
     ctx.require(Perm.READ)
     b = _batch(ctx, code)
     codes = _codes(ctx)
-    moves = ctx.db.scalars(
-        select(Movement).where(Movement.batch_id == b.id).order_by(Movement.moved_at, Movement.id)
-    )
+    moves = ctx.db.execute(
+        select(Movement, MovementPosting)
+        .outerjoin(MovementPosting, MovementPosting.movement_id == Movement.id)
+        .where(Movement.batch_id == b.id)
+        .order_by(Movement.moved_at, Movement.id)
+    ).all()
     scans = ctx.db.scalars(select(Scan).where(Scan.batch_id == b.id).order_by(Scan.id.desc()).limit(100))
     return {
         **_batch_row(b, codes),
@@ -384,8 +464,9 @@ def batch_detail(ctx: Context, code: str) -> dict:
                 "at": m.moved_at,
                 "source": m.source,
                 "note": m.note,
+                "posting": posting_view(p),
             }
-            for m in moves
+            for m, p in moves
         ],
         "scans": [scan_view(ctx.db, s) for s in scans],
     }
@@ -425,8 +506,9 @@ def floor(ctx: Context) -> dict:
         ctx.db.scalars(select(Device).where(Device.factory_id == ctx.factory_id).order_by(Device.code))
     )
     recent = ctx.db.execute(
-        select(Movement, Batch.code)
+        select(Movement, Batch.code, MovementPosting)
         .join(Batch, Batch.id == Movement.batch_id)
+        .outerjoin(MovementPosting, MovementPosting.movement_id == Movement.id)
         .where(Movement.factory_id == ctx.factory_id)
         .order_by(Movement.id.desc())
         .limit(15)
@@ -437,7 +519,7 @@ def floor(ctx: Context) -> dict:
         .where(
             Scan.factory_id == ctx.factory_id,
             Scan.received_at >= since,
-            Scan.outcome.in_(["LATE", "UNKNOWN_LABEL", "HELD"]),
+            Scan.outcome.in_(["LATE", "UNKNOWN_LABEL", "HELD", "GONE"]),
         )
         .order_by(Scan.id.desc())
         .limit(20)
@@ -458,6 +540,7 @@ def floor(ctx: Context) -> dict:
             "UNKNOWN_LABEL": "an unknown label",
             "LATE": "a read older than the batch's last movement",
             "HELD": "a batch on hold, away from inspection; it was not moved",
+            "GONE": "the label of a batch that no longer exists (split, merged, used up or shipped)",
         }[s.outcome]
         alerts.append(
             {
@@ -480,6 +563,8 @@ def floor(ctx: Context) -> dict:
                 "message": f"{b.code} at {codes[b.station_id]} is on hold: a person rejected it in VisionQC "
                 f"inspection {', '.join(str(i) for i in b.held_inspections)}",
                 "at": None,
+                # Which hold this is: a batch held again later has a newer rejected inspection.
+                "occurrence": str(max(b.held_inspections)) if b.held_inspections else None,
             }
         )
     cancelled = ctx.db.execute(
@@ -537,8 +622,9 @@ def floor(ctx: Context) -> dict:
                 "to": codes[m.to_station_id],
                 "at": m.moved_at,
                 "source": m.source,
+                "posting": posting_view(p),
             }
-            for m, code in recent
+            for m, code, p in recent
         ],
         "alerts": alerts,
     }
@@ -585,11 +671,38 @@ def sim_runs(ctx: Context) -> list[dict]:
             "created_by": r.created_by_name,
             "vehicles": r.scenario.get("vehicles"),
             "tasks_per_hour": r.scenario.get("tasks_per_hour"),
-            "policies": list(r.results["policies"]),
+            "policies": _order(r.results),
             "seeds": len(r.results["seeds"]),
         }
         for r in rows
     ]
+
+
+def sim_trace(ctx: Context, run_id: int, policy: str, seed: int) -> dict:
+    """One replication of a saved run again, step by step, for replay. Only for runs of this engine version:
+    an older engine would give a different run than the one whose figures were saved."""
+    ctx.require(Perm.READ)
+    r = ctx.db.get(SimRun, run_id)
+    if r is None or r.factory_id != ctx.factory_id:
+        raise NotFound("Simulation")
+    if r.engine != engine.ENGINE:
+        raise Conflict(
+            "engine_changed",
+            f"This run was computed by {r.engine}; replay needs a run of {engine.ENGINE}. Run the scenario again.",
+        )
+    if policy not in r.results["policies"] or seed not in r.results["seeds"]:
+        raise DomainError("not_in_run", "Choose a policy and a seed of this run")
+    layout = layouts.load(get_settings().layout)
+    return {
+        "run": r.id,
+        "name": r.name,
+        **engine.trace(layout, engine.scenario_from(r.scenario), policy, seed),
+    }
+
+
+def _order(results: dict) -> list[str]:
+    """Policies in the order given, baseline first. Runs saved before `order` existed keep it in `runs`."""
+    return results.get("order") or list(dict.fromkeys(r["policy"] for r in results["runs"]))
 
 
 def sim_run(ctx: Context, run_id: int) -> dict:
@@ -605,4 +718,5 @@ def sim_run(ctx: Context, run_id: int) -> dict:
         "created_by": r.created_by_name,
         "seconds": r.seconds,
         **r.results,
+        "order": _order(r.results),
     }

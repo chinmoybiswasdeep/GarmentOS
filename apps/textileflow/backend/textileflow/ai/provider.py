@@ -11,8 +11,9 @@ from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
 import httpx
+from garmentos_integration import hardening
 
-from ..config import get_settings
+from ..config import LOCAL_LLM_NAME, LOCAL_LLM_URL, get_settings
 from ..errors import DomainError
 
 
@@ -32,7 +33,9 @@ class Reply:
 
 def describe() -> dict:
     s = get_settings()
-    return {"mode": s.mode, "provider": urlsplit(s.llm_url).netloc, "model": s.llm_model}
+    local = s.llm_url.rstrip("/") == LOCAL_LLM_URL
+    name = s.llm_name or (LOCAL_LLM_NAME if local else s.llm_model)
+    return {"mode": s.mode, "provider": urlsplit(s.llm_url).netloc, "model": name}
 
 
 def require_ai() -> None:
@@ -53,6 +56,9 @@ def chat(
     """One chat completion at temperature 0. `transport` exists for unit tests of the code around the model."""
     require_ai()
     s = get_settings()
+    refused = hardening.remote_model_refused(s.llm_url, s.allow_remote_llm)
+    if refused:
+        raise AiUnavailable("remote_model_refused", refused)
     body: dict = {"model": s.llm_model, "messages": messages, "max_tokens": max_tokens, "temperature": 0}
     if tools:
         body["tools"] = tools

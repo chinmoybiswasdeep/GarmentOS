@@ -17,9 +17,9 @@ export default function Suppliers() {
       <Heading title="Suppliers" note={tab === "suppliers" ? "Calculated from recorded deliveries. These figures show what happened, not why." : "Prices are per unit of the material, in the quotation's currency."}>
         {canWrite && tab === "quotations" && <button className="btn btn-main" onClick={() => setEditing({})}>New quotation</button>}
       </Heading>
-      <div className="mb-3 flex gap-2">{(["suppliers", "quotations"] as const).map((t) => <button key={t} aria-pressed={tab === t} className={`btn ${tab === t ? "border-indigo! bg-wash" : ""}`} onClick={() => setTab(t)}>{words(t)}</button>)}</div>
+      <div className="mb-3 flex gap-2">{(["suppliers", "quotations"] as const).map((t) => <button key={t} aria-pressed={tab === t} className={`btn ${tab === t ? "border-primary! bg-info-wash" : ""}`} onClick={() => setTab(t)}>{words(t)}</button>)}</div>
       {tab === "suppliers"
-        ? <SimpleList key="s" path="/suppliers" search="Supplier name or code" columns={[{ label: "Supplier", cell: (s) => <><span className="font-medium">{s.name}</span> <span className="text-dim">{s.code}</span></> }, { label: "Country", cell: (s) => s.country }, { label: "Supplies", cell: (s) => words(s.category) },
+        ? <SimpleList key="s" path="/suppliers" search="Supplier name or code" columns={[{ label: "Supplier", cell: (s) => <><span className="font-medium">{s.name}</span> <span className="text-muted">{s.code}</span></> }, { label: "Country", cell: (s) => s.country }, { label: "Supplies", cell: (s) => words(s.category) },
             { label: "Deliveries", num: true, cell: (s) => number(s.receipts) }, { label: "On time", num: true, cell: (s) => percent(s.on_time_percent) }, { label: "Rejected on arrival", num: true, cell: (s) => percent(s.rejected_percent) }]} />
         : <SimpleList key="q" path="/quotations" columns={[
             { label: "Material", cell: (q) => q.material }, { label: "Supplier", cell: (q) => q.supplier },

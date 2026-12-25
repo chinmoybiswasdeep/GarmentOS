@@ -147,6 +147,11 @@ def test_a_persons_reject_quarantines_the_batch_and_tells_textileflow(deliver, a
         "station_code": "QC",
         "reason": None,
         "released_by": None,
+        # Since 24 Dec 2026 a hold also says what is held, for the stock owner's ledger.
+        "material_ref": None,
+        "quantity": "20.000",
+        "uom": "KG",
+        "station_kind": "QC",
     }
     assert sql(
         "SELECT action, user_id, detail->>'inspection_id' FROM audit_log WHERE entity_id = 'ROLL-66001' "
@@ -184,6 +189,17 @@ def test_accepting_another_image_does_not_release_a_hold(deliver, as_user, sql):
     assert outbox(sql, "quality.batch.released") == []
 
 
+def test_an_accepted_reinspection_does_not_release_a_hold_either(deliver, as_user, sql):
+    register(as_user)
+    deliver("visionqc", "quality.review.completed", review(41, "REJECT"))
+    again = review(44, "ACCEPT").model_copy(update={"reinspection_of": 41})
+    assert deliver("visionqc", "quality.review.completed", again).json()["outcome"] == "APPLIED"
+    batch = as_user("logistics").get("/api/v1/batches/ROLL-66001").json()
+    assert batch["status"] == "QUARANTINED" and batch["held_inspections"] == [41]
+    assert batch["review_inspection_id"] == 44  # the newest look is shown; the release stays with a person
+    assert outbox(sql, "quality.batch.released") == []
+
+
 def test_a_person_with_quality_rights_releases_a_hold_with_a_reason(deliver, as_user, sql):
     register(as_user)
     deliver("visionqc", "quality.review.completed", review(41, "REJECT"))
@@ -202,6 +218,11 @@ def test_a_person_with_quality_rights_releases_a_hold_with_a_reason(deliver, as_
         "station_code": "QC",
         "reason": "Hole cut out; rest of the roll checked",
         "released_by": None,
+        # Since 24 Dec 2026 a hold also says what is held, for the stock owner's ledger.
+        "material_ref": None,
+        "quantity": "20.000",
+        "uom": "KG",
+        "station_kind": "QC",
     }
     assert released["payload"]["released_by"]
     assert sql("SELECT action, detail->>'reason' FROM audit_log WHERE action = 'batch.released'") == [
@@ -321,3 +342,58 @@ def test_an_unreachable_consumer_counts_as_a_failure(app, as_user, sql, monkeypa
         assert relay_once(get_engine(), OutboxEvent, "factorytrack", EVENT_SECRET, client)["failed"] == 1
     [(_, _, attempts, error, _)] = outbox(sql, "material.received")
     assert attempts == 1 and error == "textileflow: ConnectError: connection refused"
+
+
+def test_a_person_with_quality_rights_holds_a_batch_for_a_missed_rejection(as_user, sql):
+    """The compensating step the reconciliation report points to: no event is rewritten, a person holds the
+    batch, naming the inspection, and the hold is audited and announced like any other."""
+    register(as_user)
+    url = "/api/v1/batches/ROLL-66001/hold"
+    body = {"inspection_id": 48, "reason": "Rejected in inspection 48; the floor never held it"}
+    assert as_user("logistics").post(url, json=body).status_code == 403
+    assert as_user("quality").post(url, json=body | {"reason": "no"}).json()["code"] == "reason_required"
+    r = as_user("quality").post(url, json=body)
+    assert r.status_code == 200, r.text
+    assert r.json()["status"] == "QUARANTINED" and r.json()["held_inspections"] == [48]
+    [(held, *_)] = outbox(sql, "quality.batch.quarantined")
+    assert held["payload"]["inspection_id"] == 48 and held["payload"]["disposition"] == "REJECT"
+    assert sql(
+        "SELECT detail->>'inspection_id', detail->>'reason' FROM audit_log WHERE action = 'batch.held'"
+    ) == [("48", "Rejected in inspection 48; the floor never held it")]
+    assert as_user("quality").post(url, json=body).json()["code"] == "already_held"
+    r = as_user("quality").post(url, json=body | {"inspection_id": 50})  # a second missed rejection
+    assert r.json()["held_inspections"] == [48, 50] and len(outbox(sql, "quality.batch.quarantined")) == 1
+
+
+def test_a_trace_follows_one_correlation_id_and_counts_a_repeated_delivery(app, deliver, as_user):
+    """The event is delivered twice, as at-least-once delivery may: the hold happens once, the repeat is
+    counted, and the trace shows what arrived, what it caused and what was audited under its correlation id."""
+    from garmentos_contracts.events import build_event
+
+    register(as_user)
+    env = build_event(
+        review(41, "REJECT"),
+        event_type="quality.review.completed",
+        producer="visionqc",
+        factory_id=1,
+        correlation_id="journey-b-0001",
+        entity_type="inspection",
+        entity_id="41",
+    )
+    first = deliver("visionqc", "quality.review.completed", None, envelope=env).json()
+    again = deliver("visionqc", "quality.review.completed", None, envelope=env).json()
+    assert (first["outcome"], first["duplicate"]) == ("APPLIED", False)
+    assert (again["outcome"], again["duplicate"]) == ("APPLIED", True)
+
+    url = "/api/v1/integration/trace/journey-b-0001"
+    assert as_user("logistics").get(url).status_code == 403
+    assert as_user("owner").get("/api/v1/integration/trace/x").status_code == 422  # not a correlation id
+    t = as_user("auditor").get(url).json()
+    assert [(r["event_type"], r["outcome"], r["repeats"]) for r in t["received"]] == [
+        ("quality.review.completed", "APPLIED", 1)
+    ]
+    assert [(s["event_type"], s["causation_id"]) for s in t["sent"]] == [
+        ("quality.batch.quarantined", str(env.event_id))
+    ]
+    assert [a["action"] for a in t["audit"]] == ["batch.quarantined"]
+    assert as_user("auditor").get("/api/v1/integration/trace/journey-b-9999").json()["sent"] == []

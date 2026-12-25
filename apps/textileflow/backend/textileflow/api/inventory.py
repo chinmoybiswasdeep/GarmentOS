@@ -1,5 +1,5 @@
 from decimal import Decimal
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter
@@ -7,9 +7,21 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from ..errors import DomainError
-from ..models import InventoryMovement, Location, Material, Sku, StockCount, User
+from ..models import (
+    ApprovalRequest,
+    Disposition,
+    FloorObservation,
+    InventoryMovement,
+    Location,
+    Material,
+    QuarantineDisposition,
+    Sku,
+    StockCount,
+    Supplier,
+    User,
+)
 from ..security import Perm
-from ..services import metrics, stock, stock_approvals
+from ..services import metrics, quarantine, stock, stock_approvals
 from .deps import Ctx, Paged, requires
 
 router = APIRouter(prefix="/inventory", tags=["inventory"])
@@ -36,6 +48,15 @@ class TransferIn(BaseModel):
     quantity: Annotated[Decimal, Field(gt=0, max_digits=16, decimal_places=4)]
     reason: str = Field(min_length=5, max_length=1000)
     request_id: UUID  # made by the client, so a retried request cannot move stock twice
+
+
+class DispositionIn(BaseModel):
+    material_id: int
+    action: Disposition
+    quantity: Annotated[Decimal, Field(gt=0, max_digits=16, decimal_places=4)]
+    reason: str = Field(min_length=5, max_length=1000)
+    supplier_id: int | None = None
+    evidence: str | None = Field(default=None, max_length=200)
 
 
 @router.get("/materials")
@@ -189,9 +210,14 @@ def request_adjustment(ctx: Ctx, body: AdjustIn) -> dict:
 @router.post("/transfers", status_code=201, dependencies=[requires(Perm.STOCK_WRITE)])
 def transfer(ctx: Ctx, body: TransferIn) -> dict:
     material = ctx.load(Material, body.material_id)
-    if {body.source, body.target} != {Location.RAW, Location.QUARANTINE}:
+    if (body.source, body.target) == (Location.QUARANTINE, Location.RAW):
         raise DomainError(
-            "bad_locations", "Material moves by hand only between RAW and QUARANTINE; orders move the rest"
+            "use_disposition",
+            "Material leaves quarantine only through a disposition that someone with quality rights approves",
+        )
+    if (body.source, body.target) != (Location.RAW, Location.QUARANTINE):
+        raise DomainError(
+            "bad_locations", "Material moves by hand only from RAW into QUARANTINE; orders move the rest"
         )
     stock.transfer(
         ctx,
@@ -215,3 +241,98 @@ def transfer(ctx: Ctx, body: TransferIn) -> dict:
         reason=body.reason,
     )
     return {"ok": True}
+
+
+@router.post(
+    "/quarantine/dispositions",
+    status_code=201,
+    dependencies=[requires(Perm.STOCK_WRITE, Perm.QUARANTINE_DECIDE)],
+)
+def request_disposition(ctx: Ctx, body: DispositionIn) -> dict:
+    """Ask for quarantined material to be released, returned or written off. Nothing moves until approved."""
+    row = quarantine.propose(
+        ctx,
+        ctx.load(Material, body.material_id),
+        body.action,
+        body.quantity,
+        body.reason,
+        supplier_id=body.supplier_id,
+        evidence=body.evidence,
+    )
+    return {"id": row.id, "version": row.version}
+
+
+@router.get("/quarantine/dispositions")
+def dispositions(ctx: Ctx, page: Paged) -> dict:
+    approval = (
+        select(ApprovalRequest.status)
+        .where(
+            ApprovalRequest.entity_type == quarantine.ENTITY,
+            ApprovalRequest.entity_id == QuarantineDisposition.id,
+        )
+        .order_by(ApprovalRequest.id.desc())
+        .limit(1)
+        .scalar_subquery()
+    )
+    query = (
+        select(QuarantineDisposition, Material.code, Material.uom, Supplier.name, User.full_name, approval)
+        .join(Material, Material.id == QuarantineDisposition.material_id)
+        .join(User, User.id == QuarantineDisposition.requested_by)
+        .outerjoin(Supplier, Supplier.id == QuarantineDisposition.supplier_id)
+        .where(QuarantineDisposition.factory_id == ctx.factory_id)
+        .order_by(QuarantineDisposition.id.desc())
+    )
+    return page.run(
+        ctx.db,
+        query,
+        lambda d, code, uom, supplier, who, status: {
+            "id": d.id,
+            "material": code,
+            "uom": uom,
+            "action": d.action,
+            "quantity": d.quantity,
+            "supplier": supplier,
+            "reason": d.reason,
+            "evidence": d.evidence,
+            "requested_by": who,
+            "requested_at": d.requested_at,
+            "posted": d.posted,
+            "approval_status": status,
+        },
+    )
+
+
+FloorDecision = Literal["POSTED", "NO_EFFECT", "REJECTED"]
+
+
+@router.get("/floor-observations")
+def floor_observations(ctx: Ctx, page: Paged, decision: FloorDecision | None = None, q: str = "") -> dict:
+    """What TextileFlow decided on each movement FactoryTrack observed; a rejection needs a person."""
+    query = (
+        select(FloorObservation)
+        .where(FloorObservation.factory_id == ctx.factory_id)
+        .order_by(FloorObservation.id.desc())
+    )
+    if decision:
+        query = query.where(FloorObservation.decision == decision)
+    if q:
+        query = query.where(FloorObservation.batch_code.ilike(f"%{q}%"))
+    return page.run(
+        ctx.db,
+        query,
+        lambda o: {
+            "id": o.id,
+            "event_type": o.event_type,
+            "batch_code": o.batch_code,
+            "material_ref": o.material_ref,
+            "order_ref": o.order_ref,
+            "from_station": o.from_station,
+            "to_station": o.to_station,
+            "observed_at": o.observed_at,
+            "decision": o.decision,
+            "reason": o.reason,
+            "ledger_ref": o.ledger_ref,
+            "ledger_movement_id": o.ledger_movement_id,
+            "decided_at": o.decided_at,
+        },
+    )

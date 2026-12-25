@@ -474,6 +474,22 @@ def _ship(ctx: Context, order: SalesOrder) -> None:
 
 
 def _cancel(ctx: Context, order: SalesOrder, reason: str) -> None:
+    # Pieces booked by finish_production stay in finished stock under this order. Rework returns an
+    # order to IN_PRODUCTION, from where cancel is otherwise legal, so refuse it once pieces exist:
+    # what happens to made goods is a decision for a person, not a side effect of cancelling.
+    produced = ctx.db.scalar(
+        select(func.coalesce(func.sum(InventoryMovement.quantity), 0)).where(
+            InventoryMovement.ref_type == "sales_order",
+            InventoryMovement.ref_id == order.id,
+            InventoryMovement.movement_type == MovementType.PRODUCE,
+        )
+    )
+    if produced:
+        raise Conflict(
+            "finished_goods_exist",
+            f"{produced:.0f} finished pieces are booked to this order. Finish and ship the order, "
+            "or record what happens to the pieces, before it can be cancelled",
+        )
     release_reservations(ctx, order)
     approvals.invalidate(ctx, "sales_order", order.id, "Order cancelled")
     wip = _order_wip(ctx, order)

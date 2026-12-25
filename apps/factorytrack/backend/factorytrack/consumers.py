@@ -17,6 +17,7 @@ from typing import Any
 
 from garmentos_contracts.events import (
     EventEnvelope,
+    InventoryObservationDecided,
     OrderApproved,
     OrderCancelled,
     OrderCreated,
@@ -28,7 +29,16 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .context import outbox
-from .models import AuditLog, Batch, KnownOrder, Station
+from .models import (
+    AuditLog,
+    Batch,
+    KnownOrder,
+    LineageEvent,
+    LineagePosting,
+    Movement,
+    MovementPosting,
+    Station,
+)
 
 
 def _order(db: Session, env: EventEnvelope, order_no: str, **fields: Any) -> str | None:
@@ -109,6 +119,10 @@ def review_completed(db: Session, env: EventEnvelope, p: QualityReviewCompleted)
         inspection_id=p.inspection_id,
         disposition=p.disposition,
         station_code=station.code if station else "",
+        material_ref=batch.material_ref,
+        quantity=batch.quantity,
+        uom=batch.uom,
+        station_kind=station.kind if station else None,
     )
     outbox(
         db,
@@ -123,7 +137,61 @@ def review_completed(db: Session, env: EventEnvelope, p: QualityReviewCompleted)
     return None
 
 
+def observation_decided(db: Session, env: EventEnvelope, p: InventoryObservationDecided) -> str | None:
+    """Keep TextileFlow's posting decision on one of our movements or lineage events. A decision is final:
+    a repeat is stale."""
+    if p.lineage_id is not None:
+        event = db.scalar(
+            select(LineageEvent).where(
+                LineageEvent.id == p.lineage_id, LineageEvent.factory_id == env.factory_id
+            )
+        )
+        if event is None:
+            return "NO_MATCH"
+        if db.get(LineagePosting, event.id) is not None:
+            return "STALE"
+        db.add(
+            LineagePosting(
+                lineage_id=event.id,
+                factory_id=env.factory_id,
+                decision=p.decision,
+                reason=p.reason,
+                ledger_ref=p.ledger_ref,
+                event_id=str(env.event_id),
+                decided_at=env.occurred_at,
+            )
+        )
+        return None
+    if p.movement_id is None:
+        # The answer to a hold or release concerns no movement; TextileFlow lists it, FactoryTrack keeps nothing.
+        return "IGNORED" if p.source_event_type.startswith("quality.batch.") else "NO_MATCH"
+    movement = db.scalar(
+        select(Movement)
+        .join(Batch, Batch.id == Movement.batch_id)
+        .where(
+            Movement.id == p.movement_id, Movement.factory_id == env.factory_id, Batch.code == p.batch_code
+        )
+    )
+    if movement is None:
+        return "NO_MATCH"
+    if db.get(MovementPosting, movement.id) is not None:
+        return "STALE"
+    db.add(
+        MovementPosting(
+            movement_id=movement.id,
+            factory_id=env.factory_id,
+            decision=p.decision,
+            reason=p.reason,
+            ledger_ref=p.ledger_ref,
+            event_id=str(env.event_id),
+            decided_at=env.occurred_at,
+        )
+    )
+    return None
+
+
 HANDLERS: dict[str, Any] = {
+    "inventory.observation.decided": observation_decided,
     "order.created": order_created,
     "order.approved": order_approved,
     "order.updated": order_updated,

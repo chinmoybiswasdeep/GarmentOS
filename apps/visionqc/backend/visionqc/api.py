@@ -1,23 +1,30 @@
 from __future__ import annotations
 
 import logging
+import os
 import re
+from datetime import UTC, datetime
 from typing import Annotated
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, FastAPI, File, Form, Query, Request, Response, UploadFile
+from fastapi import APIRouter, Depends, FastAPI, File, Form, Path, Query, Request, Response, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
+from garmentos_integration import delivery, hardening
 from pydantic import BaseModel, Field
 from sqlalchemy import select, text
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
-from . import services
+from . import control, services
+from .config import get_settings
 from .context import Context
 from .db import get_session
-from .errors import DomainError
+from .errors import Conflict, DomainError, NotFound
 from .identity import COOKIE, Perm, User, lookup
-from .models import Device, Inspection, ModelVersion, Station
+from .models import AuditLog, Device, Inspection, ModelVersion, OutboxEvent, Station
+
+UNAVAILABLE = "The database could not complete the request. Try again shortly, and quote the correlation ID if it persists"
 
 log = logging.getLogger("visionqc")
 SAFE = {"GET", "HEAD", "OPTIONS"}
@@ -49,10 +56,59 @@ def session(ctx: Ctx) -> dict:
     }
 
 
+@router.get("/integration/delivery")
+def delivery_status(ctx: Ctx) -> dict:
+    """How this application's events reach the others: backlog, lag, and events that keep failing."""
+    ctx.require(Perm.INTEGRATION_READ)
+    return {
+        "application": "visionqc",
+        "metrics": delivery.metrics(ctx.db, OutboxEvent, ctx.factory_id, datetime.now(UTC)),
+        "problems": delivery.problems(ctx.db, OutboxEvent, ctx.factory_id),
+    }
+
+
+@router.get("/integration/trace/{correlation_id}")
+def trace(ctx: Ctx, correlation_id: Annotated[str, Path(pattern=r"^[A-Za-z0-9-]{8,64}$")]) -> dict:
+    """What this application recorded under one correlation id: events sent, and audit entries."""
+    ctx.require(Perm.INTEGRATION_READ)
+    return {"application": "visionqc"} | delivery.trace(
+        ctx.db, OutboxEvent, None, AuditLog, ctx.factory_id, correlation_id
+    )
+
+
+class ReplayIn(BaseModel):
+    reason: str = Field(min_length=5, max_length=500)
+
+
+@router.post("/integration/delivery/{event_id}/replay")
+def delivery_replay(ctx: Ctx, event_id: str, body: ReplayIn) -> dict:
+    """Queue an event the relay gave up on, once more, with a fresh retry budget."""
+    ctx.require(Perm.INTEGRATION_REPLAY)
+    try:
+        before = delivery.replay(ctx.db, OutboxEvent, ctx.factory_id, event_id)
+    except LookupError as e:
+        raise NotFound(f"Event {event_id}") from e
+    except delivery.NotDead as e:
+        raise Conflict(
+            "not_dead", "The relay is still trying this event; only a dead one can be replayed"
+        ) from e
+    ctx.audit(
+        "event.replayed",
+        "outbox_event",
+        event_id,
+        event_type=before["event_type"],
+        last_error=before["last_error"],
+        attempts=before["attempts"],
+        reason=body.reason.strip(),
+    )
+    return {"event_id": event_id, "queued": True}
+
+
 @router.get("/stations")
 def stations(ctx: Ctx) -> list[dict]:
     ctx.require(Perm.READ)
     rows = ctx.db.scalars(select(Station).where(Station.factory_id == ctx.factory_id).order_by(Station.code))
+    at = services.now()
     out = []
     for s in rows:
         devices = ctx.db.scalars(select(Device).where(Device.station_id == s.id).order_by(Device.code))
@@ -62,7 +118,13 @@ def stations(ctx: Ctx) -> list[dict]:
                 "name": s.name,
                 "location": s.location,
                 "devices": [
-                    {"code": d.code, "kind": d.kind, "label": d.label, "last_seen_at": d.last_seen_at}
+                    {
+                        "code": d.code,
+                        "kind": d.kind,
+                        "label": d.label,
+                        "last_seen_at": d.last_seen_at,
+                        "health": services.health(d, at),
+                    }
                     for d in devices
                 ],
             }
@@ -90,6 +152,7 @@ def create(
     batch_ref: Annotated[str | None, Form(max_length=60)] = None,
     order_ref: Annotated[str | None, Form(max_length=60)] = None,
     idempotency_key: Annotated[str | None, Form(max_length=100)] = None,
+    reinspection_of: Annotated[int | None, Form()] = None,
 ) -> dict:
     data = image.file.read(services.get_settings().max_upload_mb * 1024 * 1024 + 1)
     result, created = services.submit(
@@ -101,6 +164,7 @@ def create(
         batch_ref=batch_ref,
         order_ref=order_ref,
         idempotency_key=idempotency_key,
+        reinspection_of=reinspection_of,
     )
     response.status_code = 201 if created else 200
     return result
@@ -174,6 +238,51 @@ def review(ctx: Ctx, inspection_id: int, body: ReviewIn) -> dict:
     return services.review(ctx, inspection_id, body.disposition, body.comment)
 
 
+@router.get("/kpis")
+def kpis(ctx: Ctx) -> dict:
+    """Key figures for the Control Tower, each with its definition, source and period."""
+    return control.kpis(ctx)
+
+
+@router.get("/timeline")
+def timeline(
+    ctx: Ctx,
+    order: Annotated[str, Query(max_length=60)] = "",
+    batches: Annotated[str, Query(max_length=4000)] = "",
+) -> dict:
+    """Inspections and reviews of an order or of batches (comma-separated), for the Control Tower's timeline."""
+    return control.timeline(ctx, order.strip() or None, batches.split(","))
+
+
+class HeartbeatIn(BaseModel):
+    source: str = "REPLAY"
+
+
+@router.post("/stations/{code}/heartbeat")
+def heartbeat(ctx: Ctx, code: str, body: HeartbeatIn) -> dict:
+    return services.heartbeat(ctx, code, body.source)
+
+
+@router.get("/reconciliation/source")
+def reconciliation_source(ctx: Ctx) -> dict:
+    return services.reconciliation_source(ctx)
+
+
+@router.get("/models")
+def models(ctx: Ctx) -> dict:
+    return services.models(ctx)
+
+
+class SwitchIn(BaseModel):
+    version: str = Field(max_length=60)
+    reason: str = Field(min_length=5, max_length=500)
+
+
+@router.post("/models/current")
+def switch_model(ctx: Ctx, body: SwitchIn) -> dict:
+    return services.switch_model(ctx, body.version, body.reason)
+
+
 def _error(status: int, code: str, message: str, cid: str, **detail: object) -> JSONResponse:
     return JSONResponse(
         {"code": code, "message": message, "detail": detail, "correlation_id": cid},
@@ -182,7 +291,22 @@ def _error(status: int, code: str, message: str, cid: str, **detail: object) -> 
     )
 
 
+def check_settings() -> None:
+    """Refuse to start on settings that are only safe on a developer's machine."""
+    s = get_settings()
+    hardening.refuse(
+        "VisionQC",
+        s.mode,
+        hardening.problems(
+            s.mode,
+            secrets={"GARMENTOS_EVENT_SECRET": os.environ.get("GARMENTOS_EVENT_SECRET", "")},
+            urls={"VISIONQC_IDENTITY_URL": s.identity_url},
+        ),
+    )
+
+
 def create_app() -> FastAPI:
+    check_settings()
     app = FastAPI(
         title="VisionQC API", version="0.1.0", openapi_url="/api/v1/openapi.json", docs_url="/api/v1/docs"
     )
@@ -200,6 +324,10 @@ def create_app() -> FastAPI:
             return _error(403, "missing_header", "The X-Requested-With header is required", cid)
         try:
             response = await call_next(request)
+        except OperationalError:
+            # The database did not answer (or asked for a retry): not a fault in the request.
+            log.exception("database unavailable")
+            return _error(503, "database_unavailable", UNAVAILABLE, cid)
         except Exception:
             log.exception("unhandled error")
             return _error(
@@ -207,6 +335,11 @@ def create_app() -> FastAPI:
             )
         response.headers["X-Correlation-ID"] = cid
         return response
+
+    @app.middleware("http")
+    async def harden(request: Request, call_next):
+        # Registered after `correlate`, so it wraps it and also covers the answers `correlate` gives itself.
+        return hardening.secure(await call_next(request))
 
     @app.exception_handler(DomainError)
     async def domain(request: Request, e: DomainError) -> JSONResponse:

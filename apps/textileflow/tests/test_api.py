@@ -4,7 +4,7 @@ from decimal import Decimal
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import text
-from textileflow.security import GRANTS, hash_password
+from textileflow.security import GRANTS
 
 
 def test_every_business_route_requires_a_session(app):
@@ -14,7 +14,12 @@ def test_every_business_route_requires_a_session(app):
         for method in methods:
             if path in ("/health", "/ready") or (path == "/api/v1/session" and method in ("post", "delete")):
                 continue
-            url = re.sub(r"\{\w+_id\}", "1", path).replace("{action}", "submit")
+            url = (
+                re.sub(r"\{\w+_id\}", "1", path)
+                .replace("{action}", "submit")
+                .replace("{name}", "order_status")
+                .replace("{kind}", "orders")
+            )
             assert "{" not in url, url
             assert anonymous.request(method, url).status_code == 401, f"{method} {path}"
             checked += 1
@@ -56,29 +61,6 @@ def test_tampered_or_missing_session_is_refused(app, merch):
     token = merch.cookies["textileflow_session"]
     c = TestClient(app, cookies={"textileflow_session": token[:-4] + "aaaa"})
     assert c.get("/api/v1/orders").status_code == 401
-
-
-@pytest.fixture
-def other_factory(engine, app):
-    """A signed-in owner of a second factory."""
-    with engine.begin() as c:
-        c.execute(
-            text(
-                "INSERT INTO factory (id, code, name, labour_cost_per_minute_usd, overhead_rate) VALUES (2,'OTHER','Other',0.05,0.1)"
-            )
-        )
-        c.execute(
-            text(
-                "INSERT INTO app_user (factory_id,email,full_name,role,password_hash,is_active) VALUES (2,'b@other.example','B','FACTORY_OWNER',:h,true)"
-            ),
-            {"h": hash_password("pw-for-other")},
-        )
-    c = TestClient(app, headers={"X-Requested-With": "textileflow"})
-    assert (
-        c.post("/api/v1/session", data={"email": "b@other.example", "password": "pw-for-other"}).status_code
-        == 200
-    )
-    return c
 
 
 def test_another_factory_sees_nothing(other_factory, merch, new_order, act):
@@ -239,3 +221,96 @@ def test_timestamps_are_stored_with_time_zone(engine):
             .all()
         )
     assert naive == []
+
+
+# --- hardening (WP17) ------------------------------------------------------------------------------------------
+
+
+def test_every_answer_carries_the_security_headers(app, merch):
+    anonymous = TestClient(app)
+    for r in (
+        anonymous.get("/health"),
+        anonymous.get("/api/v1/orders"),  # 401
+        anonymous.post("/api/v1/orders", json={}),  # refused by the forgery check before any route
+        merch.get("/api/v1/orders"),
+    ):
+        assert r.headers["x-content-type-options"] == "nosniff", r.url
+        assert r.headers["x-frame-options"] == "DENY" and r.headers["referrer-policy"] == "no-referrer"
+        assert r.headers["content-security-policy"].startswith("default-src 'none'")
+        assert r.headers["cache-control"] == "no-store"
+
+
+def test_a_factory_pilot_refuses_to_start_on_local_settings(app, monkeypatch):
+    from textileflow import config
+    from textileflow.api.app import create_app
+
+    monkeypatch.setenv("TEXTILEFLOW_MODE", "FACTORY_PILOT")
+    config.get_settings.cache_clear()
+    with pytest.raises(RuntimeError) as refused:
+        create_app()
+    message = str(refused.value)
+    assert message.startswith("TextileFlow will not start in FACTORY_PILOT mode")
+    assert "GARMENTOS_EVENT_SECRET must be at least 32 characters" in message  # the tests' secret is short
+    assert "session cookie must be marked Secure" in message
+
+
+def test_documents_are_not_sent_to_a_model_on_another_machine_unless_allowed(app, monkeypatch):
+    from textileflow import config
+    from textileflow.ai import provider
+    from textileflow.api.app import create_app
+
+    monkeypatch.setenv("TEXTILEFLOW_MODE", "FULL_AI")
+    monkeypatch.setenv("TEXTILEFLOW_LLM_URL", "https://models.example/v1")
+    config.get_settings.cache_clear()
+    with pytest.raises(RuntimeError, match="TEXTILEFLOW_ALLOW_REMOTE_LLM"):
+        create_app()
+    # And at the moment of the call, whatever started the process.
+    with pytest.raises(provider.AiUnavailable) as refused:
+        provider.chat([{"role": "user", "content": "Summarise this invoice"}])
+    assert refused.value.code == "remote_model_refused"
+    monkeypatch.setenv("TEXTILEFLOW_ALLOW_REMOTE_LLM", "true")
+    config.get_settings.cache_clear()
+    create_app()
+
+
+def test_a_stored_pdf_may_be_framed_by_the_app_only(merch):
+    doc = merch.post(
+        "/api/v1/documents", files={"file": ("po.pdf", b"%PDF-1.4\n%%EOF\n", "application/pdf")}
+    ).json()
+    r = merch.get(f"/api/v1/documents/{doc['id']}/file")
+    assert (
+        r.headers["x-frame-options"] == "SAMEORIGIN"
+        and r.headers["content-security-policy"] == "frame-ancestors 'self'"
+    )
+    assert r.headers["x-content-type-options"] == "nosniff"
+
+
+def test_a_database_outage_answers_503_and_says_to_try_again(app):
+    """A lost database connection is not a bug in the request: 503, a plain reason and the correlation id."""
+    from fastapi.testclient import TestClient
+    from sqlalchemy.exc import OperationalError
+    from textileflow.db import get_session
+
+    def unreachable():
+        raise OperationalError("SELECT 1", {}, ConnectionRefusedError("connection refused"))
+        yield  # pragma: no cover
+
+    app.dependency_overrides[get_session] = unreachable
+    try:
+        r = TestClient(app).get("/ready", headers={"X-Correlation-ID": "outage-test-0001"})
+    finally:
+        app.dependency_overrides.clear()
+    assert r.status_code == 503
+    body = r.json()
+    assert body["code"] == "database_unavailable" and body["correlation_id"] == "outage-test-0001"
+    assert "refused" not in body["message"]  # the driver's text stays in the log
+
+
+def test_an_order_shows_floor_and_quality_copies_only_to_roles_their_owners_allow(as_role):
+    """Audit F11: FactoryTrack and VisionQC refuse finance and procurement; their copies follow suit."""
+    order_id = as_role("factory.owner").get("/api/v1/orders").json()["items"][0]["id"]
+    owner = as_role("factory.owner").get(f"/api/v1/orders/{order_id}").json()
+    assert isinstance(owner["floor"], list) and isinstance(owner["quality"], list)
+    for role in ("finance.officer", "procurement.officer"):
+        body = as_role(role).get(f"/api/v1/orders/{order_id}").json()
+        assert body["floor"] is None and body["quality"] is None, role

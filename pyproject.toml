@@ -36,9 +36,12 @@ ignore = ["B008", "S311", "E501"]  # FastAPI Depends defaults; seeded `random` i
 "**/services/metrics.py" = ["S608"]
 "**/seed.py" = ["S608"]
 "scripts/*" = ["S603", "S606", "S607"]  # developer commands start our own tools
+# Starts the MQTT broker from the project's own .tools/mqtt, with arguments built here, never from input.
+"**/factorytrack/broker.py" = ["S603"]
+"**/factorytrack/tests/test_mqtt.py" = ["S603"]
 
 [tool.pytest.ini_options]
-testpaths = ["packages", "apps"]
+testpaths = ["packages", "apps", "scripts/tests"]
 addopts = "-q --import-mode=importlib"
 
 [tool.mypy]

@@ -1,7 +1,7 @@
 """FactoryTrack's own tables. Users live in TextileFlow; here they are referred to by id and name only.
 
-Operational records (batches, scans, movements) and simulation runs are kept apart: a simulation reads the
-layout and writes only `sim_run`. Movements are append-only; the migration adds a trigger that refuses
+Operational records (batches, scans, movements, transport tasks and the virtual fleet) and simulation runs are
+kept apart: a simulation reads the layout and writes only `sim_run`. Movements are append-only; the migration adds a trigger that refuses
 UPDATE and DELETE on them.
 """
 
@@ -108,8 +108,14 @@ class Batch(Base):
     created_at: Mapped[datetime] = mapped_column(When, default=now)
     __table_args__ = (
         UniqueConstraint("factory_id", "code"),
-        CheckConstraint("quantity > 0", name="batch_quantity_positive"),
-        CheckConstraint("status IN ('AVAILABLE','QUARANTINED','CONSUMED','SHIPPED')", name="batch_status"),
+        # What is physically under this label now. Zero only once it is gone: split, merged, used up or shipped.
+        CheckConstraint(
+            "quantity > 0 OR (quantity = 0 AND status IN ('CONSUMED','SHIPPED','SPLIT','MERGED'))",
+            name="batch_quantity_positive",
+        ),
+        CheckConstraint(
+            "status IN ('AVAILABLE','QUARANTINED','CONSUMED','SHIPPED','SPLIT','MERGED')", name="batch_status"
+        ),
     )
 
 
@@ -131,7 +137,9 @@ class Scan(Base):
         UniqueConstraint("factory_id", "event_id"),
         Index("ix_scan_recent", "factory_id", "id"),
         CheckConstraint(
-            "outcome IN ('MOVED','SAME_PLACE','LATE','UNKNOWN_LABEL','HELD')", name="scan_outcome"
+            # GONE: the label of a batch that was split, merged, used up or shipped; kept, moves nothing.
+            "outcome IN ('MOVED','SAME_PLACE','LATE','UNKNOWN_LABEL','HELD','GONE')",
+            name="scan_outcome",
         ),
     )
 
@@ -153,7 +161,175 @@ class Movement(Base):
     __table_args__ = (
         Index("ix_movement_batch", "batch_id", "moved_at"),
         Index("ix_movement_recent", "factory_id", "id"),
-        CheckConstraint("source IN ('REGISTERED','SCAN','MANUAL')", name="movement_source"),
+        # LINEAGE: the batch was created at that station by a split, merge or production step.
+        CheckConstraint("source IN ('REGISTERED','SCAN','MANUAL','LINEAGE')", name="movement_source"),
+    )
+
+
+class MovementPosting(Base):
+    """TextileFlow's decision on posting a movement to its stock ledger, one row per movement, never edited.
+
+    A movement without a row is waiting for the decision. NOT_SENT marks movements observed before
+    decisions were made (24 December 2026): their events carried no movement id to answer."""
+
+    __tablename__ = "movement_posting"
+    movement_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("movement.id"), primary_key=True)
+    factory_id: Mapped[int]
+    decision: Mapped[str] = mapped_column(String(10))
+    reason: Mapped[str] = mapped_column(Text)
+    ledger_ref: Mapped[str | None] = mapped_column(String(60))
+    event_id: Mapped[str | None] = mapped_column(String(36))  # the decision event from TextileFlow
+    decided_at: Mapped[datetime] = mapped_column(When, default=now)
+    __table_args__ = (
+        CheckConstraint(
+            "decision IN ('POSTED','NO_EFFECT','REJECTED','NOT_SENT')", name="movement_posting_decision"
+        ),
+    )
+
+
+class DeviceMessageRefused(Base):
+    """A message on the device topics that changed nothing: unknown device, malformed, too fast, or refused.
+    Kept with the reason, so a person can see what a reader is sending; never retried by the server."""
+
+    __tablename__ = "device_message_refused"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    factory_id: Mapped[int | None] = mapped_column(index=True)
+    topic: Mapped[str] = mapped_column(String(200))
+    device_code: Mapped[str | None] = mapped_column(String(40))
+    reason: Mapped[str] = mapped_column(String(40))
+    detail: Mapped[str] = mapped_column(String(500))
+    payload: Mapped[str] = mapped_column(Text)  # the first 2,000 characters as received
+    received_at: Mapped[datetime] = mapped_column(When, default=now, index=True)
+
+
+class FleetVehicle(Base):
+    """A virtual vehicle. Nothing here drives hardware: where it is and how much charge it has change only
+    when a person (or the demo driver) reports a step of its task, or sends it to charge."""
+
+    __tablename__ = "fleet_vehicle"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    factory_id: Mapped[int]
+    code: Mapped[str] = mapped_column(String(20))
+    station_id: Mapped[int] = mapped_column(ForeignKey("station.id"))
+    battery_pct: Mapped[Decimal] = mapped_column(Numeric(5, 1))
+    state: Mapped[str] = mapped_column(String(20), default="IDLE")
+    note: Mapped[str | None] = mapped_column(String(500))  # why it is out of service
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    updated_at: Mapped[datetime] = mapped_column(When, default=now)
+    __table_args__ = (
+        UniqueConstraint("factory_id", "code"),
+        CheckConstraint("battery_pct >= 0 AND battery_pct <= 100", name="fleet_vehicle_battery"),
+        CheckConstraint(
+            "state IN ('IDLE','ON_TASK','CHARGING','OUT_OF_SERVICE')", name="fleet_vehicle_state"
+        ),
+    )
+
+
+class TransportTask(Base):
+    """A request to carry something from one station to another, and how far it has got. The batch, if
+    named, moves in FactoryTrack's records only when a reader at the destination sees it."""
+
+    __tablename__ = "transport_task"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    factory_id: Mapped[int]
+    origin_id: Mapped[int] = mapped_column(ForeignKey("station.id"))
+    dest_id: Mapped[int] = mapped_column(ForeignKey("station.id"))
+    batch_id: Mapped[int | None] = mapped_column(ForeignKey("batch.id"))
+    state: Mapped[str] = mapped_column(String(20), default="QUEUED")
+    vehicle_id: Mapped[int | None] = mapped_column(ForeignKey("fleet_vehicle.id"))
+    dispatch: Mapped[str | None] = mapped_column(String(10))  # MANUAL: a person chose the vehicle
+    note: Mapped[str | None] = mapped_column(String(500))
+    due_at: Mapped[datetime] = mapped_column(When)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_by: Mapped[int] = mapped_column(BigInteger)
+    created_by_name: Mapped[str] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(When, default=now)
+    updated_at: Mapped[datetime] = mapped_column(When, default=now)
+    __table_args__ = (
+        Index("ix_transport_task_open", "factory_id", "state", "id"),
+        CheckConstraint("origin_id <> dest_id", name="transport_task_route"),
+        CheckConstraint(
+            "state IN ('QUEUED','ASSIGNED','PICKUP','IN_TRANSIT','DELIVERED','COMPLETED','CANCELLED')",
+            name="transport_task_state",
+        ),
+        CheckConstraint(
+            "dispatch IS NULL OR dispatch IN ('MANUAL','NEAREST')", name="transport_task_dispatch"
+        ),
+        # Waiting means no vehicle; every later step has one. A cancelled task keeps the vehicle it had, if any.
+        CheckConstraint(
+            "state = 'CANCELLED' OR (state = 'QUEUED') = (vehicle_id IS NULL)", name="transport_task_vehicle"
+        ),
+    )
+
+
+class TransportTaskEvent(Base):
+    """Each change of a task's state, who made it and why. Append-only."""
+
+    __tablename__ = "transport_task_event"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    task_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("transport_task.id"), index=True)
+    factory_id: Mapped[int]
+    from_state: Mapped[str | None] = mapped_column(String(20))
+    to_state: Mapped[str] = mapped_column(String(20))
+    vehicle_id: Mapped[int | None] = mapped_column(ForeignKey("fleet_vehicle.id"))
+    user_id: Mapped[int | None] = mapped_column(BigInteger)
+    user_name: Mapped[str] = mapped_column(String(120))
+    reason: Mapped[str | None] = mapped_column(String(500))
+    at: Mapped[datetime] = mapped_column(When, default=now)
+
+
+class LineageEvent(Base):
+    """One change in what a batch is: received, split, merged, consumed, produced from others, reworked with
+    scrap, or shipped. Append-only. Its entries say which quantities went in and out of which batches."""
+
+    __tablename__ = "lineage_event"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    factory_id: Mapped[int]
+    op: Mapped[str] = mapped_column(String(10))
+    station_id: Mapped[int] = mapped_column(ForeignKey("station.id"))
+    user_id: Mapped[int | None] = mapped_column(BigInteger)
+    user_name: Mapped[str] = mapped_column(String(120))
+    note: Mapped[str | None] = mapped_column(String(500))
+    at: Mapped[datetime] = mapped_column(When, default=now)
+    __table_args__ = (
+        Index("ix_lineage_event_factory", "factory_id", "id"),
+        CheckConstraint(
+            "op IN ('RECEIVE','SPLIT','MERGE','CONSUME','PRODUCE','REWORK','SHIP')", name="lineage_event_op"
+        ),
+    )
+
+
+class LineageEntry(Base):
+    """A quantity that came into (IN) or left (OUT) one batch in one lineage event. Append-only. A batch's
+    quantity is always its IN total less its OUT total; `genealogy.check` verifies it."""
+
+    __tablename__ = "lineage_entry"
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    event_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("lineage_event.id"), index=True)
+    factory_id: Mapped[int]
+    batch_id: Mapped[int] = mapped_column(ForeignKey("batch.id"), index=True)
+    direction: Mapped[str] = mapped_column(String(3))
+    quantity: Mapped[Decimal] = mapped_column(Numeric(14, 3))
+    uom: Mapped[str] = mapped_column(String(10))
+    __table_args__ = (
+        CheckConstraint("direction IN ('IN','OUT')", name="lineage_entry_direction"),
+        CheckConstraint("quantity > 0", name="lineage_entry_quantity"),
+    )
+
+
+class LineagePosting(Base):
+    """TextileFlow's answer to a split, merge or consumption we announced. One per event, append-only."""
+
+    __tablename__ = "lineage_posting"
+    lineage_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("lineage_event.id"), primary_key=True)
+    factory_id: Mapped[int]
+    decision: Mapped[str] = mapped_column(String(10))
+    reason: Mapped[str] = mapped_column(Text)
+    ledger_ref: Mapped[str | None] = mapped_column(String(60))
+    event_id: Mapped[str | None] = mapped_column(String(36))
+    decided_at: Mapped[datetime] = mapped_column(When, default=now)
+    __table_args__ = (
+        CheckConstraint("decision IN ('POSTED','NO_EFFECT','REJECTED')", name="lineage_posting_decision"),
     )
 
 
@@ -214,6 +390,8 @@ class InboxEvent(Base):
     producer: Mapped[str] = mapped_column(String(40))
     outcome: Mapped[str] = mapped_column(String(20))
     received_at: Mapped[datetime] = mapped_column(When, default=now)
+    correlation_id: Mapped[str | None] = mapped_column(String(64), index=True)
+    repeats: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
 
 class KnownOrder(Base):

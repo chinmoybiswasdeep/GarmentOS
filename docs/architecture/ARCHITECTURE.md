@@ -1,43 +1,55 @@
 # Architecture
 
-Solid boxes exist. Dashed boxes are planned.
+Three applications, each with its own API, database and login role, and one web app that shows all three.
+They exchange events through an outbox in each database and a relay; none reads another's tables. Solid
+boxes run today; dashed boxes are simulated or not built.
 
 ```mermaid
 flowchart LR
-  user([Factory staff]) --> web[TextileFlow web<br/>React, Vite, React Router,<br/>TanStack Query]
-  web -->|/api/v1, same origin| api[TextileFlow API<br/>FastAPI]
-  api --> stock[Stock adapter:<br/>standalone local ledger]
-  stock --> db
-  api --> db[(PostgreSQL<br/>database textileflow,<br/>role textileflow)]
-  api --> files[(Uploaded files)]
-  api --> ocr[OCR, in process]
-  db --> outbox[[Outbox table]]
-  synth[Synthetic data generator] --> db
-  outbox -.-> relay[Event relay]
-  relay -.-> vision[VisionQC]
-  relay -.-> track[FactoryTrack<br/>owns the stock ledger]
-  stock -.->|when connected| track
-  vision -.-> tower[Control tower]
-  track -.-> tower
-  api -.-> tower
+  user([Factory staff]) --> web[Web app<br/>React, Vite, TanStack Query]
+  web -->|/api| tf[TextileFlow API<br/>FastAPI]
+  web -->|/vqc| vq[VisionQC API<br/>FastAPI]
+  web -->|/ft| ft[FactoryTrack API<br/>FastAPI]
+  tf --> tfdb[(textileflow<br/>orders, stock ledger,<br/>procurement, finance, AI runs)]
+  vq --> vqdb[(visionqc<br/>inspections, reviews)]
+  ft --> ftdb[(factorytrack<br/>batches, movements,<br/>lineage, transport)]
+  tf --> llm[Local model server<br/>Qwen3-4B, optional]
+  vq --> onnx[PatchCore on ResNet-18<br/>ONNX, in process]
+  tfdb & vqdb & ftdb --> relay[Event relay<br/>signed, retried, dead letters]
+  relay --> tf & vq & ft
+  cam[/Replay client<br/>stands in for a camera/] --> vq
+  dev[/Simulated readers/] -->|MQTT| broker[MQTT broker<br/>amqtt, local] --> ft
+  ft -.-> agv[Real vehicles, PLCs:<br/>not connected]
   classDef planned stroke-dasharray: 5 5
-  class relay,vision,track,tower planned
+  class agv planned
 ```
+
+TextileFlow keeps the stock ledger. FactoryTrack reports physical movements as events, and TextileFlow
+posts each one once or refuses it with a reason, which FactoryTrack then shows. The Control Tower pages
+are part of the web app. They read each application's API as the signed-in person, and when one cannot be
+read they say so instead of showing zero. The contract is in
+[INTEGRATION_CONTRACT.md](INTEGRATION_CONTRACT.md) and the tables in [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
 
 ## Code map
 
 | Path | Responsibility |
 |---|---|
 | `packages/contracts` | Event envelope and payload schemas. No business logic |
-| `packages/demo-data` | Dataset, documents and ground truth. No application imports it at run time |
-| `textileflow/services` | Business rules. Each function takes a `Context` holding the user, factory and transaction |
-| `textileflow/services/stock.py` | The only way into physical stock. Today it is the standalone local ledger (`inventory.py`); later an adapter for FactoryTrack's API |
+| `packages/integration` | Signing, the outbox relay, consumers that apply each event once, security headers and settings checks |
+| `packages/demo-data` | Synthetic datasets, documents, fabric images and ground truth. No application imports it at run time |
+| `apps/textileflow/backend/textileflow/services` | Business rules. Each function takes a `Context` holding the user, factory and transaction |
+| `textileflow/services/stock.py` | The only way into physical stock |
 | `textileflow/docintel` | Reading files and extracting fields. Knows nothing about the database |
-| `textileflow/api` | HTTP input, output and sessions |
-| `apps/textileflow/frontend` | Web interface: Vite, React 19, React Router 8, TanStack Query 5, Tailwind 4 |
-| `apps/textileflow/tests` | API and service tests against real PostgreSQL. Browser tests are in `frontend/e2e` |
+| `textileflow/ai` | Model provider, handbook search, the dispute-draft agent (LangGraph) and the copilot's typed tools |
+| `textileflow/planning` | Production scheduling with OR-Tools CP-SAT, and FIFO and EDD baselines |
+| `apps/visionqc/backend/visionqc` | Image checks, PatchCore scoring, inspections, reviews, stations and model versions |
+| `apps/factorytrack/backend/factorytrack` | Layout and paths (NetworkX), devices and MQTT ingestion, movements, lineage, transport tasks, the SimPy simulation (`sim/`), reconciliation |
+| `apps/textileflow/frontend` | Web interface for all three applications and the Control Tower; browser tests in `e2e/` |
+| `apps/*/tests` | API and service tests against real PostgreSQL |
 | `scripts/dev.py`, `Makefile` | Setup, start, stop, seed, reset, test, evaluate, backup, restore, demo |
-| `infrastructure/database/init` | Creates one login role and one database per application in the Compose PostgreSQL |
+| `scripts/relay.py` | Runs the relay for all three applications |
+| `scripts/evaluation`, `scripts/validation`, `scripts/roi` | Evaluations, checks (links, contrast, secrets, licences, Compose) and the ROI calculator |
+| `infrastructure/` | Compose images and database setup; see [DEPLOYMENT.md](../operations/DEPLOYMENT.md) |
 
 ## Order lifecycle
 

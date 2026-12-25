@@ -43,6 +43,18 @@ Then show where that decision went. The logistics operator's batch page says the
 
 **6. Where it stands (1 minute).** Open the Overview: each figure has a definition and a source, computed by the API from the records. Close on [KNOWN_LIMITATIONS](KNOWN_LIMITATIONS.md): what is simulated, what was never run, and what is not built.
 
+## The journeys, without a browser
+
+`make journeys` runs journeys A to G on their own databases in about 20 seconds and writes
+[JOURNEYS.md](validation/JOURNEYS.md): every step with what was expected and what happened, and what each
+journey does not cover yet. To show one in the demo:
+
+1. Run `python scripts/dev.py journeys E` and open the report: the roll is rejected while FactoryTrack is down,
+   the event waits, the relay stops after sending and before marking, and the repeat changes nothing.
+2. Copy the trace id from the report (for example `journey-e-…`). The trace reads only while the journey's
+   services run, so for a live look, do the same steps by hand in `make start` with a header
+   `X-Correlation-ID: demo-trace-0001` and open `/api/v1/integration/trace/demo-trace-0001` on each service.
+
 ## What not to say
 
 - That it is production-ready, deployed, certified or used by a factory. It is not.

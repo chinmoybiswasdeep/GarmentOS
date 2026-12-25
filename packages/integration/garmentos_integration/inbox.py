@@ -12,7 +12,7 @@ from typing import Any
 
 from garmentos_contracts.events import EventEnvelope, Payload, UnknownEventError
 from pydantic import ValidationError
-from sqlalchemy import select, update
+from sqlalchemy import update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -61,12 +61,18 @@ def receive(
             event_type=envelope.event_type,
             producer=producer,
             outcome="RECEIVED",
+            correlation_id=envelope.correlation_id,
         )
         .on_conflict_do_nothing(index_elements=["event_id"])
         .returning(inbox.event_id)
     ).first()
-    if stored is None:
-        previous = db.scalar(select(inbox.outcome).where(inbox.event_id == event_id))
+    if stored is None:  # a repeat: counted, applied never again
+        previous = db.scalar(
+            update(inbox)
+            .where(inbox.event_id == event_id)
+            .values(repeats=inbox.repeats + 1)
+            .returning(inbox.outcome)
+        )
         return {"event_id": event_id, "duplicate": True, "outcome": previous}
     handler = handlers.get(envelope.event_type)
     outcome = "IGNORED" if handler is None else (handler(db, envelope, payload) or "APPLIED")

@@ -19,8 +19,8 @@ export default function Login() {
   return (
     <main className="grid min-h-dvh place-items-center p-4">
       <form onSubmit={submit} className="sheet w-full max-w-sm p-6">
-        <h1 className="text-xl font-semibold">Sign in to TextileFlow</h1>
-        <p className="mt-1 mb-5 text-dim">A demo factory with synthetic data. The accounts and password are listed in the README.</p>
+        <h1 className="text-2xl font-semibold tracking-tight">Sign in to TextileFlow</h1>
+        <p className="mt-1 mb-5 text-muted">A demo factory with synthetic data. The accounts and password are listed in the README.</p>
         <Field label="Email">{(p) => <input {...p} name="email" type="email" autoComplete="username" required className="input" />}</Field>
         <Field label="Password">{(p) => <input {...p} name="password" type="password" autoComplete="current-password" required className="input" />}</Field>
         {error && <Problem error={error} />}

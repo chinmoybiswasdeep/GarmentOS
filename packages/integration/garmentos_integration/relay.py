@@ -1,8 +1,10 @@
 """Publish one application's outbox: send each unpublished event to every subscriber, at least once.
 
 An event is marked published only when every subscriber accepted it (2xx). A failure is retried with
-exponential backoff (2, 4, 8 ... seconds after the last try, then every MAX_BACKOFF_S); after MAX_ATTEMPTS,
-about a day of failures, the event is set aside as dead with its last error, for a person to look at. Consumers ignore repeats, so sending twice is safe.
+exponential backoff (2, 4, 8 ... seconds after the last try, then every MAX_BACKOFF_S), each wait lengthened
+by up to JITTER, fixed per event, so events that failed together do not all retry at the same moment when a
+consumer comes back. After MAX_ATTEMPTS, about a day of failures, the event is set aside as dead with its last
+error, for a person to look at and replay (delivery.replay). Consumers ignore repeats, so sending twice is safe.
 """
 
 from __future__ import annotations
@@ -20,6 +22,17 @@ from .signing import PRODUCER, REQUESTED_WITH, SIGNATURE, sign
 
 MAX_BACKOFF_S = 300  # a consumer that comes back is reached within five minutes
 MAX_ATTEMPTS = 296  # 2 + 4 + ... + 256 s, then 288 tries 300 s apart: about 24 hours before giving up
+JITTER = 0.25  # up to a quarter more wait, the same for every retry of one event
+
+
+def jitter_share(row_id: Any) -> Any:
+    """The event's extra share of each wait, 0 to JITTER, spread evenly over consecutive ids."""
+    return (row_id * 7919 % 1000) * (JITTER / 1000)
+
+
+def backoff_s(attempts: int, row_id: int) -> float:
+    """Seconds to wait after the last try (Python form of the relay's SQL, for tests and the docs)."""
+    return min(2**attempts, MAX_BACKOFF_S) * (1 + jitter_share(row_id))
 
 
 def relay_once(
@@ -38,11 +51,12 @@ def relay_once(
         rows = db.scalars(
             select(outbox)
             .where(outbox.published_at.is_(None), outbox.dead_at.is_(None))
-            .where(  # due: never tried, or min(2^attempts, MAX_BACKOFF_S) seconds since the last try
+            .where(  # due: never tried, or backoff_s(attempts, id) seconds since the last try
                 or_(
                     outbox.last_attempt_at.is_(None),
                     outbox.last_attempt_at
                     + func.least(func.power(2, outbox.attempts), MAX_BACKOFF_S)
+                    * (1 + jitter_share(outbox.id))
                     * literal_column("interval '1 second'")
                     <= now,
                 )

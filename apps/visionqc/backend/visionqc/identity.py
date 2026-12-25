@@ -24,6 +24,9 @@ class Perm(StrEnum):
     READ = "quality.read"
     INSPECT = "quality.inspect"  # submit images
     REVIEW = "quality.review"  # decide what happens to an inspected item
+    MODEL = "quality.model"  # choose which fitted model version inspects (switch or roll back)
+    INTEGRATION_READ = "integration.read"  # delivery metrics and failed events
+    INTEGRATION_REPLAY = "integration.replay"  # put an event the relay gave up on back in the queue
 
 
 _BOSS = {"FACTORY_OWNER", "ADMINISTRATOR"}
@@ -32,6 +35,9 @@ GRANTS: dict[Perm, set[str]] = {
     | {"QUALITY_INSPECTOR", "PRODUCTION_MANAGER", "MERCHANDISER", "WAREHOUSE_OPERATOR", "READ_ONLY_AUDITOR"},
     Perm.INSPECT: _BOSS | {"QUALITY_INSPECTOR", "PRODUCTION_MANAGER"},
     Perm.REVIEW: _BOSS | {"QUALITY_INSPECTOR"},
+    Perm.MODEL: {"ADMINISTRATOR"},
+    Perm.INTEGRATION_READ: _BOSS | {"READ_ONLY_AUDITOR"},
+    Perm.INTEGRATION_REPLAY: {"ADMINISTRATOR"},
 }
 
 

@@ -186,6 +186,24 @@ def test_cancelling_mid_production_returns_material(new_order, act, approve, mer
     assert net == 0
 
 
+def test_an_order_with_finished_pieces_cannot_be_cancelled(
+    new_order, act, approve, merch, owner, as_role, engine
+):
+    """Audit P2-2: rework returned the order to IN_PRODUCTION, where cancel was allowed, and the
+    finished pieces stayed booked to a cancelled order. Once pieces exist the order must be finished."""
+    order = act(merch, approved(new_order, act, approve, merch, owner), "check_materials")
+    production = as_role("production.manager")
+    for action in ("start_production", "finish_production"):
+        order = act(production, order, action)
+    order = act(production, order, "send_to_rework", "Open seams on 40 pieces")
+    assert order["status"] == "IN_PRODUCTION"
+    refused = act(merch, order, "cancel", reason="Buyer withdrew", expect=409)
+    assert refused["code"] == "finished_goods_exist"
+    with engine.connect() as c:
+        status = c.execute(text("SELECT status FROM sales_order WHERE id=:id"), {"id": order["id"]}).scalar()
+    assert status == "IN_PRODUCTION"
+
+
 def test_duplicate_buyer_reference_is_refused(new_order, merch):
     first = new_order()
     r = merch.post(

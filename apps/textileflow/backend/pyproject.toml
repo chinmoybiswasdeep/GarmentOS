@@ -3,8 +3,21 @@ name = "textileflow"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-  "garmentos-contracts", "garmentos-integration", "fastapi", "uvicorn[standard]", "sqlalchemy>=2", "alembic", "psycopg[binary]",
-  "pydantic-settings", "python-multipart", "argon2-cffi", "pyjwt", "openpyxl", "pdfplumber", "pillow",
+  "garmentos-contracts",
+  "garmentos-integration",
+  "fastapi",
+  "uvicorn[standard]",
+  "sqlalchemy>=2",
+  "alembic",
+  "psycopg[binary]",
+  "pydantic-settings",
+  "python-multipart",
+  "argon2-cffi",
+  "pyjwt",
+  "openpyxl",
+  "pdfplumber",
+  "pillow",
+  "ortools>=9.12",
 ]
 [project.optional-dependencies]
 ocr = ["rapidocr-onnxruntime"]

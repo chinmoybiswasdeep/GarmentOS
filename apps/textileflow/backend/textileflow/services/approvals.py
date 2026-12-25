@@ -120,7 +120,10 @@ def assign(ctx: Context, approval_id: int, user_id: int) -> ApprovalRequest:
 
 
 def comment(ctx: Context, approval_id: int, body: str) -> ApprovalRequest:
+    """The requester and the people who may decide can comment; others, the auditor included, only read."""
     row = ctx.load(ApprovalRequest, approval_id)
+    if row.requested_by != ctx.user.id and not allowed(ctx.user.role, HANDLERS[row.entity_type].permission):
+        raise Forbidden("cannot_comment", "Only the requester and the people who can decide it may comment")
     row.events.append(ApprovalEvent(action="comment", comment=body, user_id=ctx.user.id))
     ctx.db.flush()
     return row

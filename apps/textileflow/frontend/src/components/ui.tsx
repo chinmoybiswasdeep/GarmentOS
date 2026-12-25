@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { ApiError, words } from "@/lib/api";
 
 const TONES: Record<string, string> = {
-  good: "bg-good-wash text-good", warn: "bg-warn-wash text-warn", bad: "bg-bad-wash text-bad", info: "bg-wash text-indigo", plain: "bg-floor text-dim",
+  good: "bg-good-wash text-good", warn: "bg-warn-wash text-warn", bad: "bg-bad-wash text-bad", info: "bg-info-wash text-info", plain: "bg-surface-muted text-muted",
 };
 const STATUS: Record<string, keyof typeof TONES> = {
   DRAFT: "plain", VALIDATION_REQUIRED: "warn", APPROVAL_PENDING: "warn", APPROVED: "good", MATERIAL_PENDING: "warn", PRODUCTION_READY: "info",
@@ -18,7 +18,7 @@ export const Tag = ({ value, tone }: { value: string; tone?: keyof typeof TONES 
 
 export const Heading = ({ title, note, children }: { title: string; note?: ReactNode; children?: ReactNode }) => (
   <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
-    <div><h1 className="text-xl font-semibold">{title}</h1>{note && <p className="mt-0.5 text-dim">{note}</p>}</div>
+    <div><h1 className="text-2xl font-semibold tracking-tight">{title}</h1>{note && <p className="mt-0.5 text-muted">{note}</p>}</div>
     {children && <div className="flex flex-wrap gap-2">{children}</div>}
   </header>
 );
@@ -26,24 +26,25 @@ export const Heading = ({ title, note, children }: { title: string; note?: React
 export const Sheet = ({ title, note, children, action }: { title?: string; note?: string; children: ReactNode; action?: ReactNode }) => (
   <section className="sheet mb-4 min-w-0">
     {title && <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2.5">
-      <div><h2 className="font-semibold">{title}</h2>{note && <p className="text-xs text-dim">{note}</p>}</div>{action}
+      <div><h2 className="text-base font-semibold">{title}</h2>{note && <p className="text-xs text-muted">{note}</p>}</div>{action}
     </div>}
     <div className="overflow-x-auto">{children}</div>
   </section>
 );
 
 export const Problem = ({ error, retry }: { error: ApiError; retry?: () => void }) => (
-  <div role="alert" className="rounded border border-bad/40 bg-bad-wash p-3 text-bad">
+  <div role="alert" className="rounded-control border border-bad/40 bg-bad-wash p-3 text-bad">
     <p className="font-medium">{error.message}</p>
+    {error.status === 403 && <p className="mt-1 text-sm">Ask an administrator if your work needs it.</p>}
     {error.status >= 500 && error.correlationId && <p className="mt-1 text-xs">Reference: {error.correlationId}</p>}
-    {retry && <button className="btn mt-2" onClick={retry}>Try again</button>}
+    {retry && error.status !== 403 && <button className="btn mt-2" onClick={retry}>Try again</button>}
   </div>
 );
-export const Loading = () => <p role="status" className="p-6 text-center text-dim">Loading…</p>;
+export const Loading = () => <p role="status" className="p-6 text-center text-muted">Loading…</p>;
 export const NotFound = () => (
-  <div className="p-6"><h1 className="mb-2 text-xl font-semibold">Page not found</h1><p className="text-dim">There is nothing at this address. <Link className="link" to="/">Go to the overview</Link></p></div>
+  <div className="p-6"><h1 className="mb-2 text-2xl font-semibold tracking-tight">Page not found</h1><p className="text-muted">There is nothing at this address. <Link className="link" to="/">Go to the overview</Link></p></div>
 );
-export const Empty = ({ children }: { children: ReactNode }) => <p className="p-6 text-center text-dim">{children}</p>;
+export const Empty = ({ children }: { children: ReactNode }) => <p className="p-6 text-center text-muted">{children}</p>;
 
 export function Load<T>({ from, children }: { from: { data?: T; error?: ApiError; loading: boolean; reload: () => void }; children: (data: T) => ReactNode }) {
   if (from.error) return <Problem error={from.error} retry={from.reload} />;
@@ -54,7 +55,7 @@ export function Load<T>({ from, children }: { from: { data?: T; error?: ApiError
 export function Pager({ page, size, total, go }: { page: number; size: number; total: number; go: (page: number) => void }) {
   const last = Math.max(1, Math.ceil(total / size));
   return (
-    <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t border-line px-3 py-2 text-dim">
+    <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t border-line px-3 py-2 text-muted">
       <span className="tabular-nums">{total ? `${(page - 1) * size + 1}–${Math.min(total, page * size)} of ${total.toLocaleString("en-GB")}` : "No results"}</span>
       <span className="flex gap-2">
         <button className="btn" disabled={page <= 1} onClick={() => go(page - 1)}>Previous</button>
@@ -70,7 +71,7 @@ export function Field({ label, error, hint, children }: { label: string; error?:
     <div className="mb-3">
       <label htmlFor={id} className="mb-1 block font-medium">{label}</label>
       {children({ id, "aria-invalid": error ? true : undefined, "aria-describedby": error || hint ? `${id}-note` : undefined })}
-      {(error || hint) && <p id={`${id}-note`} className={`mt-1 text-xs ${error ? "text-bad" : "text-dim"}`}>{error ?? hint}</p>}
+      {(error || hint) && <p id={`${id}-note`} className={`mt-1 text-xs ${error ? "text-bad" : "text-muted"}`}>{error ?? hint}</p>}
     </div>
   );
 }
@@ -80,7 +81,7 @@ export function Dialog({ title, onClose, children, wide }: { title: string; onCl
   const id = useId();
   useEffect(() => { ref.current?.showModal(); }, []);
   return (
-    <dialog ref={ref} aria-labelledby={id} onClose={onClose} className={`m-auto ${wide ? "w-[min(52rem,calc(100vw-2rem))]" : "w-[min(34rem,calc(100vw-2rem))]"} rounded border border-line bg-sheet p-5 backdrop:bg-ink/40`}>
+    <dialog ref={ref} aria-labelledby={id} onClose={onClose} className={`m-auto ${wide ? "w-[min(52rem,calc(100vw-2rem))]" : "w-[min(34rem,calc(100vw-2rem))]"} rounded border border-line bg-surface p-5 backdrop:bg-ink/40`}>
       <h2 id={id} className="mb-3 text-lg font-semibold">{title}</h2>
       {children}
     </dialog>
@@ -102,7 +103,7 @@ export function Confirm({ title, body, label, bad, reason, onClose, run }: {
   return (
     <Dialog title={title} onClose={onClose}>
       <form onSubmit={submit}>
-        {body && <div className="mb-3 text-dim">{body}</div>}
+        {body && <div className="mb-3 text-muted">{body}</div>}
         {reason && <Field label={reason === "required" ? "Reason" : "Comment (optional)"}>
           {(p) => <textarea {...p} className="input" rows={3} required={reason === "required"} minLength={reason === "required" ? 5 : undefined} value={text} onChange={(e) => setText(e.target.value)} />}
         </Field>}

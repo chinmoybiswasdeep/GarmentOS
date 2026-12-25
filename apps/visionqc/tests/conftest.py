@@ -81,6 +81,8 @@ USERS = {
     "reviewer": (8, "Factory Owner", "FACTORY_OWNER"),
     "merchandiser": (3, "Merchandiser", "MERCHANDISER"),
     "finance": (6, "Finance Officer", "FINANCE_OFFICER"),
+    "admin": (2, "Administrator", "ADMINISTRATOR"),
+    "auditor": (10, "Read-only Auditor", "READ_ONLY_AUDITOR"),
 }
 
 
@@ -114,12 +116,15 @@ def as_user(app):
 
     def pick(request: Request) -> User:
         uid, name, role = USERS[request.headers["x-test-user"]]
-        return User(uid, name, role, 1)
+        return User(uid, name, role, int(request.headers.get("x-test-factory", "1")))
 
     app.dependency_overrides[current_user] = pick
 
-    def make(who: str) -> TestClient:
-        return TestClient(app, headers={"X-Requested-With": "visionqc", "X-Test-User": who})
+    def make(who: str, factory: int = 1) -> TestClient:
+        """A client for a role; factory=2 signs in to a second factory, which has no records."""
+        return TestClient(
+            app, headers={"X-Requested-With": "visionqc", "X-Test-User": who, "X-Test-Factory": str(factory)}
+        )
 
     return make
 
@@ -129,3 +134,21 @@ def labels(fabric):
     import json
 
     return [json.loads(line) for line in (fabric / "ground_truth/fabric_labels.jsonl").open()]
+
+
+@pytest.fixture
+def sql_audit(app):
+    """sql_audit(action) -> the detail of each audit row with that action, oldest first."""
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+    from visionqc.db import get_engine
+    from visionqc.models import AuditLog
+
+    def rows(action: str) -> list[dict]:
+        with Session(get_engine()) as db:
+            return [
+                a.detail
+                for a in db.scalars(select(AuditLog).where(AuditLog.action == action).order_by(AuditLog.id))
+            ]
+
+    return rows

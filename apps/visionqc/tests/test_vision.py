@@ -91,3 +91,47 @@ def test_blurred_image_gets_no_score(models_dir, fabric):
     r = Inspector(models_dir).inspect(png.tobytes())
     assert r.status == "UNUSABLE" and r.score is None and r.decision is None
     assert "Out of focus or blurred" in r.problems
+
+
+def test_a_picture_too_large_is_refused_from_its_header_before_decoding(fabric):
+    import struct
+    import zlib
+
+    from visionqc.vision.image import BadImage, declared_size, decode
+
+    real = cv2.imencode(".png", cv2.imread(str(fabric / "images/test/jersey-r17-003.png")))[1].tobytes()
+    assert declared_size(real) == (cv2.imread(str(fabric / "images/test/jersey-r17-003.png")).shape[1::-1])
+    jpeg = cv2.imencode(".jpg", cv2.imread(str(fabric / "images/test/jersey-r17-003.png")))[1].tobytes()
+    assert declared_size(jpeg) == declared_size(real)
+
+    def png(width: int, height: int) -> bytes:  # a header that claims the size, and a tiny body
+        def chunk(kind: bytes, body: bytes) -> bytes:
+            return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+
+        ihdr = struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0)
+        return (
+            b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", ihdr)
+            + chunk(b"IDAT", zlib.compress(b"\0"))
+            + chunk(b"IEND", b"")
+        )
+
+    with pytest.raises(BadImage, match="100000 x 100000 pixels"):
+        decode(png(100_000, 100_000))
+    with pytest.raises(BadImage, match="limit is 10000 on a side"):
+        decode(png(9_000, 9_000))  # 81 million pixels
+
+
+def test_a_jpeg_cannot_hide_its_size_behind_fill_bytes_and_unknown_formats_are_refused():
+    """Audit F4: a fill byte after the start marker stopped the header walk, and the picture was decoded unchecked."""
+    from visionqc.vision.image import BadImage, declared_size, decode
+
+    wide = np.full((200, 12_000), 128, np.uint8)
+    jpeg = cv2.imencode(".jpg", wide)[1].tobytes()
+    padded = jpeg[:2] + b"\xff" + jpeg[2:]  # fill bytes before a marker are legal JPEG
+    assert declared_size(padded) == (12_000, 200)
+    with pytest.raises(BadImage, match="12000 x 200 pixels"):
+        decode(padded)
+    bmp = cv2.imencode(".bmp", np.full((200, 200), 128, np.uint8))[1].tobytes()
+    with pytest.raises(BadImage, match="Only PNG and JPEG"):
+        decode(bmp)

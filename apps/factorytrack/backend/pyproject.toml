@@ -7,6 +7,10 @@ dependencies = [
   "pydantic-settings", "httpx",
   # The transport simulation and shortest paths on the floor graph.
   "simpy", "networkx",
+  # Optimised dispatch in the simulation (linear sum assignment).
+  "ortools>=9.12",
+  # Device readings over MQTT (client only; the broker runs on its own, see `make mqtt`).
+  "paho-mqtt>=2.1",
 ]
 [build-system]
 requires = ["hatchling"]

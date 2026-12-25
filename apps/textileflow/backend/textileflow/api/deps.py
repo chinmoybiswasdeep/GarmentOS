@@ -10,7 +10,7 @@ from ..context import Context
 from ..db import get_session
 from ..errors import DomainError
 from ..models import User
-from ..security import Perm, read_token
+from ..security import Perm, allowed, read_token
 
 COOKIE = "textileflow_session"
 
@@ -34,9 +34,12 @@ def get_context(request: Request, db: Db) -> Context:
 Ctx = Annotated[Context, Depends(get_context)]
 
 
-def requires(permission: Perm):
+def requires(permission: Perm, *alternatives: Perm):
+    """The user needs the permission, or any one of the alternatives."""
+
     def check(ctx: Ctx) -> None:
-        ctx.require(permission)
+        if not any(allowed(ctx.user.role, p) for p in alternatives):
+            ctx.require(permission)
 
     return Depends(check)
 

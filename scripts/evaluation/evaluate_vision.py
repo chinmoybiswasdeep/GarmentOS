@@ -38,15 +38,19 @@ DEFECTS = ("hole", "stain", "broken_yarn", "slub", "oil_spot")
 
 
 def variants(img: np.ndarray, rng: np.random.Generator) -> dict[str, np.ndarray]:
+    """Each kind of change at several strengths, mildest first, so a reader sees where each one breaks."""
     h, w = img.shape
-    gradient = np.linspace(0.75, 1.25, w, dtype=np.float32)[None, :]
-    return {
-        "blur (Gaussian, sigma 1.5 px)": cv2.GaussianBlur(img, (0, 0), 1.5),
-        "noise (sigma 0.05)": np.clip(img + rng.normal(0, 0.05, img.shape).astype(np.float32), 0, 1),
-        "brighter (x1.25)": np.clip(img * 1.25, 0, 1),
-        "darker (x0.75)": img * 0.75,
-        "uneven light (x0.75 to x1.25 across)": np.clip(img * gradient, 0, 1),
-    }
+    out: dict[str, np.ndarray] = {}
+    for sigma in (0.5, 1.0, 1.5, 2.5):
+        out[f"blur, Gaussian sigma {sigma} px"] = cv2.GaussianBlur(img, (0, 0), sigma)
+    for sigma in (0.02, 0.05, 0.1):
+        out[f"noise, sigma {sigma}"] = np.clip(img + rng.normal(0, sigma, img.shape).astype(np.float32), 0, 1)
+    for f in (0.6, 0.75, 0.9, 1.1, 1.25, 1.4):
+        out[f"brightness x{f}"] = np.clip(img * f, 0, 1)
+    for spread in (0.1, 0.25, 0.4):
+        gradient = np.linspace(1 - spread, 1 + spread, w, dtype=np.float32)[None, :]
+        out[f"uneven light, x{1 - spread:.2f} to x{1 + spread:.2f} across"] = np.clip(img * gradient, 0, 1)
+    return out
 
 
 def outcome(scores: list[float], labels: list[int], policy: Policy) -> dict:
@@ -308,14 +312,34 @@ def markdown(r: dict) -> str:
         "",
         "## Altered test images (same thresholds)",
         "",
-        "| Change | Refused by the image check | PatchCore AUROC | PatchCore good proposed for rejection | Baseline AUROC |",
-        "|---|---|---|---|---|",
+        "Each change is applied to every test image at several strengths, mildest first. The thresholds are the "
+        "ones set on unaltered validation images. Unaltered test images, for comparison: PatchCore AUROC "
+        f"{t['auroc']:.3f}, defects caught {pct(t['at_thresholds']['recall'])}.",
+        "",
+        "| Change | Refused by the image check | PatchCore AUROC | PatchCore defects caught | PatchCore good proposed for rejection | Baseline AUROC |",
+        "|---|---|---|---|---|---|",
     ]
     for k, v in r["robustness"].items():
         lines.append(
             f"| {k} | {pct(v['refused_by_quality_check'])} | {v['patchcore']['auroc']:.3f} | "
-            f"{pct(v['patchcore']['false_reject_rate'])} | {v['baseline']['auroc']:.3f} |"
+            f"{pct(v['patchcore']['recall'])} | {pct(v['patchcore']['false_reject_rate'])} | {v['baseline']['auroc']:.3f} |"
         )
+    # Changes that get past the image check (most images scored) and still push good images to rejection.
+    unguarded = [
+        k
+        for k, v in r["robustness"].items()
+        if v["refused_by_quality_check"] < 0.5 and (v["patchcore"]["false_reject_rate"] or 0) >= 0.1
+    ]
+    min_caught = min(v["patchcore"]["recall"] for v in r["robustness"].values())
+    lines += [
+        "",
+        f"The lowest share of defects caught under any change is {pct(min_caught)}: the scores of all images rise, "
+        "so what breaks is the good images. Changes that the image check lets through for most images and that still have at least 10% "
+        "of good images proposed for rejection: "
+        + ("; ".join(unguarded) if unguarded else "none")
+        + ". A person reviews every proposed rejection, so these cost review time rather than wrong rejections, "
+        "but a camera with that much noise or uneven light needs fixing before the thresholds mean anything.",
+    ]
     lat = r["latency"]
     lines += [
         "",

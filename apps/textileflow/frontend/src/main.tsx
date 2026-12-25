@@ -20,8 +20,15 @@ import Order from "@/pages/order";
 import OrderNew from "@/pages/order-new";
 import Orders from "@/pages/orders";
 import Overview from "@/pages/overview";
+import Procurement from "@/pages/procurement";
+import Planning from "@/pages/planning";
+import Copilot from "@/pages/copilot";
+import { Alerts, Health, Timeline } from "@/pages/control";
+import Delivery from "@/pages/delivery";
+import Reconciliation from "@/pages/reconciliation";
 import { Inspection, Quality, QualityModel } from "@/pages/quality";
 import { Floor, FloorBatch, Simulation, SimulationRun } from "@/pages/floor";
+import { Transport } from "@/pages/transport";
 import Suppliers from "@/pages/suppliers";
 import "./styles.css";
 
@@ -39,6 +46,11 @@ const router = createBrowserRouter([
       { path: "documents/:id", Component: Document },
       { path: "approvals", Component: Approvals },
       { path: "inventory", Component: Inventory },
+      { path: "procurement", Component: Procurement },
+      { path: "planning", Component: Planning },
+      { path: "copilot", Component: Copilot },
+      { path: "delivery", Component: Delivery },
+      { path: "reconciliation", Component: Reconciliation },
       { path: "suppliers", Component: Suppliers },
       { path: "catalogue", Component: Catalogue },
       { path: "finance", Component: Finance },
@@ -47,12 +59,16 @@ const router = createBrowserRouter([
       { path: "quality/:id", Component: Inspection },
       { path: "floor", Component: Floor },
       { path: "floor/batches/:code", Component: FloorBatch },
+      { path: "floor/transport", Component: Transport },
       { path: "floor/simulation", Component: Simulation },
       { path: "floor/simulation/:id", Component: SimulationRun },
       { path: "handbook", Component: Handbook },
       { path: "ai", Component: AiRuns },
       { path: "ai/:id", Component: AiRun },
       { path: "audit", Component: Audit },
+      { path: "alerts", Component: Alerts },
+      { path: "health", Component: Health },
+      { path: "timeline", Component: Timeline },
       { path: "*", Component: NotFound },
     ],
   },

@@ -48,7 +48,7 @@ export default function NewOrder() {
       <Sheet title="Add items" note="Choose a product, then a colour and size"><div className="p-3">
         <input type="search" aria-label="Search products" placeholder="Search products" className="input max-w-72" value={search} onChange={(e) => setSearch(e.target.value)} />
         <div className="mt-2 flex flex-wrap gap-2">{products.data?.items.map((p) => (
-          <button type="button" key={p.id} aria-pressed={productId === p.id} className={`btn ${productId === p.id ? "border-indigo! bg-wash" : ""}`} onClick={() => setProductId(p.id)}>{p.code} {p.category}</button>))}</div>
+          <button type="button" key={p.id} aria-pressed={productId === p.id} className={`btn ${productId === p.id ? "border-primary! bg-info-wash" : ""}`} onClick={() => setProductId(p.id)}>{p.code} {p.category}</button>))}</div>
         {product.data && <div className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3">{product.data.skus.map((s: any) => (
           <button type="button" key={s.id} className="btn" disabled={lines.some((l) => l.sku_id === s.id)} onClick={() => setLines([...lines, { sku_id: s.id, code: s.code, quantity: "100", unit_price: product.data.list_price_usd ? Number(product.data.list_price_usd).toFixed(2) : "" }])}>Add {s.color}, {s.size}</button>))}</div>}
       </div></Sheet>

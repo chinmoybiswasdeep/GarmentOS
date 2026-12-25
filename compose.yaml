@@ -1,29 +1,142 @@
-# Start TextileFlow alone:  docker compose --profile textileflow up --build
-# Only services that exist are listed. The database starts empty; see README.md for loading demo data.
+# GarmentOS with Docker Compose. Not run on the development machine (no Docker there): the local path
+# (`make setup`, `make start`) is the tested one. Checked here only by `scripts/validation/compose_check.py`.
+#
+#   docker compose --profile full up --build -d           # database, migrations, three APIs, relay, web
+#   docker compose --profile full run --rm seed            # demo data, once, into empty databases
+#   docker compose --profile textileflow up --build -d     # TextileFlow alone (database, migrations, API, web)
+#   docker compose --profile full down                     # stop; volumes keep the data
+#
+# Settings come from .env (`python scripts/dev.py setup` writes one with random secrets). Every port binds to
+# 127.0.0.1. Models are not in the images: mount them from the host (`make models`, `make fit-vision`).
+# Not included: the MQTT broker (readers can report over HTTP), the local language model (`make llm`, macOS only).
+
+x-python: &python
+  build: {context: ., dockerfile: infrastructure/docker/python-services.Dockerfile}
+  image: garmentos-python:local
+
+# Each API gets its own application's settings and the shared event settings, nothing else (audit F13). The
+# migration, seed and relay load TextileFlow's settings, which need its session key, so they get all three.
+x-common-env: &common
+  GARMENTOS_EVENT_SECRET: ${GARMENTOS_EVENT_SECRET:?}
+  GARMENTOS_TEXTILEFLOW_URL: http://textileflow-api:8010
+  GARMENTOS_VISIONQC_URL: http://visionqc-api:8020
+  GARMENTOS_FACTORYTRACK_URL: http://factorytrack-api:8030
+x-textileflow-env: &tf
+  TEXTILEFLOW_DATABASE_URL: postgresql+psycopg://textileflow:${TEXTILEFLOW_DB_PASSWORD:?}@postgres:5432/textileflow
+  TEXTILEFLOW_JWT_SECRET: ${TEXTILEFLOW_JWT_SECRET:?}
+  TEXTILEFLOW_MODE: ${TEXTILEFLOW_MODE:-OFFLINE_DEMO}
+  TEXTILEFLOW_COOKIE_SECURE: ${TEXTILEFLOW_COOKIE_SECURE:-false}
+  TEXTILEFLOW_UPLOAD_DIR: /data/uploads
+  TEXTILEFLOW_EMBED_MODEL_DIR: /models/embed
+  TEXTILEFLOW_LLM_URL: ${TEXTILEFLOW_LLM_URL:-http://127.0.0.1:8090/v1}
+  DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+x-visionqc-env: &vq
+  VISIONQC_DATABASE_URL: postgresql+psycopg://visionqc:${VISIONQC_DB_PASSWORD:?}@postgres:5432/visionqc
+  VISIONQC_MODE: ${VISIONQC_MODE:-OFFLINE_DEMO}
+  VISIONQC_MODEL_DIR: /models/visionqc
+  VISIONQC_IMAGE_DIR: /data/images
+  VISIONQC_IDENTITY_URL: http://textileflow-api:8010/api/v1/session
+x-factorytrack-env: &ft
+  FACTORYTRACK_DATABASE_URL: postgresql+psycopg://factorytrack:${FACTORYTRACK_DB_PASSWORD:?}@postgres:5432/factorytrack
+  FACTORYTRACK_MODE: ${FACTORYTRACK_MODE:-OFFLINE_DEMO}
+  FACTORYTRACK_IDENTITY_URL: http://textileflow-api:8010/api/v1/session
+  FACTORYTRACK_DEVICE_SECRET: ${FACTORYTRACK_DEVICE_SECRET:?}
+
 services:
   postgres:
     image: pgvector/pgvector:pg16
     environment:
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run python scripts/dev.py once to create .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run python scripts/dev.py setup once to create .env}
       TEXTILEFLOW_DB_PASSWORD: ${TEXTILEFLOW_DB_PASSWORD:?}
+      VISIONQC_DB_PASSWORD: ${VISIONQC_DB_PASSWORD:?}
+      FACTORYTRACK_DB_PASSWORD: ${FACTORYTRACK_DB_PASSWORD:?}
     volumes:
       - "pg:/var/lib/postgresql/data"
       - "./infrastructure/database/init:/docker-entrypoint-initdb.d:ro"
     ports: ["127.0.0.1:54330:5432"]
     healthcheck: {test: ["CMD", "pg_isready", "-U", "postgres"], interval: 3s, retries: 20}
-    profiles: [textileflow]
-  textileflow-api:
-    build: {context: ., dockerfile: infrastructure/docker/textileflow-api.Dockerfile}
-    environment:
-      TEXTILEFLOW_DATABASE_URL: postgresql+psycopg://textileflow:${TEXTILEFLOW_DB_PASSWORD}@postgres:5432/textileflow
-      TEXTILEFLOW_JWT_SECRET: ${TEXTILEFLOW_JWT_SECRET:?}
-      TEXTILEFLOW_UPLOAD_DIR: /data
-    volumes: ["uploads:/data"]
+    profiles: [full, textileflow]
+
+  # Migrations run once, before any API starts, so two workers never race to upgrade the same schema.
+  migrate:
+    <<: *python
+    environment: {<<: [*common, *tf, *vq, *ft]}
+    command:
+      - sh
+      - -c
+      - >-
+        cd /app/apps/textileflow/backend && alembic upgrade head &&
+        cd /app/apps/visionqc/backend && alembic upgrade head &&
+        cd /app/apps/factorytrack/backend && alembic upgrade head
     depends_on: {postgres: {condition: service_healthy}}
-    profiles: [textileflow]
-  textileflow-web:
+    restart: "no"
+    profiles: [full, textileflow]
+
+  seed:
+    <<: *python
+    environment: {<<: [*common, *tf, *vq, *ft]}
+    command: ["python", "/app/scripts/seed.py"]
+    volumes: ["./.tools/models/embed:/models/embed:ro"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    restart: "no"
+    profiles: [seed]
+
+  textileflow-api:
+    <<: *python
+    environment: {<<: [*common, *tf]}
+    command: ["uvicorn", "--factory", "textileflow.api.app:create_app", "--host", "0.0.0.0", "--port", "8010", "--no-access-log"]
+    volumes: ["uploads:/data/uploads", "./.tools/models/embed:/models/embed:ro"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/ready')"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+    profiles: [full, textileflow]
+
+  visionqc-api:
+    <<: *python
+    environment: {<<: [*common, *vq]}
+    command: ["uvicorn", "--factory", "visionqc.api:create_app", "--host", "0.0.0.0", "--port", "8020", "--no-access-log"]
+    volumes: ["images:/data/images", "./.data/visionqc/models:/models/visionqc:ro"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8020/ready')"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+    profiles: [full]
+
+  factorytrack-api:
+    <<: *python
+    environment: {<<: [*common, *ft]}
+    command: ["uvicorn", "--factory", "factorytrack.api:create_app", "--host", "0.0.0.0", "--port", "8030", "--no-access-log"]
+    depends_on: {migrate: {condition: service_completed_successfully}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8030/ready')"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+    profiles: [full]
+
+  # Delivers each application's outbox to its subscribers; started once they answer.
+  relay:
+    <<: *python
+    environment: {<<: [*common, *tf, *vq, *ft]}
+    command: ["python", "/app/scripts/relay.py"]
+    depends_on:
+      textileflow-api: {condition: service_healthy}
+      visionqc-api: {condition: service_healthy}
+      factorytrack-api: {condition: service_healthy}
+    restart: unless-stopped
+    profiles: [full]
+
+  web:
     build: {context: ., dockerfile: infrastructure/docker/textileflow-web.Dockerfile}
     ports: ["127.0.0.1:3010:3010"]
-    depends_on: [textileflow-api]
-    profiles: [textileflow]
-volumes: {pg: {}, uploads: {}}
+    depends_on:
+      textileflow-api: {condition: service_healthy}
+    restart: unless-stopped
+    profiles: [full, textileflow]
+
+volumes: {pg: {}, uploads: {}, images: {}}

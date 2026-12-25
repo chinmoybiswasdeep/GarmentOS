@@ -16,18 +16,18 @@ Audited at commit `6484644`; fixes in `b547872`. Nothing here is a security cert
 | P1-2 | P1 | The submitter could overturn a proposed rejection alone, and by accepting a new image release a hold someone else set | Fixed |
 | P1-3 | P1 | Invoice matching did not count what earlier invoices of the same order had billed | Fixed |
 | P2-1 | P2 | A batch on hold could be moved on to cutting | Fixed |
-| P2-2 | P2 | Rework then cancel leaves finished goods booked to a cancelled order | Open |
-| P2-3 | P2 | A warehouse operator alone can move stock out of quarantine | Open |
+| P2-2 | P2 | Rework then cancel leaves finished goods booked to a cancelled order | Fixed 24 Dec: cancel refused once pieces exist |
+| P2-3 | P2 | A warehouse operator alone can move stock out of quarantine | Fixed 24 Dec: release, return or write-off approved by a second person with quality rights |
 | P2-4 | P2 | The relay gave up after about 68 minutes of consumer outage, silently | Fixed in part |
 | P2-5 | P2 | A REJECT naming an unknown batch is dropped for good | Open |
 | P2-6 | P2 | Document values bypassed the order API's limits: an error at approval, or a silently rounded price | Fixed |
 | P2-7 | P2 | One person releases a hold; the synthetic quality manual asks for an inspector and a second approver | Open |
 | P3-1 | P3 | Signing out does not end the session token (valid up to 480 minutes) | Open |
-| P3-2 | P3 | The read-only auditor can add comments to approvals | Open |
+| P3-2 | P3 | The read-only auditor can add comments to approvals | Fixed 24 Dec |
 | P3-3 | P3 | An approved negative adjustment can take reserved stock | Open |
 | P3-4 | P3 | The relay holds row locks across HTTP calls | Open |
 | P3-5 | P3 | Event consumers accept any factory id | Open |
-| P3-6 | P3 | VisionQC limits upload bytes but not pixel dimensions | Open |
+| P3-6 | P3 | VisionQC limits upload bytes but not pixel dimensions | Fixed 24 Dec: refused from the PNG or JPEG header above 10,000 px a side or 40 million pixels (`test_a_picture_too_large_is_refused_from_its_header_before_decoding`) |
 | P3-7 | P3 | Each application's role owns its tables, so it could drop its own append-only triggers | Open |
 | P3-8 | P3 | The shortage metric's "incoming" ignores receipts on open supplier orders | Open |
 | P3-9 | P3 | `.env.example` lines added this session had no `=` | Fixed |
@@ -144,3 +144,32 @@ From the reviewer's probes, with the method in brackets:
   - Nothing has run on real data, real fabric, real readers or Docker.
   - The open P2 findings would need fixing before any pilot.
 - It is not production-ready and makes no such claim.
+
+## Second review, 25 December 2026
+
+A second reviewer with no part in writing the code (again a separate agent with the specification's audit
+brief) read the changes since 7a67fa7: the integration work packages WP1 to WP19, uncommitted. It ran no
+tests; it reproduced F4 with a read-only script and marked the Compose items of F13 unconfirmed (no Docker).
+It found no P0 or P1. The author checked each finding against the code before fixing it, wrote the failing
+test first where there was behaviour to test, and reran the suites (validation report, "Second review").
+
+| ID | Severity | Finding | State |
+|---|---|---|---|
+| F1 | P2 | A part split from a roll already in quarantine was quarantined again: 140 held for 100 physical | Fixed: `floor_batch.quarantined_by` (migration 0015) is inherited at a split, and at a merge of only held inputs; the part's hold is No effect. `test_a_part_split_from_a_roll_already_in_quarantine_is_not_quarantined_twice`, `test_a_merge_inherits_the_hold_only_when_every_input_was_held` |
+| F2 | P2 | A hold at a production station left the order's own WIP unchanged, so finishing or cancelling took another order's WIP or failed | Fixed: the WIP leg is booked to the order named by the hold; without an order, or beyond what was issued to it, the hold is refused with the reason. `test_an_order_with_held_work_in_progress_can_still_finish_production` and two more. The earlier test sent no order and was changed to the new requirement |
+| F3 | P2 | Resolving an alert hid every later recurrence, and a role that could not see an alert could resolve it | Fixed: a mark covers one occurrence (count-based alerts carry the count in their key, floor alerts their onset or held inspection); marking needs the alert to be in the caller's own inbox. Two tests changed to the new requirement; `test_a_floor_alert_that_comes_back_later_is_open_again` |
+| F4 | P2 | A JPEG fill byte hid the declared size, and the picture was decoded without a limit (reproduced) | Fixed: fill and length-less markers are skipped; an image whose size cannot be read from its header is refused; `OPENCV_IO_MAX_IMAGE_PIXELS` set to the same 40 million. `test_a_jpeg_cannot_hide_its_size_behind_fill_bytes_and_unknown_formats_are_refused` |
+| F5 | P2 | The floor-hold ledger key named the batch but not the factory | Fixed: `floor-hold:<factory>:<batch>:<leg>`. `test_the_floor_hold_ledger_key_names_the_factory` |
+| F6 | P2 | Two approved adjustments could take stock out of quarantine without quality rights | Fixed: adjustments in QUARANTINE are refused (`use_disposition`); the form no longer offers it. `test_quarantine_cannot_be_adjusted_only_disposed` |
+| F7 | P2 | The copilot looked for batch status HELD, which nothing writes, so held batches never appeared | Fixed: QUARANTINED, and the stale caveat replaced. `test_a_batch_held_on_the_floor_shows_in_the_answers`. Copilot evaluation and `make e2e-ai` rerun with the local model |
+| F8 | P3 | Retry jitter can deliver a part's hold before its split after an outage; the hold is then refused, not re-decided | Open. The refusal is shown as a ledger rejection alert for a person. A fix keeps per-batch order in the relay or re-decides refused holds when the lineage arrives |
+| F9 | P3 | The reset and restore guards did not check the administrator connection, the other services' modes, or a restore beside the live data | Fixed: all four checked; `scripts/tests/test_reset_guard.py` (four new cases) |
+| F10 | P3 | A retried goods-receipt request books twice; document numbers from `count + 1` can collide under concurrency (500) | Open. A second person must still accept each receipt before stock reaches RAW. A fix is a client request id on receipts and a sequence per document type |
+| F11 | P3 | Floor and quality copies on the order page were shown to roles their owning applications refuse | Fixed: the order API returns them only to FactoryTrack's and VisionQC's readers, and the page says they are not shown. `test_an_order_shows_floor_and_quality_copies_only_to_roles_their_owners_allow`. TextileFlow's own ledger answers (`/inventory/floor-observations`, timeline, alerts) stay readable by every role, as its other inventory records are (DECISIONS) |
+| F12 | P3 | Stale public text: four limitations, the stock-ownership decision, a load figure (863) found in no report | Fixed: rewritten from the code and reports; the old decision marked superseded; the domain map brought up to date |
+| F13 | P3 | Every service received every credential, including the PostgreSQL superuser; nginx added the page's headers to API answers; volume mount paths were missing from the image | Fixed in part: `make start` hands each process only its own settings and never the superuser; Compose gives each API its own settings; nginx sets the page headers only on the page; the image creates `/data/uploads` and `/data/images`. Open: on one machine under one user a process can still read `.env`; the relay and migration need TextileFlow's session key because they load its settings. Compose remains unrun |
+| F14 | P3 | Switching VisionQC's model changes it for every factory, and only the caller's factory audits it | Open, recorded in the threat model. A fix is a model pointer per factory or a platform-level administrator |
+| F15 | P3 | Quarantine is one pool per material, so dispositions and receipt inspections draw on each other | Open, recorded in KNOWN_LIMITATIONS. A fix tracks quarantine per lot |
+
+Open after this review: P2 none; P3 F8, F10, F13 (in part), F14, F15, and from the first review P2-5, P2-7
+and seven P3.

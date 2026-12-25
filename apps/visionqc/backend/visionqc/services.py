@@ -3,13 +3,23 @@
 The model recommends (ACCEPT, MANUAL_REVIEW or REJECT). Only ACCEPT becomes final on its own; anything
 else waits for a person with quality.review. REJECT needs a reviewer other than whoever submitted the
 image. An UNUSABLE image gets no score and waits for a recapture decision.
+
+A reviewer may also ask to look again (REINSPECT). A new image of the same item can then be submitted as a
+reinspection of the earlier one, which is kept unchanged; so can one of a rejected item. Accepting a
+reinspection never releases a hold by itself: the floor's release needs a person with that right.
+
+Which fitted model inspects is the `current` file in the model folder; an administrator can switch it to
+another fitted version (roll back), with a reason, and every inspection keeps the version that scored it.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
+import re
 import threading
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from garmentos_contracts.events import QualityInspectionCompleted, QualityReviewCompleted
@@ -20,12 +30,15 @@ from .config import get_settings
 from .context import Context
 from .errors import Conflict, DomainError, Forbidden, NotFound, Unavailable
 from .identity import Perm
-from .models import Device, Inspection, ModelVersion, Review, Station
+from .models import Device, Inspection, ModelVersion, Review, Station, now
 from .vision.image import BadImage
 from .vision.inspector import Inspector
 from .vision.patchcore import ModelMissing
 
-DISPOSITIONS = ("ACCEPT", "REJECT", "REPAIR_RECOMMENDED", "RECAPTURE")
+DISPOSITIONS = ("ACCEPT", "REJECT", "REPAIR_RECOMMENDED", "RECAPTURE", "REINSPECT")
+# What an earlier inspection must have ended in for a new image to count as its reinspection.
+REINSPECTABLE = ("REJECT", "REINSPECT", "RECAPTURE")
+VERSION = re.compile(r"[a-z0-9][a-z0-9-]{2,59}")
 SOURCES = ("UPLOAD", "REPLAY")
 TYPES = {b"\x89PNG": "image/png", b"\xff\xd8\xff": "image/jpeg"}
 
@@ -84,6 +97,7 @@ def submit(
     batch_ref: str | None = None,
     order_ref: str | None = None,
     idempotency_key: str | None = None,
+    reinspection_of: int | None = None,
 ) -> tuple[dict, bool]:
     """Inspect one image. Returns (inspection, created); a repeated idempotency key returns the first result."""
     ctx.require(Perm.INSPECT)
@@ -100,6 +114,27 @@ def submit(
         if seen:
             return detail(ctx, seen.id), False
     kind = content_type(data)
+    earlier = None
+    if reinspection_of is not None:
+        earlier = _load(ctx, reinspection_of)
+        if earlier.disposition not in REINSPECTABLE:
+            raise Conflict(
+                "not_reinspectable",
+                f"Inspection {earlier.id} is "
+                + (
+                    "still waiting for review"
+                    if earlier.disposition is None
+                    else f"{earlier.disposition.lower()}"
+                )
+                + "; only a rejected item, or one a reviewer asked to look at again, can be reinspected",
+            )
+        given = (batch_ref or "").strip().upper() or None
+        if given and earlier.batch_ref and given != earlier.batch_ref.upper():
+            raise DomainError(
+                "other_batch", f"Inspection {earlier.id} was of batch {earlier.batch_ref}, not {given}"
+            )
+        batch_ref = batch_ref or earlier.batch_ref
+        order_ref = order_ref or earlier.order_ref
     station = ctx.db.scalar(
         select(Station).where(Station.factory_id == ctx.factory_id, Station.code == station_code)
     )
@@ -137,6 +172,7 @@ def submit(
         policy=insp.policy.to_dict(),
         latency_ms=round(result.latency_ms, 1),
         disposition="ACCEPT" if result.decision == "ACCEPT" else None,
+        reinspection_of=earlier.id if earlier else None,
         created_by=ctx.user.id,
         created_by_name=ctx.user.name,
     )
@@ -153,7 +189,15 @@ def submit(
         path.write_bytes(result.heatmap_png)
         row.heatmap_path = rel
     device.last_seen_at = row.created_at
-    ctx.audit("inspection.created", "inspection", row.id, decision=row.decision, status=row.status, type=kind)
+    ctx.audit(
+        "inspection.created",
+        "inspection",
+        row.id,
+        decision=row.decision,
+        status=row.status,
+        type=kind,
+        reinspection_of=row.reinspection_of,
+    )
     ctx.emit(
         "quality.inspection.completed",
         QualityInspectionCompleted(
@@ -199,6 +243,7 @@ def summary_row(row: Inspection, station: str, version: str) -> dict:
         "score": row.score,
         "decision": row.decision,
         "disposition": row.disposition,
+        "reinspection_of": row.reinspection_of,
         "needs_review": needs_review(row),
         "model_version": version,
         "latency_ms": row.latency_ms,
@@ -224,6 +269,13 @@ def detail(ctx: Context, inspection_id: int) -> dict:
         "review": None,
         "can_review": False,
         "blocked_reason": None,
+        "can_reinspect": row.disposition in REINSPECTABLE and ctx.user.can(Perm.INSPECT),
+        "reinspections": [
+            {"id": r.id, "decision": r.decision, "disposition": r.disposition, "created_at": r.created_at}
+            for r in ctx.db.scalars(
+                select(Inspection).where(Inspection.reinspection_of == row.id).order_by(Inspection.id)
+            )
+        ],
     }
     if review:
         out["review"] = {
@@ -281,7 +333,7 @@ def review(ctx: Context, inspection_id: int, disposition: str, comment: str) -> 
     if row.status == "UNUSABLE" and disposition != "RECAPTURE":
         raise DomainError("unusable", "An unusable image can only be sent back for a new capture")
     if row.status == "SCORED" and disposition == "RECAPTURE":
-        raise DomainError("scored", "This image was usable; choose accept, reject or repair")
+        raise DomainError("scored", "This image was usable; choose accept, reject, repair or look again")
     ctx.db.add(
         Review(
             inspection_id=row.id,
@@ -296,7 +348,8 @@ def review(ctx: Context, inspection_id: int, disposition: str, comment: str) -> 
     ctx.audit(
         "inspection.reviewed", "inspection", row.id, model_decision=row.decision, disposition=disposition
     )
-    if row.status == "SCORED":
+    # Asking to look again decides nothing about the item, so nothing is sent to the other applications.
+    if row.status == "SCORED" and disposition != "REINSPECT":
         version = ctx.db.get_one(ModelVersion, row.model_version_id).version
         ctx.emit(
             "quality.review.completed",
@@ -308,6 +361,7 @@ def review(ctx: Context, inspection_id: int, disposition: str, comment: str) -> 
                 disposition=disposition,  # type: ignore[arg-type]
                 reviewer_id=ctx.user.id,
                 model_version=version,
+                reinspection_of=row.reinspection_of,
             ),
             "inspection",
             row.id,
@@ -395,4 +449,124 @@ def model_info(ctx: Context) -> dict:
         "dataset": m["dataset"],
         "fitted_at": m["fitted_at"],
         "evaluation": report,
+    }
+
+
+# --- devices ----------------------------------------------------------------------------------------------
+def health(device: Device, at: datetime) -> str | None:
+    """ONLINE, OFFLINE or NEVER_SEEN for a camera or replay client; None for browser uploads."""
+    if device.kind == "UPLOAD":
+        return None
+    if device.last_seen_at is None:
+        return "NEVER_SEEN"
+    fresh = at - device.last_seen_at <= timedelta(seconds=get_settings().device_online_seconds)
+    return "ONLINE" if fresh else "OFFLINE"
+
+
+def heartbeat(ctx: Context, station_code: str, source: str) -> dict:
+    """A replay client or camera says it is alive. Sent by a signed-in user with the right to submit images."""
+    ctx.require(Perm.INSPECT)
+    if source not in ("REPLAY", "SIMULATED"):
+        raise DomainError("bad_source", "Only a replay client or a camera sends heartbeats")
+    station = ctx.db.scalar(
+        select(Station).where(Station.factory_id == ctx.factory_id, Station.code == station_code)
+    )
+    if station is None:
+        raise NotFound(f"Station {station_code}")
+    device = ctx.db.scalar(
+        select(Device).where(Device.station_id == station.id, Device.kind == source).with_for_update()
+    )
+    if device is None:
+        raise DomainError("no_device", f"Station {station_code} has no {source.lower()} source")
+    device.last_seen_at = now()
+    return {
+        "device": device.code,
+        "seen_at": device.last_seen_at,
+        "health": health(device, device.last_seen_at),
+    }
+
+
+# --- model versions ---------------------------------------------------------------------------------------
+def models(ctx: Context) -> dict:
+    """Every fitted version in the model folder, the one in use, and how many inspections each scored."""
+    ctx.require(Perm.READ)
+    folder = get_settings().model_dir
+    current = (folder / "current").read_text().strip() if (folder / "current").exists() else None
+    used = dict(
+        ctx.db.execute(
+            select(ModelVersion.version, func.count(Inspection.id))
+            .join(Inspection, Inspection.model_version_id == ModelVersion.id)
+            .where(Inspection.factory_id == ctx.factory_id)
+            .group_by(ModelVersion.version)
+        ).all()
+    )
+    out = []
+    for meta_file in sorted(folder.glob("*/model.json")):
+        m = json.loads(meta_file.read_text())
+        out.append(
+            {
+                "version": meta_file.parent.name,
+                "fitted_at": m.get("fitted_at"),
+                "algorithm": m.get("algorithm"),
+                "bank": m.get("fit", {}).get("bank"),
+                "train_images": m.get("dataset", {}).get("train_images"),
+                "policy": m.get("policy"),
+                "current": meta_file.parent.name == current,
+                "inspections": used.get(meta_file.parent.name, 0),
+            }
+        )
+    out.sort(key=lambda v: str(v["fitted_at"]), reverse=True)
+    return {"current": current, "versions": out}
+
+
+def switch_model(ctx: Context, version: str, reason: str) -> dict:
+    """Point `current` at another fitted version. The version is loaded first, so a broken one is refused
+    before anything changes; the file is replaced in one step, so a reader sees the old name or the new."""
+    ctx.require(Perm.MODEL)
+    if len(reason.strip()) < 5:
+        raise DomainError("reason_required", "Say why the model is being switched")
+    if not VERSION.fullmatch(version):
+        raise DomainError("bad_version", "Not a model version name")
+    folder = get_settings().model_dir
+    previous = (folder / "current").read_text().strip() if (folder / "current").exists() else None
+    if version == previous:
+        raise Conflict("already_current", f"{version} is already in use")
+    if not (folder / version / "model.json").exists():
+        raise NotFound(f"Model version {version}")
+    try:
+        Inspector(folder, version)
+    except (ModelMissing, FileNotFoundError, KeyError, ValueError) as e:
+        raise DomainError("model_broken", f"{version} cannot be loaded: {e}") from e
+    tmp = folder / f".current-{os.getpid()}"
+    tmp.write_text(version + "\n", encoding="utf-8")
+    tmp.replace(folder / "current")
+    ctx.audit("model.switched", "model_version", version, previous=previous, reason=reason.strip())
+    return models(ctx)
+
+
+# --- reconciliation ---------------------------------------------------------------------------------------
+def reconciliation_source(ctx: Context, limit: int = 5000) -> dict:
+    """Every person's decision, for TextileFlow's reconciliation report. Read-only."""
+    ctx.require(Perm.INTEGRATION_READ)
+    rows = ctx.db.execute(
+        select(Inspection, Review)
+        .join(Review, Review.inspection_id == Inspection.id)
+        .where(Inspection.factory_id == ctx.factory_id)
+        .order_by(Review.id)
+        .limit(limit)
+    ).all()
+    return {
+        "as_of": now(),
+        "limit": limit,
+        "reviews": [
+            {
+                "inspection_id": i.id,
+                "batch_ref": i.batch_ref,
+                "order_ref": i.order_ref,
+                "disposition": r.disposition,
+                "reviewed_at": r.reviewed_at,
+                "reinspection_of": i.reinspection_of,
+            }
+            for i, r in rows
+        ],
     }

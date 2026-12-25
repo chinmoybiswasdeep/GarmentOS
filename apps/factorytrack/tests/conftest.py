@@ -62,6 +62,8 @@ USERS = {
     "merchandiser": (3, "Merchandiser", "MERCHANDISER"),
     "finance": (6, "Finance Officer", "FINANCE_OFFICER"),
     "quality": (7, "Quality Inspector", "QUALITY_INSPECTOR"),
+    "admin": (2, "Administrator", "ADMINISTRATOR"),
+    "auditor": (10, "Read-only Auditor", "READ_ONLY_AUDITOR"),
 }
 
 
@@ -94,12 +96,16 @@ def as_user(app):
 
     def pick(request: Request) -> User:
         uid, name, role = USERS[request.headers["x-test-user"]]
-        return User(uid, name, role, 1)
+        return User(uid, name, role, int(request.headers.get("x-test-factory", "1")))
 
     app.dependency_overrides[current_user] = pick
 
-    def make(who: str) -> TestClient:
-        return TestClient(app, headers={"X-Requested-With": "factorytrack", "X-Test-User": who})
+    def make(who: str, factory: int = 1) -> TestClient:
+        """A client for a role; factory=2 signs in to a second factory, which has no records."""
+        return TestClient(
+            app,
+            headers={"X-Requested-With": "factorytrack", "X-Test-User": who, "X-Test-Factory": str(factory)},
+        )
 
     return make
 

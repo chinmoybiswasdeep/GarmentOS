@@ -32,7 +32,13 @@ def load_dataset(engine: Engine, folder: Path) -> dict[str, int]:
                     raise ValueError(
                         f"{table.name}: unknown columns {set(header) - set(table.columns.keys())}"
                     )
-                defaults = {c.name for c in table.columns if c.name not in header and c.default is not None}
+                # COPY skips Python-side defaults, so such a column must be in the file. A database-side
+                # default (server_default) does apply to COPY.
+                defaults = {
+                    c.name
+                    for c in table.columns
+                    if c.name not in header and c.default is not None and c.server_default is None
+                }
                 if defaults:
                     raise ValueError(f"{table.name}: the file must include {sorted(defaults)}")
                 with cursor.copy(

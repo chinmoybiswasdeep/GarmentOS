@@ -99,7 +99,15 @@ def test_a_scan_at_another_station_moves_the_batch_once(device, as_user, sql):
         ("WH-RAW", "FAB-IN", "SCAN"),
     ]
     [moved] = events(sql, "material.moved")
+    # Since 24 Dec 2026 the observation also names its movement, material and station kinds, for the stock owner.
+    movement_id = sql(
+        "SELECT max(m.id) FROM movement m JOIN batch b ON b.id = m.batch_id WHERE b.code = 'ROLL-24001'"
+    )[0][0]
     assert moved["payload"] | {"moved_at": None} == {
+        "movement_id": movement_id,
+        "material_ref": "MAT-011",  # the seed roll's material since 24 Dec 2026
+        "from_kind": "WAREHOUSE",
+        "to_kind": "INSPECTION",
         "batch_code": "ROLL-24001",
         "order_ref": None,
         "from_station": "WH-RAW",
@@ -173,7 +181,9 @@ def test_movements_cannot_be_edited_or_deleted(sql):
 
 def test_a_simulation_is_saved_and_touches_no_operational_data(as_user, sql):
     before = sql(
-        "SELECT (SELECT count(*) FROM movement), (SELECT count(*) FROM scan), (SELECT count(*) FROM batch)"
+        "SELECT (SELECT count(*) FROM movement), (SELECT count(*) FROM scan), (SELECT count(*) FROM batch), "
+        "(SELECT count(*) FROM transport_task), (SELECT string_agg(code || state || battery_pct, ',' ORDER BY code) "
+        "FROM fleet_vehicle)"
     )
     r = as_user("logistics").post(
         "/api/v1/simulations",
@@ -182,11 +192,13 @@ def test_a_simulation_is_saved_and_touches_no_operational_data(as_user, sql):
     assert r.status_code == 201, r.text
     body = r.json()
     assert body["checks"] == {"conservation": True, "chronology": True}
-    assert set(body["summary"]) == {"FIFO", "NEAREST"} and len(body["runs"]) == 6
-    assert body["scenario"]["vehicles"] == 3 and body["engine"] == "transport-sim-1"
+    assert set(body["summary"]) == {"MANUAL", "FIFO", "NEAREST", "OPTIMISED"} and len(body["runs"]) == 12
+    assert body["scenario"]["vehicles"] == 3 and body["engine"] == "transport-sim-2"
     assert (
         sql(
-            "SELECT (SELECT count(*) FROM movement), (SELECT count(*) FROM scan), (SELECT count(*) FROM batch)"
+            "SELECT (SELECT count(*) FROM movement), (SELECT count(*) FROM scan), (SELECT count(*) FROM batch), "
+            "(SELECT count(*) FROM transport_task), (SELECT string_agg(code || state || battery_pct, ',' ORDER BY code) "
+            "FROM fleet_vehicle)"
         )
         == before
     )

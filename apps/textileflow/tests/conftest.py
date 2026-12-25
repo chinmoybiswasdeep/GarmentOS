@@ -11,6 +11,7 @@ from pathlib import Path
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 from sqlalchemy.engine import make_url
 
 BACKEND = Path(__file__).resolve().parent.parent / "backend"
@@ -225,3 +226,28 @@ def deliver(app):
         return response
 
     return send
+
+
+@pytest.fixture
+def other_factory(engine, app):
+    """A signed-in owner of a second factory."""
+    from textileflow.security import hash_password
+
+    with engine.begin() as c:
+        c.execute(
+            text(
+                "INSERT INTO factory (id, code, name, labour_cost_per_minute_usd, overhead_rate) VALUES (2,'OTHER','Other',0.05,0.1)"
+            )
+        )
+        c.execute(
+            text(
+                "INSERT INTO app_user (factory_id,email,full_name,role,password_hash,is_active) VALUES (2,'b@other.example','B','FACTORY_OWNER',:h,true)"
+            ),
+            {"h": hash_password("pw-for-other")},
+        )
+    c = TestClient(app, headers={"X-Requested-With": "textileflow"})
+    assert (
+        c.post("/api/v1/session", data={"email": "b@other.example", "password": "pw-for-other"}).status_code
+        == 200
+    )
+    return c

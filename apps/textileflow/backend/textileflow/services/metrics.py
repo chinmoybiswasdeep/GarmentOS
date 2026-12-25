@@ -55,7 +55,10 @@ SELECT m.id, m.code, m.name, m.uom, m.safety_stock,
 FROM material m
 LEFT JOIN (SELECT material_id, sum(quantity) on_hand FROM inventory_movement WHERE factory_id=:f AND location='RAW' GROUP BY 1) s ON s.material_id=m.id
 LEFT JOIN (SELECT material_id, sum(quantity) reserved FROM material_reservation WHERE factory_id=:f GROUP BY 1) r ON r.material_id=m.id
-LEFT JOIN (SELECT l.material_id, sum(l.quantity) incoming FROM supplier_po_line l JOIN supplier_po p ON p.id=l.supplier_po_id
+LEFT JOIN (SELECT l.material_id, sum(greatest(0, l.quantity - coalesce(g.received, 0))) incoming
+           FROM supplier_po_line l JOIN supplier_po p ON p.id=l.supplier_po_id
+           LEFT JOIN (SELECT supplier_po_line_id, sum(qty_received) received FROM goods_receipt GROUP BY 1) g
+             ON g.supplier_po_line_id=l.id
            WHERE p.factory_id=:f AND p.status='OPEN' GROUP BY 1) p ON p.material_id=m.id
 LEFT JOIN (SELECT b.material_id, sum(l.quantity*b.qty_per_unit*(1+b.wastage_rate)) demand
            FROM sales_order o JOIN sales_order_line l ON l.order_id=o.id JOIN sku k ON k.id=l.sku_id JOIN bom_item b ON b.product_id=k.product_id
@@ -165,7 +168,7 @@ def dashboard(ctx: Context) -> Dashboard:
             len(short),
             "count",
             "Materials that cannot cover orders waiting for stock plus safety stock.",
-            "open demand + safety stock - (on hand - reserved) - on order, counted when above zero",
+            "open demand + safety stock - (on hand - reserved) - still to arrive on open supplier orders, counted when above zero",
             "inventory_movement, material_reservation, supplier_po, bom_item",
             "Now",
             "/inventory?view=short",

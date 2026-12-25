@@ -42,8 +42,8 @@ export default function DocumentPage() {
                   : <p className="mb-4 rounded border border-bad/40 bg-bad-wash p-3 text-bad">No order lines were found, so this document cannot become an order. Enter the order by hand instead.</p>}
                 {d.materials.length > 0 && <Sheet title="What this order needs from stock" note="Calculated from the lines above with the bill of materials"><table className="grid-table">
                   <thead><tr><th>Material</th><th className="num">Required</th><th className="num">Free stock</th><th className="num">Short</th></tr></thead>
-                  <tbody>{d.materials.map((m: any) => <tr key={m.code}><td>{m.name} <span className="text-dim">({m.uom})</span></td><td className="num">{number(m.required, 2)}</td><td className="num">{number(m.available, 2)}</td><td className={`num ${Number(m.shortage) > 0 ? "font-medium text-bad" : "text-dim"}`}>{number(m.shortage, 2)}</td></tr>)}</tbody></table></Sheet>}
-              </> : <Sheet title="Fields"><p className="p-3 text-dim">{d.status === "FAILED" ? "Nothing could be read from this file." : "The file is stored and its type was recognised. Only purchase orders are read into fields so far."}</p></Sheet>}
+                  <tbody>{d.materials.map((m: any) => <tr key={m.code}><td>{m.name} <span className="text-muted">({m.uom})</span></td><td className="num">{number(m.required, 2)}</td><td className="num">{number(m.available, 2)}</td><td className={`num ${Number(m.shortage) > 0 ? "font-medium text-bad" : "text-muted"}`}>{number(m.shortage, 2)}</td></tr>)}</tbody></table></Sheet>}
+              </> : <Sheet title="Fields"><p className="p-3 text-muted">{d.status === "FAILED" ? "Nothing could be read from this file." : "The file is stored and its type was recognised. Only purchase orders are read into fields so far."}</p></Sheet>}
             </div>
           </div>
           {rejecting && <Confirm title="Reject this document?" body="No order will be created from it." label="Reject document" bad reason="required" onClose={() => setRejecting(false)} run={(reason) => change("reject", { reason })} />}
@@ -71,14 +71,14 @@ function FieldRow({ field, editable, change }: { field: any; editable: boolean; 
   return (
     <li className={`px-3 py-2 ${open ? "bg-warn-wash/40" : ""}`}>
       <form className="grid grid-cols-[7rem_1fr_auto] items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (dirty) send({ value }); }}>
-        <span className="text-dim">{label}</span>
+        <span className="text-muted">{label}</span>
         {editable ? <input aria-label={`${line}${label}`} aria-invalid={field.status === "INVALID" || field.status === "MISSING"} className="input" disabled={busy} value={value} onChange={(e) => setValue(e.target.value)} /> : <span>{field.value ?? "–"}</span>}
         <span className="flex min-w-20 justify-end">{dirty ? <button className="btn" disabled={busy}>Save</button>
           : editable && open && field.status === "UNCERTAIN" ? <button type="button" className="btn" disabled={busy} onClick={() => send({ confirm: true })}>Confirm</button>
           : field.confirmed ? <Tag value="Confirmed" tone="good" /> : !field.value && field.status === "VALID" ? <Tag value="Not given" tone="plain" /> : <Tag value={field.status} />}</span>
       </form>
       {field.message && <p className={`mt-1 text-xs ${field.status === "UNCERTAIN" ? "text-warn" : "text-bad"}`}>{field.message}</p>}
-      {(field.source || field.corrections.length > 0) && <details className="mt-1 text-xs text-dim"><summary className="cursor-pointer">Source{field.corrections.length ? ` and ${field.corrections.length} correction${field.corrections.length > 1 ? "s" : ""}` : ""}</summary>
+      {(field.source || field.corrections.length > 0) && <details className="mt-1 text-xs text-muted"><summary className="cursor-pointer">Source{field.corrections.length ? ` and ${field.corrections.length} correction${field.corrections.length > 1 ? "s" : ""}` : ""}</summary>
         {field.source && <p className="mt-1 break-words">{field.page ? `Page ${field.page}, ` : ""}{field.source}</p>}
         <p className="mt-1">Read as: {field.extracted_value ?? "nothing"}</p>
         {field.corrections.map((c: any, i: number) => <p key={i} className="mt-1">{c.who} changed “{c.from ?? "nothing"}” to “{c.to ?? "nothing"}”, {dateTime(c.at)}</p>)}</details>}

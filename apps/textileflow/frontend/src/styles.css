@@ -1,41 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #16202b;
-  --color-dim: #566270;
-  --color-line: #d5dbe1;
-  --color-floor: #eef1f4;
-  --color-sheet: #ffffff;
-  --color-indigo: #1f4e8c;
-  --color-indigo-deep: #173a69;
-  --color-wash: #e6eef8;
-  --color-good: #176b3a;
-  --color-good-wash: #e3f3e9;
-  --color-warn: #8a5300;
-  --color-warn-wash: #fdf0d8;
-  --color-bad: #a82020;
-  --color-bad-wash: #fbe6e6;
-  --font-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  /* GarmentOS visual identity (integration specification section 7), light mode. Contrast of every pair the
+     components use is checked by scripts/validation/contrast.py. */
+  --color-canvas: #f5f4ef;
+  --color-surface: #ffffff;
+  --color-surface-muted: #ebeee9;
+  --color-ink: #172a34;
+  --color-muted: #53656d;
+  --color-line: #d5ddd8;
+  --color-control: #7b8c8a; /* control borders: 3:1 against a panel, which the divider colour is not */
+  --color-primary: #205b58;
+  --color-primary-hover: #174743;
+  --color-sidebar: #182c35;
+  --color-sidebar-text: #e6efec;
+  --color-sidebar-mark: #81c3b7;
+  --color-accent: #b78346;
+  --color-good: #256b49;
+  --color-good-wash: #e3f1e8;
+  --color-warn: #865518;
+  --color-warn-wash: #f7ecda;
+  --color-bad: #a43d39;
+  --color-bad-wash: #f8e6e4;
+  --color-info: #345d86;
+  --color-info-wash: #e6edf4;
+  --color-focus: #347e80;
+  --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius-control: 6px;
+  --radius-panel: 8px;
 }
 
-:root { color-scheme: light; --series-1: #257de0; --series-2: #f47230; }
-body { background: var(--color-floor); color: var(--color-ink); font-size: 14px; line-height: 1.45; }
-:focus-visible { outline: 2px solid var(--color-indigo); outline-offset: 2px; }
+/* Chart series in a fixed order: teal, blue, ochre, plum, green. Checked for colour-vision separation with the
+   palette validator; slate was left out because it reads as grey. */
+:root { color-scheme: light; --series-1: #00897a; --series-2: #3d68c2; --series-3: #c47a1a; --series-4: #a2479a; --series-5: #4f8b2a; }
+body { background: var(--color-canvas); color: var(--color-ink); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* The focus colour is too dark to see on the sidebar; the selection marker colour is used there instead. */
+aside :focus-visible { outline-color: var(--color-sidebar-mark); }
 
 @layer components {
-  .sheet { @apply rounded border border-line bg-sheet; }
-  .btn { @apply inline-flex min-h-9 cursor-pointer items-center justify-center rounded border border-line bg-sheet px-3 font-medium whitespace-nowrap hover:border-dim disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-main { @apply border-indigo bg-indigo text-white hover:border-indigo-deep hover:bg-indigo-deep; }
+  .sheet { @apply rounded-panel border border-line bg-surface; }
+  .btn { @apply inline-flex min-h-9 cursor-pointer items-center justify-center rounded-control border border-control bg-surface px-3 font-medium whitespace-nowrap hover:border-ink hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-main { @apply border-primary bg-primary text-white hover:border-primary-hover hover:bg-primary-hover; }
   .btn-bad { @apply border-bad text-bad hover:bg-bad-wash; }
-  .input { @apply min-h-9 w-full rounded border border-line bg-sheet px-2.5 py-1.5; }
+  .input { @apply min-h-9 w-full rounded-control border border-control bg-surface px-2.5 py-1.5; }
   .input[aria-invalid="true"] { @apply border-bad; }
   .grid-table { @apply w-full border-collapse text-left; }
-  .grid-table th { @apply border-b border-line px-3 py-2 text-xs font-semibold whitespace-nowrap text-dim; }
+  .grid-table th { @apply border-b border-line bg-surface-muted/60 px-3 py-2 text-xs font-semibold whitespace-nowrap text-muted; }
   .grid-table td { @apply border-b border-line/70 px-3 py-2 align-top; }
   .grid-table tbody tr:last-child td { @apply border-b-0; }
-  .grid-table tbody tr:hover { @apply bg-floor/60; }
+  .grid-table tbody tr:hover { @apply bg-surface-muted/50; }
   .num { @apply text-right tabular-nums whitespace-nowrap; }
-  .link { @apply font-medium text-indigo underline-offset-2 hover:underline; }
+  .link { @apply font-medium text-primary underline-offset-2 hover:underline; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

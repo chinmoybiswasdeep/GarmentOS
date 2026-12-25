@@ -39,22 +39,22 @@ export default function Handbook() {
         {ai && <button className="btn btn-main" disabled={!!busy}>{busy === "ask" ? "Asking…" : "Ask"}</button>}
         <button type={ai ? "button" : "submit"} className={ai ? "btn" : "btn btn-main"} disabled={!!busy} onClick={ai ? () => question.trim().length >= 3 && go("search") : undefined}>{busy === "search" ? "Searching…" : "Search only"}</button>
       </form>
-      {!ai && <p className="mb-4 text-dim">Answers written by the model are off in {words(user.mode)} mode. Search still works; it uses a local embedding model and calls no service.</p>}
+      {!ai && <p className="mb-4 text-muted">Answers written by the model are off in {words(user.mode)} mode. Search still works; it uses a local embedding model and calls no service.</p>}
       {error && <div className="mb-4"><Problem error={error} /></div>}
 
       {answer && <Sheet title="Answer"><div className="space-y-2 p-3.5">
         {answer.status === "COMPLETED" && <p className="whitespace-pre-line">{answer.answer}</p>}
         {answer.status === "INSUFFICIENT_EVIDENCE" && <p><Tag value="Not in the handbook" tone="warn" /> The handbook sections you may read do not answer this. Nothing was made up.</p>}
         {answer.status === "FAILED" && <p><Tag value="No answer" tone="bad" /> {answer.error}</p>}
-        {answer.citations.length > 0 && <p className="text-dim">Cited: {answer.citations.map((c) => <a key={c.anchor} className="link mr-2" href={`#${c.anchor}`}>[{c.anchor}] {c.heading}</a>)}</p>}
-        <p className="text-xs text-dim">Written by a local model from the sections below, then checked: every citation must be one of them. It can still be wrong; read the sections. {answer.latency_ms !== null && `${number(answer.latency_ms)} ms, ${number(answer.tokens)} tokens. `}<Link className="link" to={`/ai/${answer.run_id}`}>Trace of this answer</Link></p>
+        {answer.citations.length > 0 && <p className="text-muted">Cited: {answer.citations.map((c) => <a key={c.anchor} className="link mr-2" href={`#${c.anchor}`}>[{c.anchor}] {c.heading}</a>)}</p>}
+        <p className="text-xs text-muted">Written by a local model from the sections below, then checked: every citation must be one of them. It can still be wrong; read the sections. {answer.latency_ms !== null && `${number(answer.latency_ms)} ms, ${number(answer.tokens)} tokens. `}<Link className="link" to={`/ai/${answer.run_id}`}>Trace of this answer</Link></p>
       </div></Sheet>}
 
       {hits && <Sheet title={answer ? "Sections given to the model" : "Best matching sections"}>
         {hits.length ? <ol className="divide-y divide-line">{hits.map((h) => (
-          <li key={h.anchor} id={h.anchor} className={`p-3.5 ${answer?.citations.some((c) => c.anchor === h.anchor) ? "bg-wash" : ""}`}>
+          <li key={h.anchor} id={h.anchor} className={`p-3.5 ${answer?.citations.some((c) => c.anchor === h.anchor) ? "bg-info-wash" : ""}`}>
             <p className="font-medium">[{h.anchor}] {h.heading}</p>
-            <p className="text-xs text-dim">{h.document}, version {h.version}, {words(h.department)}{h.similarity !== null && `, similarity ${h.similarity.toFixed(2)}`}</p>
+            <p className="text-xs text-muted">{h.document}, version {h.version}, {words(h.department)}{h.similarity !== null && `, similarity ${h.similarity.toFixed(2)}`}</p>
             <p className="mt-1">{h.body}</p>
           </li>))}</ol> : <Empty>No section matches.</Empty>}
       </Sheet>}

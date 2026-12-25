@@ -1,3 +1,4 @@
+import { ExportLink } from "@/components/figures";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Suspense, useEffect, useState } from "react";
 import { useUser } from "@/components/shell";
@@ -22,6 +23,7 @@ function Orders() {
   return (
     <>
       <Heading title="Orders" note="Purchase orders received from buyers">
+        <ExportLink kind="orders">Download orders (CSV)</ExportLink>
         {user.permissions.includes("order.write") && <><Link className="btn" to="/documents">Upload a purchase order</Link><Link className="btn btn-main" to="/orders/new">New order</Link></>}
       </Heading>
       <div className="mb-3 flex flex-wrap gap-2">
@@ -41,7 +43,7 @@ function Orders() {
           {d.items.length ? <table className="grid-table">
             <thead><tr><th>Order</th><th>Buyer</th><th>Buyer reference</th><th>Status</th><th>Delivery date</th><th className="num">Pieces</th><th className="num">Value</th></tr></thead>
             <tbody>{d.items.map((o) => (
-              <tr key={o.id}><td><Link className="link" to={`/orders/${o.id}`}>{o.order_no}</Link></td><td>{o.buyer}</td><td>{o.buyer_po_ref}</td><td><Tag value={o.status} /></td>
+              <tr key={o.id}><td className="whitespace-nowrap"><Link className="link" to={`/orders/${o.id}`}>{o.order_no}</Link></td><td>{o.buyer}</td><td>{o.buyer_po_ref}</td><td><Tag value={o.status} /></td>
                 <td className="whitespace-nowrap">{date(o.delivery_date)}{o.overdue && <span className="ml-1.5 text-xs font-medium text-bad">Overdue</span>}</td><td className="num">{number(o.quantity)}</td><td className="num">{money(o.value, o.currency)}</td></tr>))}</tbody>
           </table> : <Empty>No order matches these filters.</Empty>}
           <Pager {...d} go={(p) => set({ page: String(p) })} />

@@ -91,6 +91,9 @@ class Inspection(Base):
     latency_ms: Mapped[float] = mapped_column(Float)
     # Set when the model accepts, or when a person reviews; until then the item has no final disposition.
     disposition: Mapped[str | None] = mapped_column(String(30))
+    # A new image of the same item, taken after a rejection or a request to look again. The earlier
+    # inspection and its review stay as they were.
+    reinspection_of: Mapped[int | None] = mapped_column(ForeignKey("inspection.id"), index=True)
     created_by: Mapped[int] = mapped_column(BigInteger)
     created_by_name: Mapped[str] = mapped_column(String(120))
     created_at: Mapped[datetime] = mapped_column(When, default=now)
@@ -104,7 +107,7 @@ class Inspection(Base):
             "decision IS NULL OR decision IN ('ACCEPT','MANUAL_REVIEW','REJECT')", name="inspection_decision"
         ),
         CheckConstraint(
-            "disposition IS NULL OR disposition IN ('ACCEPT','REJECT','REPAIR_RECOMMENDED','RECAPTURE')",
+            "disposition IS NULL OR disposition IN ('ACCEPT','REJECT','REPAIR_RECOMMENDED','RECAPTURE','REINSPECT')",
             name="inspection_disposition",
         ),
     )

@@ -13,6 +13,11 @@ SUBSCRIPTIONS: dict[str, tuple[str, ...]] = {
     # FactoryTrack's batches, so TextileFlow can show where an order's material is.
     "material.received": ("textileflow",),
     "material.moved": ("textileflow",),
+    "material.split": ("textileflow",),
+    "material.merged": ("textileflow",),
+    "material.consumed": ("textileflow",),
+    # TextileFlow's decision on each observation, so FactoryTrack shows its posting status.
+    "inventory.observation.decided": ("factorytrack",),
     "quality.batch.quarantined": ("textileflow",),
     "quality.batch.released": ("textileflow",),
     # VisionQC's results: TextileFlow shows them on the order; FactoryTrack holds a rejected batch.
@@ -30,8 +35,16 @@ PUBLISHERS: dict[str, str] = {
     "material.requirement.created": "textileflow",
     "inventory.updated": "textileflow",
     "invoice.reconciliation.completed": "textileflow",
+    "procurement.requested": "textileflow",
+    "procurement.approved": "textileflow",
+    "production.schedule.created": "textileflow",
+    "production.order.released": "textileflow",
+    "inventory.observation.decided": "textileflow",
     "material.received": "factorytrack",
     "material.moved": "factorytrack",
+    "material.split": "factorytrack",
+    "material.merged": "factorytrack",
+    "material.consumed": "factorytrack",
     "quality.batch.quarantined": "factorytrack",
     "quality.batch.released": "factorytrack",
     "quality.inspection.completed": "visionqc",

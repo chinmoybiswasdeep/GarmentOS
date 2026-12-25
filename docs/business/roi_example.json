@@ -1,0 +1,63 @@
+{
+  "note": "ILLUSTRATIVE INPUTS ONLY. Every quantity and price in this file is an assumption written for the demo, not a measurement from any factory. Replace each with the factory's own figures from the pilot baseline (docs/business/PILOT_PLAN.md) before drawing any conclusion. No GarmentOS saving has been measured.",
+  "currency": "USD",
+  "horizon_years": 3,
+  "discount_rate": 0.12,
+  "scenarios": {
+    "conservative": {"benefits": 0.6, "costs": 1.2},
+    "base": {"benefits": 1.0, "costs": 1.0},
+    "optimistic": {"benefits": 1.25, "costs": 0.9}
+  },
+  "options": [
+    {
+      "name": "Manual (today)",
+      "costs": {},
+      "ramp_up_months": 0,
+      "benefits": []
+    },
+    {
+      "name": "TextileFlow: document intake, stock ledger, invoice matching",
+      "costs": {"integration": 12000, "training": 2000, "software": 0, "support": 6000, "energy": 0, "maintenance": 1200},
+      "ramp_up_months": 3,
+      "benefits": [
+        {"name": "Supplier overbilling caught before payment", "driver": "supplier_overbilling", "kind": "cash", "source": "assumed",
+         "annual_quantity": 2000000, "unit": "USD of supplier invoices", "value_per_unit": 1.0, "share_affected": 0.005},
+        {"name": "Clerk time released from re-typing orders", "driver": "order_entry_time", "kind": "capacity", "source": "assumed",
+         "annual_quantity": 1200, "unit": "hours", "value_per_unit": 2.5, "share_affected": 0.5}
+      ]
+    },
+    {
+      "name": "VisionQC: fabric inspection with a person reviewing",
+      "costs": {"capital": 6000, "installation": 2000, "training": 1000, "maintenance": 800, "energy": 150, "support": 1500},
+      "ramp_up_months": 4,
+      "benefits": [
+        {"name": "Defective fabric stopped before cutting", "driver": "fabric_defects_cut", "kind": "cash", "source": "assumed",
+         "annual_quantity": 300000, "unit": "USD of fabric cut", "value_per_unit": 1.0, "share_affected": 0.01},
+        {"name": "Inspector time released", "driver": "inspection_time", "kind": "capacity", "source": "assumed",
+         "annual_quantity": 2000, "unit": "hours", "value_per_unit": 2.5, "share_affected": 0.2}
+      ]
+    },
+    {
+      "name": "FactoryTrack: labelled batches and floor tracking",
+      "costs": {"capital": 4000, "installation": 1500, "training": 1000, "maintenance": 600, "support": 1500},
+      "ramp_up_months": 3,
+      "benefits": [
+        {"name": "Rolls no longer lost or written off", "driver": "lost_rolls", "kind": "cash", "source": "assumed",
+         "annual_quantity": 24, "unit": "rolls", "value_per_unit": 180, "share_affected": 0.5},
+        {"name": "Time spent searching for batches", "driver": "search_time", "kind": "capacity", "source": "assumed",
+         "annual_quantity": 1500, "unit": "hours", "value_per_unit": 2.5, "share_affected": 0.6}
+      ]
+    },
+    {
+      "name": "Virtual logistics: three vehicles instead of trolleys (simulation only)",
+      "costs": {"capital": 90000, "installation": 10000, "training": 2000, "maintenance": 6000, "energy": 900, "software": 3000},
+      "ramp_up_months": 6,
+      "benefits": [
+        {"name": "Shorter distance travelled per shift (2.7 km of about 22.7 km)", "driver": "travel_distance", "kind": "capacity", "source": "simulated",
+         "annual_quantity": 300, "unit": "shifts", "value_per_unit": 0.5, "share_affected": 1},
+        {"name": "Trolley operators moved to other work", "driver": "transport_labour", "kind": "capacity", "source": "assumed",
+         "annual_quantity": 7200, "unit": "hours", "value_per_unit": 2.5, "share_affected": 1}
+      ]
+    }
+  ]
+}

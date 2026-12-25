@@ -26,6 +26,11 @@ class Perm(StrEnum):
     MOVE = "floor.move"  # register batches and record movements by hand
     SIMULATE = "floor.simulate"  # run and save transport simulations
     RELEASE = "floor.release"  # lift a hold that a rejected inspection put on a batch
+    TRANSPORT = (
+        "floor.transport"  # raise, dispatch and report transport tasks; send virtual vehicles to charge
+    )
+    INTEGRATION_READ = "integration.read"  # delivery metrics and failed events
+    INTEGRATION_REPLAY = "integration.replay"  # put an event the relay gave up on back in the queue
 
 
 _BOSS = {"FACTORY_OWNER", "ADMINISTRATOR"}
@@ -42,6 +47,9 @@ GRANTS: dict[Perm, set[str]] = {
     Perm.MOVE: _BOSS | {"WAREHOUSE_OPERATOR", "LOGISTICS_OPERATOR", "PRODUCTION_MANAGER"},
     Perm.SIMULATE: _BOSS | {"PRODUCTION_MANAGER", "LOGISTICS_OPERATOR"},
     Perm.RELEASE: _BOSS | {"QUALITY_INSPECTOR"},
+    Perm.TRANSPORT: _BOSS | {"WAREHOUSE_OPERATOR", "LOGISTICS_OPERATOR", "PRODUCTION_MANAGER"},
+    Perm.INTEGRATION_READ: _BOSS | {"READ_ONLY_AUDITOR"},
+    Perm.INTEGRATION_REPLAY: {"ADMINISTRATOR"},
 }
 
 

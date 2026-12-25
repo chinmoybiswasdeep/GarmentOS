@@ -178,6 +178,157 @@ def test_only_the_stock_adapter_uses_the_local_ledger_directly():
 
 
 def test_session_names_the_stock_source(merch):
+    # Changed 24 Dec 2026: the integration specification settles that TextileFlow's ledger is the one
+    # stock record (it was a "standalone adapter" awaiting FactoryTrack before).
     source = merch.get("/api/v1/session").json()["stock_source"]
-    assert source["adapter"] == "STANDALONE_LOCAL"
-    assert "FactoryTrack is not connected" in source["label"]
+    assert source["adapter"] == "TEXTILEFLOW_LEDGER"
+    assert "only stock record" in source["label"]
+
+
+def quarantine(client, material_id, quantity):
+    r = client.post(
+        "/api/v1/inventory/transfers",
+        json={
+            "material_id": material_id,
+            "source": "RAW",
+            "target": "QUARANTINE",
+            "quantity": str(quantity),
+            "reason": "Shade variation on the roll",
+            "request_id": str(uuid4()),
+        },
+    )
+    assert r.status_code == 201, r.text
+
+
+def pending_for(client, entity_type):
+    items = client.get("/api/v1/approvals?status=PENDING&size=100").json()["items"]
+    return next(a for a in items if a["entity_type"] == entity_type)
+
+
+def test_material_cannot_leave_quarantine_by_a_plain_transfer(as_role):
+    """Audit P2-3: one warehouse operator could move stock from quarantine back into use."""
+    warehouse = as_role("warehouse.operator")
+    quarantine(warehouse, 1, 5)
+    r = warehouse.post(
+        "/api/v1/inventory/transfers",
+        json={
+            "material_id": 1,
+            "source": "QUARANTINE",
+            "target": "RAW",
+            "quantity": "5",
+            "reason": "Looks fine to me",
+            "request_id": str(uuid4()),
+        },
+    )
+    assert (r.status_code, r.json()["code"]) == (422, "use_disposition")
+
+
+def test_release_needs_a_second_person_with_quality_rights(as_role, approve):
+    warehouse, quality = as_role("warehouse.operator"), as_role("quality.inspector")
+    quarantine(warehouse, 1, 5)
+    before = stock(warehouse, 1)
+    r = warehouse.post(
+        "/api/v1/inventory/quarantine/dispositions",
+        json={
+            "material_id": 1,
+            "action": "RELEASE",
+            "quantity": "5",
+            "reason": "Reinspected, shade within limits",
+        },
+    )
+    assert r.status_code == 201, r.text
+    assert stock(warehouse, 1) == before  # nothing moves on request
+    request = pending_for(quality, "quarantine_disposition")
+    for role in ("warehouse.operator", "production.manager"):
+        assert (
+            approve(as_role(role), request["id"], request["entity_version"], expect=403)["code"]
+            == "forbidden"
+        )
+    approve(quality, request["id"], request["entity_version"])
+    after = stock(warehouse, 1)
+    assert Decimal(after["raw"]) - Decimal(before["raw"]) == 5
+    assert Decimal(before["quarantine"]) - Decimal(after["quarantine"]) == 5
+    listed = warehouse.get("/api/v1/inventory/quarantine/dispositions").json()["items"][0]
+    assert (listed["posted"], listed["approval_status"]) == (True, "APPROVED")
+
+
+def test_a_quality_inspector_cannot_approve_their_own_request(as_role, approve):
+    warehouse, quality = as_role("warehouse.operator"), as_role("quality.inspector")
+    quarantine(warehouse, 1, 2)
+    quality.post(
+        "/api/v1/inventory/quarantine/dispositions",
+        json={"material_id": 1, "action": "WRITE_OFF", "quantity": "2", "reason": "Holes across the width"},
+    ).raise_for_status()
+    request = pending_for(quality, "quarantine_disposition")
+    assert approve(quality, request["id"], request["entity_version"], expect=403)["code"] == "self_approval"
+    before = stock(warehouse, 1)
+    approve(as_role("factory.owner"), request["id"], request["entity_version"])
+    after = stock(warehouse, 1)
+    assert Decimal(before["quarantine"]) - Decimal(after["quarantine"]) == 2
+    assert after["raw"] == before["raw"]  # written off, not released
+
+
+def test_a_return_names_the_supplier_and_leaves_the_books(as_role, approve, engine):
+    warehouse, quality = as_role("warehouse.operator"), as_role("quality.inspector")
+    quarantine(warehouse, 1, 4)
+    body = {"material_id": 1, "action": "RETURN", "quantity": "4", "reason": "Wrong composition"}
+    r = warehouse.post("/api/v1/inventory/quarantine/dispositions", json=body)
+    assert (r.status_code, r.json()["code"]) == (422, "supplier_required")
+    r = warehouse.post("/api/v1/inventory/quarantine/dispositions", json=body | {"supplier_id": 1})
+    assert r.status_code == 201, r.text
+    request = pending_for(quality, "quarantine_disposition")
+    approve(quality, request["id"], request["entity_version"])
+    with engine.connect() as c:
+        kinds = c.execute(
+            text(
+                "SELECT movement_type, quantity FROM inventory_movement WHERE ref_type='quarantine_disposition'"
+            )
+        ).all()
+    assert kinds == [("RETURN", Decimal("-4.0000"))]
+
+
+def test_requests_cannot_claim_more_than_quarantine_holds(as_role):
+    warehouse = as_role("warehouse.operator")
+    held = Decimal(stock(warehouse, 1)["quarantine"])
+    quarantine(warehouse, 1, 3)
+    url = "/api/v1/inventory/quarantine/dispositions"
+    first = {"material_id": 1, "action": "RELEASE", "quantity": str(held + 2), "reason": "Reinspected"}
+    assert warehouse.post(url, json=first).status_code == 201
+    again = warehouse.post(url, json=first | {"quantity": "2"})
+    assert (again.status_code, again.json()["code"]) == (422, "insufficient_quarantine")
+
+
+def test_roles_outside_stock_and_quality_cannot_request_a_disposition(as_role):
+    body = {"material_id": 1, "action": "RELEASE", "quantity": "1", "reason": "Not my job"}
+    for role in ("merchandiser", "finance.officer", "read.only.auditor"):
+        assert as_role(role).post("/api/v1/inventory/quarantine/dispositions", json=body).status_code == 403
+
+
+def test_the_auditor_reads_approvals_but_cannot_comment(as_role):
+    """Audit P3-2: adding a comment had no permission check."""
+    warehouse = as_role("warehouse.operator")
+    quarantine(warehouse, 1, 1)
+    warehouse.post(
+        "/api/v1/inventory/quarantine/dispositions",
+        json={"material_id": 1, "action": "WRITE_OFF", "quantity": "1", "reason": "Stained beyond cleaning"},
+    ).raise_for_status()
+    auditor = as_role("read.only.auditor")
+    request = pending_for(auditor, "quarantine_disposition")
+    url = f"/api/v1/approvals/{request['id']}/comments"
+    r = auditor.post(url, json={"comment": "Noted"})
+    assert (r.status_code, r.json()["code"]) == (403, "cannot_comment")
+    assert warehouse.post(url, json={"comment": "Photos attached to the roll card"}).status_code in (200, 201)
+
+
+def test_quarantine_cannot_be_adjusted_only_disposed(as_role):
+    """Audit F6: −X in quarantine and +X in RAW, approved by production, would bypass quality's decision."""
+    r = as_role("warehouse.operator").post(
+        "/api/v1/inventory/adjustments",
+        json={
+            "material_id": 1,
+            "location": "QUARANTINE",
+            "quantity": "-5",
+            "reason": "Recount of held rolls",
+        },
+    )
+    assert r.status_code == 422 and r.json()["code"] == "use_disposition", r.text

@@ -104,6 +104,9 @@ class QualityReviewCompleted(Payload):
     disposition: Literal["ACCEPT", "REJECT", "REPAIR_RECOMMENDED"]
     reviewer_id: int
     model_version: str
+    # Set when this image was taken again after an earlier rejection or request to look again. Accepting it
+    # does not release a hold: a person with the right to release does that, with a reason.
+    reinspection_of: int | None = None
 
 
 class MaterialReceived(Payload):
@@ -117,6 +120,10 @@ class MaterialReceived(Payload):
     uom: str
     station_code: str
     received_at: AwareDatetime
+    # Added 24 Dec 2026 (optional, so v1 consumers are unaffected): the observation's id in FactoryTrack, for
+    # the stock owner's reply, and the station's kind, from which the stock owner derives the ledger location.
+    movement_id: int | None = None
+    station_kind: str | None = None
 
 
 class MaterialMoved(Payload):
@@ -128,6 +135,97 @@ class MaterialMoved(Payload):
     to_station: str
     moved_at: AwareDatetime
     source: Literal["SCAN", "MANUAL"]
+    # Added 24 Dec 2026, optional: see MaterialReceived.
+    movement_id: int | None = None
+    material_ref: str | None = None
+    from_kind: str | None = None
+    to_kind: str | None = None
+
+
+class LotPart(Payload):
+    batch_code: str
+    quantity: Decimal = Field(gt=0)
+
+
+class MaterialSplit(Payload):
+    """A labelled batch was divided on the floor into new batches of the same material and unit.
+
+    The parent keeps `remaining`; when that is zero the parent no longer exists physically. Nothing left the
+    station: the total of the parts and the remainder equals what the parent held before."""
+
+    lineage_id: int
+    batch_code: str
+    material_ref: str | None = None
+    order_ref: str | None = None
+    uom: str
+    parts: list[LotPart] = Field(min_length=1)
+    remaining: Decimal = Field(ge=0)
+    station_code: str
+    station_kind: str
+    at: AwareDatetime
+
+
+class MaterialMerged(Payload):
+    """Quantities of several batches of the same material and unit were put under one new label."""
+
+    lineage_id: int
+    batch_code: str
+    material_ref: str | None = None
+    order_ref: str | None = None
+    uom: str
+    quantity: Decimal = Field(gt=0)
+    inputs: list[LotPart] = Field(min_length=2)
+    station_code: str
+    station_kind: str
+    at: AwareDatetime
+
+
+class ConsumedInput(Payload):
+    batch_code: str
+    material_ref: str | None = None
+    quantity: Decimal = Field(gt=0)
+    uom: str
+
+
+class MaterialConsumed(Payload):
+    """Batches were used up, wholly or in part, at a production station. `output_batch` names the batch
+    made from them, if any; that batch is announced separately as `material.received`."""
+
+    lineage_id: int
+    inputs: list[ConsumedInput] = Field(min_length=1)
+    output_batch: str | None = None
+    order_ref: str | None = None
+    station_code: str
+    station_kind: str
+    at: AwareDatetime
+
+
+class InventoryObservationDecided(Payload):
+    """TextileFlow's decision on one FactoryTrack movement observation, sent back to FactoryTrack.
+
+    POSTED: a ledger movement was written for it (`ledger_ref`). NO_EFFECT: valid, and the ledger needs no
+    new movement (same ledger location, or another TextileFlow record books it; `ledger_ref` names that
+    record). REJECTED: not posted; `reason` says why and what a person can do.
+    A decision on a hold or a release has no `movement_id`; `affected_orders` lists the orders whose reserved
+    material the hold leaves short. A decision on a split, merge or consumption carries its `lineage_id`."""
+
+    source_event_id: UUID
+    source_event_type: Literal[
+        "material.received",
+        "material.moved",
+        "quality.batch.quarantined",
+        "quality.batch.released",
+        "material.split",
+        "material.merged",
+        "material.consumed",
+    ]
+    batch_code: str
+    movement_id: int | None = None
+    decision: Literal["POSTED", "NO_EFFECT", "REJECTED"]
+    reason: str
+    ledger_ref: str | None = None
+    affected_orders: list[str] = Field(default_factory=list)
+    lineage_id: int | None = None  # added 24 Dec 2026, optional
 
 
 class QualityBatchHold(Payload):
@@ -143,6 +241,11 @@ class QualityBatchHold(Payload):
     station_code: str
     reason: str | None = None
     released_by: str | None = None
+    # Added 24 Dec 2026, optional: what the stock owner needs to hold the stock in its ledger.
+    material_ref: str | None = None
+    quantity: Decimal | None = Field(default=None, gt=0)
+    uom: str | None = None
+    station_kind: str | None = None
 
 
 class QualityBatchQuarantined(QualityBatchHold):
@@ -151,6 +254,53 @@ class QualityBatchQuarantined(QualityBatchHold):
 
 class QualityBatchReleased(QualityBatchHold):
     pass
+
+
+class ProcurementRequested(Payload):
+    """Someone proposed buying material from a supplier. A proposal only: nothing is ordered yet."""
+
+    requisition_no: str
+    material_code: str
+    quantity: Decimal = Field(gt=0)
+    uom: str
+    supplier_code: str
+    unit_price: Decimal = Field(ge=0)
+    currency: str
+    needed_by: date
+
+
+class ProcurementApproved(Payload):
+    """A second person approved the requisition and an internal supplier order exists. GarmentOS does not
+    send it to the supplier; a person does."""
+
+    requisition_no: str
+    supplier_po_no: str
+    material_code: str
+    quantity: Decimal = Field(gt=0)
+    uom: str
+    approved_by: str
+
+
+class ProductionScheduleCreated(Payload):
+    """A production plan was proposed. A proposal only: nothing is released until approved."""
+
+    schedule_no: str
+    method: Literal["CP_SAT", "FIFO", "EDD"]
+    orders: int
+    late_orders: int
+    total_tardiness_days: float
+    solver_status: str
+
+
+class ProductionOrderReleased(Payload):
+    """An approved plan was released: this order's work may start on the named line."""
+
+    order_no: str
+    schedule_no: str
+    line_code: str
+    planned_start: date
+    planned_finish: date
+    due: date
 
 
 EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
@@ -165,15 +315,21 @@ EVENT_SCHEMAS: dict[tuple[str, int], type[Payload]] = {
     ("quality.review.completed", 1): QualityReviewCompleted,
     ("material.received", 1): MaterialReceived,
     ("material.moved", 1): MaterialMoved,
+    ("material.split", 1): MaterialSplit,
+    ("material.merged", 1): MaterialMerged,
+    ("material.consumed", 1): MaterialConsumed,
+    ("inventory.observation.decided", 1): InventoryObservationDecided,
     ("quality.batch.quarantined", 1): QualityBatchQuarantined,
     ("quality.batch.released", 1): QualityBatchReleased,
+    ("procurement.requested", 1): ProcurementRequested,
+    ("procurement.approved", 1): ProcurementApproved,
+    ("production.schedule.created", 1): ProductionScheduleCreated,
+    ("production.order.released", 1): ProductionOrderReleased,
 }
 
 PLANNED_EVENTS = frozenset(
-    """procurement.requested procurement.approved production.schedule.created production.order.released
-    quality.inspection.requested
+    """quality.inspection.requested
     quality.review.required
-    material.consumed material.split material.merged
     transport.task.created transport.task.completed production.stage.completed device.health.updated
     shipment.completed""".split()
 )

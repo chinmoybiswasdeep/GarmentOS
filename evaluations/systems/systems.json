@@ -1,0 +1,380 @@
+{
+  "environment": {
+    "when": "2026-12-25T01:42:40+00:00",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "memory_gb": 24.0,
+    "python": "3.12.16",
+    "postgres": "16.15",
+    "workers": "one uvicorn process per service, no access log",
+    "client": "httpx from the same machine; loopback network",
+    "dataset": "medium synthetic dataset (garmentos_demo_data), fresh databases <app>_perf"
+  },
+  "counts": {
+    "orders": 2000,
+    "materials": 60,
+    "inspections": 0,
+    "batches": 8
+  },
+  "startup": {
+    "textileflow": {
+      "n": 3,
+      "seconds": [
+        1.43,
+        1.14,
+        1.16
+      ],
+      "median_s": 1.16
+    },
+    "visionqc": {
+      "n": 3,
+      "seconds": [
+        0.48,
+        0.47,
+        0.46
+      ],
+      "median_s": 0.47
+    },
+    "factorytrack": {
+      "n": 3,
+      "seconds": [
+        0.46,
+        0.45,
+        0.45
+      ],
+      "median_s": 0.45
+    }
+  },
+  "inspections": {
+    "cold_ms": 91.01,
+    "images": 144,
+    "n": 143,
+    "errors": 0,
+    "p50_ms": 24.85,
+    "p95_ms": 31.13,
+    "p99_ms": 40.62,
+    "max_ms": 48.55,
+    "mean_ms": 25.5
+  },
+  "counts_after_inspections": {
+    "orders": 2000,
+    "materials": 60,
+    "inspections": 144,
+    "batches": 8
+  },
+  "latency": [
+    {
+      "endpoint": "TextileFlow session (identity check the other services call)",
+      "path": "/api/v1/session",
+      "cold_ms": 4.74,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 1.51,
+      "p95_ms": 1.8,
+      "p99_ms": 1.93,
+      "max_ms": 38.79,
+      "mean_ms": 1.74
+    },
+    {
+      "endpoint": "TextileFlow orders, first page of 50",
+      "path": "/api/v1/orders?size=50",
+      "cold_ms": 4.25,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 3.47,
+      "p95_ms": 3.66,
+      "p99_ms": 3.76,
+      "max_ms": 3.81,
+      "mean_ms": 3.48
+    },
+    {
+      "endpoint": "TextileFlow one order",
+      "path": "/api/v1/orders/2000",
+      "cold_ms": 21.58,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 7.46,
+      "p95_ms": 8.08,
+      "p99_ms": 14.57,
+      "max_ms": 37.98,
+      "mean_ms": 7.77
+    },
+    {
+      "endpoint": "TextileFlow materials",
+      "path": "/api/v1/materials",
+      "cold_ms": 2.18,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 1.37,
+      "p95_ms": 1.52,
+      "p99_ms": 1.8,
+      "max_ms": 2.05,
+      "mean_ms": 1.4
+    },
+    {
+      "endpoint": "TextileFlow dashboard",
+      "path": "/api/v1/dashboard",
+      "cold_ms": 26.93,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 14.39,
+      "p95_ms": 16.22,
+      "p99_ms": 16.82,
+      "max_ms": 17.28,
+      "mean_ms": 14.11
+    },
+    {
+      "endpoint": "VisionQC inspections",
+      "path": "/api/v1/inspections",
+      "cold_ms": 8.71,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 1.83,
+      "p95_ms": 1.94,
+      "p99_ms": 1.99,
+      "max_ms": 14.75,
+      "mean_ms": 1.9
+    },
+    {
+      "endpoint": "VisionQC figures",
+      "path": "/api/v1/kpis",
+      "cold_ms": 3.15,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 1.66,
+      "p95_ms": 1.75,
+      "p99_ms": 1.82,
+      "max_ms": 1.84,
+      "mean_ms": 1.66
+    },
+    {
+      "endpoint": "FactoryTrack batches",
+      "path": "/api/v1/batches",
+      "cold_ms": 27.5,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 1.5,
+      "p95_ms": 1.62,
+      "p99_ms": 1.7,
+      "max_ms": 16.11,
+      "mean_ms": 1.58
+    },
+    {
+      "endpoint": "FactoryTrack floor",
+      "path": "/api/v1/floor",
+      "cold_ms": 7.85,
+      "n": 200,
+      "errors": 0,
+      "p50_ms": 2.68,
+      "p95_ms": 2.81,
+      "p99_ms": 2.91,
+      "max_ms": 2.95,
+      "mean_ms": 2.69
+    },
+    {
+      "endpoint": "Control Tower alerts (reads all three)",
+      "path": "/api/v1/control/alerts",
+      "cold_ms": 57.8,
+      "n": 30,
+      "errors": 0,
+      "p50_ms": 22.74,
+      "p95_ms": 24.13,
+      "p99_ms": 39.17,
+      "max_ms": 39.17,
+      "mean_ms": 23.41
+    },
+    {
+      "endpoint": "Control Tower health (reads all three)",
+      "path": "/api/v1/control/health",
+      "cold_ms": 9.07,
+      "n": 30,
+      "errors": 0,
+      "p50_ms": 8.99,
+      "p95_ms": 9.48,
+      "p99_ms": 9.48,
+      "max_ms": 9.48,
+      "mean_ms": 8.91
+    },
+    {
+      "endpoint": "Reconciliation (reads all three)",
+      "path": "/api/v1/integration/reconciliation",
+      "cold_ms": 28.74,
+      "n": 30,
+      "errors": 0,
+      "p50_ms": 22.39,
+      "p95_ms": 23.43,
+      "p99_ms": 35.91,
+      "max_ms": 35.91,
+      "mean_ms": 22.85
+    }
+  ],
+  "order_create": {
+    "n": 200,
+    "errors": 0,
+    "p50_ms": 3.63,
+    "p95_ms": 4.07,
+    "p99_ms": 6.97,
+    "max_ms": 12.39,
+    "mean_ms": 3.77
+  },
+  "load": [
+    {
+      "clients": 1,
+      "repeats": 3,
+      "seconds_each": 10.0,
+      "requests": 12622,
+      "throughput_rps_each": [
+        414.3,
+        423.4,
+        424.5
+      ],
+      "throughput_rps_median": 423.4,
+      "error_rate": 0.0,
+      "cpu_percent_of_one_core_median": {
+        "textileflow": 29.3,
+        "visionqc": 13.7,
+        "factorytrack": 11.6,
+        "client": 8.8
+      },
+      "n": 12622,
+      "errors": 0,
+      "p50_ms": 1.99,
+      "p95_ms": 3.7,
+      "p99_ms": 4.0,
+      "max_ms": 36.97,
+      "mean_ms": 2.38
+    },
+    {
+      "clients": 4,
+      "repeats": 3,
+      "seconds_each": 10.0,
+      "requests": 22386,
+      "throughput_rps_each": [
+        772.3,
+        737.6,
+        728.0
+      ],
+      "throughput_rps_median": 737.6,
+      "error_rate": 0.0,
+      "cpu_percent_of_one_core_median": {
+        "textileflow": 64.1,
+        "visionqc": 29.4,
+        "factorytrack": 25.7,
+        "client": 22.1
+      },
+      "n": 22386,
+      "errors": 0,
+      "p50_ms": 4.83,
+      "p95_ms": 8.18,
+      "p99_ms": 17.39,
+      "max_ms": 44.94,
+      "mean_ms": 5.36
+    },
+    {
+      "clients": 16,
+      "repeats": 3,
+      "seconds_each": 10.0,
+      "requests": 20847,
+      "throughput_rps_each": [
+        719.1,
+        690.4,
+        672.0
+      ],
+      "throughput_rps_median": 690.4,
+      "error_rate": 0.0,
+      "cpu_percent_of_one_core_median": {
+        "textileflow": 156.3,
+        "visionqc": 53.2,
+        "factorytrack": 45.6,
+        "client": 35.7
+      },
+      "n": 20847,
+      "errors": 0,
+      "p50_ms": 18.72,
+      "p95_ms": 54.79,
+      "p99_ms": 91.61,
+      "max_ms": 122.85,
+      "mean_ms": 23.02
+    },
+    {
+      "clients": 32,
+      "repeats": 3,
+      "seconds_each": 10.0,
+      "requests": 21541,
+      "throughput_rps_each": [
+        718.9,
+        729.3,
+        697.1
+      ],
+      "throughput_rps_median": 718.9,
+      "error_rate": 0.0,
+      "cpu_percent_of_one_core_median": {
+        "textileflow": 125.8,
+        "visionqc": 52.5,
+        "factorytrack": 45.1,
+        "client": 37.5
+      },
+      "n": 21541,
+      "errors": 0,
+      "p50_ms": 41.38,
+      "p95_ms": 122.8,
+      "p99_ms": 149.78,
+      "max_ms": 228.88,
+      "mean_ms": 44.57
+    }
+  ],
+  "lag": {
+    "events": 50,
+    "create_errors": 0,
+    "commit_to_marked_sent": {
+      "n": 50,
+      "errors": 0,
+      "p50_ms": 504.52,
+      "p95_ms": 967.73,
+      "p99_ms": 1031.04,
+      "max_ms": 1031.04,
+      "mean_ms": 513.16
+    },
+    "commit_to_consumer_inbox": {
+      "n": 50,
+      "errors": 0,
+      "p50_ms": 521.37,
+      "p95_ms": 976.47,
+      "p99_ms": 1039.38,
+      "max_ms": 1039.38,
+      "mean_ms": 527.44
+    },
+    "repeats_recorded": 0,
+    "orders_known_to_factorytrack": 50
+  },
+  "backlog": {
+    "events": 300,
+    "drain_seconds_from_relay_launch": 3.12,
+    "drain_seconds_db_clock": 3.06,
+    "events_per_second": 98.1,
+    "repeats_recorded": 0,
+    "orders_known_to_factorytrack": 300,
+    "order_create_while_relay_stopped": {
+      "n": 300,
+      "errors": 0,
+      "p50_ms": 3.6,
+      "p95_ms": 4.14,
+      "p99_ms": 6.08,
+      "max_ms": 34.05,
+      "mean_ms": 3.76
+    }
+  },
+  "resources": {
+    "rss_mb": {
+      "textileflow": 234.5,
+      "visionqc": 203.8,
+      "factorytrack": 138.3
+    },
+    "database_mb": {
+      "textileflow": 51.1,
+      "visionqc": 8.3,
+      "factorytrack": 8.8
+    }
+  }
+}
